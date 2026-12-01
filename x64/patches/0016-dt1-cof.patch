@@ -1,0 +1,281 @@
+diff -ruN a/Source/D2CMP/SRC/CelCmp.cpp b/Source/D2CMP/SRC/CelCmp.cpp
+--- a/Source/D2CMP/SRC/CelCmp.cpp	2026-12-01 15:22:56.781665933 -0800
++++ b/Source/D2CMP/SRC/CelCmp.cpp	2026-12-01 15:21:16.244957338 -0800
+@@ -5,6 +5,9 @@
+ #define D2_UINTPTR unsigned int
+ #endif
+ #include "D2CMP.h"
++#ifdef _WIN64
++#include "D2GlideTile.h"
++#endif
+ 
+ #include "D2CmpTileRecord.h"
+ 
+@@ -2928,9 +2931,18 @@
+         return 0;
+     }
+ 
++#ifdef _WIN64
++    // x64: the file's block headers are 0x14 bytes and D2GlideTileStrc 0x18. Read the file's blocks after room for
++    // the wider headers, then widen them in place (front to back, so no header is overwritten before it is read).
++    const unsigned int nGrow = pEntry->nBlocks * (sizeof(D2GlideTileStrc) - 0x14);
++    pEntry->pNode = LRUCacheAlloc(&gCmpPool, pEntry->nSize + nGrow, pEntry);
++    pEntry->pBlocks = (D2GlideTileStrc*)pEntry->pNode->pData;
++    memset(pEntry->pBlocks, 0, pEntry->nSize + nGrow);
++#else
+     pEntry->pNode = LRUCacheAlloc(&gCmpPool, pEntry->nSize, pEntry);
+     pEntry->pBlocks = (D2GlideTileStrc*)pEntry->pNode->pData;
+     memset(pEntry->pBlocks, 0, pEntry->nSize);
++#endif
+ 
+     void* hFile;
+     if (!ARCHIVE_OpenFile(0, pEntry->szFilePath, &hFile, 0))
+@@ -2939,9 +2951,23 @@
+     }
+ 
+     ARCHIVE_SetFilePointer(0, hFile, pEntry->nFileOffset, 0, 0);
++#ifdef _WIN64
++    char* pBase = (char*)pEntry->pBlocks;
++    ARCHIVE_ReadFileToBuffer(0, hFile, pBase + nGrow, pEntry->nSize);
++    ARCHIVE_CloseFile(0, hFile);
++    for (int i = 0; i < pEntry->nBlocks; i++)
++    {
++        D2GlideTileStrc tBlock;
++        memcpy(&tBlock, pBase + nGrow + i * 0x14, 0x10);
++        const unsigned int nData = *(const unsigned int*)(pBase + nGrow + i * 0x14 + 0x10);
++        tBlock.pData = (unsigned char*)(pBase + nGrow + nData);
++        memcpy(&pEntry->pBlocks[i], &tBlock, sizeof(tBlock));
++    }
++#else
+     ARCHIVE_ReadFileToBuffer(0, hFile, pEntry->pBlocks, pEntry->nSize);
+     ARCHIVE_CloseFile(0, hFile);
+     TileNormalizeSubTiles(pEntry);
++#endif
+     return 1;
+ }
+ 
+@@ -2955,9 +2981,16 @@
+     }
+ 
+     D2TileLibraryHeaderStrc tHeader;
++#ifdef _WIN64
++    // x64: the size of the headers as the DT1 file holds them (0x114 and 0x60 a tile)
++    ARCHIVE_ReadFileToBuffer(0, hFile, &tHeader, 0x114);
++    ARCHIVE_CloseFile(0, hFile);
++    return tHeader.nTiles * 0x60 + 0x114;
++#else
+     ARCHIVE_ReadFileToBuffer(0, hFile, &tHeader, sizeof(tHeader));
+     ARCHIVE_CloseFile(0, hFile);
+     return tHeader.nTiles * sizeof(D2TileLibraryEntryStrc) + sizeof(tHeader);
++#endif
+ }
+ 
+ // 0x005FE080
+diff -ruN a/Source/D2CMP/SRC/Tilecmp.cpp b/Source/D2CMP/SRC/Tilecmp.cpp
+--- a/Source/D2CMP/SRC/Tilecmp.cpp	2026-12-01 15:22:56.712383301 -0800
++++ b/Source/D2CMP/SRC/Tilecmp.cpp	2026-12-01 15:18:08.716384014 -0800
+@@ -627,6 +627,11 @@
+ // 0x0060A0F0
+ void __stdcall TileProjectSerialize(D2TileLibraryHeaderStrc* pLibrary, unsigned char** ppData, int* pnSize)
+ {
++#ifdef _WIN64
++    // x64: writing a DT1 file (a tool export) is not converted; it would write x64 records.
++    D2_ASSERT(0, __LINE__);
++    return;
++#endif
+     D2_ASSERT(pLibrary, 0x2D9);
+     D2_ASSERT(ppData, 0x2DA);
+     D2_ASSERT(pnSize, 0x2DB);
+@@ -678,6 +683,11 @@
+ void __stdcall TileProjectNormalize(D2TileLibraryHeaderStrc* pLibrary, D2TileLibraryHeaderStrc** ppLibrary, const char* szName)
+ {
+     D2_ASSERT(pLibrary->dwVersion == 7, 0x348);
++#ifdef _WIN64
++    // x64: the whole-file DT1 load (a tool export; the game loads headers and blocks separately) is not converted.
++    D2_ASSERT(0, __LINE__);
++    return;
++#endif
+     if (pLibrary->dwFlags & 3)
+     {
+         pLibrary->pFirst = (D2TileLibraryEntryStrc*)((char*)pLibrary + (D2_INTPTR)pLibrary->pFirst);
+@@ -700,6 +710,33 @@
+ void __stdcall TileProjectNormalizeHeaders(D2TileLibraryHeaderStrc* pLibrary, D2TileLibraryHeaderStrc** ppLibrary, const char* szName)
+ {
+     D2_ASSERT(pLibrary->dwVersion == 7, 0x37F);
++#ifdef _WIN64
++    if (pLibrary->dwFlags & 2)
++    {
++        // x64: rebuild the file's 0x114-byte header and 0x60-byte tile headers as x64 records (the file fields are the
++        // first 0x54 bytes of each; its pointer slots are checked empty as 1.14d does), then free the read buffer.
++        const char* pImage = (const char*)pLibrary;
++        const int nTiles = pLibrary->nTiles;
++        const char* pImageTiles = pImage + *(const unsigned int*)(pImage + 0x110);
++        D2TileLibraryHeaderStrc* pWide = (D2TileLibraryHeaderStrc*)FOG_Alloc(sizeof(D2TileLibraryHeaderStrc) + nTiles * sizeof(D2TileLibraryEntryStrc), ".\\SRC\\Tilecmp.cpp", __LINE__, 0);
++        memset(pWide, 0, sizeof(D2TileLibraryHeaderStrc) + nTiles * sizeof(D2TileLibraryEntryStrc));
++        memcpy(pWide, pImage, 0x110);
++        pWide->pFirst = (D2TileLibraryEntryStrc*)(pWide + 1);
++        strcpy(pWide->szLibraryName, szName);
++        for (int i = 0; i < nTiles; i++)
++        {
++            D2TileLibraryEntryStrc* pBlock = &pWide->pFirst[i];
++            const char* pImageTile = pImageTiles + i * 0x60;
++            memcpy(pBlock, pImageTile, 0x54);
++            pBlock->szFilePath = pWide->szLibraryName;
++            D2_ASSERT(!*(const unsigned int*)(pImageTile + 0x54), 0x3A2);
++            D2_ASSERT(!*(const unsigned int*)(pImageTile + 0x5C), 0x3A3);
++        }
++        pWide->dwFlags = (pWide->dwFlags & ~2) | 4;
++        FOG_Free(pLibrary, ".\\SRC\\Tilecmp.cpp", __LINE__, 0);
++        *ppLibrary = pWide;
++    }
++#else
+     if (pLibrary->dwFlags & 2)
+     {
+         pLibrary->pFirst = (D2TileLibraryEntryStrc*)((char*)pLibrary + (D2_INTPTR)pLibrary->pFirst);
+@@ -714,6 +751,7 @@
+         pLibrary->dwFlags = (pLibrary->dwFlags & ~2) | 4;
+         *ppLibrary = pLibrary;
+     }
++#endif
+ }
+ 
+ // 0x0060A440
+diff -ruN a/Source/D2Client/ENGINE/Gfx.cpp b/Source/D2Client/ENGINE/Gfx.cpp
+--- a/Source/D2Client/ENGINE/Gfx.cpp	2026-12-01 15:22:56.647083301 -0800
++++ b/Source/D2Client/ENGINE/Gfx.cpp	2026-12-01 15:21:16.257720240 -0800
+@@ -87,6 +87,9 @@
+ #define D2_SIZE_T unsigned int
+ #endif
+ extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
++#ifdef _WIN64
++extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
++#endif
+ 
+ 
+ D2R01LightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
+@@ -1738,6 +1741,43 @@
+     unsigned char* pCursor = pTable->pData;
+     int nRemaining = pTable->nSize;
+     gnCofMemoryUsed += nRemaining;
++#ifdef _WIN64
++    // x64: the pack's 0x18-byte entry headers can't hold 8-byte pointers. Count them, then build the entries apart,
++    // their data left in the pack, and hash them in the same order as 1.14d.
++    int nEntries = 0;
++    for (int nLeft = nRemaining; nLeft; ++nEntries)
++    {
++        const int nSize = *(const int*)(pCursor + 8);
++        pCursor += 0x18 + nSize;
++        nLeft -= 0x18 + nSize;
++    }
++    pCursor = pTable->pData;
++    D2HashedFileEntryStrc* pEntries = (D2HashedFileEntryStrc*)FOG_Alloc(nEntries * sizeof(D2HashedFileEntryStrc) + 1, ".\\ENGINE\\Gfx.cpp", __LINE__, 0);
++    memset(pEntries, 0, nEntries * sizeof(D2HashedFileEntryStrc));
++    pTable->pPackEntries = pEntries;
++    for (int n = 0; n < nEntries; ++n)
++    {
++        D2HashedFileEntryStrc* pEntry = &pEntries[n];
++        pEntry->nSize = *(const int*)(pCursor + 8);
++        memcpy(pEntry->szName, pCursor + 0x0C, 8);
++        memcpy(pEntry->aHeader, pCursor + 0x18, 4);
++        D2_ASSERT(pEntry->nCheck <= 0x40, 294);
++        pCursor += 0x18;
++        pEntry->pData = pCursor;
++        D2_ASSERT(strlen(pEntry->szName) < 8, 121);
++        unsigned int nHash = SStrHash(pEntry->szName, 1, 0);
++        unsigned int nBucket = nHash;
++        for (int i = 0; i < 3; i++)
++        {
++            nBucket = (nBucket >> 8) ^ nHash;
++        }
++        nBucket &= 0x1FF;
++        pEntry->pNext = pTable->pEntries[nBucket];
++        pTable->pEntries[nBucket] = pEntry;
++        pCursor += pEntry->nSize;
++    }
++    nRemaining = 0;
++#endif
+     while (nRemaining)
+     {
+         D2HashedFileEntryStrc* pEntry = (D2HashedFileEntryStrc*)pCursor;
+@@ -2743,6 +2783,12 @@
+     {
+         FOG_Free(gtUnitGfxHashedFile.pData, ".\\ENGINE\\Gfx.cpp", 0xE50, 0);
+     }
++#ifdef _WIN64
++    if (gtUnitGfxHashedFile.pPackEntries)
++    {
++        FOG_Free(gtUnitGfxHashedFile.pPackEntries, ".\\ENGINE\\Gfx.cpp", __LINE__, 0);
++    }
++#endif
+     memset(&gtUnitGfxHashedFile, 0, sizeof(gtUnitGfxHashedFile));
+ }
+ 
+@@ -2755,6 +2801,12 @@
+     {
+         FOG_Free(gtGlobalHashedFile.pData, ".\\ENGINE\\Gfx.cpp", 0xE61, 0);
+     }
++#ifdef _WIN64
++    if (gtGlobalHashedFile.pPackEntries)
++    {
++        FOG_Free(gtGlobalHashedFile.pPackEntries, ".\\ENGINE\\Gfx.cpp", __LINE__, 0);
++    }
++#endif
+     memset(&gtGlobalHashedFile, 0, sizeof(gtGlobalHashedFile));
+ }
+ 
+diff -ruN a/Source/Include/D2ClientGfx.h b/Source/Include/D2ClientGfx.h
+--- a/Source/Include/D2ClientGfx.h	2026-12-01 15:22:56.768118920 -0800
++++ b/Source/Include/D2ClientGfx.h	2026-12-01 15:18:54.126736877 -0800
+@@ -82,6 +82,9 @@
+     unsigned char* pData; // 0x04
+     unsigned int nSize; // 0x08
+     D2HashedFileEntryStrc* pEntries[512]; // 0x0C
++#ifdef _WIN64
++    D2HashedFileEntryStrc* pPackEntries; // x64: the pack's entries, rebuilt off its 0x18-byte headers (GFX_LoadHashedFile)
++#endif
+ };
+ 
+ struct D2HashedFileEntryStrc
+@@ -106,4 +109,6 @@
+ D2_CHECK_SIZE(D2GfxLayerHeaderStrc, 0x18);
+ D2_CHECK_SIZE(D2MonGfxCacheStrc, 0xA0);
+ D2_CHECK_MEM_SIZE(D2HashedFileStrc, 0x80C);
+-D2_CHECK_IMAGE_SIZE(D2HashedFileEntryStrc, 0x1C);
++// A COF pack holds each entry as a 0x18-byte header (the next and data pointers at 0x00 and 0x14) and its data;
++// x64 rebuilds the entries (GFX_LoadHashedFile).
++D2_CHECK_MEM_SIZE(D2HashedFileEntryStrc, 0x1C);
+diff -ruN a/Source/Include/D2CmpCache.h b/Source/Include/D2CmpCache.h
+--- a/Source/Include/D2CmpCache.h	2026-12-01 15:22:56.769861863 -0800
++++ b/Source/Include/D2CmpCache.h	2026-12-01 15:18:08.714470359 -0800
+@@ -149,4 +149,7 @@
+ D2_CHECK_MEM_SIZE(D2CmpByteRunStrc, 0x8);
+ D2_CHECK_SIZE(D2DccHeaderStrc, 0x14);
+ D2_CHECK_MEM_SIZE(D2DccCellStrc, 0x14);
+-D2_CHECK_IMAGE_SIZE(D2TileLibraryHeaderStrc, 0x114);
++// The DT1 file header (0x114 bytes; x64 rebuilds it: TileProjectNormalizeHeaders).
++D2_CHECK_OFFSET(D2TileLibraryHeaderStrc, nTiles, 0x10C);
++D2_CHECK_OFFSET(D2TileLibraryHeaderStrc, pFirst, 0x110);
++D2_CHECK_MEM_SIZE(D2TileLibraryHeaderStrc, 0x114);
+diff -ruN a/Source/Include/D2GlideTile.h b/Source/Include/D2GlideTile.h
+--- a/Source/Include/D2GlideTile.h	2026-12-01 15:22:56.773103735 -0800
++++ b/Source/Include/D2GlideTile.h	2026-12-01 15:18:08.714741637 -0800
+@@ -16,4 +16,6 @@
+     unsigned char* pData; // 0x10
+ };
+ 
+-D2_CHECK_IMAGE_SIZE(D2GlideTileStrc, 0x14);
++// The DT1 file's block header (0x14 bytes, the data offset at 0x10; x64 widens it on load: D2CMPTileValidate).
++D2_CHECK_OFFSET(D2GlideTileStrc, pData, 0x10);
++D2_CHECK_MEM_SIZE(D2GlideTileStrc, 0x14);
+diff -ruN a/Source/Include/D2TileLibraryEntry.h b/Source/Include/D2TileLibraryEntry.h
+--- a/Source/Include/D2TileLibraryEntry.h	2026-12-01 15:22:56.776028142 -0800
++++ b/Source/Include/D2TileLibraryEntry.h	2026-12-01 15:18:08.712901809 -0800
+@@ -38,4 +38,7 @@
+     D2LRUNodeStrc* pNode; // 0x5C
+ };
+ 
+-D2_CHECK_IMAGE_SIZE(D2TileLibraryEntryStrc, 0x60);
++// The DT1 file's tile header is 0x60 bytes, its fields up to nBlocks the same on x64; the pointers after them are
++// filled in on load (x64 rebuilds the headers: TileProjectNormalizeHeaders).
++D2_CHECK_OFFSET(D2TileLibraryEntryStrc, nBlocks, 0x50);
++D2_CHECK_MEM_SIZE(D2TileLibraryEntryStrc, 0x60);
