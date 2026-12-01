@@ -8,7 +8,7 @@ is the order of work for this repository.
 
 | # | Step | Done when |
 |---|---|---|
-| 0 | **Licence decided** (see below), then the source sync (Codex's Source/ copied in by a sync tool, as Iblis-Engine does). | Source/ synced; the commit recorded. |
+| 0 | **The source sync** (Codex's Source/ copied in by a sync tool, as Iblis-Engine does). | Source/ synced; the commit recorded. |
 | 1 | **First x64 compile, measured.** Compile every file for x64 and count the errors by kind (inline assembly, pointer/int casts, calling conventions, structure sizes). | A table of counts per module, posted for the Codex lanes. |
 | 2 | **Pointers kept in integers.** The audit over the synced source (casts between pointers and 32-bit ints, 32-bit fields assigned from pointers). Fixes go to Codex as `intptr_t`/pointer types, byte-exact for the 2005 build. | 0 left in the audit. |
 | 3 | **Fixed-width wire and file structures.** Packets and save layouts use `uint32_t` and friends, with size checks, so a 64-bit client talks to a 32-bit server and reads its saves. | Every packet and save structure has its size checked on both builds. |
@@ -36,8 +36,8 @@ The same player can also play D2R's cinematics when D2R is installed. Measured o
 As an option (off by default, presentation only): play D2R's 1080p cinematic in place of the original when D2R is
 installed. Read from the player's install at run time; nothing from D2R is ever committed.
 
-## Licence (open)
+## Licence
 
-This repository was created with the MIT licence. Iblis-Engine, whose sync tool and build pieces this would reuse,
-is GPLv3 (with D2MOO and Iblis-Codex notices). Before any source is copied in, the owner decides the licence so
-the two agree.
+GPLv3 (the owner's decision, Nov 30 2026), the same as Iblis-Engine, so its sync tool and build pieces can be
+reused. The third-party notices Iblis-Engine carries (D2MOO, Iblis-Codex, zlib) come in with the source they cover
+in step 0.

@@ -24,3 +24,7 @@ replay tests' expected outputs from stock 1.14d.
   holds only a synced copy of Codex's source plus what a 64-bit build needs around it.
 
 See [docs/PLAN.md](docs/PLAN.md) for the steps.
+
+## Licence
+
+GPLv3, as Iblis-Engine. See [LICENSE](LICENSE).
