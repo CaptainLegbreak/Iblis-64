@@ -9,7 +9,7 @@ build needs changed in the game source lives here, as ordered patches over the s
 |---|---|
 | 0001-size-t | `size_t` and the C runtime / `operator new` sizes through `D2_SIZE_T` (`unsigned int` unless defined; x64 defines `unsigned __int64`). 358 files. |
 | 0002-unicode-strncmp | `Unicode::strncmp`'s count as `D2_SIZE_T` too. |
-| 0003-layout-checks | Every 32-bit size/offset check ends in `D2_LAYOUT_CHECK_FAIL` (`-1` unless defined; x64 defines `1`), so x64 compiles past them. 47 files. |
+| 0003-layout-checks | Every 32-bit size/offset check ends in `D2_LAYOUT_CHECK_FAIL` (`-1` unless defined). 47 files. Since 0013 the x64 build no longer defines it: these checks are hard again. |
 | 0004-asm-x64 | The 14 inline-assembly sites and the 2 naked atomics get `#ifdef _WIN64` versions (intrinsics, C++). |
 | 0005-storm | Storm: list sentinels, SEvt subtypes, file requests, handles and string ends at pointer width; the heap signature holds a slot in a table under `_WIN64`. |
 | 0006-ui | D2Multi, D2Win, D2Launch, D2MCPClient: control-table callbacks, string and handle parameters at pointer width. |
@@ -19,12 +19,38 @@ build needs changed in the game source lives here, as ordered patches over the s
 | 0010-address-casts | The initialised data's function addresses through `D2_UINTPTR` (629 sites), handles of -1 as `(T)(D2_INTPTR)-1`. |
 | 0011-runtime | The engine's runtime header (`Source/Runtime/runtime2005.h`) with `D2_SIZE_T` counts. |
 | 0012-last-pointers | Storm's hash list (`stplhash.h`) and D2Game's hash list at pointer width; D2Client's unit-event argument array and its argument structs as `D2_INTPTR`; the skill function that returned a pointer as its flag returns `!= 0` under `_WIN64`; the logical room's index grid keeps a creation number per cell under `_WIN64` instead of a pointer. 11 files. |
+| 0013-layout-classes | The layout checks in three classes (below): 464 checks on structures that only live in memory move to `D2_CHECK_MEM_*` / `D2_MEM_LAYOUT_CHECK_FAIL`; the file images the x64 loaders don't convert yet move to `D2_CHECK_IMAGE_*` / `D2_IMAGE_LAYOUT_CHECK_FAIL` (and the DC6 frame and file headers get the image checks they lacked). Every other check stays hard on x64. 101 files. |
 
 Every macro defaults to the 2005 type (`int`, `unsigned int`, `long`, `unsigned long`), so the patched tree still
 means the same on 32 bits; the x64 build defines them 64 bits wide:
 
-    /DD2_SIZE_T="unsigned __int64" /DD2_LAYOUT_CHECK_FAIL=1 /DD2_INTPTR=__int64 /DD2_UINTPTR="unsigned __int64"
-    /DD2_LONGPTR=__int64 /DD2_ULONGPTR="unsigned __int64"
+    /DD2_SIZE_T="unsigned __int64" /DD2_INTPTR=__int64 /DD2_UINTPTR="unsigned __int64" /DD2_LONGPTR=__int64
+    /DD2_ULONGPTR="unsigned __int64" /DD2_MEM_LAYOUT_CHECK_FAIL=1 /DD2_IMAGE_LAYOUT_CHECK_FAIL=1
+
+## Layout checks on x64 (step 2)
+
+The 1.14d layouts that leave the process stay fixed on x64: packets, saves, and the files the game reads and
+writes. Since 0013 a check is in one of three classes:
+
+| Class | Fails with | On x64 |
+|---|---|---|
+| hard: `D2_CHECK_SIZE` / `D2_CHECK_OFFSET`, `typedef char …[… ? 1 : D2_LAYOUT_CHECK_FAIL]` | `D2_LAYOUT_CHECK_FAIL` | always checked. Every packet, save, `.bin`-loaded record without pointers, string-table, font, COF, animdata, key-config and DCC header check is here, and all of them hold on x64. A new check is hard unless it is put in another class. |
+| memory: `D2_CHECK_MEM_*` | `D2_MEM_LAYOUT_CHECK_FAIL` | switched off: the structure never leaves the process (units, rooms, UI controls, caches, vtables), so pointer-wide members may move it. 464 checks. |
+| file image, not converted yet: `D2_CHECK_IMAGE_*` | `D2_IMAGE_LAYOUT_CHECK_FAIL` | switched off until the x64 loader for that format lands (below); then the in-memory record becomes a memory check and a 32-bit image record gets hard checks. |
+
+The file images x64 must convert on load (each read raw from the file and given pointers in place):
+
+| Format | Structures | Loader |
+|---|---|---|
+| `.bin` tables | `D2LvlSubTxt` (0x15C; a file pointer and 10 grids from 0x50), `D2SetsTxt` (0x128; 6 set-item pointers at 0x110) | `DATATBLS_CompileTxt` |
+| DT1 tile libraries | `D2TileLibraryHeaderStrc`, `D2TileLibraryEntryStrc` (0x60), `D2GlideTileStrc` | `TileProjectNormalize`, `TileProjectNormalizeHeaders` |
+| DC6 cel files | `D2CelFileStrc` (frame offsets at 0x18), `D2CelStrc` (block pointer kept at 0x18) | `CelCmp.cpp` cel-file normalize |
+| COF pack | `D2HashedFileEntryStrc` (0x18-byte entry headers with a next pointer and a data pointer) | `GFX_LoadHashedFile` |
+
+Found by compiling every unit with each failing check turned into a warning (so no unit stops at 100 errors):
+470 failing sites in 368 structures, then by reading every place a game file is read into memory (35 files) for
+structures cast over the bytes. Packets and saves hold no pointers; the only packet-named failure,
+`D2PacketDataStrc`, is D2Game's outgoing queue node (its 512 data bytes are what is sent).
 
 Patches 0001–0009 were first written and verified in Codex branches (each kept the 2005 build byte-identical,
 0 NOT_ALL_EQUAL, no audit, name-count or link-debt rise); with the ruling they moved here, re-based onto this
