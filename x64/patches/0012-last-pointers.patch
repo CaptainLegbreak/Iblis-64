@@ -1,0 +1,505 @@
+diff -ruN a/Source/D2Client/D2Client.h b/Source/D2Client/D2Client.h
+--- a/Source/D2Client/D2Client.h	2026-12-01 14:49:12.187585905 -0800
++++ b/Source/D2Client/D2Client.h	2026-12-01 14:48:00.920794349 -0800
+@@ -453,7 +453,7 @@
+ int __fastcall ROSTER_IsSameParty(int nUnitId1, int nUnitId2); // 0x0047A520
+ int __fastcall ROSTER_GetOtherPartyLife(int nUnitId); // 0x0047A6B0
+ int __fastcall sub_004807C0(D2UnitStrc* pUnit); // 0x004807C0
+-int __fastcall sub_00480C10_UnitEvent(int nEvent, D2UnitStrc* pUnit, int* pArgs, int nFlag); // 0x00480C10
++int __fastcall sub_00480C10_UnitEvent(int nEvent, D2UnitStrc* pUnit, D2_INTPTR* pArgs, int nFlag); // 0x00480C10
+ int __fastcall INV_ClickNpcPanel(SMSGHANDLER_PARAMS* pMsg); // 0x00489190
+ int __fastcall TEXT_IsInRightPanelButton(int nMode, int nX, int nY); // 0x004A6630
+ int __fastcall MONUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, unsigned short nFlag); // 0x004AC7E0
+diff -ruN a/Source/D2Client/GAME/SCmd.cpp b/Source/D2Client/GAME/SCmd.cpp
+--- a/Source/D2Client/GAME/SCmd.cpp	2026-12-01 14:49:12.115589513 -0800
++++ b/Source/D2Client/GAME/SCmd.cpp	2026-12-01 14:48:00.920442031 -0800
+@@ -1065,7 +1065,7 @@
+ // 0x0045CC70
+ void __fastcall SCMD_HandleUnitHit(D2UnitStrc* pUnit, const D2GSPacketSrv0C* pPacket)
+ {
+-    int args[7] = {};
++    D2_INTPTR args[7] = {};
+     args[0] = pPacket->nHitClass;
+     args[1] = pPacket->nLife;
+     sub_00480C10_UnitEvent(pPacket->nMessage, pUnit, args, 1);
+@@ -1075,7 +1075,7 @@
+ void __fastcall SCMD_HandlePlayerStop(D2UnitStrc* pUnit, const D2GSPacketSrv0D* pPacket)
+ {
+     const int nUnitGUID = pPacket->dwUnitGUID;
+-    int args[7];
++    D2_INTPTR args[7];
+     args[0] = pPacket->nX;
+     args[1] = pPacket->nY;
+     args[2] = pPacket->nHitType;
+@@ -1089,7 +1089,7 @@
+ // 0x0045CD10
+ void __fastcall SCMD_HandleObjectState(D2UnitStrc* pUnit, const D2GSPacketSrv0EStrc* pPacket)
+ {
+-    int args[7];
++    D2_INTPTR args[7];
+     args[0] = pPacket->bTargetable;
+     args[1] = pPacket->nAnimMode;
+     sub_00480C10_UnitEvent(pPacket->nEvent, pUnit, args, 1);
+@@ -1098,7 +1098,7 @@
+ // 0x0045CD40
+ void __fastcall SCMD_HandlePlayerMove(D2UnitStrc* pUnit, const D2GSPacketSrv0FStrc* pPacket)
+ {
+-    int args[7];
++    D2_INTPTR args[7];
+     args[0] = pPacket->nDestPosX;
+     args[1] = pPacket->nDestPosY;
+     args[2] = pPacket->nHitClass;
+@@ -1109,7 +1109,7 @@
+ // 0x0045CD90
+ void __fastcall SCMD_HandlePlayerMoveToTarget(D2UnitStrc* pUnit, const D2GSPacketSrv10Strc* pPacket)
+ {
+-    int args[7];
++    D2_INTPTR args[7];
+     args[0] = pPacket->nTargetType;
+     args[1] = pPacket->nTargetGUID;
+     UNITMODE_SetPosition(pUnit, pPacket->nCurrentPosX, pPacket->nCurrentPosY, 0, 0, 0);
+@@ -1119,7 +1119,7 @@
+ // 0x0045CDE0
+ void __fastcall SCMD_HandleMonsterMove(D2UnitStrc* pUnit, const D2GSPacketSrv67* pPacket)
+ {
+-    int args[7];
++    D2_INTPTR args[7];
+     args[0] = pPacket->nX;
+     args[1] = pPacket->nY;
+     args[2] = pPacket->nUnitLife;
+@@ -1133,7 +1133,7 @@
+ // 0x0045CE30
+ void __fastcall SCMD_HandleMonsterMoveToTarget(D2UnitStrc* pUnit, const D2GSPacketSrv68* pPacket)
+ {
+-    int args[7];
++    D2_INTPTR args[7];
+     args[0] = pPacket->nTargetUnitType;
+     args[1] = pPacket->nTargetUnitGUID;
+     args[2] = pPacket->nUnitLife;
+@@ -1148,7 +1148,7 @@
+ // 0x0045CEA0
+ void __fastcall SCMD_HandleMonsterState(D2UnitStrc* pUnit, const D2GSPacketSrv69* pPacket)
+ {
+-    int args[7];
++    D2_INTPTR args[7];
+     args[0] = pPacket->nX;
+     args[1] = pPacket->nY;
+     args[2] = pPacket->nUnitLife;
+@@ -1162,7 +1162,7 @@
+ // 0x0045CEF0
+ void __fastcall SCMD_HandleMonsterTargetEvent(D2UnitStrc* pUnit, const D2GSPacketSrv6A* pPacket)
+ {
+-    int args[7];
++    D2_INTPTR args[7];
+     args[0] = pPacket->nTargetUnitType;
+     args[1] = pPacket->nTargetUnitGuid;
+     args[2] = pPacket->nDirection;
+@@ -1175,7 +1175,7 @@
+ // 0x0045CF40
+ void __fastcall SCMD_HandleMonsterAction(D2UnitStrc* pUnit, const D2GSPacketSrv6B* pPacket)
+ {
+-    int args[7];
++    D2_INTPTR args[7];
+     UNITMODE_SetPosition(pUnit, pPacket->nX, pPacket->nY, 0, 0, 0);
+     args[0] = pPacket->nTargetX;
+     args[1] = pPacket->nTargetY;
+@@ -1190,7 +1190,7 @@
+ // 0x0045CFB0
+ void __fastcall SCMD_HandleMonsterAttack(D2UnitStrc* pUnit, const D2GSPacketSrv6C* pPacket)
+ {
+-    int args[7];
++    D2_INTPTR args[7];
+     UNITMODE_SetPosition(pUnit, pPacket->nX, pPacket->nY, 0, 0, 0);
+     args[0] = pPacket->nTargetUnitType;
+     args[1] = pPacket->nTargetUnitGUID;
+@@ -1380,12 +1380,12 @@
+     {
+         D2_ASSERT(pUnit, 0x841);
+ 
+-        int args[7];
++        D2_INTPTR args[7];
+         unsigned short pos[2];
+         pos[0] = *(const unsigned short*)*(const unsigned short*)pPacket->unk0x08;
+         pos[1] = *(const unsigned short*)*(const unsigned short*)pPacket->unk0x0A;
+         args[0] = pPacket->unk0x06 >> 1;
+-        args[1] = (int)pos;
++        args[1] = (D2_INTPTR)pos;
+         sub_00480C10_UnitEvent(pPacket->unk0x07, pUnit, args, 1);
+     }
+ }
+@@ -1494,7 +1494,7 @@
+ 
+     const unsigned short nX = *(const unsigned short*)(p + 5);
+     const unsigned short nY = *(const unsigned short*)(p + 7);
+-    int args[7] = { nX, nY, p[9], 2, 0, 4, 0 };
++    D2_INTPTR args[7] = { nX, nY, p[9], 2, 0, 4, 0 };
+     UNITMODE_SetPosition(pUnit, nX, nY, 0, 0, 0);
+     STATLIST_SetUnitStat(pUnit, STAT_PIERCE_IDX, STATLIST_GetUnitBaseStat(pUnit, STAT_PIERCE_IDX, 0) + 1, 0);
+     sub_00480C10_UnitEvent(7, pUnit, args, 1);
+@@ -1925,7 +1925,7 @@
+ {
+     if (pUnit)
+     {
+-        int args[7] = {};
++        D2_INTPTR args[7] = {};
+         args[0] = pPacket->wSkill;
+         args[2] = pPacket->nTargetType;
+         args[3] = pPacket->dwTargetGUID;
+@@ -1940,7 +1940,7 @@
+ {
+     if (pUnit)
+     {
+-        int args[7] = {};
++        D2_INTPTR args[7] = {};
+         args[0] = pPacket->nSkillId;
+         args[2] = pPacket->nX;
+         args[3] = pPacket->nY;
+diff -ruN a/Source/D2Client/SKILLS/Skills.cpp b/Source/D2Client/SKILLS/Skills.cpp
+--- a/Source/D2Client/SKILLS/Skills.cpp	2026-12-01 14:49:12.116180864 -0800
++++ b/Source/D2Client/SKILLS/Skills.cpp	2026-12-01 14:48:00.919035862 -0800
+@@ -1304,7 +1304,7 @@
+     if (!BITARRAY_CHECK(pSkillsTxtRecord->nFlags, 8) && DUNGEON_IsRoomInTown(UNITS_GetRoom(pUnit)))
+     {
+         UNITS_SetUsedSkill(pUnit, NULL);
+-        int aArgs[7] = {};
++        D2_INTPTR aArgs[7] = {};
+         sub_00480C10_UnitEvent(7, pUnit, aArgs, 0);
+         if (pUnit == CUNIT_GetPlayerUnit())
+         {
+@@ -2150,7 +2150,7 @@
+ // 0x004C7630
+ int __fastcall SKILLS_RaiseTargetUnitEvent(D2UnitStrc* pUnit, D2UnitStrc* pTarget)
+ {
+-    int args[7];
++    D2_INTPTR args[7];
+     memset(args, 0, sizeof(args));
+     args[0] = 0;
+     args[1] = -1;
+diff -ruN a/Source/D2Client/UNIT/UnitMode.cpp b/Source/D2Client/UNIT/UnitMode.cpp
+--- a/Source/D2Client/UNIT/UnitMode.cpp	2026-12-01 14:49:11.973623465 -0800
++++ b/Source/D2Client/UNIT/UnitMode.cpp	2026-12-01 14:48:00.915790112 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2LanguageNames.h"
+ 
+ #include "D2SkillIds.h"
+@@ -815,7 +818,7 @@
+         return;
+     }
+ 
+-    int args[7] = {};
++    D2_INTPTR args[7] = {};
+     args[0] = nArg1;
+     args[1] = nArg2;
+ 
+diff -ruN a/Source/D2Common/DRLG/DrlgLogic.cpp b/Source/D2Common/DRLG/DrlgLogic.cpp
+--- a/Source/D2Common/DRLG/DrlgLogic.cpp	2026-12-01 14:49:12.134547800 -0800
++++ b/Source/D2Common/DRLG/DrlgLogic.cpp	2026-12-01 14:48:57.806167251 -0800
+@@ -230,6 +230,28 @@
+     }
+ }
+ 
++#ifdef _WIN64
++// 64-bit: a cell of the logical room's pIndexY grid holds its coord list's creation number in the room's chain
++// (1 = the first list made, counted from the chain's end), not the list's address, which doesn't fit 32 bits.
++static int DRLGLOGIC_CoordListCount(const D2RoomCoordListStrc* pList)
++{
++    int nCount = 0;
++    for (; pList; pList = pList->pNext)
++        ++nCount;
++    return nCount;
++}
++
++static D2RoomCoordListStrc* DRLGLOGIC_CoordListFromCell(D2DrlgLogicalRoomInfoStrc* pInfo, int nCell)
++{
++    if (!nCell)
++        return 0;
++    D2RoomCoordListStrc* pList = pInfo->pCoordList;
++    for (int nSkip = DRLGLOGIC_CoordListCount(pList) - nCell; nSkip > 0 && pList; --nSkip)
++        pList = pList->pNext;
++    return pList;
++}
++#endif
++
+ // 0x0066C620
+ int __fastcall DRLGLOGIC_SetTileCoordList(D2DrlgRoomStrc* pDrlgRoom, D2DrlgTileDataStrc* pTileData, int nX, int nY)
+ {
+@@ -246,7 +268,11 @@
+     else
+     {
+         nCoordList = DRLGGRID_GetGridEntry(&pLogicalRoomInfo->pIndexY, nX - pDrlgRoom->pDrlgCoord.nPosX, nY - pDrlgRoom->pDrlgCoord.nPosY);
++#ifdef _WIN64
++        pTileData->pCoordList = DRLGLOGIC_CoordListFromCell(pLogicalRoomInfo, nCoordList);
++#else
+         pTileData->pCoordList = (D2RoomCoordListStrc*)nCoordList;
++#endif
+     }
+     return nCoordList;
+ }
+@@ -418,7 +444,11 @@
+         {
+             nX -= pDrlgRoom->pDrlgCoord.nPosX;
+             nY -= pDrlgRoom->pDrlgCoord.nPosY;
++#ifdef _WIN64
++            pTile->pCoordList = DRLGLOGIC_CoordListFromCell(pDrlgRoom->pLogicalRoomInfo, DRLGGRID_GetGridEntry(&pDrlgRoom->pLogicalRoomInfo->pIndexY, nX, nY));
++#else
+             pTile->pCoordList = (D2RoomCoordListStrc*)DRLGGRID_GetGridEntry(&pDrlgRoom->pLogicalRoomInfo->pIndexY, nX, nY);
++#endif
+         }
+     }
+ }
+@@ -486,7 +516,11 @@
+                 {
+                     for (int i = pRoomCoordList->pBox[0].left; i < pRoomCoordList->pBox[0].right; ++i)
+                     {
++#ifdef _WIN64
++                        DRLGGRID_AlterGridFlag(&pDrlgCoordList->pIndexY, i, nTmpHeight, DRLGLOGIC_CoordListCount(pDrlgCoordList->pCoordList), FLAG_OPERATION_OVERWRITE);
++#else
+                         DRLGGRID_AlterGridFlag(&pDrlgCoordList->pIndexY, i, nTmpHeight, (D2_INTPTR)pRoomCoordList, FLAG_OPERATION_OVERWRITE);
++#endif
+                     }
+                 }
+ 
+@@ -557,7 +591,11 @@
+ 
+     nX -= pDrlgRoom->pDrlgCoord.nPosX;
+     nY -= pDrlgRoom->pDrlgCoord.nPosY;
++#ifdef _WIN64
++    return DRLGLOGIC_CoordListFromCell(pDrlgRoom->pLogicalRoomInfo, DRLGGRID_GetGridEntry(&pDrlgRoom->pLogicalRoomInfo->pIndexY, nX, nY));
++#else
+     return (D2RoomCoordListStrc*)DRLGGRID_GetGridEntry(&pDrlgRoom->pLogicalRoomInfo->pIndexY, nX, nY);
++#endif
+ }
+ 
+ // 0x0066CDE0
+diff -ruN a/Source/D2Game/SKILLS/SkillSor.cpp b/Source/D2Game/SKILLS/SkillSor.cpp
+--- a/Source/D2Game/SKILLS/SkillSor.cpp	2026-12-01 14:49:12.148604623 -0800
++++ b/Source/D2Game/SKILLS/SkillSor.cpp	2026-12-01 14:48:22.703189101 -0800
+@@ -551,7 +551,11 @@
+     }
+ 
+     STATES_ToggleGfxStateFlag(pUnit, pSkillsTxtRecord->nAuraState, 1);
++#ifdef _WIN64
++    return pStatList != 0;              // the success flag: a 64-bit address's low half can be 0
++#else
+     return (D2_INTPTR)pStatList;
++#endif
+ }
+ 
+ // 0x005C9640
+diff -ruN a/Source/Include/D2ClientGame.h b/Source/Include/D2ClientGame.h
+--- a/Source/Include/D2ClientGame.h	2026-12-01 14:38:53.379445910 -0800
++++ b/Source/Include/D2ClientGame.h	2026-12-01 14:48:16.078313069 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // Client: party roster pets, groups and corpses, player and monster commands, unit sound effects, weather, sound nodes and stored unit records.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Check.h"
+ #include "D2Structs.h"
+ #include "D2ClientTypes.h"
+@@ -65,13 +68,13 @@
+ 
+ struct D2MonCommandStrc
+ {
+-    int nX; // 0x00
+-    int nY; // 0x04
+-    int nZero; // 0x08
+-    int nPathValue; // 0x0C
+-    int nArg; // 0x10
+-    int nPathByte; // 0x14
+-    int nParam18; // 0x18
++    D2_INTPTR nX; // 0x00 (the unit event's 7 argument slots: one may carry a pointer)
++    D2_INTPTR nY; // 0x04
++    D2_INTPTR nZero; // 0x08
++    D2_INTPTR nPathValue; // 0x0C
++    D2_INTPTR nArg; // 0x10
++    D2_INTPTR nPathByte; // 0x14
++    D2_INTPTR nParam18; // 0x18
+ };
+ 
+ struct D2UnitSfxNodeStrc
+diff -ruN a/Source/Include/D2ClientTypes.h b/Source/Include/D2ClientTypes.h
+--- a/Source/Include/D2ClientTypes.h	2026-12-01 14:38:53.400304983 -0800
++++ b/Source/Include/D2ClientTypes.h	2026-12-01 14:48:00.924505986 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // Client: a unit's graphics data, inventory screen rectangles and window message handler entries.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Check.h"
+ #include "D2Structs.h"
+ 
+@@ -57,10 +60,10 @@
+ 
+ struct D2UnitTargetStrc
+ {
+-    int nParam1; // 0x00
+-    int nParam2; // 0x04
+-    int nParam3; // 0x08
+-    int nExtraParams[4]; // 0x0C
++    D2_INTPTR nParam1; // 0x00
++    D2_INTPTR nParam2; // 0x04
++    D2_INTPTR nParam3; // 0x08
++    D2_INTPTR nExtraParams[4]; // 0x0C
+ };
+ 
+ struct D2ClientEntryStrc
+diff -ruN a/Source/Include/D2GameHashList.h b/Source/Include/D2GameHashList.h
+--- a/Source/Include/D2GameHashList.h	2026-12-01 14:38:53.384838757 -0800
++++ b/Source/Include/D2GameHashList.h	2026-12-01 14:47:22.848904073 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // The game hash table's link and list (Storm's TSLink/TSList as D2Game instantiates them for D2GameStrc).
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct D2GameStrc;
+ 
+ struct D2GameHashLinkStrc
+@@ -10,9 +13,9 @@
+ 
+     D2GameHashLinkStrc* NextLink(int nLinkOffset)
+     {
+-        if ((int)m_next < 0)
++        if ((D2_INTPTR)m_next < 0)
+         {
+-            return (D2GameHashLinkStrc*)~(int)m_next;
++            return (D2GameHashLinkStrc*)~(D2_INTPTR)m_next;
+         }
+         if (nLinkOffset < 0)
+         {
+diff -ruN a/Source/Include/D2UnitEventArgs.h b/Source/Include/D2UnitEventArgs.h
+--- a/Source/Include/D2UnitEventArgs.h	2026-12-01 14:38:53.388207913 -0800
++++ b/Source/Include/D2UnitEventArgs.h	2026-12-01 14:48:16.078858199 -0800
+@@ -1,15 +1,18 @@
+ #pragma once
+ // Client: a unit event's arguments (position, then five values).
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Check.h"
+ 
+ struct D2UnitEventArgsStrc
+ {
+-    int nX;
+-    int nY;
+-    int nArg2;
+-    int nArg3;
+-    int nArg4;
+-    int nArg5;
+-    int nArg6;
++    D2_INTPTR nX;               // the unit event's 7 argument slots: one may carry a pointer
++    D2_INTPTR nY;
++    D2_INTPTR nArg2;
++    D2_INTPTR nArg3;
++    D2_INTPTR nArg4;
++    D2_INTPTR nArg5;
++    D2_INTPTR nArg6;
+ };
+diff -ruN a/Source/Include/stplhash.h b/Source/Include/stplhash.h
+--- a/Source/Include/stplhash.h	2026-12-01 14:38:53.383625095 -0800
++++ b/Source/Include/stplhash.h	2026-12-01 14:47:31.697051418 -0800
+@@ -2,6 +2,12 @@
+ // Storm's hash-table templates: the hash object a node derives from, the hash table, the reusing table that
+ // allocates nodes in chunks, and the export tables built on it. Kept apart from stpl.h's lists and arrays.
+ 
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "stpl.h"
+ 
+ // A list whose nodes keep their link at an offset the list stores; STORM_EXPLICIT_LIST_UNSET marks a list whose
+@@ -65,11 +71,11 @@
+     TSHashTable()
+     {
+         m_fullnessIndicator = 0;
+-        m_fulllist.ChangeLinkOffset((int)&((T*)0)->m_linktofull);
++        m_fulllist.ChangeLinkOffset((int)(D2_INTPTR)&((T*)0)->m_linktofull);
+         m_slotmask = 3;
+         m_slotlistarray.SetCount(4);
+         for (unsigned int i = 0; i <= m_slotmask; i++)
+-            m_slotlistarray[i].ChangeLinkOffset((int)&((T*)0)->m_linktoslot);
++            m_slotlistarray[i].ChangeLinkOffset((int)(D2_INTPTR)&((T*)0)->m_linktoslot);
+     }
+     virtual void InternalDelete(T* ptr)
+     {
+@@ -102,7 +108,7 @@
+         m_slotmask = 3;
+         m_slotlistarray.SetCount(4);
+         for (unsigned int i = 0; i <= m_slotmask; i++)
+-            m_slotlistarray[i].ChangeLinkOffset((int)&((T*)0)->m_linktoslot);
++            m_slotlistarray[i].ChangeLinkOffset((int)(D2_INTPTR)&((T*)0)->m_linktoslot);
+     }
+     unsigned int ComputeSlot(unsigned int hashval)
+     {
+@@ -184,7 +190,7 @@
+     unsigned int oldcount = m_slotmask + 1;
+     unsigned int newcount = 2 * oldcount;
+     TSExplicitList<T, STORM_EXPLICIT_LIST_UNSET> templist;
+-    templist.ChangeLinkOffset((int)&((T*)0)->m_linktoslot);
++    templist.ChangeLinkOffset((int)(D2_INTPTR)&((T*)0)->m_linktoslot);
+     for (unsigned int i = 0; i < oldcount; i++)
+     {
+         while (T* ptr = m_slotlistarray[i].Head())
+@@ -192,7 +198,7 @@
+     }
+     m_slotlistarray.SetCount(newcount);
+     for (unsigned int i = 0; i < newcount; i++)
+-        m_slotlistarray[i].ChangeLinkOffset((int)&((T*)0)->m_linktoslot);
++        m_slotlistarray[i].ChangeLinkOffset((int)(D2_INTPTR)&((T*)0)->m_linktoslot);
+     m_slotmask = newcount - 1;
+     while (T* ptr = templist.Head())
+         m_slotlistarray[ptr->m_hashval & m_slotmask].LinkNode(ptr, 2, 0);
+@@ -222,7 +228,7 @@
+     TSHashTableReuse()
+     {
+         m_chunkSize = 0x10;
+-        m_reuseList.ChangeLinkOffset((int)&((T*)0)->m_linktoslot);
++        m_reuseList.ChangeLinkOffset((int)(D2_INTPTR)&((T*)0)->m_linktoslot);
+     }
+     virtual void InternalDelete(T* ptr)
+     {
+@@ -263,19 +269,19 @@
+ 
+     TSExportTableSimple()
+     {
+-        m_sequence = ~(unsigned int)this & 0x0FFFFFFF;
++        m_sequence = ~(unsigned int)(D2_UINTPTR)this & 0x0FFFFFFF;   // a seed: the low bits are enough
+         m_wrapped = 0;
+     }
+     THANDLE GenerateHandle();
+     T* Ptr(THANDLE handle)
+     {
+-        return this->InternalFind((unsigned int)handle, m_key);
++        return this->InternalFind((unsigned int)(D2_UINTPTR)handle, m_key);
+     }
+     T* NewHandle(THANDLE* handleptr)
+     {
+         THANDLE handle = GenerateHandle();
+         *handleptr = handle;
+-        return this->New((unsigned int)handle, m_key, 0, 0);
++        return this->New((unsigned int)(D2_UINTPTR)handle, m_key, 0, 0);
+     }
+     void Delete(T* ptr)
+     {
+@@ -298,7 +304,7 @@
+         if (!m_wrapped || !this->InternalFind(m_sequence, m_key))
+             break;
+     }
+-    return (THANDLE)m_sequence;
++    return (THANDLE)(D2_UINTPTR)m_sequence;      // a handle is a sequence number, not an address
+ }
+ 
+ template<class T, class THANDLE, class TLOCKEDHANDLE, class TSYNC, int CHUNKSIZE>
