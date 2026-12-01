@@ -25,6 +25,13 @@ replay tests' expected outputs from stock 1.14d.
 
 See [docs/PLAN.md](docs/PLAN.md) for the steps.
 
+## Source
+
+`Source/` is Iblis-Codex's game source as `tools/codex_sync.py` writes it (initialised data rendered into the
+files, Codex build markers dropped); `tools/CODEX_SYNC` names the Codex commit. To update:
+`python3 tools/codex_sync.py PATH_TO_CODEX_CHECKOUT`. Don't edit `Source/` by hand.
+
 ## Licence
 
-GPLv3, as Iblis-Engine. See [LICENSE](LICENSE).
+GPLv3, as Iblis-Engine. See [LICENSE](LICENSE). Third-party notices: NOTICE-D2MOO.txt, NOTICE-IBLIS-CODEX.txt
+(the Codex version synced, MIT at that commit), NOTICE-ZLIB.txt.
