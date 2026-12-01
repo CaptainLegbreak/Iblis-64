@@ -8,4 +8,5 @@
   that stops applying after a sync is fixed in x64/patches/ (edit x64/tree, then `x64_apply.py --refresh NAME`).
 - Never commit Blizzard data: no game files, art, sound, video, MPQ/CASC contents, keys. Never commit build
   output.
-- One PR per step, each with a "What was checked" section. Don't merge your own PRs.
+- One PR per step, each with a "What was checked" section. Sessions may merge their own PRs once the checks pass
+  (the owner's permission, Dec 1 2026).
