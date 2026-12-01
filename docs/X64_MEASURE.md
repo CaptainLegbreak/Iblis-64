@@ -76,4 +76,17 @@ counts as `D2_SIZE_T` too (scratch copy only; where Iblis-64's own runtime files
 **38 of 514 files fail** (was 73): local layout checks 30, inline assembly 6, Unicode method declared with
 `unsigned int` 1, the naked attribute 1. Pointer-width warnings unchanged (1,188 / 818).
 
+## Pass 8: with all three Codex branches
+
+Codex main #569 (`size_t`) plus lane14/size-t-2 (the Unicode declaration), lane14/layout-switch-2 (164 layout
+checks in 47 files fail with `D2_LAYOUT_CHECK_FAIL`, default `-1`, x64 defines `1`) and lane14/asm-x64 (the 14
+assembly sites and the 2 naked functions get `#ifdef _WIN64` versions using intrinsics; the 2005 code is untouched).
+Each branch builds byte-identical on the 2005 compiler. Measured with `--define "D2_SIZE_T=unsigned __int64"
+--define D2_LAYOUT_CHECK_FAIL=1` and the same scratch runtime header as pass 5.
+
+**0 of 514 files fail.** What is left is the pointer width: C4311 1,295 and C4312 825 (step 4).
+
+Units that include generated data (`gen/data/...inc`) need Codex's generation step run against the user's own
+Game.exe first; that output is build output and is never committed here.
+
 Reproduce: `python3 tools/x64_measure.py --cl PATH_TO_X64_CL --jobs 8 [--define NAME=VALUE] --out x64_report.json`.
