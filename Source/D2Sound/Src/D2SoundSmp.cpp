@@ -9,6 +9,7 @@
 #include "D2SoundApi2.h"
 #include "D2SoundDecls.h"
 #include "D2MultiApi.h"
+#include "D2GfxApi.h"
 
 
 #define DSBSTATUS_BUFFERLOST 0x00000002
@@ -54,10 +55,7 @@ struct D2DSBufferDescStrc;
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 int __cdecl SFileDdaDestroy(); // 0x00419F30
 
@@ -174,18 +172,13 @@ extern "C" { int gnStreamChannelArg; } // 0x008817A0
 
 extern const char gszEmptyAssert[]; // 0x006CC837
 
-extern "C" void* __cdecl memcpy(void*,const void*,D2_SIZE_T); // 0x006829C0
+extern "C" void* __cdecl memcpy(void*,const void*,unsigned int); // 0x006829C0
 
 extern "C" const char gszD2SoundSmpFile[];                                                          // 0x006DEAEC
 
 extern "C" __declspec(dllimport) int __stdcall IsIconic(void* hWnd); // 0x006CC50C
 
 int gbIconic; // 0x00881814
-
-void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
-
-
-
 
 int __fastcall D2SOUNDSMP_ClearSoundBuffer(D2DSoundBufferStrc* pBuffer, unsigned long nOffset, unsigned long nBytes); // 0x00515300
 

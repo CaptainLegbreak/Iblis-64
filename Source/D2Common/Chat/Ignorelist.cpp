@@ -790,10 +790,7 @@ extern "C" const char gszTypeNameMappingEntryNode[]; // 0x0074362C
 
 extern "C" const char gszTypeNameStringEntryNode[]; // 0x0074364C
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-inline void* __cdecl operator new(D2_SIZE_T nSize, void* pWhere) throw();
+inline void* __cdecl operator new(unsigned int nSize, void* pWhere) throw();
 
 D2CommonIgnoreListStrc* gpIgnoreList; // 0x0096BC20
 
@@ -864,7 +861,7 @@ struct D2CommonStormZeroBStrc
     D2CommonStormZeroBStrc();
 };
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                               // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                               // 0x00681EF0
 
 extern "C" _iobuf* __cdecl fopen(const char* szFileName, const char* szMode);                              // 0x0068239A
 
@@ -1133,7 +1130,7 @@ char* D2CommonStormSlotListAStrc::IGNORELIST_GetStringListHead()
     return m_terminator.MaskNext();
 }
 
-inline void* __cdecl operator new(D2_SIZE_T nSize, void* pWhere) throw()
+inline void* __cdecl operator new(unsigned int nSize, void* pWhere) throw()
 {
     return pWhere;
 }

@@ -9,3 +9,6 @@
 *.webm
 *.bik
 *.smk
+
+# the 64-bit source tree tools/x64_apply.py builds (Source/ plus x64/patches)
+/x64/tree/

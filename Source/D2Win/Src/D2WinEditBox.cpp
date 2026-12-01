@@ -51,10 +51,7 @@ struct UnicodeChar : Unicode
     UnicodeChar();                                                                                          // 0x0042F530
 };
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 int __stdcall CONTROL_SetFocusedEditBox(D2WinEditBoxStrc* pEditBox); // 0x004F91C0
 
@@ -68,7 +65,7 @@ int __fastcall D2Win_10127_SetFont(int nArg); // 0x00502EF0
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 
-extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
+extern "C" unsigned int __cdecl strlen(const char* szString);
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
@@ -97,7 +94,7 @@ struct D2WinControlStrc;
 #define D2WIN_MIN(a, b) (((a) < (b)) ? (a) : (b))
 
 
-extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, D2_SIZE_T nSize);                         // 0x00683840
+extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize);                         // 0x00683840
 
 extern const unsigned int gdwBitMasks[];                                                                          // 0x006CE268
 
@@ -192,7 +189,7 @@ static void* ghClipboardData;                                                   
 
 char gszClipboardText[0x200];                                                                      // 0x00841B80
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);                          // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);                          // 0x006829C0
 
 void* __cdecl WINDOW_GetWindow();                                                                              // 0x004F59A0
 

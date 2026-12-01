@@ -1,0 +1,3545 @@
+diff -ruN a/Source/D2CMP/D2CMP.h b/Source/D2CMP/D2CMP.h
+--- a/Source/D2CMP/D2CMP.h	2026-12-01 13:41:25.747393379 -0800
++++ b/Source/D2CMP/D2CMP.h	2026-12-01 13:41:25.778310773 -0800
+@@ -1,4 +1,10 @@
+ #pragma once
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ struct D2PoolSystemStrc;
+ 
+ struct D2LRUCacheStrc;
+@@ -59,15 +65,15 @@
+ 
+     D2ChatStormLinkStrc* NextLink(int nLinkOffset)
+     {
+-        if ((int)m_next < 0)
+-            return (D2ChatStormLinkStrc*)~(unsigned int)m_next;
++        if ((D2_INTPTR)m_next < 0)
++            return (D2ChatStormLinkStrc*)~(D2_UINTPTR)m_next;
+         if (nLinkOffset < 0)
+             nLinkOffset = (char*)this - m_prevlink->m_next;
+         return (D2ChatStormLinkStrc*)(m_next + nLinkOffset);
+     }
+     char* MaskNext()
+     {
+-        return (char*)((((int)m_next <= 0) - 1) & (int)m_next);
++        return (char*)((((D2_INTPTR)m_next <= 0) - 1) & (D2_INTPTR)m_next);
+     }
+     void Unlink()
+     {
+@@ -96,7 +102,7 @@
+     void InitializeTerminator()
+     {
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+     }
+     void IGNORELIST_InitStringListTerminator();
+     char* IGNORELIST_GetStringListHead();
+@@ -123,7 +129,7 @@
+     void InitializeTerminator()
+     {
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+     }
+     void IGNORELIST_InitMappingListTerminator();
+     char* IGNORELIST_GetMappingListHead();
+@@ -235,8 +241,8 @@
+     }
+     D2CommonStormSlotLinkStrc* NextLink(int nLinkOffset)
+     {
+-        if ((int)m_next < 0)
+-            return (D2CommonStormSlotLinkStrc*)~(unsigned int)m_next;
++        if ((D2_INTPTR)m_next < 0)
++            return (D2CommonStormSlotLinkStrc*)~(D2_UINTPTR)m_next;
+         if (nLinkOffset < 0)
+             nLinkOffset = (char*)this - m_prevlink->m_next;
+         return (D2CommonStormSlotLinkStrc*)(m_next + nLinkOffset);
+diff -ruN a/Source/D2CMP/D2CmpStormList.h b/Source/D2CMP/D2CmpStormList.h
+--- a/Source/D2CMP/D2CmpStormList.h	2026-12-01 13:41:25.747044159 -0800
++++ b/Source/D2CMP/D2CmpStormList.h	2026-12-01 13:41:25.778384450 -0800
+@@ -2,6 +2,12 @@
+ // Storm's intrusive lists and growable arrays as the cel loader (CelCmp*.cpp) uses them: the list kinds
+ // (slot, node, E, A lists) and the slot and entry arrays.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ struct D2StormEntry38Strc;
+ struct D2StormHashChunkStrc;
+ struct D2CelEntryStrc;
+@@ -35,8 +41,8 @@
+     }
+     D2StormSlotLinkStrc* NextLink(int nLinkOffset)
+     {
+-        if ((int)m_next < 0)
+-            return (D2StormSlotLinkStrc*)~(unsigned int)m_next;
++        if ((D2_INTPTR)m_next < 0)
++            return (D2StormSlotLinkStrc*)~(D2_UINTPTR)m_next;
+         if (nLinkOffset < 0)
+             nLinkOffset = (char*)this - m_prevlink->m_next;
+         return (D2StormSlotLinkStrc*)(m_next + nLinkOffset);
+@@ -53,7 +59,7 @@
+     }
+     char* Next()
+     {
+-        return (int)m_next <= 0 ? 0 : m_next;
++        return (D2_INTPTR)m_next <= 0 ? 0 : m_next;
+     }
+ };
+ 
+@@ -92,7 +98,7 @@
+     void InitializeTerminator()
+     {
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+     }
+     void ChangeLinkOffset(int nLinkOffset)
+     {
+@@ -168,7 +174,7 @@
+     void InitializeTerminator()
+     {
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+     }
+     D2StormLinkStrc* Link(D2StormNodeStrc* pNode)
+     {
+@@ -176,7 +182,7 @@
+     }
+     D2StormNodeStrc* Head()
+     {
+-        return (int)m_terminator.m_next > 0 ? (D2StormNodeStrc*)m_terminator.m_next : 0;
++        return (D2_INTPTR)m_terminator.m_next > 0 ? (D2StormNodeStrc*)m_terminator.m_next : 0;
+     }
+     void LinkNode(D2StormNodeStrc* pNode, int nLinkType, D2StormNodeStrc* pExistingNode)
+     {
+@@ -223,12 +229,12 @@
+     }
+     char* Head()
+     {
+-        return (int)m_terminator.m_next > 0 ? m_terminator.m_next : 0;
++        return (D2_INTPTR)m_terminator.m_next > 0 ? m_terminator.m_next : 0;
+     }
+     void InitializeTerminator()
+     {
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+     }
+     void UnlinkAll();
+     D2StormLinkStrc* sub_00602110_Link(char* pNode);
+diff -ruN a/Source/D2CMP/SRC/CelCmp.cpp b/Source/D2CMP/SRC/CelCmp.cpp
+--- a/Source/D2CMP/SRC/CelCmp.cpp	2026-12-01 13:41:25.747179337 -0800
++++ b/Source/D2CMP/SRC/CelCmp.cpp	2026-12-01 13:41:25.778525246 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2CMP.h"
+ 
+ #include "D2CmpTileRecord.h"
+@@ -806,8 +812,8 @@
+ 
+     D2StormChunkLinkStrc* NextLink(int nLinkOffset)
+     {
+-        if ((int)m_next < 0)
+-            return (D2StormChunkLinkStrc*)~(unsigned int)m_next;
++        if ((D2_INTPTR)m_next < 0)
++            return (D2StormChunkLinkStrc*)~(D2_UINTPTR)m_next;
+         if (nLinkOffset < 0)
+             nLinkOffset = (char*)this - m_prevlink->m_next;
+         return (D2StormChunkLinkStrc*)(m_next + nLinkOffset);
+@@ -878,13 +884,13 @@
+     {
+         m_linkoffset = 0xDDDDDDDD;
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+     }
+     D2StormDeadListStrc(const D2StormDeadListStrc& source)
+     {
+         m_linkoffset = source.m_linkoffset;
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+     }
+ };
+ 
+@@ -1340,7 +1346,7 @@
+         D2CelStrc** ppCels = pFile->pCels;
+         do
+         {
+-            *ppCels = (D2CelStrc*)((char*)*ppCels + (unsigned int)pFile);
++            *ppCels = (D2CelStrc*)((char*)*ppCels + (D2_UINTPTR)pFile);
+             (*ppCels)->pBlockPixelData = pBlock;
+             ++i;
+             ++pBlock;
+@@ -1451,7 +1457,7 @@
+ // 0x00600C60
+ int __fastcall DATATBLS_CallFree(void* pMemory)
+ {
+-    return HELL_FindLowestSetBit((unsigned int)pMemory);
++    return HELL_FindLowestSetBit((D2_UINTPTR)pMemory);
+ }
+ 
+ 
+@@ -1769,8 +1775,8 @@
+     else
+         m_fullnessIndicator = 0;
+     TSLink<CELLIST>* const terminator = &listarray[slot].m_terminator;
+-    CELLIST* const head = (int)terminator->m_next <= 0 ? 0 : terminator->m_next;
+-    for (CELLIST* ptr = head; (int)ptr > 0; )
++    CELLIST* const head = (D2_INTPTR)terminator->m_next <= 0 ? 0 : terminator->m_next;
++    for (CELLIST* ptr = head; (D2_INTPTR)ptr > 0; )
+     {
+         ++m_fullnessIndicator;
+         if (m_fullnessIndicator > 13)
+@@ -2184,7 +2190,7 @@
+     HLOCKEDCELLIST__* hLock;
+     CELLIST* pList = gCelListTable.Lock((HCELLIST__*)hCelList, &hLock, 0);
+     TCELENTRY* pHead = pList->tList.Head();
+-    for (TCELENTRY* pEntry = pHead; (int)pEntry > 0; pEntry = pEntry->m_link.RawNext())
++    for (TCELENTRY* pEntry = pHead; (D2_INTPTR)pEntry > 0; pEntry = pEntry->m_link.RawNext())
+     {
+         FOG_Free(pEntry->pData, ".\\SRC\\CelCmp.cpp", 588, 0);
+     }
+@@ -2266,7 +2272,7 @@
+         }
+     }
+     gCelListTable.SyncLeaveLock(hLock);
+-    return (unsigned int)hHandle;
++    return (D2_UINTPTR)hHandle;
+ }
+ 
+ 
+@@ -2332,8 +2338,8 @@
+ // 0x0060E170
+ D2StormLinkStrc* D2StormLinkStrc::sub_0060E170_NextLink(int nLinkOffset)
+ {
+-    if ((int)m_next < 0)
+-        return (D2StormLinkStrc*)~(unsigned int)m_next;
++    if ((D2_INTPTR)m_next < 0)
++        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
+     if (nLinkOffset < 0)
+         nLinkOffset = (char*)this - m_prevlink->m_next;
+     return (D2StormLinkStrc*)(m_next + nLinkOffset);
+@@ -2349,8 +2355,8 @@
+ // 0x0060E1C0
+ D2StormLinkStrc* D2StormLinkStrc::sub_0060E1C0_NextLink(int nLinkOffset)
+ {
+-    if ((int)m_next < 0)
+-        return (D2StormLinkStrc*)~(unsigned int)m_next;
++    if ((D2_INTPTR)m_next < 0)
++        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
+     if (nLinkOffset < 0)
+         nLinkOffset = (char*)this - m_prevlink->m_next;
+     return (D2StormLinkStrc*)(m_next + nLinkOffset);
+@@ -2631,7 +2637,7 @@
+ }
+ 
+ // 0x0066A250
+-void __stdcall sub_0066A250(int nUnused1)
++void __stdcall sub_0066A250(D2_INTPTR nUnused1)
+ {
+ }
+ 
+@@ -2789,7 +2795,7 @@
+ template<>
+ inline CELLIST* TSHashTable<CELLIST, HASHKEY_NONE>::InternalFind(unsigned int hashval, const HASHKEY_NONE& key)
+ {
+-    for (CELLIST* ptr = m_slotlistarray[hashval & m_slotmask].Head(); _ReadWriteBarrier(), (int)ptr > 0; ptr = m_slotlistarray[hashval & m_slotmask].Link(ptr)->RawNext())
++    for (CELLIST* ptr = m_slotlistarray[hashval & m_slotmask].Head(); _ReadWriteBarrier(), (D2_INTPTR)ptr > 0; ptr = m_slotlistarray[hashval & m_slotmask].Link(ptr)->RawNext())
+     {
+         if (ptr->m_hashval == hashval)
+             return ptr;
+diff -ruN a/Source/D2CMP/SRC/Raw.cpp b/Source/D2CMP/SRC/Raw.cpp
+--- a/Source/D2CMP/SRC/Raw.cpp	2026-12-01 13:41:25.747331388 -0800
++++ b/Source/D2CMP/SRC/Raw.cpp	2026-12-01 13:41:25.778649550 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2CmpTypes.h"
+ #include "D2CmpCelFile.h"
+ #include "CELLIST.h"
+@@ -13,8 +16,8 @@
+     unsigned int nPerDir = pList->nCount / pList->nDirections;
+     unsigned int nFrame = 0;
+ 
+-    for (TCELENTRY* pEntry = (TCELENTRY*)((((int)pList->tList.m_terminator.m_next <= 0) - 1) & (int)pList->tList.m_terminator.m_next);
+-         (int)pEntry > 0; pEntry = pEntry->m_link.RawNext())
++    for (TCELENTRY* pEntry = (TCELENTRY*)((((D2_INTPTR)pList->tList.m_terminator.m_next <= 0) - 1) & (D2_INTPTR)pList->tList.m_terminator.m_next);
++         (D2_INTPTR)pEntry > 0; pEntry = pEntry->m_link.RawNext())
+     {
+         unsigned int nLength = pEntry->nHeight * pEntry->nWidth * 3;
+         D2CelStrc* pFrame = (D2CelStrc*)FOG_Alloc(nLength + 0x23, ".\\SRC\\Raw.cpp", 0x22, 0);
+diff -ruN a/Source/D2Client/D2Client.h b/Source/D2Client/D2Client.h
+--- a/Source/D2Client/D2Client.h	2026-12-01 13:41:25.750494692 -0800
++++ b/Source/D2Client/D2Client.h	2026-12-01 13:41:25.778738890 -0800
+@@ -535,7 +535,7 @@
+ int __stdcall SKILLS_GetSkillInfo(D2SkillStrc* hSkill, int* pOwnerGUID, int* pSkillId, int* pSkillLevel, int* pCharges); // 0x00643B00
+ int __stdcall SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x006449F0
+ int __stdcall SMemCmp(const void* pLocation1, const void* pLocation2, unsigned int nSize); // 0x0041D200
+-int __stdcall SMsgPushRegisterState(int nType); // 0x00420360
++int __stdcall SMsgPushRegisterState(D2_INTPTR nType); // 0x00420360
+ int __stdcall SRegLoadString(const char* szKeyName, const char* szValueName, unsigned int nFlags, char* szBuffer, unsigned long nBufferSize); // 0x00414E50
+ int __stdcall SStrCmp(const char* szString1, const char* szString2, int nMaxChars); // 0x00413550
+ int __stdcall STATES_CheckStateMaskArmBlueOnUnit(D2UnitStrc* pUnit); // 0x0063A550
+@@ -591,7 +591,7 @@
+ unsigned int __stdcall UNITS_GetNameOffsetFromObject(D2UnitStrc* ptUnit); // 0x00622270
+ int __stdcall ITEMS_IsNotQuestItem(D2UnitStrc* pItem); // 0x0062A130
+ int __stdcall ITEMS_CheckIfThrowable(D2UnitStrc* pItem); // 0x0062BA80
+-int __stdcall ITEMS_GetColor(D2UnitStrc* pUnit, D2UnitStrc* pItem, unsigned char* pShift, int nArg); // 0x0062C100
++D2_INTPTR __stdcall ITEMS_GetColor(D2UnitStrc* pUnit, D2UnitStrc* pItem, unsigned char* pShift, int nArg); // 0x0062C100
+ int __stdcall ITEMS_CanBeImbued(D2UnitStrc* pItem); // 0x0062C590
+ int __stdcall ITEMS_IsPersonalizable(D2UnitStrc* hItem); // 0x0062C6A0
+ int __stdcall ITEMS_IsSocketable(D2UnitStrc* pItem); // 0x0062C770
+@@ -1279,7 +1279,7 @@
+     int nParam5;
+     int nParam1;
+     int nParam2;
+-    int nParam3;
++    D2_INTPTR nParam3;
+     D2CltUnitEventStrc* pPrevious;
+     D2CltUnitEventStrc* pNext;
+ };
+diff -ruN a/Source/D2Client/D2ClientFuncs.h b/Source/D2Client/D2ClientFuncs.h
+--- a/Source/D2Client/D2ClientFuncs.h	2026-12-01 13:41:25.747681390 -0800
++++ b/Source/D2Client/D2ClientFuncs.h	2026-12-01 13:41:25.778959691 -0800
+@@ -8,6 +8,9 @@
+ // UI/UseItem.cpp, UNIT/Item.cpp and UNIT/UnitSnd.cpp. Their code depends on how many declarations
+ // precede it, and a header that grows changes that.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct D2PoolSystemStrc;
+ struct D2ClientEntryStrc;
+ struct D2GSPacketSrv26;
+@@ -461,7 +464,7 @@
+ int __cdecl UNITMODE_GetPlayerLevelId(); // 0x00481780
+ int __cdecl SOUNDHDR_GetSongMin(); // 0x004817F0
+ int __cdecl SOUNDHDR_GetSongMax(); // 0x00481800
+-int __cdecl sub_00481810(); // 0x00481810
++D2_INTPTR __cdecl sub_00481810(); // 0x00481810
+ D2SoundEnvironTxtStrc* __fastcall SOUNDHDR_GetSoundEnvironTxtRecord(int nEnvironId); // 0x00481920
+ int __cdecl TEXT_CloseMessageLogCallback(); // 0x004A0030
+ void __cdecl TEXT_CloseTextUnit(); // 0x004A0880
+@@ -599,7 +602,7 @@
+ void __stdcall GFXUTIL_SetMotionVectorB(D2UnitStrc* pUnit, int nX, int nY, int nZ, int bShift); // 0x004DA200
+ int __fastcall GFXUTIL_InitUnitCelContext(D2GfxDataStrc* pToken, D2UnitStrc* pUnit, int nArg34, int nArg40, int nArg0, int* pItemId, unsigned char nComponent, int nMode); // 0x004DBB50
+ int __fastcall SOUNDINST_GetStringSound(unsigned short nStringId); // 0x004E0650
+-void __fastcall SKILLDESC_InitCappedChargedPath(D2UnitStrc* pMissile, int nSeedOffset); // 0x004E2ED0
++void __fastcall SKILLDESC_InitCappedChargedPath(D2UnitStrc* pMissile, D2_INTPTR nSeedOffset); // 0x004E2ED0
+ unsigned short __fastcall SKILLDESC_GetSkillDescStringId(int skillId, int stringIndex); // 0x004E6CE0
+ void __fastcall SKILLDESC_SetSkillPopUpText(D2UnitStrc* pUnit, int nSkillId, int nArg3, int nArg4, int nArg5, int nX, int nY); // 0x004EF990
+ int __fastcall SKILLDESC_GetSkillParamTwo(int nSkillId); // 0x004EFC20
+@@ -774,7 +777,7 @@
+ int __fastcall SKILLS_FindEventFrame(D2UnitStrc* pUnit); // 0x004C9D70
+ int __fastcall SKILLS_CltDoCharge(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004C9DB0
+ int __fastcall SKILLS_TickEvent(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004CA030
+-int __fastcall SKILLS_TriggerSkillOnUnit(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5); // 0x004CA200
++int __fastcall SKILLS_TriggerSkillOnUnit(void* pArg1, int nArg2, int nArg3, D2_INTPTR nArg4, int nArg5); // 0x004CA200
+ int __fastcall SKILLS_DoSkillAtPosition(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x004CA230
+ void __cdecl SKILLS_ResetLevelSpeech(); // 0x004CA280
+ void* __fastcall UNITSND_GetLinkFirst(D2UnitStrc* pUnit); // 0x004CA990
+@@ -835,7 +838,7 @@
+ int __fastcall SOUNDINST_PickNpcSound(D2UnitStrc* pUnit, int nType); // 0x004E0590
+ void __fastcall SOUNDINST_SetNpcSpeechAudio(int nValue); // 0x004E0690
+ int __fastcall PLRSKILLS_FireAtTarget(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x004E1B10
+-void __fastcall MISSILE_CltInitDiabWall(D2UnitStrc* pMissile, int nInitSeed); // 0x004E1C80
++void __fastcall MISSILE_CltInitDiabWall(D2UnitStrc* pMissile, D2_INTPTR nInitSeed); // 0x004E1C80
+ void __fastcall SKILLS_SetMissileFrames(D2UnitStrc* pMissile, int nDivisor); // 0x004E3170
+ void __fastcall sub_004E4020_Nop(D2UnitStrc* pUnit); // 0x004E4020
+ float __stdcall GFXUTIL_VectorLength(float fX, float fY); // 0x004E4130
+@@ -854,8 +857,8 @@
+ int __fastcall SKILLDESC_GetCltMissileId(D2UnitStrc* pUnit, int nSkillId); // 0x004F21B0
+ int __fastcall SKILLSMON_StartStateList(D2UnitStrc* pUnit, int nSkillId, int nArg); // 0x004F2450
+ void __fastcall SKILLDESC_MissileScatter(D2UnitStrc* pUnit, int nSeed, int nMissile, int nX, int nY, int nRadius, int nSkillId, int nSkillLevel); // 0x004F28A0
+-void __fastcall SKILLDESC_MissileInit(D2UnitStrc* pMissile, int nSeed); // 0x004F2AC0
+-void __fastcall SKILLDESC_InitCurvingMissilePath(D2UnitStrc* pMissile, int nInitSeed); // 0x004F2BE0
++void __fastcall SKILLDESC_MissileInit(D2UnitStrc* pMissile, D2_INTPTR nSeed); // 0x004F2AC0
++void __fastcall SKILLDESC_InitCurvingMissilePath(D2UnitStrc* pMissile, D2_INTPTR nInitSeed); // 0x004F2BE0
+ int __fastcall SKILLDESC_CreateCorpseExplosionMissiles(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nX, int nY, int nMonsterId); // 0x004F3A60
+ int __fastcall SKILLDESC_GetMonSkillSound(D2UnitStrc* pUnit, int nSkillId); // 0x004F4F40
+ 
+@@ -996,7 +999,7 @@
+ extern "C" int __cdecl PLAYER_GetScreenOffsetX(); // 0x0045AFC0
+ extern "C" int __cdecl PLAYER_GetScreenOffsetY(); // 0x0045AFD0
+ D2UnitGfxDataStrc* __fastcall CUNIT_GetGfxData(D2UnitStrc* pUnit); // 0x00463E10
+-int __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode); // 0x0046E570
++D2_INTPTR __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode); // 0x0046E570
+ void __cdecl CHAT_RecallChatLine(); // 0x0047B9C0
+ extern int gnCofMemoryUsed; // 0x007A8918
+ struct D2AreaScanStrc;
+diff -ruN a/Source/D2Client/DRAW/dLightMap.cpp b/Source/D2Client/DRAW/dLightMap.cpp
+--- a/Source/D2Client/DRAW/dLightMap.cpp	2026-12-01 13:41:25.747738093 -0800
++++ b/Source/D2Client/DRAW/dLightMap.cpp	2026-12-01 13:41:25.779165471 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2LanguageNames.h"
+ #include "D2Client.h"
+ #include "D2ClientFuncs.h"
+@@ -316,7 +319,7 @@
+ 
+ int __fastcall sub_M119_Emit_00474120(D2UnitRefStrc* pRef, int nX, int nY)
+ {
+-    int n = (int)DLIGHTMAP_FindUnitFromRef(pRef);
++    D2_INTPTR n = (D2_INTPTR)DLIGHTMAP_FindUnitFromRef(pRef);
+     n += DLIGHTMAP_IsCellBlocked(nX, nY);
+     return n;
+ }
+diff -ruN a/Source/D2Client/ENGINE/Cursor.cpp b/Source/D2Client/ENGINE/Cursor.cpp
+--- a/Source/D2Client/ENGINE/Cursor.cpp	2026-12-01 13:41:25.747781297 -0800
++++ b/Source/D2Client/ENGINE/Cursor.cpp	2026-12-01 13:41:25.779272680 -0800
+@@ -1,4 +1,7 @@
+ // Built /GS-: the buffer in 0x004680B0 has no security cookie.
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Client.h"
+ #include "D2ClientFuncs.h"
+ #include "D2Structs.h"
+@@ -189,7 +192,7 @@
+ }
+ 
+ // 0x00468010
+-void __fastcall CURSOR_SetState(int nValue, int nArg)
++void __fastcall CURSOR_SetState(D2_INTPTR nValue, int nArg)
+ {
+     gpCursorItem = (D2UnitStrc*)nValue;
+     gnCursorAnim = 6;
+diff -ruN a/Source/D2Client/ENGINE/Gfx.cpp b/Source/D2Client/ENGINE/Gfx.cpp
+--- a/Source/D2Client/ENGINE/Gfx.cpp	2026-12-01 13:41:25.747806481 -0800
++++ b/Source/D2Client/ENGINE/Gfx.cpp	2026-12-01 13:41:25.779480911 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2LanguageNames.h"
+ #include "D2ItemTypes.h"
+ #include "D2StateIds.h"
+@@ -2090,7 +2093,7 @@
+ }
+ 
+ // 0x0046E570
+-int __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode)
++D2_INTPTR __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode)
+ {
+     D2UnitGfxDataStrc* pGfxData = CUNIT_GetGfxData(pUnit);
+     if (pGfxData)
+diff -ruN a/Source/D2Client/ENGINE/GfxUtil.cpp b/Source/D2Client/ENGINE/GfxUtil.cpp
+--- a/Source/D2Client/ENGINE/GfxUtil.cpp	2026-12-01 13:41:25.747906473 -0800
++++ b/Source/D2Client/ENGINE/GfxUtil.cpp	2026-12-01 13:41:25.779724054 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2StateIds.h"
+ #include "D2StatIds.h"
+ #include "D2Client.h"
+@@ -39,7 +42,7 @@
+ 
+ #define UNIT_INVALID 6
+ 
+-#define offsetof(s, m) ((unsigned int)&(((s*)0)->m))
++#define offsetof(s, m) ((D2_SIZE_T)&(((s*)0)->m))
+ 
+ struct D2MonsterDataStrc;
+ 
+@@ -143,7 +146,7 @@
+ extern const unsigned int gdwBitMasks[]; // 0x006CE268
+ 
+ 
+-extern "C" unsigned int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pUnit, unsigned int dwMask, unsigned int dwUnused3, unsigned int dwUnused4); // 0x006280A0
++extern "C" unsigned int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pUnit, unsigned int dwMask, unsigned int dwUnused3, D2_UINTPTR dwUnused4); // 0x006280A0
+ 
+ 
+ 
+@@ -1631,7 +1634,7 @@
+             for (D2UnitStrc* pItem = INVENTORY_GetFirstItem(pInventory); pItem; pItem = INVENTORY_GetNextItem(pItem))
+             {
+                 D2UnitStrc* pChecked = INVENTORY_UnitIsItem(pItem);
+-                if (pChecked && ITEMS_CheckItemFlag(pChecked, 0x400000, 0x5E6, (unsigned int)".\\ENGINE\\GfxUtil.cpp"))
++                if (pChecked && ITEMS_CheckItemFlag(pChecked, 0x400000, 0x5E6, (D2_UINTPTR)".\\ENGINE\\GfxUtil.cpp"))
+                 {
+                     *pOut = 1;
+                     return 1;
+@@ -1683,7 +1686,7 @@
+     case 7:
+     {
+         D2UnitStrc* pItem = INVENTORY_GetCompositItem(pInventory, 7);
+-        if (pItem && ITEMS_CheckItemFlag(pItem, 0x400000, 0x627, (unsigned int)".\\ENGINE\\GfxUtil.cpp"))
++        if (pItem && ITEMS_CheckItemFlag(pItem, 0x400000, 0x627, (D2_UINTPTR)".\\ENGINE\\GfxUtil.cpp"))
+         {
+             *pOut = 2;
+             return 1;
+@@ -1693,7 +1696,7 @@
+     case 6:
+     {
+         D2UnitStrc* pItem = INVENTORY_GetCompositItem(pInventory, 6);
+-        if (pItem && ITEMS_CheckItemFlag(pItem, 0x400000, 0x61C, (unsigned int)".\\ENGINE\\GfxUtil.cpp"))
++        if (pItem && ITEMS_CheckItemFlag(pItem, 0x400000, 0x61C, (D2_UINTPTR)".\\ENGINE\\GfxUtil.cpp"))
+         {
+             *pOut = 1;
+             return 1;
+@@ -1703,7 +1706,7 @@
+     case 5:
+     {
+         D2UnitStrc* pItem = INVENTORY_GetCompositItem(pInventory, 5);
+-        if (pItem && ITEMS_CheckItemFlag(pItem, 0x400000, 0x611, (unsigned int)".\\ENGINE\\GfxUtil.cpp"))
++        if (pItem && ITEMS_CheckItemFlag(pItem, 0x400000, 0x611, (D2_UINTPTR)".\\ENGINE\\GfxUtil.cpp"))
+         {
+             *pOut = 1;
+             return 1;
+diff -ruN a/Source/D2Client/GAME/Game.cpp b/Source/D2Client/GAME/Game.cpp
+--- a/Source/D2Client/GAME/Game.cpp	2026-12-01 13:41:25.748042874 -0800
++++ b/Source/D2Client/GAME/Game.cpp	2026-12-01 13:41:25.780044771 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "SGAMEDATA.h"
+ #include "D2Client.h"
+ #include "D2PongData.h"
+@@ -460,8 +466,8 @@
+     }
+     D2StormLinkStrc* NextLink(int nLinkOffset)
+     {
+-        if ((int)m_next < 0)
+-            return (D2StormLinkStrc*)~(unsigned int)m_next;
++        if ((D2_INTPTR)m_next < 0)
++            return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
+         if (nLinkOffset < 0)
+             nLinkOffset = (char*)this - m_prevlink->m_next;
+         return (D2StormLinkStrc*)(m_next + nLinkOffset);
+@@ -492,12 +498,12 @@
+     }
+     char* Head()
+     {
+-        return (int)m_terminator.m_next > 0 ? m_terminator.m_next : 0;
++        return (D2_INTPTR)m_terminator.m_next > 0 ? m_terminator.m_next : 0;
+     }
+     void InitializeTerminator()
+     {
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+     }
+     void UnlinkAll();                                                                                       // 0x0044F8E0
+     void sub_0044DF90_CopyLinkOffset(const D2StormListAStrc* pSource);
+@@ -520,7 +526,7 @@
+     void InitializeTerminator()
+     {
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+     }
+     D2StormLinkStrc* sub_0044EDA0_Link(char* pNode);
+     void sub_0044EE30_InitLinkField(int nLinkOffset);
+@@ -1610,7 +1616,7 @@
+ 
+ char* __fastcall sub_004167A0_LinkNext(D2StormLinkStrc* pLink)
+ {
+-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
++    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
+ }
+ 
+ D2Storm4167B0Strc::~D2Storm4167B0Strc()
+@@ -1620,17 +1626,17 @@
+ 
+ char* __fastcall sub_004167F0_LinkNext(D2StormLinkStrc* pLink)
+ {
+-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
++    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
+ }
+ 
+ char* __fastcall sub_00416820_LinkNext(D2StormLinkStrc* pLink)
+ {
+-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
++    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
+ }
+ 
+ char* __fastcall sub_00416830_LinkNext(D2StormLinkStrc* pLink)
+ {
+-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
++    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
+ }
+ 
+ char* __fastcall sub_00416840_LinkRawNext(D2StormLinkStrc* pLink)
+@@ -1640,13 +1646,13 @@
+ 
+ char* __fastcall sub_00416850_LinkNext(D2StormLinkStrc* pLink)
+ {
+-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
++    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
+ }
+ 
+ char* __fastcall sub_00416860_LinkPrev(D2StormLinkStrc* pLink)
+ {
+     D2StormLinkStrc* pPrev = pLink->m_prevlink->m_prevlink;
+-    return (int)pPrev->m_next > 0 ? pPrev->m_next : 0;
++    return (D2_INTPTR)pPrev->m_next > 0 ? pPrev->m_next : 0;
+ }
+ 
+ char* __fastcall sub_00416880_LinkRawNext(D2StormLinkStrc* pLink)
+@@ -1662,31 +1668,31 @@
+ void __fastcall sub_004169F0_InitTerminator(D2StormListStrc* pList)
+ {
+     pList->m_terminator.m_prevlink = &pList->m_terminator;
+-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
++    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
+ }
+ 
+ void __fastcall sub_00416A00_InitTerminator(D2StormListStrc* pList)
+ {
+     pList->m_terminator.m_prevlink = &pList->m_terminator;
+-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
++    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
+ }
+ 
+ void __fastcall sub_00416A10_InitTerminator(D2StormListStrc* pList)
+ {
+     pList->m_terminator.m_prevlink = &pList->m_terminator;
+-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
++    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
+ }
+ 
+ void __fastcall sub_00416A20_InitTerminator(D2StormListStrc* pList)
+ {
+     pList->m_terminator.m_prevlink = &pList->m_terminator;
+-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
++    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
+ }
+ 
+ void __fastcall sub_00416A30_InitTerminator(D2StormListStrc* pList)
+ {
+     pList->m_terminator.m_prevlink = &pList->m_terminator;
+-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
++    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
+ }
+ 
+ int __fastcall sub_00416A90_TestField150(D2Storm416A90Strc* pRecord)
+@@ -3662,8 +3668,8 @@
+ // 0x0044DD90
+ D2StormLinkStrc* D2StormLinkStrc::sub_0044DD90_NextLink(int nLinkOffset)
+ {
+-    if ((int)m_next < 0)
+-        return (D2StormLinkStrc*)~(unsigned int)m_next;
++    if ((D2_INTPTR)m_next < 0)
++        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
+     if (nLinkOffset < 0)
+         nLinkOffset = (char*)this - m_prevlink->m_next;
+     return (D2StormLinkStrc*)(m_next + nLinkOffset);
+@@ -3672,7 +3678,7 @@
+ // 0x0044DDC0
+ char* __fastcall sub_0044DDC0_LinkNext(D2StormLinkStrc* pLink)
+ {
+-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
++    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
+ }
+ 
+ // 0x0044DDD0
+@@ -3690,7 +3696,7 @@
+ // 0x0044DE30
+ char* __fastcall sub_0044DE30_LinkNext(D2StormLinkStrc* pLink)
+ {
+-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
++    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
+ }
+ 
+ // 0x0044DE40
+@@ -3709,8 +3715,8 @@
+ // 0x0044DE60
+ D2StormLinkStrc* D2StormLinkStrc::sub_0044DE60_NextLink(int nLinkOffset)
+ {
+-    if ((int)m_next < 0)
+-        return (D2StormLinkStrc*)~(unsigned int)m_next;
++    if ((D2_INTPTR)m_next < 0)
++        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
+     if (nLinkOffset < 0)
+         nLinkOffset = (char*)this - m_prevlink->m_next;
+     return (D2StormLinkStrc*)(m_next + nLinkOffset);
+@@ -3739,7 +3745,7 @@
+ void __fastcall sub_0044DF00_InitTerminator(D2StormListStrc* pList)
+ {
+     pList->m_terminator.m_prevlink = &pList->m_terminator;
+-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
++    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
+ }
+ 
+ // 0x0044DF10
+@@ -3754,7 +3760,7 @@
+ void __fastcall sub_0044DF20_InitTerminator(D2StormListStrc* pList)
+ {
+     pList->m_terminator.m_prevlink = &pList->m_terminator;
+-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
++    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
+ }
+ 
+ // 0x0044DF70
+@@ -3881,21 +3887,21 @@
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ D2ChatStormListDStrc::D2ChatStormListDStrc()
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ D2ChatStormListEStrc::D2ChatStormListEStrc()
+ {
+     m_linkoffset = 0xDDDDDDDD;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ D2CommonStormSlotListAStrc::~D2CommonStormSlotListAStrc()
+@@ -4511,7 +4517,7 @@
+ {
+     m_linkoffset = source.m_linkoffset;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ inline void* __cdecl operator new(D2_SIZE_T nSize, void* pWhere) throw()
+@@ -5032,7 +5038,7 @@
+ // 0x00451F10
+ int __cdecl GAME_PushRegisterState()
+ {
+-    return SMsgPushRegisterState((int)WINDOW_GetWindow());
++    return SMsgPushRegisterState((D2_INTPTR)WINDOW_GetWindow());
+ }
+ 
+ // 0x00451F20
+diff -ruN a/Source/D2Client/GAME/SCmd.cpp b/Source/D2Client/GAME/SCmd.cpp
+--- a/Source/D2Client/GAME/SCmd.cpp	2026-12-01 13:41:25.747995423 -0800
++++ b/Source/D2Client/GAME/SCmd.cpp	2026-12-01 13:41:25.780431473 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #ifdef _WIN64
+ #include <intrin.h>
+ #endif
+@@ -200,7 +203,7 @@
+ 
+ 
+ 
+-void __fastcall CUNIT_SetPlayerUnit(int nArg); // 0x00463D90
++void __fastcall CUNIT_SetPlayerUnit(D2_INTPTR nArg); // 0x00463D90
+ 
+ enum D2C_F23Constants
+ {
+@@ -1055,7 +1058,7 @@
+     const int nUnitGUID = pPacket->nUnitGUID;
+     D2UnitStrc* pUnit = CUNIT_FindClientUnit(nUnitGUID, pPacket->nUnitType);
+     if (pUnit)
+-        CUNIT_SetPlayerUnit((int)pUnit);
++        CUNIT_SetPlayerUnit((D2_INTPTR)pUnit);
+     sub_0046F360_Empty();
+ }
+ 
+@@ -1904,7 +1907,7 @@
+         D2UnitStrc* pTarget = CUNIT_FindClientUnit(pPacket->nUnitGUID, pPacket->nUnitType);
+         if (pTarget)
+         {
+-            SKILLS_TriggerSkillOnUnit(pUnit, pPacket->nSkillId, pPacket->nSkillLevel, (int)pTarget, pPacket->nItemEffect);
++            SKILLS_TriggerSkillOnUnit(pUnit, pPacket->nSkillId, pPacket->nSkillLevel, (D2_INTPTR)pTarget, pPacket->nItemEffect);
+         }
+     }
+ }
+diff -ruN a/Source/D2Client/SKILLS/Skills.cpp b/Source/D2Client/SKILLS/Skills.cpp
+--- a/Source/D2Client/SKILLS/Skills.cpp	2026-12-01 13:41:25.748346418 -0800
++++ b/Source/D2Client/SKILLS/Skills.cpp	2026-12-01 13:41:25.780659636 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2MissileIds.h"
+ #include "D2ItemTypes.h"
+ #include "D2StateIds.h"
+@@ -219,9 +222,9 @@
+ 
+ extern CLIENTSKILLDOFN gpfnClientSkillDoFuncs[]; // 0x00727BA8
+ 
+-int __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
++D2_INTPTR __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
+ 
+-void __fastcall SKILLS_SetMissileDirection(D2UnitStrc* pMissile, int nDirection); // 0x004C7470
++void __fastcall SKILLS_SetMissileDirection(D2UnitStrc* pMissile, D2_INTPTR nDirection); // 0x004C7470
+ 
+ void __fastcall SKILLS_ScanArea(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, AREASCANFN pfCallback, void* pArg, int bCheckType); // 0x004C5C40
+ 
+@@ -1025,7 +1028,7 @@
+ 
+ 
+ // 0x004C5EB0
+-int __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut)
++D2_INTPTR __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut)
+ {
+     D2AreaScanFindStrc tFind = { 0, -1, 0, nArg, nArg, 0 };
+ 
+@@ -1047,7 +1050,7 @@
+         *pOut = tFind.nOut;
+     }
+ 
+-    return (int)pResult;
++    return (D2_INTPTR)pResult;
+ }
+ 
+ // 0x004C5F30
+@@ -2079,7 +2082,7 @@
+ }
+ 
+ // 0x004C7470
+-void __fastcall SKILLS_SetMissileDirection(D2UnitStrc* pMissile, int nDirection)
++void __fastcall SKILLS_SetMissileDirection(D2UnitStrc* pMissile, D2_INTPTR nDirection)
+ {
+     PATH_SetDirection(pMissile->pDynamicPath, nDirection);
+ }
+diff -ruN a/Source/D2Client/Sound/SoundHdr.cpp b/Source/D2Client/Sound/SoundHdr.cpp
+--- a/Source/D2Client/Sound/SoundHdr.cpp	2026-12-01 13:41:25.748463456 -0800
++++ b/Source/D2Client/Sound/SoundHdr.cpp	2026-12-01 13:41:25.780816516 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Client.h"
+ #include "D2ClientFuncs.h"
+ #include "D2Records.h"
+@@ -157,7 +160,7 @@
+ }
+ 
+ // 0x00481810
+-int __cdecl sub_00481810()
++D2_INTPTR __cdecl sub_00481810()
+ {
+     return gdwGlobal_007BC99C;
+ }
+diff -ruN a/Source/D2Client/Sound/SoundInst.cpp b/Source/D2Client/Sound/SoundInst.cpp
+--- a/Source/D2Client/Sound/SoundInst.cpp	2026-12-01 13:41:25.748488627 -0800
++++ b/Source/D2Client/Sound/SoundInst.cpp	2026-12-01 13:41:25.780950041 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2LanguageNames.h"
+ #include "D2StatIds.h"
+ #include "D2Client.h"
+@@ -48,7 +51,7 @@
+ 
+ D2ClientSoundStrc* __stdcall SOUNDINST_FindOldestEntry(int nGroup, D2UnitStrc* pUnit, D2ClientSoundStrc* pExclude); // 0x004B9690
+ 
+-void __fastcall UNITSND_RemoveUnitHint(D2UnitStrc* pUnit, int nHandle); // 0x004CA8D0
++void __fastcall UNITSND_RemoveUnitHint(D2UnitStrc* pUnit, D2_INTPTR nHandle); // 0x004CA8D0
+ 
+ void __fastcall SOUNDINST_UpdateSoundSlot(void* pStream); // 0x004DFC20
+ 
+@@ -516,7 +519,7 @@
+ }
+ 
+ // 0x004B9CA0
+-int __fastcall SOUNDINST_GetSoundIdByHandle(int nKey)
++int __fastcall SOUNDINST_GetSoundIdByHandle(D2_INTPTR nKey)
+ {
+     if (nKey)
+     {
+@@ -1119,13 +1122,13 @@
+ void __fastcall SOUNDINST_UpdateUnitHint(D2UnitStrc* pUnit, D2UnitStrc* pOther, int bForce)
+ {
+     D2_ASSERT(pUnit && pOther, 0xCE);
+-    UNITSND_RemoveUnitHint(pOther, (int)pUnit);
++    UNITSND_RemoveUnitHint(pOther, (D2_INTPTR)pUnit);
+     D2SoundNodeStrc* pNode;
+     D2ClientSoundStrc* pSound;
+     for (pNode = gpSoundList_007C5458; pNode; pNode = pNode->pNext)
+     {
+         pSound = pNode->pSound;
+-        if (pSound->nHandle == (int)pUnit)
++        if (pSound->nHandle == (D2_INTPTR)pUnit)
+             break;
+     }
+     if (!pNode)
+diff -ruN a/Source/D2Client/UI/SkillDesc.cpp b/Source/D2Client/UI/SkillDesc.cpp
+--- a/Source/D2Client/UI/SkillDesc.cpp	2026-12-01 13:41:25.749076163 -0800
++++ b/Source/D2Client/UI/SkillDesc.cpp	2026-12-01 13:41:25.781332761 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct D2SoundEnvironTxtStrc;
+ struct D2ElemDamageStatsStrc;
+ // Pinned above the includes (docs/declaration-order.md): 0x004E89A0 reloads its two output pointers in an order that
+@@ -4159,7 +4162,7 @@
+ }
+ 
+ // 0x004F2AC0
+-void __fastcall SKILLDESC_MissileInit(D2UnitStrc* pMissile, int nSeed)
++void __fastcall SKILLDESC_MissileInit(D2UnitStrc* pMissile, D2_INTPTR nSeed)
+ {
+     if (!pMissile)
+     {
+@@ -4183,7 +4186,7 @@
+ 
+ 
+ // 0x004F2BE0
+-void __fastcall SKILLDESC_InitCurvingMissilePath(D2UnitStrc* pMissile, int nInitSeed)
++void __fastcall SKILLDESC_InitCurvingMissilePath(D2UnitStrc* pMissile, D2_INTPTR nInitSeed)
+ {
+     if (!pMissile)
+     {
+diff -ruN a/Source/D2Client/UI/SkillDesc_004E1FF0.cpp b/Source/D2Client/UI/SkillDesc_004E1FF0.cpp
+--- a/Source/D2Client/UI/SkillDesc_004E1FF0.cpp	2026-12-01 13:41:25.748641783 -0800
++++ b/Source/D2Client/UI/SkillDesc_004E1FF0.cpp	2026-12-01 13:41:25.781720223 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2MissileIds.h"
+ #include "D2ItemTypes.h"
+ #include "D2StateIds.h"
+@@ -333,7 +336,7 @@
+ }
+ 
+ // 0x004E2ED0
+-void __fastcall SKILLDESC_InitCappedChargedPath(D2UnitStrc* pMissile, int nSeedOffset)
++void __fastcall SKILLDESC_InitCappedChargedPath(D2UnitStrc* pMissile, D2_INTPTR nSeedOffset)
+ {
+     if (!pMissile)
+     {
+diff -ruN a/Source/D2Client/UI/UseItem.cpp b/Source/D2Client/UI/UseItem.cpp
+--- a/Source/D2Client/UI/UseItem.cpp	2026-12-01 13:41:25.749162890 -0800
++++ b/Source/D2Client/UI/UseItem.cpp	2026-12-01 13:41:25.781833964 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2LanguageNames.h"
+ 
+ #include "D2Client.h"
+diff -ruN a/Source/D2Client/UI/dialog.cpp b/Source/D2Client/UI/dialog.cpp
+--- a/Source/D2Client/UI/dialog.cpp	2026-12-01 13:41:25.749213153 -0800
++++ b/Source/D2Client/UI/dialog.cpp	2026-12-01 13:41:25.781967249 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Client.h"
+ #include "D2ClientFuncs.h"
+ #include "D2CelContext.h"
+@@ -618,7 +621,7 @@
+ }
+ 
+ // 0x004B7CD0
+-D2ClientDialogStrc* __fastcall DIALOG_CreateDialogFromFile(int nArg1, int nArg2, int nArg8, int nArgC, int nType, int nArg14)
++D2ClientDialogStrc* __fastcall DIALOG_CreateDialogFromFile(int nArg1, int nArg2, D2_INTPTR nArg8, D2_INTPTR nArgC, int nType, int nArg14)
+ {
+     char szPath[0x104];
+     D2GfxDataStrc tContext;
+@@ -706,7 +709,7 @@
+ }
+ 
+ // 0x004B7EB0
+-D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int nArg8, int nArgC, int nArg10, int nArg14,
++D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, D2_INTPTR nArg8, D2_INTPTR nArgC, int nArg10, int nArg14,
+     int nArg18, int nArg1C, int nArg20, int nArg24, int nArg28)
+ {
+     UI_TogglePanelHandlers(0);
+diff -ruN a/Source/D2Client/UI/editbox.cpp b/Source/D2Client/UI/editbox.cpp
+--- a/Source/D2Client/UI/editbox.cpp	2026-12-01 13:41:25.749369341 -0800
++++ b/Source/D2Client/UI/editbox.cpp	2026-12-01 13:41:25.782075244 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2LanguageNames.h"
+ 
+ #include "D2Client.h"
+@@ -45,7 +48,7 @@
+ class EditBoxImplementation : public UIWidget
+ {
+ public:
+-    EditBoxImplementation(int nX, int nY, int nTextWidth, int nHeight, int nArg10, unsigned short nMaxLength, int nArg18,
++    EditBoxImplementation(int nX, int nY, int nTextWidth, int nHeight, int nArg10, unsigned short nMaxLength, D2_INTPTR nArg18,
+         int nFont);
+     virtual ~EditBoxImplementation();
+     virtual void Draw();
+@@ -67,7 +70,7 @@
+     virtual void SetAllowRepeat(int nValue);
+     virtual void SetNumeric(int nValue);
+ 
+-    void sub_004BB980_SetUnk04(int nValue);
++    void sub_004BB980_SetUnk04(D2_INTPTR nValue);
+ 
+     int nX;
+     int nY;
+@@ -84,7 +87,7 @@
+     int nCaret;
+     int nTextLength;
+     int unk0x3E;
+-    int unk0x42;
++    D2_INTPTR unk0x42;
+     unsigned int unk0x46;
+     int unk0x4A;
+     int nFont;
+@@ -96,7 +99,7 @@
+ class EditBoxWrapper : public UIWidget
+ {
+ public:
+-    EditBoxWrapper(int nX, int nY, int nTextWidth, int nHeight, int nArg10, unsigned short nMaxLength, int nArg18,
++    EditBoxWrapper(int nX, int nY, int nTextWidth, int nHeight, int nArg10, unsigned short nMaxLength, D2_INTPTR nArg18,
+         int nFont);
+     virtual ~EditBoxWrapper();
+     virtual void Draw();
+@@ -552,7 +555,7 @@
+ }
+ 
+ // 0x004BB980
+-inline void EditBoxImplementation::sub_004BB980_SetUnk04(int nValue)
++inline void EditBoxImplementation::sub_004BB980_SetUnk04(D2_INTPTR nValue)
+ {
+     unk0x04 = nValue;
+ }
+@@ -700,7 +703,7 @@
+ 
+ // 0x004BBBB0
+ EditBoxImplementation::EditBoxImplementation(int nX, int nY, int nTextWidth, int nHeight, int nArg10,
+-    unsigned short nMaxLength, int nArg18, int nFont)
++    unsigned short nMaxLength, D2_INTPTR nArg18, int nFont)
+ {
+     char szPath[260];
+     sprintf(szPath, "%s\\ui\\menu\\textslid", gszDataGlobal);
+@@ -753,7 +756,7 @@
+ 
+ // 0x004BBD80
+ EditBoxWrapper::EditBoxWrapper(int nX, int nY, int nTextWidth, int nHeight, int nArg10, unsigned short nMaxLength,
+-    int nArg18, int nFont)
++    D2_INTPTR nArg18, int nFont)
+ {
+     pImpl = new EditBoxImplementation(nX, nY, nTextWidth, nHeight, nArg10, nMaxLength, nArg18, nFont);
+ }
+diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
+--- a/Source/D2Client/UI/inv.cpp	2026-12-01 13:41:25.748672326 -0800
++++ b/Source/D2Client/UI/inv.cpp	2026-12-01 13:41:25.782493318 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct D2ClientInterfaceStrc;
+ struct D2LowQualityItemsTxt;
+ struct D2CelFileStrc;
+@@ -4125,7 +4128,7 @@
+ 
+ 
+ // 0x00487BA0
+-static inline void __stdcall INV_ForwardTradeClick(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7)
++static inline void __stdcall INV_ForwardTradeClick(D2_INTPTR nArg1, D2_INTPTR nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7)
+ {
+     if (!nArg2)
+         return;
+@@ -7728,7 +7731,7 @@
+             }
+             else if (gnInvPanelMode < 0x13)
+             {
+-                INV_ForwardTradeClick((int)pUnit, (int)pHit, bIsPlayer, nX, nY, 0, 0);
++                INV_ForwardTradeClick((D2_INTPTR)pUnit, (D2_INTPTR)pHit, bIsPlayer, nX, nY, 0, 0);
+             }
+         }
+     }
+@@ -7946,13 +7949,13 @@
+         }
+         else if (gnInvPanelMode < MV(0x13))
+         {
+-            INV_ForwardTradeClick((int)pPlayer, (int)pSelected, 1, gnInvMouseX, gnInvMouseY, 0, 0);
++            INV_ForwardTradeClick((D2_INTPTR)pPlayer, (D2_INTPTR)pSelected, 1, gnInvMouseX, gnInvMouseY, 0, 0);
+         }
+         break;
+     case 4:
+         if (gnInvPanelMode == MV(4))
+         {
+-            INV_ForwardTradeClick((int)pPlayer, (int)pOther, 1, gnInvMouseX, gnInvMouseY, 0, 0);
++            INV_ForwardTradeClick((D2_INTPTR)pPlayer, (D2_INTPTR)pOther, 1, gnInvMouseX, gnInvMouseY, 0, 0);
+         }
+         else if (!ITEM_IsItemActionBlocked(pOther) && INV_CheckTradeClickDelay())
+         {
+@@ -8070,13 +8073,13 @@
+         }
+         else if (gnInvPanelMode < MV(0x13))
+         {
+-            INV_ForwardTradeClick((int)pPlayer, (int)pLeft, 1, gnInvMouseX, gnInvMouseY, 0, 0);
++            INV_ForwardTradeClick((D2_INTPTR)pPlayer, (D2_INTPTR)pLeft, 1, gnInvMouseX, gnInvMouseY, 0, 0);
+         }
+         break;
+     case 4:
+         if (gnInvPanelMode == MV(4))
+         {
+-            INV_ForwardTradeClick((int)pPlayer, (int)pRight, 1, gnInvMouseX, gnInvMouseY, 0, 0);
++            INV_ForwardTradeClick((D2_INTPTR)pPlayer, (D2_INTPTR)pRight, 1, gnInvMouseX, gnInvMouseY, 0, 0);
+         }
+         else if (!ITEM_IsItemActionBlocked(pRight) && INV_CheckTradeClickDelay())
+         {
+@@ -8186,7 +8189,7 @@
+             else if (gnInvPanelMode < MV(0x13))
+             {
+                 pItem = INVENTORY_GetItemFromBodyLoc(pInventory, nBodyLoc);
+-                INV_ForwardTradeClick((int)pPlayer, (int)pItem, 1, gnInvMouseX, gnInvMouseY, 0, 0);
++                INV_ForwardTradeClick((D2_INTPTR)pPlayer, (D2_INTPTR)pItem, 1, gnInvMouseX, gnInvMouseY, 0, 0);
+             }
+             break;
+         case 5:
+diff -ruN a/Source/D2Client/UI/inv_0048DD90.cpp b/Source/D2Client/UI/inv_0048DD90.cpp
+--- a/Source/D2Client/UI/inv_0048DD90.cpp	2026-12-01 13:41:25.749412806 -0800
++++ b/Source/D2Client/UI/inv_0048DD90.cpp	2026-12-01 13:41:25.782936750 -0800
+@@ -4,6 +4,9 @@
+ // INV_DrawInventoryPanel (0x0048EDF0) moves one push. The source is the same in both files, so the file around them decides.
+ // INV_OnStashButtonUp (0x00492310) calls INV_IsInTradeGrid (0x00483B10) out of line at 0x00492395, as 0x00483FF0 and
+ // 0x004873A0 do, but the image has it inline in 0x00483BF0 and 0x00489580, so a noinline cannot keep both.
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct D2SkillStrc;
+ struct D2UnitStrc;
+ #ifndef D2_SIZE_T
+@@ -1743,8 +1746,8 @@
+         nOffsetX = 4;
+         nOffsetY = -4;
+     }
+-    const int bRightHand = (int)INVENTORY_GetItemFromBodyLoc(pInventory, 4);
+-    const int bLeftHand = (int)INVENTORY_GetItemFromBodyLoc(pInventory, 5);
++    const D2_INTPTR bRightHand = (D2_INTPTR)INVENTORY_GetItemFromBodyLoc(pInventory, 4);
++    const D2_INTPTR bLeftHand = (D2_INTPTR)INVENTORY_GetItemFromBodyLoc(pInventory, 5);
+     const int bTwoHanded = INVENTORY_GetWieldType(pPlayer, pInventory) == 2;
+ 
+     if (!INVENTORY_GetItemFromBodyLoc(pInventory, 5))
+diff -ruN a/Source/D2Client/UI/npcmenu.cpp b/Source/D2Client/UI/npcmenu.cpp
+--- a/Source/D2Client/UI/npcmenu.cpp	2026-12-01 13:41:25.748779157 -0800
++++ b/Source/D2Client/UI/npcmenu.cpp	2026-12-01 13:41:25.783205768 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2MissileIds.h"
+ #include "D2ItemTypes.h"
+ #include "D2StatIds.h"
+@@ -1689,9 +1692,9 @@
+ }
+ 
+ // 0x004B32E0
+-int __cdecl MONSTER_GetGameQuestFlags()
++D2_INTPTR __cdecl MONSTER_GetGameQuestFlags()
+ {
+-    return (int)gtNpcMenu.pGameQuestFlags;
++    return (D2_INTPTR)gtNpcMenu.pGameQuestFlags;
+ }
+ 
+ // 0x004B32F0
+diff -ruN a/Source/D2Client/UI/npcmenu_004B5C60.cpp b/Source/D2Client/UI/npcmenu_004B5C60.cpp
+--- a/Source/D2Client/UI/npcmenu_004B5C60.cpp	2026-12-01 13:41:25.748566597 -0800
++++ b/Source/D2Client/UI/npcmenu_004B5C60.cpp	2026-12-01 13:41:25.783469166 -0800
+@@ -5,6 +5,9 @@
+ // wszGold zeroing (push esi; xor eax, eax at +0xCB), npcmenu.cpp's build clears eax first. The declarations it
+ // uses are the same in both files, so the difference comes from npcmenu.cpp's surroundings, not this code.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2StatIds.h"
+ #include "D2Client.h"
+ #include "D2ClientFuncs.h"
+@@ -45,7 +48,7 @@
+ class ListBoxWrapper : public UIWidget
+ {
+ public:
+-    ListBoxWrapper(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14, int nArg18, int nArg1C,
++    ListBoxWrapper(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14, int nArg18, D2_INTPTR nArg1C,
+         int nArg20);                                                                                        // 0x004BF8F0
+     virtual ~ListBoxWrapper();
+     virtual void Draw();
+@@ -71,7 +74,7 @@
+ extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szDest, const char* szFormat, ...);          // 0x006CC468
+ 
+ D2UnitStrc* __fastcall sub_00463DD0();                                                             // 0x00463DD0
+-D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int nArg8, int nArgC, int nArg10, int nArg14,
++D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, D2_INTPTR nArg8, D2_INTPTR nArgC, int nArg10, int nArg14,
+     int nArg18, int nArg1C, int nArg20, int nArg24, int nArg28);                                            // 0x004B7EB0
+ void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* wszText, int nArg8, int nArgC,
+     int nArg10, int nArg14, int (__cdecl* pfnCallback)(), int nArg1C);                                      // 0x004B85F0
+@@ -100,7 +103,7 @@
+     }
+ 
+     gtNpcMenu.pHireDialog = DIALOG_CreateDialog((gnScreenWidth - 0x1EA) / 2, gnAutomapHeight / 2 - 0xC3,
+-        (int)NPCMENU_CloseHireDialog, 0, 0, 0, 0, 0x1EA, 0x15E, 0, 1);
++        (D2_INTPTR)NPCMENU_CloseHireDialog, 0, 0, 0, 0, 0x1EA, 0x15E, 0, 1);
+     ROSTER_SetCtrlState(gtNpcMenu.pHireDialog, 1);
+ 
+     Unicode wszGold[300];
+@@ -110,7 +113,7 @@
+     DIALOG_AddTextLine(gtNpcMenu.pHireDialog, D2LANG_GetStringFromTblIndex(0xD48), 0x13B, 0, 0, 1, NPCMENU_CloseHireDialog, 1);
+ 
+     gtNpcMenu.pListBox = new ListBoxWrapper((gnScreenWidth - 0x1EA) / 2, gnAutomapHeight / 2 - 0xA0, 0x1EA,
+-        0x118, 6, 0, 1, (int)NPCMENU_HireMercHandler, 0);
++        0x118, 6, 0, 1, (D2_INTPTR)NPCMENU_HireMercHandler, 0);
+     if (!gtNpcMenu.pListBox)
+     {
+         NPCMENU_CloseHireDialog();
+diff -ruN a/Source/D2Client/UI/text.cpp b/Source/D2Client/UI/text.cpp
+--- a/Source/D2Client/UI/text.cpp	2026-12-01 13:41:25.748844946 -0800
++++ b/Source/D2Client/UI/text.cpp	2026-12-01 13:41:25.783682739 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Client.h"
+ #include "D2ClientFuncs.h"
+ #include "D2ClientTextState.h"
+@@ -177,7 +180,7 @@
+ class ListBoxWrapper : public UIWidget
+ {
+ public:
+-    ListBoxWrapper(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14, int nArg18, int nArg1C,
++    ListBoxWrapper(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14, int nArg18, D2_INTPTR nArg1C,
+         int nArg20);                                                                                        // 0x004BF8F0
+     virtual ~ListBoxWrapper();
+     virtual void Draw();
+@@ -221,7 +224,7 @@
+ static void __stdcall TEXT_SetHoverText(int nLangId, const char* szText, D2UnitStrc* pUnit); // 0x0049F410
+ 
+ 
+-D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int nArg8, int nArgC, int nArg10, int nArg14,
++D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, D2_INTPTR nArg8, D2_INTPTR nArgC, int nArg10, int nArg14,
+     int nArg18, int nArg1C, int nArg20, int nArg24, int nArg28); // 0x004B7EB0
+ 
+ 
+@@ -2808,7 +2811,7 @@
+     {
+         return;
+     }
+-    gpListDialog = DIALOG_CreateDialog(5, 0x1E, (int)TEXT_CloseMessageLogCallback, 0, 0, 0, 0,
++    gpListDialog = DIALOG_CreateDialog(5, 0x1E, (D2_INTPTR)TEXT_CloseMessageLogCallback, 0, 0, 0, 0,
+         gnScreenWidth - 0x14, gnScreenHeight - 0x82, 0, 0);
+     ROSTER_SetCtrlState(gpListDialog, 1);
+     DIALOG_AddTextLine(gpListDialog, D2LANG_GetStringFromTblIndex(0xFC3), 0x15, 0, 4, 1, 0, 0);
+diff -ruN a/Source/D2Client/UI/ui.cpp b/Source/D2Client/UI/ui.cpp
+--- a/Source/D2Client/UI/ui.cpp	2026-12-01 13:41:25.749535295 -0800
++++ b/Source/D2Client/UI/ui.cpp	2026-12-01 13:41:25.784098723 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Client.h"
+ #include "D2ClientFuncs.h"
+ #include "D2ClientGame.h"
+@@ -520,7 +523,7 @@
+ 
+ 
+ 
+-D2ClientDialogStrc* __fastcall DIALOG_CreateDialogFromFile(int nX, int nY, int (__cdecl* pfnCallback)(), int nArg4, int nArg5, int nArg6); // 0x004B7CD0
++D2ClientDialogStrc* __fastcall DIALOG_CreateDialogFromFile(int nX, int nY, int (__cdecl* pfnCallback)(), D2_INTPTR nArg4, int nArg5, int nArg6); // 0x004B7CD0
+ 
+ void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* wszText, int nHeight, int nArg4, int nType, int nFont, int (__cdecl* pfnCallback)(), int bEnabled); // 0x004B85F0
+ 
+diff -ruN a/Source/D2Client/UNIT/Item.cpp b/Source/D2Client/UNIT/Item.cpp
+--- a/Source/D2Client/UNIT/Item.cpp	2026-12-01 13:41:25.749954026 -0800
++++ b/Source/D2Client/UNIT/Item.cpp	2026-12-01 13:41:25.784460001 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2StateIds.h"
+ #include "D2ClientUi.h"
+ #include "D2StatIds.h"
+@@ -196,9 +202,9 @@
+ 
+ extern "C" unsigned int gnTableCount; // 0x00727A3C
+ 
+-extern "C" unsigned int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pUnit, unsigned int dwMask, unsigned int dwUnused3, unsigned int dwUnused4); // 0x006280A0
++extern "C" unsigned int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pUnit, unsigned int dwMask, unsigned int dwUnused3, D2_UINTPTR dwUnused4); // 0x006280A0
+ 
+-void __stdcall INVENTORY_OnBodyLocChanged(int nUnused1, int nUnused2); // 0x0063BE30
++void __stdcall INVENTORY_OnBodyLocChanged(D2_INTPTR nUnused1, int nUnused2); // 0x0063BE30
+ 
+ extern "C" const char szItemCppFile[];
+ 
+@@ -1264,10 +1270,10 @@
+     if ((int)nD <= 0)
+         return;
+ 
+-    if (ITEMS_CheckItemFlag(pItem, 4, 0xA38, (unsigned int)".\\UNIT\\Item.cpp"))
++    if (ITEMS_CheckItemFlag(pItem, 4, 0xA38, (D2_UINTPTR)".\\UNIT\\Item.cpp"))
+         ITEMS_SetItemFlag(pItem, 4, 0);
+ 
+-    if (ITEMS_CheckItemFlag(pItem, 0x4000, 0xA3C, (unsigned int)".\\UNIT\\Item.cpp"))
++    if (ITEMS_CheckItemFlag(pItem, 0x4000, 0xA3C, (D2_UINTPTR)".\\UNIT\\Item.cpp"))
+         ITEMS_SetItemFlag(pItem, 0x4000, 0);
+ }
+ 
+@@ -1457,13 +1463,13 @@
+             D2_ASSERT(pRemoved == pItem, 0xD5B);
+ 
+             if (INVENTORY_GetItemNodePage(pNode) == 3)
+-                INVENTORY_OnBodyLocChanged((int)pInventory, INVENTORY_GetBodyLocFromEquippedItem(pInventory, pItem));
++                INVENTORY_OnBodyLocChanged((D2_INTPTR)pInventory, INVENTORY_GetBodyLocFromEquippedItem(pInventory, pItem));
+ 
+             ITEMS_UpdateSets(pUnit, pRemoved, 1, 1);
+             if (pUnit->dwUnitType == UNIT_PLAYER)
+                 INVENTORY_GetLeftHandWeapon(pUnit->pInventory);
+ 
+-            if (!ITEMS_CheckItemFlag(pRemoved, 0x100, 0x96, (unsigned int)".\\UNIT\\Item.cpp"))
++            if (!ITEMS_CheckItemFlag(pRemoved, 0x100, 0x96, (D2_UINTPTR)".\\UNIT\\Item.cpp"))
+                 STATLIST_ExpireUnitStatlist(pUnit, pRemoved);
+ 
+             ITEM_RefreshEquippedItems(pUnit);
+diff -ruN a/Source/D2Client/UNIT/Missile.cpp b/Source/D2Client/UNIT/Missile.cpp
+--- a/Source/D2Client/UNIT/Missile.cpp	2026-12-01 13:41:25.749690985 -0800
++++ b/Source/D2Client/UNIT/Missile.cpp	2026-12-01 13:41:25.784911599 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2MissileIds.h"
+ #include "D2StateIds.h"
+ #include "D2StatIds.h"
+@@ -70,7 +73,7 @@
+ 
+ struct D2ScatterRateStrc;
+ 
+-typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nArg);
++typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nArg);
+ 
+ #ifndef D2_SIZE_T
+ #define D2_SIZE_T unsigned int
+@@ -264,10 +267,10 @@
+ 
+ void __fastcall MISSILE_SpawnFollowUp(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3);             // 0x004CE050
+ 
+-int __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
++D2_INTPTR __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
+ 
+ 
+-void __fastcall MISSILE_InitChargedBoltSubmissile(D2UnitStrc* pMissile, int nUnused); // 0x004CCCC0
++void __fastcall MISSILE_InitChargedBoltSubmissile(D2UnitStrc* pMissile, D2_INTPTR nUnused); // 0x004CCCC0
+ 
+ extern const int gaCltHitRingOffsetY[8];                                                                 // 0x006DAF88
+ 
+@@ -728,7 +731,7 @@
+ }
+ 
+ // 0x004CC870
+-void __fastcall MISSILE_InitFromOwner(D2UnitStrc* pMissile, int nInitArg)
++void __fastcall MISSILE_InitFromOwner(D2UnitStrc* pMissile, D2_INTPTR nInitArg)
+ {
+     D2UnitStrc* pOwner = (D2UnitStrc*)nInitArg;
+     if (!pMissile)
+@@ -2347,7 +2350,7 @@
+             tParams.nSkillLevel = MISSILE_GetLevel(pMissile);
+             tParams.nMissile = pMissilesTxtRecord->wCltSubMissile[0];
+             tParams.pInitFunc = (MissileInitFunc)MISSILE_InitFromOwner;
+-            tParams.nInitArg = (int)pMissile;
++            tParams.nInitArg = (D2_INTPTR)pMissile;
+             D2UnitStrc* pNew = MISSILE_CreateClientMissile(&tParams);
+             if (pNew)
+                 GFXUTIL_SetMotionVectorA(pNew, 0, 0, GFXUTIL_GetMotionAZ(pMissile));
+@@ -2762,7 +2765,7 @@
+         int nLoops = pMissilesTxtRecord->dwCltParam[0];
+         missileParams.nLoops = nLoops < 1 ? 1 : nLoops;
+         missileParams.pInitFunc = (MissileInitFunc)MISSILE_InitFromOwner;
+-        missileParams.nInitArg = (int)pMissile;
++        missileParams.nInitArg = (D2_INTPTR)pMissile;
+         MISSILE_CreateClientMissile(&missileParams);
+     }
+ 
+@@ -7543,7 +7546,7 @@
+ }
+ 
+ // 0x004CCCC0
+-void __fastcall MISSILE_InitChargedBoltSubmissile(D2UnitStrc* pMissile, int nUnused)
++void __fastcall MISSILE_InitChargedBoltSubmissile(D2UnitStrc* pMissile, D2_INTPTR nUnused)
+ {
+     if (!pMissile)
+         return;
+diff -ruN a/Source/D2Client/UNIT/UnitSnd.cpp b/Source/D2Client/UNIT/UnitSnd.cpp
+--- a/Source/D2Client/UNIT/UnitSnd.cpp	2026-12-01 13:41:25.749641248 -0800
++++ b/Source/D2Client/UNIT/UnitSnd.cpp	2026-12-01 13:41:25.785329945 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct D2UnitSfxNodeStrc;
+ struct D2UnitStrc;
+ struct D2MonSoundsTxt;
+@@ -17,7 +20,7 @@
+ int __fastcall MONSTER_IsSuperUniqueMonster(D2UnitStrc* pUnit); // 0x004AE3A0
+ int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
+ int __fastcall SOUNDINST_HasActiveHint(void* pEntry); // 0x004B9BE0
+-int __fastcall SOUNDINST_GetSoundIdByHandle(int nKey); // 0x004B9CA0
++int __fastcall SOUNDINST_GetSoundIdByHandle(D2_INTPTR nKey); // 0x004B9CA0
+ int __fastcall SOUNDINST_IsNearPlayer(D2UnitStrc* pUnit); // 0x004B9E10
+ int __fastcall SOUNDINST_HasUnitSound(D2UnitStrc* pUnit); // 0x004B9E90
+ void __fastcall SOUNDINST_ArmHint(void* pEntry, int nGroup, int nOffset, unsigned int nCount); // 0x004B9EF0
+@@ -495,7 +498,7 @@
+     {
+         D2TimedHintEntryStrc* pEntry = pNode->pEntry;
+         D2TimedHintNodeStrc* pNext = pNode->pNext;
+-        if (SOUNDHDR_GetLoopFlag(SOUNDINST_GetSoundIdByHandle((int)pEntry)))
++        if (SOUNDHDR_GetLoopFlag(SOUNDINST_GetSoundIdByHandle((D2_INTPTR)pEntry)))
+             SOUNDINST_UpdateUnitHint(pEntry, pUnit, 0);
+         pNode = pNext;
+     }
+@@ -861,7 +864,7 @@
+     {
+         void* pEntry = pNode->pUnitSfx;
+         D2UnitSfxNodeStrc* pNext = pNode->pNext;
+-        const int nGroup = SOUNDHDR_GetGroupStart(SOUNDINST_GetSoundIdByHandle((int)pEntry));
++        const int nGroup = SOUNDHDR_GetGroupStart(SOUNDINST_GetSoundIdByHandle((D2_INTPTR)pEntry));
+         if (nGroup == pMonSoundsTxtRecord->dwSkill[0] || nGroup == pMonSoundsTxtRecord->dwSkill[1]
+             || nGroup == pMonSoundsTxtRecord->dwSkill[2] || nGroup == pMonSoundsTxtRecord->dwSkill[3])
+             SOUNDINST_UpdateUnitHint(pEntry, pUnit, 1);
+@@ -878,7 +881,7 @@
+         D2UnitSfxNodeStrc* pNext = pNode->pNext;
+         void* pEntry = pNode->pUnitSfx;
+         const int nNeutral = UNITSND_GetNeutralSound(pUnit);
+-        if (SOUNDHDR_GetGroupStart(SOUNDINST_GetSoundIdByHandle((int)pEntry)) == nNeutral)
++        if (SOUNDHDR_GetGroupStart(SOUNDINST_GetSoundIdByHandle((D2_INTPTR)pEntry)) == nNeutral)
+         {
+             if (bArm && !SOUNDINST_HasActiveHint(pEntry))
+                 SOUNDINST_ArmHint(pEntry, 0, 0, 6);
+@@ -1131,7 +1134,7 @@
+     {
+         void* pEntry = pNode->pUnitSfx;
+         D2UnitSfxNodeStrc* pNext = pNode->pNext;
+-        const int nGroup = SOUNDHDR_GetGroupStart(SOUNDINST_GetSoundIdByHandle((int)pEntry));
++        const int nGroup = SOUNDHDR_GetGroupStart(SOUNDINST_GetSoundIdByHandle((D2_INTPTR)pEntry));
+         if (nGroup == pMonSoundsTxtRecord->dwAttack1 || nGroup == pMonSoundsTxtRecord->dwAttack2
+             || nGroup == pMonSoundsTxtRecord->dwHitSound || nGroup == pMonSoundsTxtRecord->dwNeutral
+             || nGroup == pMonSoundsTxtRecord->dwSkill[0] || nGroup == pMonSoundsTxtRecord->dwSkill[1]
+@@ -1820,7 +1823,7 @@
+     for (D2UnitSfxNodeStrc* pNode = (D2UnitSfxNodeStrc*)pUnit->pUnitSfxData; pNode; pNode = pNode->pNext)
+     {
+         void* pUnitSfx = pNode->pUnitSfx;
+-        int nHintId = SOUNDINST_GetSoundIdByHandle((int)pUnitSfx);
++        int nHintId = SOUNDINST_GetSoundIdByHandle((D2_INTPTR)pUnitSfx);
+         if (nHintId >= nGroup && nHintId < nGroup + nCount)
+         {
+             return pUnitSfx;
+diff -ruN a/Source/D2Client/Unknown_00451E70.cpp b/Source/D2Client/Unknown_00451E70.cpp
+--- a/Source/D2Client/Unknown_00451E70.cpp	2026-12-01 13:41:25.750535141 -0800
++++ b/Source/D2Client/Unknown_00451E70.cpp	2026-12-01 13:41:25.785549412 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2LanguageNames.h"
+ 
+ #include "D2Client.h"
+@@ -34,7 +37,7 @@
+ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
+ extern D2MsgHandlerEntryStrc gaWindowMsgHandlers[4]; // 0x0070F7E4
+ void __fastcall SCMD_UnregisterMsgHandler(void* hWnd, int nType, int nId, SMSGHANDLER pfnHandler); // 0x00451D10
+-void __fastcall SCMD_RegisterMsgHandlers(int hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
++void __fastcall SCMD_RegisterMsgHandlers(D2_INTPTR hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
+ 
+ 
+ 
+@@ -261,8 +264,8 @@
+ int __fastcall SCMD_RegisterWindowHandlers(void* hWnd)
+ {
+     D2_ASSERT(hWnd, 0x178);
+-    SCMD_RegisterMsgHandlers((int)hWnd, gaWindowMsgHandlers, 4);
+-    SMsgPushRegisterState((int)hWnd);
++    SCMD_RegisterMsgHandlers((D2_INTPTR)hWnd, gaWindowMsgHandlers, 4);
++    SMsgPushRegisterState((D2_INTPTR)hWnd);
+     return 1;
+ }
+ 
+diff -ruN a/Source/D2Client/Unknown_0045B5F0.cpp b/Source/D2Client/Unknown_0045B5F0.cpp
+--- a/Source/D2Client/Unknown_0045B5F0.cpp	2026-12-01 13:41:25.750648530 -0800
++++ b/Source/D2Client/Unknown_0045B5F0.cpp	2026-12-01 13:41:25.785620354 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2LanguageNames.h"
+ #include "TALLOCREC.h"
+ #include "D2Client.h"
+@@ -253,7 +259,7 @@
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (TALLOCREC*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (TALLOCREC*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ 
+@@ -304,7 +310,7 @@
+     int nHeaps = 0;
+     ARCHIVE_FilePrintf(hFile, "      SIZE|    BLOCKS|  RESERVED| COMMITTED|       MAX|   REGIONS|FILENAME:LINE\n");
+     TALLOCREC* pHead = tList.Head();
+-    for (TALLOCREC* pRec = pHead; (int)pRec > 0; pRec = pRec->m_link.m_next)
++    for (TALLOCREC* pRec = pHead; (D2_INTPTR)pRec > 0; pRec = pRec->m_link.m_next)
+     {
+         ARCHIVE_FilePrintf(hFile, "%10d|%10d|%10d|%10d|%10d|%10d|%s:%d\n", pRec->tInfo.dwSizeC, pRec->tInfo.nBlocks, pRec->tInfo.dwSizeB,
+             pRec->tInfo.dwSizeA, pRec->tInfo.dwUnk11C, pRec->tInfo.dwUnk110, pRec->tInfo.szName, pRec->tInfo.nLine);
+diff -ruN a/Source/D2Client/Unknown_00472210.cpp b/Source/D2Client/Unknown_00472210.cpp
+--- a/Source/D2Client/Unknown_00472210.cpp	2026-12-01 13:41:25.747513664 -0800
++++ b/Source/D2Client/Unknown_00472210.cpp	2026-12-01 13:41:25.785716408 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2LanguageNames.h"
+ 
+ #include "D2LevelIds.h"
+@@ -193,8 +196,8 @@
+ void __cdecl GFX_DrawWeatherParticles(); // 0x00473470
+ 
+ extern "C" double __cdecl fabs(double x);
+-void __fastcall GFX_StepSplashes(int nUnused); // 0x00472C80
+-void __fastcall GFX_StepBubbles(int nUnused); // 0x00472D10
++void __fastcall GFX_StepSplashes(D2_INTPTR nUnused); // 0x00472C80
++void __fastcall GFX_StepBubbles(D2_INTPTR nUnused); // 0x00472D10
+ void __stdcall GFX_StepWeatherPhase(D2SeedStrc* pSeed); // 0x00473E50
+ 
+ int gnGlobal_007A8A10; // 0x007A8A10
+@@ -218,8 +221,8 @@
+ #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
+ 
+ int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange);                                 // 0x00472280
+-void __fastcall GFX_StepSplashes(int nUnused);                                                     // 0x00472C80
+-void __fastcall GFX_StepBubbles(int nUnused);                                                      // 0x00472D10
++void __fastcall GFX_StepSplashes(D2_INTPTR nUnused);                                                     // 0x00472C80
++void __fastcall GFX_StepBubbles(D2_INTPTR nUnused);                                                      // 0x00472D10
+ void __stdcall GFX_StepWeatherPhase(D2SeedStrc* pSeed);                                                   // 0x00473E50
+ unsigned char gabParticleColorsTwilight[12];                                                                 // 0x007A894C
+ unsigned char gabParticleColorsDay[12];                                                                 // 0x007A8980
+@@ -231,13 +234,13 @@
+ void __stdcall GFX_StepParticles(D2SeedStrc* pSeed);                                              // 0x004732C0
+ 
+ int __fastcall SEED_RollInRange(D2SeedStrc* pSeed, int nOffset, int nRange);                                 // 0x00472280
+-void __fastcall GFX_StepSplashes(int nUnused);                                                     // 0x00472C80
+-void __fastcall GFX_StepBubbles(int nUnused);                                                      // 0x00472D10
++void __fastcall GFX_StepSplashes(D2_INTPTR nUnused);                                                     // 0x00472C80
++void __fastcall GFX_StepBubbles(D2_INTPTR nUnused);                                                      // 0x00472D10
+ void __stdcall GFX_StepWeatherPhase(D2SeedStrc* pSeed);                                                   // 0x00473E50
+ 
+-void __fastcall GFX_StepSplashes(int nUnused); // 0x00472C80
++void __fastcall GFX_StepSplashes(D2_INTPTR nUnused); // 0x00472C80
+ 
+-void __fastcall GFX_StepBubbles(int nUnused); // 0x00472D10
++void __fastcall GFX_StepBubbles(D2_INTPTR nUnused); // 0x00472D10
+ 
+ void __stdcall GFX_StepParticles(D2SeedStrc* pSeed); // 0x004732C0
+ 
+@@ -619,7 +622,7 @@
+ }
+ 
+ // 0x00472C80
+-void __fastcall GFX_StepSplashes(int nUnused)
++void __fastcall GFX_StepSplashes(D2_INTPTR nUnused)
+ {
+     const int bPerspective = D2GFX_CheckPerspective();
+     D2WeatherSplashStrc* pSplash = reinterpret_cast<D2WeatherSplashStrc*>(gpWeatherSplashes->pEntries);
+@@ -646,7 +649,7 @@
+ }
+ 
+ // 0x00472D10
+-void __fastcall GFX_StepBubbles(int nUnused)
++void __fastcall GFX_StepBubbles(D2_INTPTR nUnused)
+ {
+     const int bPerspective = D2GFX_CheckPerspective();
+     D2WeatherSplashStrc* pSplash = reinterpret_cast<D2WeatherSplashStrc*>(gpWeatherBubbles->pEntries);
+@@ -1435,7 +1438,7 @@
+             GFX_StepParticles(pSeed);
+         }
+ 
+-        GFX_StepSplashes((int)pSeed);
++        GFX_StepSplashes((D2_INTPTR)pSeed);
+         GFX_StepWeatherPhase(pSeed);
+         GFX_StepWind(pSeed);
+     }
+@@ -1446,7 +1449,7 @@
+ 
+     if (bMud)
+     {
+-        GFX_StepBubbles((int)pSeed);
++        GFX_StepBubbles((D2_INTPTR)pSeed);
+     }
+ }
+ 
+diff -ruN a/Source/D2Client/Unknown_0047CC90.cpp b/Source/D2Client/Unknown_0047CC90.cpp
+--- a/Source/D2Client/Unknown_0047CC90.cpp	2026-12-01 13:41:25.750750916 -0800
++++ b/Source/D2Client/Unknown_0047CC90.cpp	2026-12-01 13:41:25.785922326 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Client.h"
+ #include "D2ClientFuncs.h"
+ #include "D2Constants.h"
+@@ -338,7 +341,7 @@
+ }
+ 
+ // 0x0047CF50
+-void __fastcall ESCMENU_NpcSpeechOption(D2MenuItemStrc* pItem, int nArg)
++void __fastcall ESCMENU_NpcSpeechOption(D2MenuItemStrc* pItem, D2_INTPTR nArg)
+ {
+     pItem->dwMoveCount = D2SOUND_GetNpcSpeechOption();
+     if (SOUNDINST_IsSoundSystemInit())
+diff -ruN a/Source/D2Client/Unknown_004A43E0.cpp b/Source/D2Client/Unknown_004A43E0.cpp
+--- a/Source/D2Client/Unknown_004A43E0.cpp	2026-12-01 13:41:25.750816423 -0800
++++ b/Source/D2Client/Unknown_004A43E0.cpp	2026-12-01 13:41:25.786143333 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2LanguageNames.h"
+ #include "D2Client.h"
+ #include "D2ClientFuncs.h"
+@@ -133,7 +136,7 @@
+ static void __stdcall TEXT_SetHoverText(int nLangId, const char* szText, D2UnitStrc* pUnit); // 0x0049F410
+ 
+ 
+-D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int nArg8, int nArgC, int nArg10, int nArg14,
++D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, D2_INTPTR nArg8, D2_INTPTR nArgC, int nArg10, int nArg14,
+     int nArg18, int nArg1C, int nArg20, int nArg24, int nArg28); // 0x004B7EB0
+ 
+ 
+@@ -1383,12 +1386,12 @@
+ 
+ 
+ // 0x004A59D0
+-int __stdcall TEXT_KeyConfigWheelMsg(SMSGHANDLER_PARAMS* pMsg)
++D2_INTPTR __stdcall TEXT_KeyConfigWheelMsg(SMSGHANDLER_PARAMS* pMsg)
+ {
+     if (GAME_IsExitPending())
+     {
+         pMsg->bReturn = 0;
+-        return (int)pMsg;
++        return (D2_INTPTR)pMsg;
+     }
+ 
+     int nDuration = (short)pMsg->wParamHigh / 120;
+diff -ruN a/Source/D2Client/Unknown_004A6460.cpp b/Source/D2Client/Unknown_004A6460.cpp
+--- a/Source/D2Client/Unknown_004A6460.cpp	2026-12-01 13:41:25.750847762 -0800
++++ b/Source/D2Client/Unknown_004A6460.cpp	2026-12-01 13:41:25.786363381 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2StateIds.h"
+ #include "D2Client.h"
+ #include "D2ClientFuncs.h"
+@@ -134,7 +137,7 @@
+ static void __stdcall TEXT_SetHoverText(int nLangId, const char* szText, D2UnitStrc* pUnit); // 0x0049F410
+ 
+ 
+-D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int nArg8, int nArgC, int nArg10, int nArg14,
++D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, D2_INTPTR nArg8, D2_INTPTR nArgC, int nArg10, int nArg14,
+     int nArg18, int nArg1C, int nArg20, int nArg24, int nArg28); // 0x004B7EB0
+ 
+ 
+diff -ruN a/Source/D2Client/Unknown_004B8720.cpp b/Source/D2Client/Unknown_004B8720.cpp
+--- a/Source/D2Client/Unknown_004B8720.cpp	2026-12-01 13:41:25.747549918 -0800
++++ b/Source/D2Client/Unknown_004B8720.cpp	2026-12-01 13:41:25.786548899 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2LanguageNames.h"
+ 
+ #include "D2StatIds.h"
+diff -ruN a/Source/D2Client/Unknown_004BBE10.cpp b/Source/D2Client/Unknown_004BBE10.cpp
+--- a/Source/D2Client/Unknown_004BBE10.cpp	2026-12-01 13:41:25.750986819 -0800
++++ b/Source/D2Client/Unknown_004BBE10.cpp	2026-12-01 13:41:25.786644403 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2LanguageNames.h"
+ 
+ #include "D2Client.h"
+@@ -37,7 +40,7 @@
+ class SpinnerImplementation : public UIWidget
+ {
+ public:
+-    SpinnerImplementation(int nX, int nY, int bHorizontal, int nArg0C);
++    SpinnerImplementation(int nX, int nY, int bHorizontal, D2_INTPTR nArg0C);
+     virtual ~SpinnerImplementation();
+     virtual void Draw();
+     virtual int OnMouseWheel(SMSGHANDLER_PARAMS* pMsg);
+@@ -79,7 +82,7 @@
+ class SpinnerWrapper : public UIWidget
+ {
+ public:
+-    SpinnerWrapper(int nX, int nY, int bHorizontal, int nArg0C);
++    SpinnerWrapper(int nX, int nY, int bHorizontal, D2_INTPTR nArg0C);
+     virtual ~SpinnerWrapper();
+     virtual void Draw();
+     virtual int OnMouseWheel(SMSGHANDLER_PARAMS* pMsg);
+@@ -522,7 +525,7 @@
+ }
+ 
+ // 0x004BC340
+-SpinnerImplementation::SpinnerImplementation(int nX, int nY, int bHorizontal, int nArg0C)
++SpinnerImplementation::SpinnerImplementation(int nX, int nY, int bHorizontal, D2_INTPTR nArg0C)
+ {
+     char szPath[260];
+     sprintf(szPath, "%s\\ui\\menu\\spinner", gszDataGlobal);
+@@ -560,7 +563,7 @@
+     }
+ }
+ // 0x004BC480
+-SpinnerWrapper::SpinnerWrapper(int nX, int nY, int bHorizontal, int nArg0C)
++SpinnerWrapper::SpinnerWrapper(int nX, int nY, int bHorizontal, D2_INTPTR nArg0C)
+ {
+     pImpl = new SpinnerImplementation(nX, nY, bHorizontal, nArg0C);
+ }
+diff -ruN a/Source/D2Client/Unknown_004BC1B0.cpp b/Source/D2Client/Unknown_004BC1B0.cpp
+--- a/Source/D2Client/Unknown_004BC1B0.cpp	2026-12-01 13:41:25.750566565 -0800
++++ b/Source/D2Client/Unknown_004BC1B0.cpp	2026-12-01 13:41:25.786737746 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2LanguageNames.h"
+ 
+ #include "D2Client.h"
+@@ -56,7 +59,7 @@
+ class ListBoxWrapper : public UIWidget
+ {
+ public:
+-    ListBoxWrapper(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14, int nArg18, int nCallback,
++    ListBoxWrapper(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14, int nArg18, D2_INTPTR nCallback,
+         bool bLargeFont);
+     virtual ~ListBoxWrapper();
+ 
+@@ -899,7 +902,7 @@
+ 
+ // 0x004BF650
+ ListBoxImplementation::ListBoxImplementation(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14,
+-    int nArg18, int nCallback, bool bLargeFont)
++    int nArg18, D2_INTPTR nCallback, bool bLargeFont)
+ {
+     nRectX = nX;
+     nRectY = nY;
+@@ -955,7 +958,7 @@
+ 
+ // 0x004BF8F0
+ ListBoxWrapper::ListBoxWrapper(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14, int nArg18,
+-    int nCallback, bool bLargeFont)
++    D2_INTPTR nCallback, bool bLargeFont)
+ {
+     pImpl = new ListBoxImplementation(nX, nY, nWidth, nHeight, nArg10, nArg14, nArg18, nCallback, bLargeFont);
+ }
+diff -ruN a/Source/D2Client/Unknown_004C9D50.cpp b/Source/D2Client/Unknown_004C9D50.cpp
+--- a/Source/D2Client/Unknown_004C9D50.cpp	2026-12-01 13:41:25.751039743 -0800
++++ b/Source/D2Client/Unknown_004C9D50.cpp	2026-12-01 13:41:25.786877611 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2LanguageNames.h"
+ 
+ #include "D2MissileIds.h"
+@@ -335,7 +338,7 @@
+ }
+ 
+ // 0x004CA200
+-int __fastcall SKILLS_TriggerSkillOnUnit(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5)
++int __fastcall SKILLS_TriggerSkillOnUnit(void* pArg1, int nArg2, int nArg3, D2_INTPTR nArg4, int nArg5)
+ {
+     if (pArg1 && nArg4)
+     {
+diff -ruN a/Source/D2Client/Unknown_004DF4B0.cpp b/Source/D2Client/Unknown_004DF4B0.cpp
+--- a/Source/D2Client/Unknown_004DF4B0.cpp	2026-12-01 13:41:25.751075218 -0800
++++ b/Source/D2Client/Unknown_004DF4B0.cpp	2026-12-01 13:41:25.786970939 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2Client.h"
+ 
+ #include "D2Constants.h"
+@@ -432,6 +435,10 @@
+ // 0x004E0730
+ bool WardenModule::sub_004E0730_Load(void* pData, int nSize)
+ {
++#ifdef _WIN64
++    // A Warden module is 32-bit x86 code, which a 64-bit process cannot load or run.
++    return false;
++#else
+     int bFailed = 1;
+     __try
+     {
+@@ -480,7 +487,7 @@
+                 nOffset += (pReloc[0] << 8) + pReloc[1];
+                 pReloc += 2;
+             }
+-            *(unsigned int*)((unsigned char*)pImage + nOffset) += (unsigned int)pImage;
++            *(unsigned int*)((unsigned char*)pImage + nOffset) += (D2_UINTPTR)pImage;
+         }
+ 
+         WardenImportStrc* pImports = (WardenImportStrc*)((unsigned char*)pImage + ((WardenHeaderStrc*)pImage)->dwImportOffset);
+@@ -539,6 +546,7 @@
+         this->~WardenModule();
+     }
+     return !bFailed;
++#endif
+ }
+ 
+ // 0x004E09B0
+diff -ruN a/Source/D2Client/Unknown_004DF6C0.cpp b/Source/D2Client/Unknown_004DF6C0.cpp
+--- a/Source/D2Client/Unknown_004DF6C0.cpp	2026-12-01 13:41:25.747598813 -0800
++++ b/Source/D2Client/Unknown_004DF6C0.cpp	2026-12-01 13:41:25.787064063 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2LanguageNames.h"
+ 
+ #include "D2Client.h"
+@@ -29,7 +32,7 @@
+     const unsigned char* pSamples = D2SOUNDSMP_ReadWaveHeader((const unsigned int*)pEntry->pData, &nSize, &tFormat);
+     if (pSamples && tFormat.wBitsPerSample == 16 && tFormat.nSamplesPerSec == 22050)
+     {
+-        pEntry->unk0x74[0] = (int)pSamples;
++        pEntry->unk0x74[0] = (D2_INTPTR)pSamples;
+         pEntry->unk0x74[1] = nSize;
+         pEntry->bStereo = tFormat.nChannels == 2;
+         return 1;
+diff -ruN a/Source/D2Client/Unknown_004E12D0.cpp b/Source/D2Client/Unknown_004E12D0.cpp
+--- a/Source/D2Client/Unknown_004E12D0.cpp	2026-12-01 13:41:25.750269323 -0800
++++ b/Source/D2Client/Unknown_004E12D0.cpp	2026-12-01 13:41:25.787125352 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Client.h"
+ #include "D2ClientFuncs.h"
+ 
+@@ -53,7 +56,7 @@
+ }
+ 
+ // 0x004E1C80
+-void __fastcall MISSILE_CltInitDiabWall(D2UnitStrc* pMissile, int nInitSeed)
++void __fastcall MISSILE_CltInitDiabWall(D2UnitStrc* pMissile, D2_INTPTR nInitSeed)
+ {
+     if (pMissile)
+     {
+diff -ruN a/Source/D2Client/Unknown_004E4670.cpp b/Source/D2Client/Unknown_004E4670.cpp
+--- a/Source/D2Client/Unknown_004E4670.cpp	2026-12-01 13:41:25.751155382 -0800
++++ b/Source/D2Client/Unknown_004E4670.cpp	2026-12-01 13:41:25.787241542 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Client.h"
+ #include "D2ClientFuncs.h"
+ #include "D2Structs.h"
+@@ -1410,7 +1413,7 @@
+ }
+ 
+ // 0x004E6720
+-void __fastcall TEXT_BuildItemPropTextB(D2UnitStrc* pItem, int nArg, int nArg2, Unicode* wszText, int nArg3, const Unicode* nArg4)
++void __fastcall TEXT_BuildItemPropTextB(D2UnitStrc* pItem, D2_INTPTR nArg, int nArg2, Unicode* wszText, int nArg3, const Unicode* nArg4)
+ {
+     ITEMMODS_AssignProperty(5, 0, pItem, nArg, nArg2, 0);
+     Unicode wszBuffer[1024];
+@@ -1432,7 +1435,7 @@
+ }
+ 
+ // 0x004E67D0
+-void __fastcall SKILLDESC_BuildItemPropText(D2UnitStrc* pItem, int nArg, int nArg2, Unicode* wszText, int nArg3, const Unicode* nArg4)
++void __fastcall SKILLDESC_BuildItemPropText(D2UnitStrc* pItem, D2_INTPTR nArg, int nArg2, Unicode* wszText, int nArg3, const Unicode* nArg4)
+ {
+     ITEMMODS_AssignProperty(2, 0, pItem, nArg, nArg2, 0);
+     SKILLDESC_BuildPropText(pItem, wszText, nArg3, 0, nArg4);
+@@ -1470,22 +1473,22 @@
+         wszTemp[0].wChar = 0;
+         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0x2B42));
+         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
+-        SKILLDESC_BuildItemPropText(pItem, (int)pGemsTxt, 2, pBuffer, nSize, wszTemp);
++        SKILLDESC_BuildItemPropText(pItem, (D2_INTPTR)pGemsTxt, 2, pBuffer, nSize, wszTemp);
+         Unicode::strcat(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
+         wszTemp[0].wChar = 0;
+         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0x2B41));
+         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
+-        SKILLDESC_BuildItemPropText(pItem, (int)pGemsTxt, 1, pBuffer, nSize, wszTemp);
++        SKILLDESC_BuildItemPropText(pItem, (D2_INTPTR)pGemsTxt, 1, pBuffer, nSize, wszTemp);
+         Unicode::strcat(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
+         wszTemp[0].wChar = 0;
+         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0x2B44));
+         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
+-        SKILLDESC_BuildItemPropText(pItem, (int)pGemsTxt, 1, pBuffer, nSize, wszTemp);
++        SKILLDESC_BuildItemPropText(pItem, (D2_INTPTR)pGemsTxt, 1, pBuffer, nSize, wszTemp);
+         Unicode::strcat(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
+         wszTemp[0].wChar = 0;
+         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0x2B43));
+         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
+-        SKILLDESC_BuildItemPropText(pItem, (int)pGemsTxt, 0, pBuffer, nSize, wszTemp);
++        SKILLDESC_BuildItemPropText(pItem, (D2_INTPTR)pGemsTxt, 0, pBuffer, nSize, wszTemp);
+     }
+     else if (ITEMSIsA(pItem, 0x4A))
+     {
+@@ -1495,22 +1498,22 @@
+         wszTemp[0].wChar = 0;
+         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0x2B42));
+         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
+-        TEXT_BuildItemPropTextB(pItem, (int)pGemsTxt, 2, pBuffer, nSize, wszTemp);
++        TEXT_BuildItemPropTextB(pItem, (D2_INTPTR)pGemsTxt, 2, pBuffer, nSize, wszTemp);
+         Unicode::strcat(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
+         wszTemp[0].wChar = 0;
+         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0x2B41));
+         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
+-        TEXT_BuildItemPropTextB(pItem, (int)pGemsTxt, 1, pBuffer, nSize, wszTemp);
++        TEXT_BuildItemPropTextB(pItem, (D2_INTPTR)pGemsTxt, 1, pBuffer, nSize, wszTemp);
+         Unicode::strcat(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
+         wszTemp[0].wChar = 0;
+         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0x2B44));
+         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
+-        TEXT_BuildItemPropTextB(pItem, (int)pGemsTxt, 1, pBuffer, nSize, wszTemp);
++        TEXT_BuildItemPropTextB(pItem, (D2_INTPTR)pGemsTxt, 1, pBuffer, nSize, wszTemp);
+         Unicode::strcat(pBuffer, D2LANG_GetStringFromTblIndex(0xF9E));
+         wszTemp[0].wChar = 0;
+         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0x2B43));
+         Unicode::strcat(wszTemp, D2LANG_GetStringFromTblIndex(0xF9B));
+-        TEXT_BuildItemPropTextB(pItem, (int)pGemsTxt, 0, pBuffer, nSize, wszTemp);
++        TEXT_BuildItemPropTextB(pItem, (D2_INTPTR)pGemsTxt, 0, pBuffer, nSize, wszTemp);
+     }
+     else
+     {
+diff -ruN a/Source/D2Common/Chat/Ignorelist.cpp b/Source/D2Common/Chat/Ignorelist.cpp
+--- a/Source/D2Common/Chat/Ignorelist.cpp	2026-12-01 13:41:25.751402066 -0800
++++ b/Source/D2Common/Chat/Ignorelist.cpp	2026-12-01 13:41:25.787478203 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2Common.h"
+ #include "D2CmpTypes.h"
+ #include "D2CmpTiles.h"
+@@ -123,24 +129,24 @@
+     }
+     D2CommonStormSlotLinkStrc* NextLink(int nLinkOffset)
+     {
+-        if ((int)m_next < 0)
+-            return (D2CommonStormSlotLinkStrc*)~(unsigned int)m_next;
++        if ((D2_INTPTR)m_next < 0)
++            return (D2CommonStormSlotLinkStrc*)~(D2_UINTPTR)m_next;
+         if (nLinkOffset < 0)
+             nLinkOffset = (char*)this - m_prevlink->m_next;
+         return (D2CommonStormSlotLinkStrc*)(m_next + nLinkOffset);
+     }
+     char* Next()
+     {
+-        return (int)m_next <= 0 ? 0 : m_next;
++        return (D2_INTPTR)m_next <= 0 ? 0 : m_next;
+     }
+     inline char* NextChecked()
+     {
+-        char* const pResult = (int)m_next <= 0 ? 0 : m_next;
++        char* const pResult = (D2_INTPTR)m_next <= 0 ? 0 : m_next;
+         return pResult;
+     }
+     char* MaskNext()
+     {
+-        return (char*)((((int)m_next <= 0) - 1) & (int)m_next);
++        return (char*)((((D2_INTPTR)m_next <= 0) - 1) & (D2_INTPTR)m_next);
+     }
+     void Unlink()
+     {
+@@ -237,7 +243,7 @@
+     void InitializeTerminator()
+     {
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+     }
+     void ChangeLinkOffset(int nLinkOffset)
+     {
+@@ -329,7 +335,7 @@
+     void InitializeTerminator()
+     {
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+     }
+     void ChangeLinkOffset(int nLinkOffset)
+     {
+@@ -818,13 +824,13 @@
+     {
+         m_linkoffset = 0xDDDDDDDD;
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+     }
+     D2StormDeadListStrc(const D2StormDeadListStrc& source)
+     {
+         m_linkoffset = source.m_linkoffset;
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+     }
+ };
+ 
+@@ -1287,7 +1293,7 @@
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x0060E870
+@@ -1295,7 +1301,7 @@
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ inline void D2CommonStormSlotListAStrc::UnlinkAll()
+@@ -1346,7 +1352,7 @@
+ {
+     m_linkoffset = source.m_linkoffset;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x0060E9E0
+@@ -1354,7 +1360,7 @@
+ {
+     m_linkoffset = source.m_linkoffset;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x0060DDB0
+@@ -1432,7 +1438,7 @@
+ {
+     m_linkoffset = source.m_linkoffset;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x0060ED30
+@@ -1479,7 +1485,7 @@
+ {
+     m_linkoffset = 0xDDDDDDDD;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x0060EE60
+@@ -1547,7 +1553,7 @@
+         pLink->m_next = 0;
+         pList->m_linkoffset = pSource->m_linkoffset;
+         pList->m_terminator.m_prevlink = &pList->m_terminator;
+-        pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
++        pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
+     }
+ }
+ 
+@@ -1556,7 +1562,7 @@
+ {
+     m_linkoffset = source.m_linkoffset;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x0060F0A0
+@@ -1565,9 +1571,9 @@
+     _iobuf* pFile = fopen(szFileName, "w");
+     if (!pFile)
+         return 0;
+-    for (char* pNode = m_table.m_fulllist.m_terminator.NextChecked(); (int)pNode > 0; pNode = ((D2CommonStormSlotLinkStrc*)(pNode + m_table.m_fulllist.m_linkoffset))->Next())
++    for (char* pNode = m_table.m_fulllist.m_terminator.NextChecked(); (D2_INTPTR)pNode > 0; pNode = ((D2CommonStormSlotLinkStrc*)(pNode + m_table.m_fulllist.m_linkoffset))->Next())
+         fprintf(pFile, gszLogLineFormat, ((D2CommonStringEntryNodeStrc*)pNode)->m_key.m_str);
+-    for (char* pNode = m_table2.m_fulllist.m_terminator.NextChecked(); (int)pNode > 0; pNode = ((D2CommonStormSlotLinkStrc*)(pNode + m_table2.m_fulllist.m_linkoffset))->Next())
++    for (char* pNode = m_table2.m_fulllist.m_terminator.NextChecked(); (D2_INTPTR)pNode > 0; pNode = ((D2CommonStormSlotLinkStrc*)(pNode + m_table2.m_fulllist.m_linkoffset))->Next())
+         fprintf(pFile, gszBangLineFormat, ((D2CommonStringEntryNodeStrc*)pNode)->m_key.m_str);
+     fclose(pFile);
+     return 1;
+@@ -1594,7 +1600,7 @@
+ // 0x0060F1D0
+ D2CommonMappingEntryNodeStrc* D2CommonStormHashTableBStrc::IGNORELIST_InternalFindMappingTableNode(unsigned int nHashVal, const D2StormHashKeyStrIStrc& key)
+ {
+-    for (char* pNode = m_slotlistarray[nHashVal & m_slotmask].MaskHead(); (int)pNode > 0; pNode = m_slotlistarray[nHashVal & m_slotmask].RawNext(pNode))
++    for (char* pNode = m_slotlistarray[nHashVal & m_slotmask].MaskHead(); (D2_INTPTR)pNode > 0; pNode = m_slotlistarray[nHashVal & m_slotmask].RawNext(pNode))
+     {
+         D2CommonMappingEntryNodeStrc* pEntry = (D2CommonMappingEntryNodeStrc*)pNode;
+         if (pEntry->m_hashval == nHashVal && !SStrCmpI(pEntry->m_key.m_str, key.m_str, 0x7FFFFFFF))
+@@ -1608,7 +1614,7 @@
+ {
+     m_linkoffset = 0xDDDDDDDD;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x0060F270
+@@ -1671,7 +1677,7 @@
+         pLink->m_next = 0;
+         pList->m_linkoffset = pSource->m_linkoffset;
+         pList->m_terminator.m_prevlink = &pList->m_terminator;
+-        pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
++        pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
+     }
+ }
+ 
+@@ -1690,7 +1696,7 @@
+ // 0x0060F590
+ D2CommonStringEntryNodeStrc* D2CommonStormHashTableAStrc::IGNORELIST_InternalFindStringTableNode(unsigned int nHashVal, const D2StormHashKeyStrIStrc& key)
+ {
+-    for (char* pNode = m_slotlistarray[nHashVal & m_slotmask].MaskHead(); (int)pNode > 0; pNode = m_slotlistarray[nHashVal & m_slotmask].RawNext(pNode))
++    for (char* pNode = m_slotlistarray[nHashVal & m_slotmask].MaskHead(); (D2_INTPTR)pNode > 0; pNode = m_slotlistarray[nHashVal & m_slotmask].RawNext(pNode))
+     {
+         D2CommonStringEntryNodeStrc* pEntry = (D2CommonStringEntryNodeStrc*)pNode;
+         if (pEntry->m_hashval == nHashVal && !SStrCmpI(pEntry->m_key.m_str, key.m_str, 0x7FFFFFFF))
+@@ -1958,8 +1964,8 @@
+         char szKey[0x100];
+         SStrCopy(szLower, szName, 0x7FFFFFFF);
+         SStrLower(szLower);
+-        for (char* pNode = (char*)((((int)m_table2.m_fulllist.m_terminator.m_next <= 0) - 1) & (int)m_table2.m_fulllist.m_terminator.m_next);
+-             (int)pNode > 0; pNode = m_table2.IGNORELIST_GetStringTableNext(pNode))
++        for (char* pNode = (char*)((((D2_INTPTR)m_table2.m_fulllist.m_terminator.m_next <= 0) - 1) & (D2_INTPTR)m_table2.m_fulllist.m_terminator.m_next);
++             (D2_INTPTR)pNode > 0; pNode = m_table2.IGNORELIST_GetStringTableNext(pNode))
+         {
+             SStrCopy(szKey, ((D2CommonStringEntryNodeStrc*)pNode)->m_key.m_str, 0x7FFFFFFF);
+             SStrLower(szKey);
+@@ -2254,7 +2260,7 @@
+         m_fullnessIndicator -= 3;
+     else
+         m_fullnessIndicator = 0;
+-    for (char* pNode = pListArray[nSlot].m_terminator.NextChecked(); (int)pNode > 0;)
++    for (char* pNode = pListArray[nSlot].m_terminator.NextChecked(); (D2_INTPTR)pNode > 0;)
+     {
+         ++m_fullnessIndicator;
+         if (m_fullnessIndicator > 13)
+@@ -2333,7 +2339,7 @@
+         m_fullnessIndicator -= 3;
+     else
+         m_fullnessIndicator = 0;
+-    for (char* pNode = pListArray[nSlot].m_terminator.NextChecked(); (int)pNode > 0;)
++    for (char* pNode = pListArray[nSlot].m_terminator.NextChecked(); (D2_INTPTR)pNode > 0;)
+     {
+         ++m_fullnessIndicator;
+         if (m_fullnessIndicator > 13)
+diff -ruN a/Source/D2Common/DATATBLS/FieldTbls.cpp b/Source/D2Common/DATATBLS/FieldTbls.cpp
+--- a/Source/D2Common/DATATBLS/FieldTbls.cpp	2026-12-01 13:41:25.751938308 -0800
++++ b/Source/D2Common/DATATBLS/FieldTbls.cpp	2026-12-01 13:41:25.787740208 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2DataTbls.h"
+ #include "FogApi.h"
+ #include "D2LanguageNames.h"
+@@ -7,7 +10,7 @@
+ #define FIELD_CELL(pFieldArg, nPosX, nPosY) \
+     *reinterpret_cast<unsigned char*>(gtCollisionField.nCenterX \
+         + ((((nPosY - (pFieldArg)->nY + gtCollisionField.nCenterY) << 8) - (pFieldArg)->nX + nPosX) \
+-        + reinterpret_cast<unsigned int>(gpFieldData)))
++        + reinterpret_cast<D2_UINTPTR>(gpFieldData)))
+ 
+ struct D2ActiveRoomStrc;
+ struct D2FieldStrc;
+diff -ruN a/Source/D2Common/DATATBLS/ItemTbls.cpp b/Source/D2Common/DATATBLS/ItemTbls.cpp
+--- a/Source/D2Common/DATATBLS/ItemTbls.cpp	2026-12-01 13:41:25.751740189 -0800
++++ b/Source/D2Common/DATATBLS/ItemTbls.cpp	2026-12-01 13:41:25.787880476 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Common.h"
+ #include "D2CommonInternal.h"
+ #include "D2DataTbls.h"
+@@ -1941,7 +1944,7 @@
+         hArchive = NULL;
+         do
+         {
+-            ((D2RunesTxt*)((char*)sgtRuneWordsTblDesc.pRunesTxt + (int)hArchive))->wStringId = STRTABLE_FindString(((D2RunesTxt*)((char*)sgtRuneWordsTblDesc.pRunesTxt + (int)hArchive))->szName, &pUnicode);
++            ((D2RunesTxt*)((char*)sgtRuneWordsTblDesc.pRunesTxt + (D2_INTPTR)hArchive))->wStringId = STRTABLE_FindString(((D2RunesTxt*)((char*)sgtRuneWordsTblDesc.pRunesTxt + (D2_INTPTR)hArchive))->szName, &pUnicode);
+             hArchive = (char*)hArchive + sizeof(D2RunesTxt);
+             ++i;
+         }
+diff -ruN a/Source/D2Common/DRLG/DrlgLogic.cpp b/Source/D2Common/DRLG/DrlgLogic.cpp
+--- a/Source/D2Common/DRLG/DrlgLogic.cpp	2026-12-01 13:41:25.752316655 -0800
++++ b/Source/D2Common/DRLG/DrlgLogic.cpp	2026-12-01 13:41:25.788036790 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Structs.h"
+ #include "D2Path.h"
+ #include "D2Drlg.h"
+@@ -483,7 +486,7 @@
+                 {
+                     for (int i = pRoomCoordList->pBox[0].left; i < pRoomCoordList->pBox[0].right; ++i)
+                     {
+-                        DRLGGRID_AlterGridFlag(&pDrlgCoordList->pIndexY, i, nTmpHeight, (int)pRoomCoordList, FLAG_OPERATION_OVERWRITE);
++                        DRLGGRID_AlterGridFlag(&pDrlgCoordList->pIndexY, i, nTmpHeight, (D2_INTPTR)pRoomCoordList, FLAG_OPERATION_OVERWRITE);
+                     }
+                 }
+ 
+diff -ruN a/Source/D2Common/DRLG/Outdoors.cpp b/Source/D2Common/DRLG/Outdoors.cpp
+--- a/Source/D2Common/DRLG/Outdoors.cpp	2026-12-01 13:41:25.752460167 -0800
++++ b/Source/D2Common/DRLG/Outdoors.cpp	2026-12-01 13:41:25.788151912 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2LevelIds.h"
+ 
+ #include "D2DrlgPresets.h"
+@@ -586,9 +589,9 @@
+ }
+ 
+ // 0x00675290
+-int __fastcall DRLGOUTDOORS_GetRoadEntry(D2DrlgLevelStrc* pLevel, int nIndex)
++D2_INTPTR __fastcall DRLGOUTDOORS_GetRoadEntry(D2DrlgLevelStrc* pLevel, int nIndex)
+ {
+-    return (int)pLevel->pOutdoors->pRoads[nIndex];
++    return (D2_INTPTR)pLevel->pOutdoors->pRoads[nIndex];
+ }
+ 
+ void __fastcall DRLGTILESUB_ApplySubstitutionBorder(D2UnkOutdoorStrc* pOutdoor); // 0x00670750
+diff -ruN a/Source/D2Common/DRLG/Preset.cpp b/Source/D2Common/DRLG/Preset.cpp
+--- a/Source/D2Common/DRLG/Preset.cpp	2026-12-01 13:41:25.752487666 -0800
++++ b/Source/D2Common/DRLG/Preset.cpp	2026-12-01 13:41:25.788296612 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2MonsterIds.h"
+ #include "D2LevelIds.h"
+ #include "D2DataTbls.h"
+@@ -1381,9 +1384,9 @@
+ }
+ 
+ // 0x00666FF0
+-int __fastcall DRLGPRESET_GetMazeGridFromRoom(D2DrlgRoomStrc* pDrlgRoom)
++D2_INTPTR __fastcall DRLGPRESET_GetMazeGridFromRoom(D2DrlgRoomStrc* pDrlgRoom)
+ {
+-    return (int)pDrlgRoom->pMaze->pMazeGrid;
++    return (D2_INTPTR)pDrlgRoom->pMaze->pMazeGrid;
+ }
+ 
+ // 0x00667000
+diff -ruN a/Source/D2Common/DRLG/RoomTile.cpp b/Source/D2Common/DRLG/RoomTile.cpp
+--- a/Source/D2Common/DRLG/RoomTile.cpp	2026-12-01 13:41:25.752527332 -0800
++++ b/Source/D2Common/DRLG/RoomTile.cpp	2026-12-01 13:41:25.788461181 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2LevelIds.h"
+ #include "D2ItemsWorld.h"
+ #include "D2Common.h"
+@@ -228,7 +231,7 @@
+ int __stdcall DRLGROOMTILE_FindTilePresetUnitIndex(int nLevelId, unsigned int nPackedTileInformation, int bIsRightWallWithDoor)
+ {
+     for (const int* rangeEnd = &gaDrlgRoomTileLevelRanges[0].nArrayEndId;
+-         (int)rangeEnd < (int)&gaDrlgRoomTileLevelRanges[RANGE_COUNT].nArrayEndId; rangeEnd += 3)
++         (D2_INTPTR)rangeEnd < (D2_INTPTR)&gaDrlgRoomTileLevelRanges[RANGE_COUNT].nArrayEndId; rangeEnd += 3)
+     {
+         if (rangeEnd[-2] == nLevelId)
+         {
+diff -ruN a/Source/D2Common/ITEMS/ItemMods.cpp b/Source/D2Common/ITEMS/ItemMods.cpp
+--- a/Source/D2Common/ITEMS/ItemMods.cpp	2026-12-01 13:41:25.752901707 -0800
++++ b/Source/D2Common/ITEMS/ItemMods.cpp	2026-12-01 13:41:25.788644865 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2ItemTypes.h"
+ 
+ #include "D2Win32Base.h"
+@@ -1263,7 +1266,7 @@
+ int __fastcall ITEMMODS_AssignStatTriple(int nType, D2UnitStrc* pUnit, D2UnitStrc* pItem, const D2PropertyStrc* pProperty, int nStatId, int nApplyType, int nState, int fStatList, D2UnitStrc* pTargetUnit)
+ {
+ 
+-    const int nMinValue = (nStatId == (int)pProperty) ? pProperty->nMin : pProperty->nMin;
++    const int nMinValue = (nStatId == (D2_INTPTR)pProperty) ? pProperty->nMin : pProperty->nMin;
+     int nMin = nMinValue;
+     const int nMaxValue = pProperty->nMax;
+     int nLayer = pProperty->nLayer;
+diff -ruN a/Source/D2Common/Monsters/MONSTERS.CPP b/Source/D2Common/Monsters/MONSTERS.CPP
+--- a/Source/D2Common/Monsters/MONSTERS.CPP	2026-12-01 13:41:25.753133408 -0800
++++ b/Source/D2Common/Monsters/MONSTERS.CPP	2026-12-01 13:41:25.788885646 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2MonsterIds.h"
+ #include "D2CmpTileRecord.h"
+ #include "D2GameTypes.h"
+@@ -318,7 +321,7 @@
+ }
+ 
+ // 0x0063EBC0
+-void __stdcall D2COMMON_11062_Return(int nUnused1, int nUnused2)
++void __stdcall D2COMMON_11062_Return(D2_INTPTR nUnused1, int nUnused2)
+ {
+ }
+ 
+diff -ruN a/Source/D2Common/UNITS/Units.cpp b/Source/D2Common/UNITS/Units.cpp
+--- a/Source/D2Common/UNITS/Units.cpp	2026-12-01 13:41:25.753783713 -0800
++++ b/Source/D2Common/UNITS/Units.cpp	2026-12-01 13:41:25.789068620 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2ObjectIds.h"
+ #include "D2Records.h"
+ #include "D2TxtItems.h"
+@@ -2101,7 +2104,7 @@
+ 
+     ptUnit->pPlayerData->nPortalFlags = DUNGEON_GetPortalFlagFromLevelId(1);
+     ptUnit->pPlayerData->bBusy = 0;
+-    sub_0066A250((int)ptUnit);
++    sub_0066A250((D2_INTPTR)ptUnit);
+ }
+ 
+ // 0x00622060
+diff -ruN a/Source/D2Game/D2Game.h b/Source/D2Game/D2Game.h
+--- a/Source/D2Game/D2Game.h	2026-12-01 13:41:25.759161885 -0800
++++ b/Source/D2Game/D2Game.h	2026-12-01 13:41:25.789327778 -0800
+@@ -1,4 +1,7 @@
+ #pragma once
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct D2PoolSystemStrc;
+ struct D2ItemTypesTxt;
+ struct D2MapAIPathPositionStrc;
+@@ -444,14 +447,14 @@
+ void __fastcall D2GAME_UpdatePlayerVitals(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x0055F500
+ void __fastcall DRLGPRESET_FreeMapAI(D2PoolSystemStrc* pMemPool, D2MapAIStrc* pMapAI); // 0x00666130
+ void __fastcall ITEMS_AssignStaffModsForFormat(D2UnitStrc* pItem, D2ItemDropStrc* pItemDrop); // 0x005C1260
+-void __fastcall MISSMODE_CatapultChargedBall_LightningTrailingJavelin_SubmissileInitFunc(D2UnitStrc* pMissile, int nUnused); // 0x005AC040
++void __fastcall MISSMODE_CatapultChargedBall_LightningTrailingJavelin_SubmissileInitFunc(D2UnitStrc* pMissile, D2_INTPTR nUnused); // 0x005AC040
+ void __fastcall MISSMODE_ToggleStateOff(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList); // 0x005ADAF0
+ void __fastcall MONSTERUNIQUE_InitializeUMod(D2UnitStrc* pUnit, int nUMod, int bUnique); // 0x005A2100
+ void __fastcall MONSTER_DeleteEvents(D2GameStrc* pGame, D2UnitStrc* pMonster); // 0x005738D0
+ void __fastcall MONSTER_SetAiState(D2UnitStrc* pMonster, int nAiState); // 0x005734C0
+ void __fastcall PLRINTRO_CopyBufferToNpcIntroFlags(D2PlrIntroStrc* pPlayerIntro, unsigned char* pBuffer); // 0x00572550
+ void __fastcall PLRINTRO_CopyBufferToQuestIntroFlags(D2PlrIntroStrc* pPlayerIntro, unsigned char* pBuffer); // 0x00572540
+-void __fastcall SKILLS_MissileInit_ChargedBolt(D2UnitStrc* pMissile, int nArg); // 0x005C9290
++void __fastcall SKILLS_MissileInit_ChargedBolt(D2UnitStrc* pMissile, D2_INTPTR nArg); // 0x005C9290
+ void __fastcall SKILLS_StatRemoveCallback_ProgressiveStrike(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList); // 0x005D3310
+ void __fastcall SUNITDMG_CalculateTotalDamage(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage); // 0x0057C1E0
+ void __fastcall SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom); // 0x00542B40
+diff -ruN a/Source/D2Game/D2GameFuncs.h b/Source/D2Game/D2GameFuncs.h
+--- a/Source/D2Game/D2GameFuncs.h	2026-12-01 13:41:25.755234022 -0800
++++ b/Source/D2Game/D2GameFuncs.h	2026-12-01 13:41:25.789485475 -0800
+@@ -7,6 +7,9 @@
+ // Ai/AiThink4_005E17E0.cpp, Ai/AiThink4_005ED2A0.cpp, MISSILES/MissMode_005ADF10.cpp, MONSTER/MonsterUnique_005A49B0.cpp, MONSTER/Monster_00573CB0.cpp, PLAYER/PlayerPets.cpp, Quests/QUESTS.CPP, SKILLS/SkillItem_005C1560.cpp, SKILLS/SkillNec.cpp, UNIT/Party.cpp.
+ // Their code depends on how many declarations precede it, and this header changes that.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct D2PoolSystemStrc;
+ struct D2Act1Quest5Strc;
+ struct D2Act4Quest2Strc;
+@@ -100,7 +103,7 @@
+ void __stdcall GAME_SendMessageToAllClients(int nMessageType, int nPacketParam, const char* szMessage); // 0x0052F4C0
+ int __fastcall GAME_IsGameNameUnused(const char* szGameName); // 0x0052F8B0
+ void __fastcall GAME_ResolveGameNameConflict(D2GameStrc* pGame, const char* szGameName, unsigned int dwFlags); // 0x0052F940
+-int __stdcall GAME_AbortClientById(int nClientId, int szFile, int nLine); // 0x005300F0
++int __stdcall GAME_AbortClientById(int nClientId, D2_INTPTR szFile, int nLine); // 0x005300F0
+ void __fastcall SrvDisconnectClientById(int nClientId, int nEventType); // 0x00530270
+ void __fastcall SrvEndGame(int nClientId, int bSendLeaveMessage); // 0x005303D0
+ void __fastcall GAME_EndGameForConnectedClient(D2GameStrc* game, D2ClientStrc* client); // 0x00530590
+@@ -879,7 +882,7 @@
+ int __fastcall SKILLS_ApplyWarcryStats(D2GameStrc* pGame, D2UnitStrc* pTarget, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x005D8290
+ int __fastcall SKILLS_Callback_FindTargetForTaunt(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005D8510
+ int __fastcall SKILLS_ApplyFrenzyStats(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel); // 0x005D8C70
+-void __fastcall SKILLS_AddDamagePercentBonus(D2UnitStrc* pUnit, int nBonus); // 0x005DB6A0
++void __fastcall SKILLS_AddDamagePercentBonus(D2UnitStrc* pUnit, D2_INTPTR nBonus); // 0x005DB6A0
+ int __fastcall AIUTIL_GetDistanceToCoordinates_NoUnitSize(D2UnitStrc* pUnit, int nX, int nY); // 0x005DC530
+ int __fastcall AIUTIL_HasClearApproachToTarget(D2UnitStrc* pUnit, D2UnitStrc* pTarget); // 0x005DC640
+ int __fastcall AIUTIL_GetLifePercentage(D2UnitStrc* pArg); // 0x005DD280
+diff -ruN a/Source/D2Game/GAME/Clients.cpp b/Source/D2Game/GAME/Clients.cpp
+--- a/Source/D2Game/GAME/Clients.cpp	2026-12-01 13:41:25.755556529 -0800
++++ b/Source/D2Game/GAME/Clients.cpp	2026-12-01 13:41:25.789723467 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2SkillIds.h"
+ #include "D2GameObjs.h"
+@@ -1678,7 +1684,7 @@
+ 
+ static inline D2GameStrc* GAMELINK_Next(D2GameLinkStrc* pLink)
+ {
+-    return (int)pLink->pNext <= 0 ? 0 : pLink->pNext;
++    return (D2_INTPTR)pLink->pNext <= 0 ? 0 : pLink->pNext;
+ }
+ 
+ 
+@@ -1800,8 +1806,8 @@
+ 
+ static inline D2GameLinkStrc* GAMELINK_NextLink(D2GameLinkStrc* pLink, int nLinkOffset)
+ {
+-    if ((int)pLink->pNext < 0)
+-        return (D2GameLinkStrc*)~(unsigned int)pLink->pNext;
++    if ((D2_INTPTR)pLink->pNext < 0)
++        return (D2GameLinkStrc*)~(D2_UINTPTR)pLink->pNext;
+     if (nLinkOffset < 0)
+         nLinkOffset = (char*)pLink - (char*)pLink->pPrevLink->pNext;
+     return (D2GameLinkStrc*)((char*)pLink->pNext + nLinkOffset);
+diff -ruN a/Source/D2Game/GAME/Game.cpp b/Source/D2Game/GAME/Game.cpp
+--- a/Source/D2Game/GAME/Game.cpp	2026-12-01 13:41:25.755601258 -0800
++++ b/Source/D2Game/GAME/Game.cpp	2026-12-01 13:41:25.790062316 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2MonsterIds.h"
+ #include "D2StatIds.h"
+@@ -260,7 +266,7 @@
+     void InitializeTerminator()
+     {
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+     }
+     void ChangeLinkOffset(int nLinkOffset)
+     {
+@@ -431,7 +437,7 @@
+ 
+     inline char* Next()
+     {
+-        char* const pNext = (int)m_next <= 0 ? 0 : m_next;
++        char* const pNext = (D2_INTPTR)m_next <= 0 ? 0 : m_next;
+         return pNext;
+     }
+ };
+@@ -535,7 +541,7 @@
+ 
+ static inline D2GameStrc* GAMELINK_Next(D2GameLinkStrc* pLink)
+ {
+-    return (int)pLink->pNext <= 0 ? 0 : pLink->pNext;
++    return (D2_INTPTR)pLink->pNext <= 0 ? 0 : pLink->pNext;
+ }
+ 
+ struct D2GameListStrc
+@@ -804,8 +810,8 @@
+ 
+ static inline D2GameLinkStrc* GAMELINK_NextLink(D2GameLinkStrc* pLink, int nLinkOffset)
+ {
+-    if ((int)pLink->pNext < 0)
+-        return (D2GameLinkStrc*)~(unsigned int)pLink->pNext;
++    if ((D2_INTPTR)pLink->pNext < 0)
++        return (D2GameLinkStrc*)~(D2_UINTPTR)pLink->pNext;
+     if (nLinkOffset < 0)
+         nLinkOffset = (char*)pLink - (char*)pLink->pPrevLink->pNext;
+     return (D2GameLinkStrc*)((char*)pLink->pNext + nLinkOffset);
+@@ -1462,20 +1468,20 @@
+  char received[16];
+  switch(request->command) {
+  case 0xFA:
+-  CLIENT_ObjectCall_6BED90(client,(int)received,16);
++  CLIENT_ObjectCall_6BED90(client,(D2_INTPTR)received,16);
+   InterlockedIncrement(&gnAdminConnectionCount);
+   response.command=REPLY_FA;
+   SERVER_SendPacketToClient(2,client,&response,16);
+   break;
+  case 0xFB:
+-  CLIENT_ObjectCall_6BED90(client,(int)received,16);
++  CLIENT_ObjectCall_6BED90(client,(D2_INTPTR)received,16);
+   response.command=REPLY_FB;
+   SERVER_SendPacketToClient(2,client,&response,16);
+   SERVER_CloseClientConnection(client);
+   InterlockedDecrement(&gnAdminConnectionCount);
+   break;
+  case 0xFC:
+-  CLIENT_ObjectCall_6BED90(client,(int)received,16);
++  CLIENT_ObjectCall_6BED90(client,(D2_INTPTR)received,16);
+   response.command=REPLY_FC;
+   SERVER_SendPacketToClient(2,client,&response,16);
+   break;
+@@ -2070,13 +2076,13 @@
+     if (nResult)
+     {
+         GAME_LogMessage(6, "[JOIN]  SrvRecvDatabaseCharacter: Did not recv CSDATA_SUCCESS - CSResult(%d), ClientID(%d)", nResult, nClientId);
+-        GAME_AbortClientById(nClientId, (int)".\\GAME\\Game.cpp", 0x407);
++        GAME_AbortClientById(nClientId, (D2_INTPTR)".\\GAME\\Game.cpp", 0x407);
+         return 0;
+     }
+ 
+     if (!nTotalSize)
+     {
+-        GAME_AbortClientById(nClientId, (int)".\\GAME\\Game.cpp", 0x414);
++        GAME_AbortClientById(nClientId, (D2_INTPTR)".\\GAME\\Game.cpp", 0x414);
+         return 0;
+     }
+ 
+@@ -2096,7 +2102,7 @@
+     if (pClient->nCharSaveTransactionToken != nCharSaveTransactionToken)
+     {
+         GAME_LeaveGamesCriticalSection(pGame);
+-        GAME_AbortClientById(nClientId, (int)".\\GAME\\Game.cpp", 0x479);
++        GAME_AbortClientById(nClientId, (D2_INTPTR)".\\GAME\\Game.cpp", 0x479);
+         return 0;
+     }
+ 
+@@ -2148,7 +2154,7 @@
+             {
+                 D2GAME_PACKETS_SendSystemError(nClientId, nErrorCode);
+                 ClientRemoveFromGame(pGame, nClientId, 1);
+-                SERVER_HackListClient(nClientId, (int)".\\GAME\\Game.cpp", 0x672);
++                SERVER_HackListClient(nClientId, (D2_INTPTR)".\\GAME\\Game.cpp", 0x672);
+                 GAME_LeaveGamesCriticalSection(pGame);
+                 return;
+             }
+@@ -2184,7 +2190,7 @@
+ {
+     D2GameLinkStrc* pLink = pGame ? (D2GameLinkStrc*)((char*)pGame + nLinkOffset) : &tTerminator;
+     D2GameStrc* pNext = pLink->pNext;
+-    return (int)pNext > 0 ? pNext : 0;
++    return (D2_INTPTR)pNext > 0 ? pNext : 0;
+ }
+ 
+ // 0x0052FA50
+@@ -2642,7 +2648,7 @@
+ template void TSHashTable<SGAMEDATA, HASHKEY_NONE>::GrowListArray();
+ 
+ // 0x005300F0
+-int __stdcall GAME_AbortClientById(int nClientId, int szFile, int nLine)
++int __stdcall GAME_AbortClientById(int nClientId, D2_INTPTR szFile, int nLine)
+ {
+     D2GameStrc* pGame = GAME_LockGame(SERVER_GetClientGameGUID(nClientId));
+     if (pGame)
+@@ -2906,7 +2912,7 @@
+ // 0x0052E650
+ char* D2StormHashTable0052E650Strc::Ptr(unsigned int nHashVal, int nKey)
+ {
+-    for (char* pNode = m_slotlistarray.m_data[nHashVal & m_slotmask].Head(); _ReadWriteBarrier(), (int)pNode > 0; pNode = m_slotlistarray.m_data[nHashVal & m_slotmask].RawNext(pNode))
++    for (char* pNode = m_slotlistarray.m_data[nHashVal & m_slotmask].Head(); _ReadWriteBarrier(), (D2_INTPTR)pNode > 0; pNode = m_slotlistarray.m_data[nHashVal & m_slotmask].RawNext(pNode))
+     {
+         if (((D2StormHashNodeStrc*)pNode)->m_hashval == nHashVal)
+         {
+@@ -3051,7 +3057,7 @@
+         m_fullnessIndicator = 0;
+     }
+ 
+-    for (char* pNode = pSlotLists[nSlot].m_terminator.Next(); (int)pNode > 0; )
++    for (char* pNode = pSlotLists[nSlot].m_terminator.Next(); (D2_INTPTR)pNode > 0; )
+     {
+         ++m_fullnessIndicator;
+         if (m_fullnessIndicator > 13)
+diff -ruN a/Source/D2Game/GAME/SCmd.cpp b/Source/D2Game/GAME/SCmd.cpp
+--- a/Source/D2Game/GAME/SCmd.cpp	2026-12-01 13:41:25.755462835 -0800
++++ b/Source/D2Game/GAME/SCmd.cpp	2026-12-01 13:41:25.790363095 -0800
+@@ -204,7 +204,7 @@
+ 
+ extern "C" const char gszSCmdSourceFile[];                                                             // 0x006D69E4
+ 
+-#define offsetof(s, m) ((unsigned int)&(((s*)0)->m))
++#define offsetof(s, m) ((D2_SIZE_T)&(((s*)0)->m))
+ 
+ 
+ unsigned short __fastcall CLIENTS_GetGuildFlags(D2ClientStrc* pClient);                                 // 0x00539110
+diff -ruN a/Source/D2Game/GAME/Task.cpp b/Source/D2Game/GAME/Task.cpp
+--- a/Source/D2Game/GAME/Task.cpp	2026-12-01 13:41:25.755386296 -0800
++++ b/Source/D2Game/GAME/Task.cpp	2026-12-01 13:41:25.790516459 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Game.h"
+ #include "D2GameTypes.h"
+ #include "D2GameStrc.h"
+diff -ruN a/Source/D2Game/MISSILES/MissMode.cpp b/Source/D2Game/MISSILES/MissMode.cpp
+--- a/Source/D2Game/MISSILES/MissMode.cpp	2026-12-01 13:41:25.756071800 -0800
++++ b/Source/D2Game/MISSILES/MissMode.cpp	2026-12-01 13:41:25.790768719 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2StateIds.h"
+ #include "D2SkillIds.h"
+@@ -106,7 +109,7 @@
+ 
+ void __fastcall MISSMODE_CreateCairnPortal(D2GameStrc* pGame, D2UnitStrc* pMissile, int nParam); // 0x005A9930
+ 
+-typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nUnused);
++typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nUnused);
+ 
+ #ifndef D2_SIZE_T
+ #define D2_SIZE_T unsigned int
+@@ -2645,7 +2648,7 @@
+ }
+ 
+ // 0x005AC040
+-void __fastcall MISSMODE_CatapultChargedBall_LightningTrailingJavelin_SubmissileInitFunc(D2UnitStrc* pMissile, int nUnused)
++void __fastcall MISSMODE_CatapultChargedBall_LightningTrailingJavelin_SubmissileInitFunc(D2UnitStrc* pMissile, D2_INTPTR nUnused)
+ {
+     if (!pMissile)
+         return;
+@@ -2928,7 +2931,7 @@
+     return 0;
+ }
+ 
+-void __fastcall MISSILE_InitFromOwner(D2UnitStrc* pMissile, int nInitArg); // 0x004CC870
++void __fastcall MISSILE_InitFromOwner(D2UnitStrc* pMissile, D2_INTPTR nInitArg); // 0x004CC870
+ 
+ int __fastcall MISSILE_CltHitFlagOwner(D2UnitStrc* pMissile, D2UnitStrc* pUnit); // 0x004CCCA0
+ 
+diff -ruN a/Source/D2Game/MONSTER/Monster.cpp b/Source/D2Game/MONSTER/Monster.cpp
+--- a/Source/D2Game/MONSTER/Monster.cpp	2026-12-01 13:41:25.756276975 -0800
++++ b/Source/D2Game/MONSTER/Monster.cpp	2026-12-01 13:41:25.791209182 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2Game.h"
+ #include "D2Structs.h"
+@@ -755,7 +758,7 @@
+         }
+     }
+ 
+-    D2COMMON_11062_Return((int)pMonster, tBonus.nMonsterSkillBonus);
++    D2COMMON_11062_Return((D2_INTPTR)pMonster, tBonus.nMonsterSkillBonus);
+     if (pMonStats2Txt->nFlags[1] & (unsigned char)gdwBitMasks[1])
+     {
+         pMonster->dwFlags |= 4;
+diff -ruN a/Source/D2Game/MONSTER/MonsterEval.cpp b/Source/D2Game/MONSTER/MonsterEval.cpp
+--- a/Source/D2Game/MONSTER/MonsterEval.cpp	2026-12-01 13:41:25.756355876 -0800
++++ b/Source/D2Game/MONSTER/MonsterEval.cpp	2026-12-01 13:41:25.791299943 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2StatIds.h"
+ #include "D2MissileIds.h"
+@@ -91,7 +94,7 @@
+ 
+ struct D2ClientStrc;
+ 
+-typedef void(__fastcall* MissileInitFunc)(D2UnitStrc*, int);
++typedef void(__fastcall* MissileInitFunc)(D2UnitStrc*, D2_INTPTR);
+ 
+ 
+ #include "D2GameFuncs.h"
+diff -ruN a/Source/D2Game/MONSTER/MonsterMode.cpp b/Source/D2Game/MONSTER/MonsterMode.cpp
+--- a/Source/D2Game/MONSTER/MonsterMode.cpp	2026-12-01 13:41:25.756381036 -0800
++++ b/Source/D2Game/MONSTER/MonsterMode.cpp	2026-12-01 13:41:25.791432041 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2MissileIds.h"
+ #include "D2StateIds.h"
+@@ -348,9 +351,9 @@
+ 
+ 
+ // 0x005A6190
+-unsigned int __fastcall MONSTERMODE_GetAiParamFromUnit(D2UnitStrc* pUnit) {
++D2_UINTPTR __fastcall MONSTERMODE_GetAiParamFromUnit(D2UnitStrc* pUnit) {
+     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER && pUnit->pMonsterData) {
+-        return (unsigned int)pUnit->pMonsterData->pAiParam;
++        return (D2_UINTPTR)pUnit->pMonsterData->pAiParam;
+     }
+     return 0;
+ }
+diff -ruN a/Source/D2Game/MONSTER/MonsterSpawn.cpp b/Source/D2Game/MONSTER/MonsterSpawn.cpp
+--- a/Source/D2Game/MONSTER/MonsterSpawn.cpp	2026-12-01 13:41:25.756199517 -0800
++++ b/Source/D2Game/MONSTER/MonsterSpawn.cpp	2026-12-01 13:41:25.791587785 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2MonsterIds.h"
+ #include "D2StatIds.h"
+ #include "D2ObjModes.h"
+@@ -796,7 +799,7 @@
+                         return 1;
+                     }
+                     ++offset;
+-                } while ((int)offset < (int)(OFFSET_BASE+4));
++                } while ((D2_INTPTR)offset < (D2_INTPTR)(OFFSET_BASE+4));
+             }
+         }
+         index=(index+1)%(unsigned)count;
+diff -ruN a/Source/D2Game/MONSTER/MonsterUnique.cpp b/Source/D2Game/MONSTER/MonsterUnique.cpp
+--- a/Source/D2Game/MONSTER/MonsterUnique.cpp	2026-12-01 13:41:25.756423622 -0800
++++ b/Source/D2Game/MONSTER/MonsterUnique.cpp	2026-12-01 13:41:25.791778796 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2MissileIds.h"
+ #include "D2GameClient.h"
+@@ -76,7 +79,7 @@
+ 
+ struct D2ClientStrc;
+ 
+-typedef void(__fastcall* MissileInitFunc)(D2UnitStrc*, int);
++typedef void(__fastcall* MissileInitFunc)(D2UnitStrc*, D2_INTPTR);
+ 
+ 
+ #include "D2GameFuncs.h"
+diff -ruN a/Source/D2Game/OBJECTS/ObjMode.cpp b/Source/D2Game/OBJECTS/ObjMode.cpp
+--- a/Source/D2Game/OBJECTS/ObjMode.cpp	2026-12-01 13:41:25.756552081 -0800
++++ b/Source/D2Game/OBJECTS/ObjMode.cpp	2026-12-01 13:41:25.792185321 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2ObjectIds.h"
+ #include "D2MissileIds.h"
+@@ -421,7 +424,7 @@
+ 
+ int __stdcall SKILLS_GetSkillMode(D2SkillStrc* pSkill); // 0x00644360
+ 
+-typedef void (__fastcall* MissileInitFunc)(D2UnitStrc*, int);
++typedef void (__fastcall* MissileInitFunc)(D2UnitStrc*, D2_INTPTR);
+ 
+ 
+ 
+diff -ruN a/Source/D2Game/OBJECTS/objrgn.cpp b/Source/D2Game/OBJECTS/objrgn.cpp
+--- a/Source/D2Game/OBJECTS/objrgn.cpp	2026-12-01 13:41:25.756501347 -0800
++++ b/Source/D2Game/OBJECTS/objrgn.cpp	2026-12-01 13:41:25.792408961 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2Game.h"
+ #include "D2Structs.h"
+@@ -328,7 +334,7 @@
+ 
+ static inline D2GameStrc* GAMELINK_Next(D2GameLinkStrc* pLink)
+ {
+-    return (int)pLink->pNext <= 0 ? 0 : pLink->pNext;
++    return (D2_INTPTR)pLink->pNext <= 0 ? 0 : pLink->pNext;
+ }
+ 
+ 
+@@ -474,8 +480,8 @@
+ 
+ static inline D2GameLinkStrc* GAMELINK_NextLink(D2GameLinkStrc* pLink, int nLinkOffset)
+ {
+-    if ((int)pLink->pNext < 0)
+-        return (D2GameLinkStrc*)~(unsigned int)pLink->pNext;
++    if ((D2_INTPTR)pLink->pNext < 0)
++        return (D2GameLinkStrc*)~(D2_UINTPTR)pLink->pNext;
+     if (nLinkOffset < 0)
+         nLinkOffset = (char*)pLink - (char*)pLink->pPrevLink->pNext;
+     return (D2GameLinkStrc*)((char*)pLink->pNext + nLinkOffset);
+diff -ruN a/Source/D2Game/PLAYER/PlrMsg.cpp b/Source/D2Game/PLAYER/PlrMsg.cpp
+--- a/Source/D2Game/PLAYER/PlrMsg.cpp	2026-12-01 13:41:25.756776971 -0800
++++ b/Source/D2Game/PLAYER/PlrMsg.cpp	2026-12-01 13:41:25.792624866 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2ObjectIds.h"
+ #include "D2ItemTypes.h"
+@@ -398,7 +401,7 @@
+ extern const D2WarpDelayStrc gaWarpDelays[3]; // 0x006E1064
+ 
+ 
+-extern "C" void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, unsigned int dwValue); // 0x00625CE0
++extern "C" void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, D2_UINTPTR dwValue); // 0x00625CE0
+ 
+ void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
+ 
+@@ -4411,7 +4414,7 @@
+ 
+     D2StatListStrc* pStatList = STATLIST_AllocStatList(pGame->pMemoryPool, 2, nEndFrame, !pUnit ? 6 : pUnit->dwUnitType, !pUnit ? -1 : pUnit->dwUnitId);
+     STATLIST_SetState(pStatList, STATE_SYNC_WARPED);
+-    STATLIST_SetStatRemoveCallback(pStatList, (unsigned int)PLRMSG_ToggleStateOffCallback);
++    STATLIST_SetStatRemoveCallback(pStatList, (D2_UINTPTR)PLRMSG_ToggleStateOffCallback);
+     D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
+     EVENT_SetEvent(pGame, pUnit, 12, nEndFrame, 0, 0);
+     return 1;
+diff -ruN a/Source/D2Game/Quests/QuestsFX.cpp b/Source/D2Game/Quests/QuestsFX.cpp
+--- a/Source/D2Game/Quests/QuestsFX.cpp	2026-12-01 13:41:25.757336596 -0800
++++ b/Source/D2Game/Quests/QuestsFX.cpp	2026-12-01 13:41:25.792955577 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2ObjectIds.h"
+ #include "D2MissileIds.h"
+@@ -54,7 +57,7 @@
+ static void __stdcall QUESTSFX_MainHandler(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSize, int nDelayMin, int nDelayMax, int bCheckIfUndead);
+ 
+ 
+-typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nArg);
++typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nArg);
+ 
+ 
+ enum D2C_P11QuestsFxConstants
+diff -ruN a/Source/D2Game/SKILLS/SkillAma.cpp b/Source/D2Game/SKILLS/SkillAma.cpp
+--- a/Source/D2Game/SKILLS/SkillAma.cpp	2026-12-01 13:41:25.758604423 -0800
++++ b/Source/D2Game/SKILLS/SkillAma.cpp	2026-12-01 13:41:25.793119056 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2StatIds.h"
+ #include "D2StateIds.h"
+@@ -42,7 +45,7 @@
+ 
+ static void __stdcall SKILLS_DamageImpaleWeapon(D2GameStrc* pGame, int nChance, int nAmount, D2UnitStrc* pItem, D2UnitStrc* pUnit); // 0x005DAA40
+ 
+-typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nUnused);
++typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nUnused);
+ 
+ enum { MISSILE_FLAGS = 0x20 };
+ 
+@@ -685,7 +688,7 @@
+ #define STAT_DAMAGEPERCENT 25
+ 
+ // 0x005DB6A0
+-void __fastcall SKILLS_AddDamagePercentBonus(D2UnitStrc* pUnit, int nBonus)
++void __fastcall SKILLS_AddDamagePercentBonus(D2UnitStrc* pUnit, D2_INTPTR nBonus)
+ {
+     if (nBonus)
+     {
+diff -ruN a/Source/D2Game/SKILLS/SkillAss.cpp b/Source/D2Game/SKILLS/SkillAss.cpp
+--- a/Source/D2Game/SKILLS/SkillAss.cpp	2026-12-01 13:41:25.758432930 -0800
++++ b/Source/D2Game/SKILLS/SkillAss.cpp	2026-12-01 13:41:25.793365515 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2MissileIds.h"
+ #include "D2StateIds.h"
+@@ -146,9 +149,9 @@
+ void __stdcall MISSILE_SetCurrentFrame(D2UnitStrc* pMissile, int nCurrentFrame); // 0x0064A330
+ 
+ 
+-void __fastcall SKILLS_MissileInit_SeededChargedBolt(D2UnitStrc* pMissile, int nInitSeed);
++void __fastcall SKILLS_MissileInit_SeededChargedBolt(D2UnitStrc* pMissile, D2_INTPTR nInitSeed);
+ 
+-void __fastcall SKILLS_MissileInit_CurvingPath(D2UnitStrc* pMissile, int nInitSeed); // 0x005D4680
++void __fastcall SKILLS_MissileInit_CurvingPath(D2UnitStrc* pMissile, D2_INTPTR nInitSeed); // 0x005D4680
+ 
+ static void __stdcall SKILLS_CreateChargedBoltMissileRing(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMissileId, int nX, int nY, int nSkillId, int nSkillLevel, int nStep, int nLowSeed); // 0x005D4150
+ 
+@@ -203,7 +206,7 @@
+ 
+ struct D2GameStrc;
+ 
+-typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nArg);
++typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nArg);
+ 
+ 
+ struct D2MonStatsTxt;
+@@ -1751,7 +1754,7 @@
+ }
+ 
+ // 0x005D40F0
+-void __fastcall SKILLS_MissileInit_SeededChargedBolt(D2UnitStrc* pMissile, int nLowSeed)
++void __fastcall SKILLS_MissileInit_SeededChargedBolt(D2UnitStrc* pMissile, D2_INTPTR nLowSeed)
+ {
+     if (!pMissile)
+     {
+@@ -1869,7 +1872,7 @@
+ }
+ 
+ // 0x005D4680
+-void __fastcall SKILLS_MissileInit_CurvingPath(D2UnitStrc* pMissile, int nInitSeed)
++void __fastcall SKILLS_MissileInit_CurvingPath(D2UnitStrc* pMissile, D2_INTPTR nInitSeed)
+ {
+     if (!pMissile)
+     {
+diff -ruN a/Source/D2Game/SKILLS/SkillBar.cpp b/Source/D2Game/SKILLS/SkillBar.cpp
+--- a/Source/D2Game/SKILLS/SkillBar.cpp	2026-12-01 13:41:25.758628159 -0800
++++ b/Source/D2Game/SKILLS/SkillBar.cpp	2026-12-01 13:41:25.793611611 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2StateIds.h"
+ #include "D2MonsterIds.h"
+ #include "D2Game.h"
+@@ -103,7 +106,7 @@
+ void __stdcall COLLISION_ResetMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nCollisionPattern, int nMask); // 0x0064EC10
+ 
+ 
+-extern "C" void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, unsigned int dwValue); // 0x00625CE0
++extern "C" void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, D2_UINTPTR dwValue); // 0x00625CE0
+ 
+ void __stdcall STATLIST_SetListExpireFrame(D2StatListStrc* pStatList, int nExpireFrame); // 0x006260B0
+ 
+@@ -277,7 +280,7 @@
+ 
+         STATLIST_SetState(pStatList, pSkillsTxtRecord->nAuraState);
+         D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
+-        STATLIST_SetStatRemoveCallback(pStatList, (unsigned int)SKILLS_RemoveStateAndRefreshPassives);
++        STATLIST_SetStatRemoveCallback(pStatList, (D2_UINTPTR)SKILLS_RemoveStateAndRefreshPassives);
+     }
+ 
+     STATES_ToggleState(pUnit, pSkillsTxtRecord->nAuraState, 1);
+@@ -416,7 +419,7 @@
+         }
+ 
+         STATLIST_SetState(pStatList, pSkillsTxtRecord->nAuraState);
+-        STATLIST_SetStatRemoveCallback(pStatList, (unsigned int)SKILLS_RemoveStateAndRefreshPassives);
++        STATLIST_SetStatRemoveCallback(pStatList, (D2_UINTPTR)SKILLS_RemoveStateAndRefreshPassives);
+         D2COMMON_10475_PostStatToStatList(pTarget, pStatList, 1);
+         STATES_ToggleState(pTarget, pSkillsTxtRecord->nAuraState, 1);
+     }
+@@ -892,7 +895,7 @@
+             }
+ 
+             STATLIST_SetState(pStatList, pSkillsTxtRecord->nAuraState);
+-            STATLIST_SetStatRemoveCallback(pStatList, (unsigned int)SKILLS_RemoveStateAndRefreshPassives);
++            STATLIST_SetStatRemoveCallback(pStatList, (D2_UINTPTR)SKILLS_RemoveStateAndRefreshPassives);
+             STATLIST_SetStatIfListIsValid(pStatList, STAT_SKILL_FRENZY, 0, 0);
+             D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
+             STATES_ToggleState(pUnit, pSkillsTxtRecord->nAuraState, 1);
+@@ -1415,7 +1418,7 @@
+         }
+ 
+         STATLIST_SetState(pStatList, pSkillsTxtRecord->nAuraState);
+-        STATLIST_SetStatRemoveCallback(pStatList, (unsigned int)SKILLS_RemoveStateAndRefreshPassives);
++        STATLIST_SetStatRemoveCallback(pStatList, (D2_UINTPTR)SKILLS_RemoveStateAndRefreshPassives);
+         D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
+         STATES_ToggleState(pUnit, pSkillsTxtRecord->nAuraState, 1);
+     }
+diff -ruN a/Source/D2Game/SKILLS/SkillDruid.cpp b/Source/D2Game/SKILLS/SkillDruid.cpp
+--- a/Source/D2Game/SKILLS/SkillDruid.cpp	2026-12-01 13:41:25.758663329 -0800
++++ b/Source/D2Game/SKILLS/SkillDruid.cpp	2026-12-01 13:41:25.793790351 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2MissileIds.h"
+ #include "D2StateIds.h"
+@@ -58,7 +64,7 @@
+ 
+ 
+ 
+-extern "C" void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, unsigned int dwValue); // 0x00625CE0
++extern "C" void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, D2_UINTPTR dwValue); // 0x00625CE0
+ 
+ 
+ void __stdcall STATLIST_SetListExpireFrame(D2StatListStrc* pStatList, int nExpireFrame); // 0x006260B0
+@@ -77,7 +83,7 @@
+ void __stdcall MISSILE_SetTargetY(D2UnitStrc* pMissile, int nTargetY); // 0x0064A760
+ 
+ 
+-typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nInitSeed);
++typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nInitSeed);
+ 
+ enum
+ {
+@@ -1009,7 +1015,7 @@
+         }
+ 
+         STATLIST_SetState(pStatList, pSkillsTxtRecord->nAuraState);
+-        STATLIST_SetStatRemoveCallback(pStatList, (unsigned int)SKILLS_RemoveStateAndRefreshPassives);
++        STATLIST_SetStatRemoveCallback(pStatList, (D2_UINTPTR)SKILLS_RemoveStateAndRefreshPassives);
+         D2COMMON_10475_PostStatToStatList(pUnit, pStatList, 1);
+         STATES_ToggleState(pUnit, pSkillsTxtRecord->nAuraState, 1);
+     }
+@@ -1097,7 +1103,7 @@
+     }
+ 
+     STATLIST_SetState(pStatList, pSkillsTxtRecord->wAuraTargetState);
+-    STATLIST_SetStatRemoveCallback(pStatList, (unsigned int)SKILLS_RemoveStateAndRefreshPassives);
++    STATLIST_SetStatRemoveCallback(pStatList, (D2_UINTPTR)SKILLS_RemoveStateAndRefreshPassives);
+     D2COMMON_10475_PostStatToStatList(pTarget, pStatList, 1);
+     STATES_ToggleState(pTarget, pSkillsTxtRecord->wAuraTargetState, 1);
+     STATLIST_SetListExpireFrame(pStatList, nExpireFrame);
+diff -ruN a/Source/D2Game/SKILLS/SkillDruid_005D1080.cpp b/Source/D2Game/SKILLS/SkillDruid_005D1080.cpp
+--- a/Source/D2Game/SKILLS/SkillDruid_005D1080.cpp	2026-12-01 13:41:25.758693825 -0800
++++ b/Source/D2Game/SKILLS/SkillDruid_005D1080.cpp	2026-12-01 13:41:25.793968729 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2MissileIds.h"
+ #include "D2StateIds.h"
+@@ -60,7 +63,7 @@
+ 
+ 
+ 
+-typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nInitSeed);
++typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nInitSeed);
+ 
+ 
+ 
+diff -ruN a/Source/D2Game/SKILLS/SkillMonst.cpp b/Source/D2Game/SKILLS/SkillMonst.cpp
+--- a/Source/D2Game/SKILLS/SkillMonst.cpp	2026-12-01 13:41:25.758500561 -0800
++++ b/Source/D2Game/SKILLS/SkillMonst.cpp	2026-12-01 13:41:25.794177829 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2MissileIds.h"
+ #include "D2StateIds.h"
+@@ -88,7 +91,7 @@
+ 
+ struct D2ModeChangeStrc;
+ 
+-typedef void (__fastcall* MissileInitFunc)(D2UnitStrc*, int);
++typedef void (__fastcall* MissileInitFunc)(D2UnitStrc*, D2_INTPTR);
+ 
+ 
+ struct D2ActiveRoomStrc;
+@@ -138,7 +141,7 @@
+ 
+ 
+ 
+-void __fastcall SKILLS_MissileInit_DiabWall(D2UnitStrc* pMissile, int nInitSeed);                           // 0x005CD110
++void __fastcall SKILLS_MissileInit_DiabWall(D2UnitStrc* pMissile, D2_INTPTR nInitSeed);                           // 0x005CD110
+ 
+ struct D2GfxLightStrc;
+ 
+@@ -1800,7 +1803,7 @@
+ }
+ 
+ // 0x005CD110
+-void __fastcall SKILLS_MissileInit_DiabWall(D2UnitStrc* pMissile, int nInitSeed)
++void __fastcall SKILLS_MissileInit_DiabWall(D2UnitStrc* pMissile, D2_INTPTR nInitSeed)
+ {
+     if (pMissile)
+     {
+diff -ruN a/Source/D2Game/SKILLS/SkillSor.cpp b/Source/D2Game/SKILLS/SkillSor.cpp
+--- a/Source/D2Game/SKILLS/SkillSor.cpp	2026-12-01 13:41:25.758716354 -0800
++++ b/Source/D2Game/SKILLS/SkillSor.cpp	2026-12-01 13:41:25.794357210 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2MissileIds.h"
+ #include "D2StateIds.h"
+@@ -103,7 +109,7 @@
+ 
+ void __stdcall D2COMMON_10475_PostStatToStatList(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int bResetFlag); // 0x00626E10
+ 
+-extern "C" void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, unsigned int dwValue); // 0x00625CE0
++extern "C" void __stdcall STATLIST_SetStatRemoveCallback(D2StatListStrc* pStatList, D2_UINTPTR dwValue); // 0x00625CE0
+ 
+ void __stdcall STATLIST_SetListExpireFrame(D2StatListStrc* pStatList, int nExpireFrame); // 0x006260B0
+ 
+@@ -411,7 +417,7 @@
+ 
+ 
+ // 0x005C9290
+-void __fastcall SKILLS_MissileInit_ChargedBolt(D2UnitStrc* pMissile, int nSeedOffset)
++void __fastcall SKILLS_MissileInit_ChargedBolt(D2UnitStrc* pMissile, D2_INTPTR nSeedOffset)
+ {
+     if (!pMissile)
+     {
+@@ -545,7 +551,7 @@
+     }
+ 
+     STATES_ToggleGfxStateFlag(pUnit, pSkillsTxtRecord->nAuraState, 1);
+-    return (int)pStatList;
++    return (D2_INTPTR)pStatList;
+ }
+ 
+ // 0x005C9640
+diff -ruN a/Source/D2Game/SKILLS/Skills.cpp b/Source/D2Game/SKILLS/Skills.cpp
+--- a/Source/D2Game/SKILLS/Skills.cpp	2026-12-01 13:41:25.758540216 -0800
++++ b/Source/D2Game/SKILLS/Skills.cpp	2026-12-01 13:41:25.794588547 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2GameEvents.h"
+ #include "D2ObjectIds.h"
+ #include "D2ItemTypes.h"
+@@ -148,7 +151,7 @@
+ 
+ D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, int nUnitGUID); // 0x00552F60
+ 
+-typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nUnused);
++typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nUnused);
+ 
+ extern "C" const char gszEmptyAssertText; // 0x006CC837
+ 
+diff -ruN a/Source/D2Game/Unknown_0054DAC0.cpp b/Source/D2Game/Unknown_0054DAC0.cpp
+--- a/Source/D2Game/Unknown_0054DAC0.cpp	2026-12-01 13:41:25.759109450 -0800
++++ b/Source/D2Game/Unknown_0054DAC0.cpp	2026-12-01 13:41:25.794926243 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2MonsterIds.h"
+ #include "D2LevelIds.h"
+ #include "D2Game.h"
+@@ -843,7 +846,7 @@
+                             nType = 2;
+                         }
+ 
+-                        int bSpawned = 0;
++                        D2_INTPTR bSpawned = 0;
+                         switch (nType)
+                         {
+                         case 0:
+@@ -871,7 +874,7 @@
+                             }
+                             if ((!pMonStatsTxtRecord->nSparsePopulate || (int)(SEED_RollRandomNumber(&pGame->pGameSeed) % 100) <= pMonStatsTxtRecord->nSparsePopulate))
+                             {
+-                                bSpawned = (int)MONSTERREGION_SpawnMonsterGroup(pGame, pRoom, pRoomCoordList, nMinGrp, nMaxGrp, nMonsterId);
++                                bSpawned = (D2_INTPTR)MONSTERREGION_SpawnMonsterGroup(pGame, pRoom, pRoomCoordList, nMinGrp, nMaxGrp, nMonsterId);
+                             }
+                             break;
+                         }
+diff -ruN a/Source/D2Net/SRC/Server.cpp b/Source/D2Net/SRC/Server.cpp
+--- a/Source/D2Net/SRC/Server.cpp	2026-12-01 13:41:25.761609136 -0800
++++ b/Source/D2Net/SRC/Server.cpp	2026-12-01 13:41:25.795035106 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2Net.h"
+ #include "D2ItemTypes.h"
+ #include "D2StateIds.h"
+@@ -210,21 +216,21 @@
+             if (++nFrameSize < 0xF0)
+             {
+                 frame[1] = (unsigned char)nFrameSize;
+-                return FOG_SendToClient(gpServer, (unsigned int)pClientId, (char*)&frame[1], nFrameSize) != 0 ? nFrameSize : 0;
++                return FOG_SendToClient(gpServer, (D2_UINTPTR)pClientId, (char*)&frame[1], nFrameSize) != 0 ? nFrameSize : 0;
+             }
+ 
+             ++nFrameSize;
+             frame[0] = (unsigned char)((nFrameSize >> 8) | 0xF0);
+             frame[1] = (unsigned char)nFrameSize;
+-            return FOG_SendToClient(gpServer, (unsigned int)pClientId, (char*)frame, nFrameSize) != 0 ? nFrameSize : 0;
++            return FOG_SendToClient(gpServer, (D2_UINTPTR)pClientId, (char*)frame, nFrameSize) != 0 ? nFrameSize : 0;
+         }
+     }
+ 
+-    return FOG_SendToClient(gpServer, (unsigned int)pClientId, (char*)pPacket, nPacketSize) != 0 ? nPacketSize : 0;
++    return FOG_SendToClient(gpServer, (D2_UINTPTR)pClientId, (char*)pPacket, nPacketSize) != 0 ? nPacketSize : 0;
+ }
+ 
+ // 0x0052B490
+-int __stdcall CLIENT_ObjectCall_6BED90(int nArg1, int nArg2, int nArg3)
++int __stdcall CLIENT_ObjectCall_6BED90(int nArg1, D2_INTPTR nArg2, int nArg3)
+ {
+     return ((D2NetQServerCall3)FOG_GetClientIPString)(gpServer, nArg1, nArg2, nArg3);
+ }
+@@ -242,7 +248,7 @@
+ }
+ 
+ // 0x0052B4F0
+-int __stdcall SERVER_HackListClient(int nArg1, int nArg2, int nArg3)
++int __stdcall SERVER_HackListClient(int nArg1, D2_INTPTR nArg2, int nArg3)
+ {
+     return ((D2NetQServerCall3)QSERVER_HackListClient)(gpServer, nArg1, nArg2, nArg3);
+ }
+diff -ruN a/Source/Include/D2CMPDecls.h b/Source/Include/D2CMPDecls.h
+--- a/Source/Include/D2CMPDecls.h	2026-12-01 13:41:25.764820426 -0800
++++ b/Source/Include/D2CMPDecls.h	2026-12-01 13:41:25.795118732 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // D2CMP's exports that the other modules call; included only by the units that use it.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct CELLIST;
+ struct D2CelFileStrc;
+ struct D2CelStrc;
+@@ -60,7 +63,7 @@
+ void __fastcall RawBuildCelFile(CELLIST* pList, D2CelFileStrc* pCelFile); // 0x0060D190
+ int __fastcall CmpScanRun(unsigned char nValue, const unsigned char* pData, const unsigned char* pEnd, int nMax, int* pbRunReachedEnd, int* pbRestReachedEnd); // 0x0060D310
+ void __fastcall SubTileEncodeFloor(D2GlideTileStrc* pRecord); // 0x0060DB20
+-void __stdcall sub_0066A250(int nUnused1); // 0x0066A250
++void __stdcall sub_0066A250(D2_INTPTR nUnused1); // 0x0066A250
+ extern unsigned char gaItemShiftMaps[9][105][256]; // 0x008ADBB8
+ extern unsigned int gnPaletteEnd; // 0x008E902C
+ extern int ganSquareTable[511]; // 0x008E9034
+diff -ruN a/Source/Include/D2ClientApi.h b/Source/Include/D2ClientApi.h
+--- a/Source/Include/D2ClientApi.h	2026-12-01 13:41:25.766189094 -0800
++++ b/Source/Include/D2ClientApi.h	2026-12-01 13:41:25.795185536 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // D2Client's exports that the other modules call; included only by the units that use it.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct D2ActiveRoomStrc;
+ struct D2AutomapLayerStrc;
+ struct D2ByteRecordStrc;
+@@ -124,7 +127,7 @@
+ D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
+ void __fastcall MISSILE_CltDoCommon(D2UnitStrc* pMissile); // 0x004D30C0
+ D2RosterInfoStrc* __fastcall GFXUTIL_GetNextRosterInfo(D2RosterInfoStrc* pRosterInfo); // 0x004DC0B0
+-void __fastcall SKILLDESC_InitCappedChargedPath(D2UnitStrc* pMissile, int nSeedOffset); // 0x004E2ED0
++void __fastcall SKILLDESC_InitCappedChargedPath(D2UnitStrc* pMissile, D2_INTPTR nSeedOffset); // 0x004E2ED0
+ extern "C" void __cdecl SKILLDESC_ResetEnvironSounds(); // 0x004E4280
+ int __fastcall SKILLDESC_ValidateMonsterId(int nMonsterId); // 0x004E6C50
+ int __fastcall SKILLDESC_GetSkillParamFive(int nSkillId); // 0x004E6C70
+diff -ruN a/Source/Include/D2ClientDecls.h b/Source/Include/D2ClientDecls.h
+--- a/Source/Include/D2ClientDecls.h	2026-12-01 13:41:25.766273834 -0800
++++ b/Source/Include/D2ClientDecls.h	2026-12-01 13:41:25.795314650 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // D2Client's exports that the other modules call; included only by the units that use it.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct D2ActiveRoomStrc;
+ struct D2BitBufferStrc;
+ struct D2CelFileStrc;
+@@ -156,7 +159,7 @@
+ void __cdecl SELECT_UpdateHoverUnit(); // 0x00467AC0
+ void __stdcall CURSOR_MsgHandler(SMSGHANDLER_PARAMS* pMsg); // 0x00467EF0
+ void __stdcall CURSOR_HandleButtonUp(SMSGHANDLER_PARAMS* pMsg); // 0x00467FA0
+-void __fastcall CURSOR_SetState(int nValue, int nArg); // 0x00468010
++void __fastcall CURSOR_SetState(D2_INTPTR nValue, int nArg); // 0x00468010
+ void __fastcall CURSOR_ResetCursorState(int nArg, int nArg2); // 0x00468040
+ void __fastcall CURSOR_SetCursorItemState(D2UnitStrc* pItem); // 0x00468070
+ D2UnitStrc* __cdecl CURSOR_GetCursorItem(); // 0x004680A0
+@@ -397,7 +400,7 @@
+ int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
+ void __fastcall SOUNDINST_SetValue(int nKey, int nValue); // 0x004B9B50
+ int __fastcall SOUNDINST_HasActiveHint(int nKey); // 0x004B9BE0
+-int __fastcall SOUNDINST_GetSoundIdByHandle(int nKey); // 0x004B9CA0
++int __fastcall SOUNDINST_GetSoundIdByHandle(D2_INTPTR nKey); // 0x004B9CA0
+ int __fastcall SOUNDINST_GetPosition(int nKey); // 0x004B9D50
+ int __fastcall SOUNDINST_CompareSounds(D2ClientSoundStrc* pA, D2ClientSoundStrc* pB, int bCompareFloat, int bCompareValue); // 0x004B9DA0
+ int __fastcall SOUNDINST_IsNearPlayer(D2UnitStrc* pUnit); // 0x004B9E10
+@@ -414,7 +417,7 @@
+ int __fastcall ITEM_IsItemActionBlocked(D2UnitStrc* pUnit); // 0x004C2240
+ void __fastcall SKILLS_ClearUnitActionState(D2PacketSize06Strc* pPacket); // 0x004C51B0
+ void __fastcall SKILLS_ScaleUpDirection(int* pX, int* pY); // 0x004C5390
+-int __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
++D2_INTPTR __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
+ int __stdcall sub_004C6020_AlwaysOne(int nArg); // 0x004C6020
+ int __fastcall SKILLS_StartSkillOnUnit(D2UnitStrc* pUnit, D2ClientSkillArgsStrc* pArgs); // 0x004C6EB0
+ int __fastcall SKILLS_StartSkillAtPos(D2UnitStrc* pUnit, D2ClientSkillArgsStrc* pArgs); // 0x004C6F40
+@@ -460,8 +463,8 @@
+ void __fastcall SKILLDESC_BuildPropText(D2UnitStrc* pItem, Unicode* wszText, int nUnused, int bFlag, const Unicode* wszExtra); // 0x004E6410
+ void __fastcall WARDENCLIENT_SetItemPropTexts(D2UnitStrc* pPlayer, D2UnitStrc* pItem, Unicode* nArg1, int nArg2); // 0x004E6560
+ void __fastcall MISSILE_AddSetStatePropText(D2UnitStrc* pUnit, D2UnitStrc* pItem, Unicode* nArg1, int nArg2); // 0x004E6680
+-void __fastcall TEXT_BuildItemPropTextB(D2UnitStrc* pItem, int nArg, int nArg2, Unicode* wszText, int nArg3, const Unicode* nArg4); // 0x004E6720
+-void __fastcall SKILLDESC_BuildItemPropText(D2UnitStrc* pItem, int nArg, int nArg2, Unicode* wszText, int nArg3, const Unicode* nArg4); // 0x004E67D0
++void __fastcall TEXT_BuildItemPropTextB(D2UnitStrc* pItem, D2_INTPTR nArg, int nArg2, Unicode* wszText, int nArg3, const Unicode* nArg4); // 0x004E6720
++void __fastcall SKILLDESC_BuildItemPropText(D2UnitStrc* pItem, D2_INTPTR nArg, int nArg2, Unicode* wszText, int nArg3, const Unicode* nArg4); // 0x004E67D0
+ void __fastcall SKILLDESC_BuildSocketFillerText(D2UnitStrc* pItem, Unicode* pBuffer, int nSize); // 0x004E6850
+ void __fastcall SKILLDESC_DrawTwoTexts(const Unicode* wszText1, const Unicode* wszText2, int nLeft, int nY, int nRight, int nColor1, int nColor2); // 0x004E9870
+ void __fastcall SKILLDESC_DrawSkillWeaponLine(D2UnitStrc* pUnit, D2SkillStrc* pSkill, D2SkillsTxt* pSkillsTxt, int nSkillLevel, int nLeft, int nY, int nRight); // 0x004EA010
+diff -ruN a/Source/Include/D2ClientListBox.h b/Source/Include/D2ClientListBox.h
+--- a/Source/Include/D2ClientListBox.h	2026-12-01 13:41:25.766495771 -0800
++++ b/Source/Include/D2ClientListBox.h	2026-12-01 13:41:25.795409238 -0800
+@@ -1,5 +1,8 @@
+ #pragma once
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2ClientUiWidget.h"
+ #include "D2ListBoxLine.h"
+ 
+@@ -19,7 +22,7 @@
+ {
+ public:
+     ListBoxImplementation(int nX, int nY, int nWidth, int nHeight, int nArg10, int nArg14, int nArg18,
+-        int nCallback, bool bLargeFont);
++        D2_INTPTR nCallback, bool bLargeFont);
+ 
+     virtual ~ListBoxImplementation();
+     virtual void Draw();
+diff -ruN a/Source/Include/D2ClientSound.h b/Source/Include/D2ClientSound.h
+--- a/Source/Include/D2ClientSound.h	2026-12-01 13:41:25.766764475 -0800
++++ b/Source/Include/D2ClientSound.h	2026-12-01 13:41:25.795464511 -0800
+@@ -2,6 +2,9 @@
+ // Client: sounds.txt records (compiled columns plus the sound cache's runtime fields), the SoundHdr API and the
+ // sound units' unit list node.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Check.h"
+ 
+ struct AsyncData;
+@@ -35,7 +38,7 @@
+     int anRecent[2]; // 0x64
+     void* pData; // 0x6C
+     unsigned int nSize; // 0x70
+-    int unk0x74[2]; // 0x74
++    D2_INTPTR unk0x74[2]; // 0x74
+     int dwLastUse; // 0x7C
+     unsigned char nBlocks; // 0x80
+     char bFailed; // 0x81
+diff -ruN a/Source/Include/D2ClientSoundInst.h b/Source/Include/D2ClientSoundInst.h
+--- a/Source/Include/D2ClientSoundInst.h	2026-12-01 13:41:25.766790715 -0800
++++ b/Source/Include/D2ClientSoundInst.h	2026-12-01 13:41:25.795518680 -0800
+@@ -2,6 +2,9 @@
+ // Client: one playing sound instance (SoundInst.cpp's pool; the sound slots in Unknown_004DF770.cpp point at it).
+ // Include after D2ClientUi.h, which defines D2SoundPosStrc.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct D2SoundUnitNodeStrc;
+ 
+ #pragma pack(push, 1)
+@@ -10,7 +13,7 @@
+ {
+     int bActive;
+     int nSoundId;
+-    int nHandle;
++    D2_INTPTR nHandle;
+     D2SoundPosStrc vPos;
+     float fDistance;
+     int nVolume;
+diff -ruN a/Source/Include/D2ClientUiWidget.h b/Source/Include/D2ClientUiWidget.h
+--- a/Source/Include/D2ClientUiWidget.h	2026-12-01 13:41:25.767119033 -0800
++++ b/Source/Include/D2ClientUiWidget.h	2026-12-01 13:41:25.795573693 -0800
+@@ -4,6 +4,9 @@
+ // scroll bar), with Storm's allocator as its new and delete. Include after
+ // D2Client.h (SMSGHANDLER_PARAMS, gszNew) and StormApi.h (SMemAlloc, SMemFree).
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ class UIWidget
+ {
+ public:
+@@ -33,5 +36,5 @@
+     virtual int OnKeyLeft(SMSGHANDLER_PARAMS* pMsg) = 0;
+     virtual int GetValue() = 0;
+ 
+-    int unk0x04;
++    D2_INTPTR unk0x04;
+ };
+diff -ruN a/Source/Include/D2CommonApi.h b/Source/Include/D2CommonApi.h
+--- a/Source/Include/D2CommonApi.h	2026-12-01 13:41:25.764439116 -0800
++++ b/Source/Include/D2CommonApi.h	2026-12-01 13:41:25.795645465 -0800
+@@ -2,6 +2,9 @@
+ // D2Common's exports that the other modules call most: units, rooms, paths, stats, states, quests, skills
+ // and the data tables.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct D2PoolSystemStrc;
+ struct D2ActiveRoomStrc;
+ struct D2BitBufferStrc;
+@@ -366,7 +369,7 @@
+ void __stdcall MISSILE_FreeMissileData(D2UnitStrc* pMissile); // 0x0064A150
+ int __stdcall MONSTERS_IsSandLeaper(D2UnitStrc* pMonster, int bAlwaysReturnFalse); // 0x0063E8D0
+ void __stdcall MONSTERS_ApplyClassicScaling(D2UnitStrc* unit, int mode, unsigned char difficulty); // 0x0063EEF0
+-void __stdcall D2COMMON_11062_Return(int nUnused1, int nUnused2); // 0x0063EBC0
++void __stdcall D2COMMON_11062_Return(D2_INTPTR nUnused1, int nUnused2); // 0x0063EBC0
+ void __stdcall PATH_ResetToPreviousType(D2DynamicPathStrc* pDynamicPath); // 0x00648DC0
+ D2ShrinesTxt* __stdcall DATATBLS_GetShrinesTxtRecord(int nShrineId); // 0x006414B0
+ int __stdcall DUNGEON_CheckLOSDraw(D2ActiveRoomStrc* pRoom); // 0x0061AA40
+diff -ruN a/Source/Include/D2CommonApi2.h b/Source/Include/D2CommonApi2.h
+--- a/Source/Include/D2CommonApi2.h	2026-12-01 13:41:25.764483979 -0800
++++ b/Source/Include/D2CommonApi2.h	2026-12-01 13:41:25.795928125 -0800
+@@ -2,6 +2,9 @@
+ // D2Common's exports that the other modules call and D2CommonApi.h doesn't declare. A separate header because
+ // adding to D2CommonApi.h clashes with private copies in its includers; included only by the units that use it.
+ 
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ struct D2PoolSystemStrc;
+ struct B25DistancePath;
+ struct B25Path;
+@@ -200,7 +203,7 @@
+ D2StatListStrc* __stdcall STATLIST_GetStatListFromUnitAndFlag(D2UnitStrc* pUnit, int nFlag); // 0x00625760
+ D2UnitStrc* __stdcall STATLIST_GetOwner(D2UnitStrc* pUnit, int* pStatNotDynamic); // 0x00625820
+ int __stdcall STATLIST_GetTotalStatValue_Layer0(D2StatListStrc* pStatListEx, int nStatId); // 0x00625A50
+-extern "C" void __stdcall STATLIST_SetStatRemoveCallback(Obj00625CE0* pObj, unsigned int dwValue); // 0x00625CE0
++extern "C" void __stdcall STATLIST_SetStatRemoveCallback(Obj00625CE0* pObj, D2_UINTPTR dwValue); // 0x00625CE0
+ int __stdcall STATLIST_GetMaxManaFromUnit(D2UnitStrc* pUnit); // 0x00625D60
+ int __stdcall STATLIST_GetMaxStaminaFromUnit(D2UnitStrc* pUnit); // 0x00625DB0
+ int __stdcall STATLIST_GetMaxDurabilityFromUnit(D2UnitStrc* pUnit); // 0x00625E00
+diff -ruN a/Source/Include/D2GameDecls.h b/Source/Include/D2GameDecls.h
+--- a/Source/Include/D2GameDecls.h	2026-12-01 13:41:25.764604259 -0800
++++ b/Source/Include/D2GameDecls.h	2026-12-01 13:41:25.796100349 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // D2Game's exports that the other modules call; included only by the units that use it.
+ 
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ struct D2ActiveRoomStrc;
+ struct D2AiControlStrc;
+ struct D2AiParamStrc;
+@@ -323,7 +326,7 @@
+ void __fastcall PARTYSCREEN_PartyIterate_OpenHostility(D2GameStrc* pGame, D2UnitStrc* pPlayer1, void* pArg); // 0x005A5D50
+ int __fastcall PARTYSCREEN_CommandHandler(D2GameStrc* pGame, D2UnitStrc* pUnit, int nCallbackId, int nOtherPlayerGUID, int nParam); // 0x005A6000
+ int __fastcall FRIENDLY_RemoveHostility(D2GameStrc* pGame, D2UnitStrc* hPlayer, D2UnitStrc* pPlayer2); // 0x005A6080
+-unsigned int __fastcall MONSTERMODE_GetAiParamFromUnit(D2UnitStrc* pUnit); // 0x005A6190
++D2_UINTPTR __fastcall MONSTERMODE_GetAiParamFromUnit(D2UnitStrc* pUnit); // 0x005A6190
+ void __fastcall D2GAME_MONSTERMODE_ResetVelocityParams(D2UnitStrc* pUnit); // 0x005A61F0
+ void __fastcall MONSTERMODE_SetVelocityParams(D2AiParamStrc* pAiParam, int nParam18, int nParam1C, unsigned char nParam20); // 0x005A6260
+ D2MonsterModeDataStrc* __fastcall MONSTERMODE_AllocParams(D2GameStrc* pGame); // 0x005A6490
+diff -ruN a/Source/Include/D2GameTypes.h b/Source/Include/D2GameTypes.h
+--- a/Source/Include/D2GameTypes.h	2026-12-01 13:41:25.768655640 -0800
++++ b/Source/Include/D2GameTypes.h	2026-12-01 13:41:25.796197665 -0800
+@@ -2,6 +2,9 @@
+ // Game-logic records passed between the server's systems: damage, missile creation parameters, mode changes,
+ // AI control and commands, object and quest event arguments.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Check.h"
+ #include "D2SysTypes.h"
+ 
+@@ -19,7 +22,7 @@
+ struct D2ObjectsTxt;
+ struct D2PartyNodeStrc;
+ 
+-typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nArg);
++typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, D2_INTPTR nArg);
+ 
+ struct D2DamageStrc
+ {
+@@ -80,7 +83,7 @@
+     int nRange; // 0x4C
+     int nLightRadius; // 0x50
+     MissileInitFunc pInitFunc; // 0x54
+-    int nInitArg; // 0x58
++    D2_INTPTR nInitArg; // 0x58
+ };
+ 
+ struct D2ModeChangeStrc
+diff -ruN a/Source/Include/D2NetApi.h b/Source/Include/D2NetApi.h
+--- a/Source/Include/D2NetApi.h	2026-12-01 13:41:25.770458550 -0800
++++ b/Source/Include/D2NetApi.h	2026-12-01 13:41:25.796258267 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // D2Net's exports that the other modules call: the client and server packet queues.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct D2PacketBufferStrc;
+ 
+ void __stdcall CLIENT_Initialize(int nArg, const char* szIpAddress); // 0x0052A750
+@@ -16,8 +19,8 @@
+ int __stdcall SERVER_ReadSystemPacket(int nArg1, int nArg2); // 0x0052B2F0
+ int __stdcall SERVER_ReadAdminPacket(int nArg1, int nArg2); // 0x0052B310
+ unsigned int __stdcall SERVER_SendPacketToClient(char nSendMode, void* pClientId, void* pPacketArg, unsigned int nPacketSize); // 0x0052B330
+-int __stdcall CLIENT_ObjectCall_6BED90(int nArg1, int nArg2, int nArg3); // 0x0052B490
+-int __stdcall SERVER_HackListClient(int nArg1, int nArg2, int nArg3); // 0x0052B4F0
++int __stdcall CLIENT_ObjectCall_6BED90(int nArg1, D2_INTPTR nArg2, int nArg3); // 0x0052B490
++int __stdcall SERVER_HackListClient(int nArg1, D2_INTPTR nArg2, int nArg3); // 0x0052B4F0
+ void __stdcall SERVER_CloseClientConnection(int nClientId); // 0x0052B570
+ void __stdcall SERVER_Initialize(int nState, int bDisableNt); // 0x0052B7A0
+ int __cdecl NET_GetLastError(); // 0x0052B910
+diff -ruN a/Source/Include/StormApi2.h b/Source/Include/StormApi2.h
+--- a/Source/Include/StormApi2.h	2026-12-01 13:41:25.773744068 -0800
++++ b/Source/Include/StormApi2.h	2026-12-01 13:41:25.796369994 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // Storm's exports that the other modules call and StormApi.h doesn't declare; included only by the units that use it.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #ifndef D2_UINTPTR
+ #define D2_UINTPTR unsigned int
+ #endif
+@@ -75,6 +78,6 @@
+ int __stdcall SLogCreate(const char* szFileName, unsigned long dwFlags, void** phLog); // 0x0041FD40
+ void __cdecl SLogWrite(void* hLog, const char* szFormat, ...); // 0x00420190
+ int __stdcall SMsgPopRegisterState(void* pContext); // 0x00420320
+-int __stdcall SMsgPushRegisterState(int nType); // 0x00420360
++int __stdcall SMsgPushRegisterState(D2_INTPTR nType); // 0x00420360
+ extern void* gpStormOwnerB_007790C4; // 0x007790C4
+ extern unsigned long gdwStormOwnerThread_007790C8; // 0x007790C8
+diff -ruN a/Source/Storm/SOURCE/SMSG.CPP b/Source/Storm/SOURCE/SMSG.CPP
+--- a/Source/Storm/SOURCE/SMSG.CPP	2026-12-01 13:41:25.775279443 -0800
++++ b/Source/Storm/SOURCE/SMSG.CPP	2026-12-01 13:41:25.796448981 -0800
+@@ -259,7 +259,7 @@
+ }
+ 
+ // 0x00420360
+-int __stdcall SMsgPushRegisterState(int nType)
++int __stdcall SMsgPushRegisterState(D2_INTPTR nType)
+ {
+     SEvtPushState('SMSH', nType);
+     SEvtPushState('SMSI', nType);

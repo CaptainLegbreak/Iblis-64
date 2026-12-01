@@ -61,10 +61,7 @@ static inline D2CharStatsTxt* sub_GetCharStatsTxtRecord(int nClass)
     return 0;
 }
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 
 extern D2CombinedStatIdStrc gaCombinedStatIds[]; // 0x0072CDD0

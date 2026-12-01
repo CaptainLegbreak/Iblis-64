@@ -1423,12 +1423,9 @@ int __cdecl EnsureHeapInitialized()
     return gbHeapInitialized;
 }
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" int __cdecl memcmp(const void* pBuf1, const void* pBuf2, D2_SIZE_T nSize);
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" int __cdecl memcmp(const void* pBuf1, const void* pBuf2, unsigned int nSize);
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 // 0x0041D200
 int __stdcall SMemCmp(void* pLocation1, void* pLocation2, unsigned int nSize)

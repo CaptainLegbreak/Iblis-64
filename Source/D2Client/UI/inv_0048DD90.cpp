@@ -6,10 +6,7 @@
 // 0x004873A0 do, but the image has it inline in 0x00483BF0 and 0x00489580, so a noinline cannot keep both.
 struct D2SkillStrc;
 struct D2UnitStrc;
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 struct D2InventoryStrc;
 extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine); // 0x00408A60
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09

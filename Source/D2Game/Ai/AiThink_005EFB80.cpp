@@ -123,10 +123,7 @@ extern const unsigned int gdwBitMasks[32];                                      
 #define AI_PARAM(pGame, pMonStatsTxt, nParamId) ((pMonStatsTxt)->wAiParam[nParamId][(pGame)->nDifficulty])
 
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memcpy(void*,const void*,D2_SIZE_T);
+extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);
 
 
 struct D2SkillStrc;
@@ -534,7 +531,7 @@ enum D2C_MosquitoAIParams
     MOSQUITO_AI_PARAM_MAX_AMBIENT_LOOP = 4,
 };
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 typedef int(__fastcall* UNITFINDTEST)(D2UnitStrc* pUnit);
 

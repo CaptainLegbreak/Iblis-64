@@ -41,6 +41,7 @@
 #include "D2GameApi.h"
 #include "D2MCPClientApi.h"
 #include "D2LangDecls.h"
+#include "D2GfxApi.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -339,10 +340,7 @@ struct PairStrc_0044DEE0
 
 extern "C" char* __cdecl strcpy(char* pDest, const char* pSource);
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" D2_SIZE_T __cdecl strlen(const char* pString);
+extern "C" unsigned int __cdecl strlen(const char* pString);
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC218
 
@@ -377,7 +375,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 extern "C" int __cdecl abs(int nValue);
 
-extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x00683840
+extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize); // 0x00683840
 
 void __fastcall CUNIT_DispatchMouseWheel(int nSteps); // 0x004693B0
 
@@ -393,16 +391,11 @@ void __cdecl CMDTBL_RunXButton1Up(); // 0x004692F0
 
 void __cdecl CMDTBL_CallBoundCommand(); // 0x00469370
 
-int __stdcall WINDOW_IsFullScreen(); // 0x004F5A30
-
-
 void __cdecl SELECT_ResetHoverClassIds(); // 0x00467A00
 
 unsigned char gnBetaScreenIndex; // 0x007A060D
 
 static int gbRightClickConsumed;                                                                                     // 0x007A0670
-
-void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
 
 D2ClientCallbackFn gpfnClientCallback; // 0x007A0484
 
@@ -435,8 +428,6 @@ extern char gszRealm[]; // 0x007A0500
 
 void __cdecl sub_004776E0_SetModeValuesOne(); // 0x004776E0
 
-void __cdecl D2GFX_DisableFixedAspectRatio(); // 0x004F5280
-
 extern "C" void __cdecl INV_SetRenderModeGlide(); // 0x004776F0
 
 extern "C" void __cdecl INV_SetRenderModeOpenGL(); // 0x00477700
@@ -446,9 +437,6 @@ extern "C" void __cdecl INV_SetRenderModeDirect3D(); // 0x00477710
 extern "C" void __cdecl INV_SetRenderModeRave(); // 0x00477720
 
 void __fastcall VIEW_SetGamma(int nGamma); // 0x004776C0
-
-void __cdecl D2GFX_EnableVSync(); // 0x004F5270
-
 
 void __fastcall ROSTER_SetCTemp(int nValue); // 0x0047AA10
 
@@ -1071,10 +1059,6 @@ int gnPathFrame; // 0x007A04C4
 
 struct D2RangeStrc;
 
-int __stdcall D2GFX_GetResolutionMode(); // 0x004F5160
-
-
-
 void __cdecl UI_ToggleListDialog(); // 0x004549B0
 
 
@@ -1093,10 +1077,6 @@ int gnStateStackCount; // 0x007A044C
 extern int gnBeltUiRecordRow; // 0x007A5218
 
 
-void __stdcall WINDOW_ShowAll(); // 0x004F5F60
-
-
-
 extern D2McpCallbackFn gpfnMcpPacket08Callback; // 0x007992F8
 
 extern D2McpCallbackFn gpfnMcpPacket09Callback; // 0x007992FC
@@ -1111,7 +1091,7 @@ extern "C" __declspec(dllimport) void* __stdcall LoadLibraryExA(const char* szFi
 
 extern "C" __declspec(dllimport) void* __stdcall LoadAcceleratorsA(void* hInstance, const char* szTableName); // 0x006CC4A0
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
 
 int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char* szName, int nSize, int nUnused); // 0x00409DD0
 
@@ -1217,10 +1197,6 @@ extern Unicode gwszHoverLine[];                                                 
 
 extern int gnHoverTextColor;                                                                       // 0x007A2F30
 
-
-int __stdcall D2GFX_Release(); // 0x004F5050
-
-int __stdcall WINDOW_Destroy(); // 0x004F5900
 
 #define OFFSET(T,m) ((unsigned int)&(((T*)0)->m))
 
@@ -1513,7 +1489,7 @@ static D2CelFileStrc* s_pEndGameOkCell; // 0x007A06FC
 
 union D2SeedStrc;
 struct D2SaveHeaderStrc;
-extern "C" D2_SIZE_T __cdecl fwrite(const void* pBuffer, D2_SIZE_T nSize, D2_SIZE_T nCount, _iobuf* pFile); // 0x00684449
+extern "C" unsigned int __cdecl fwrite(const void* pBuffer, unsigned int nSize, unsigned int nCount, _iobuf* pFile); // 0x00684449
 
 struct D2SaveHeaderStrc
 {
@@ -1545,11 +1521,10 @@ extern D2BetaScreenStrc gaBetaScreens[]; // 0x0070F238
 extern int gnBetaScreenCount; // 0x0070F024
 extern char gszServerIP[]; // 0x0070EF20
 extern char gszMcpIP[]; // 0x0070F130
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 void __cdecl RECORD_FreeMsgRecordChunks(); // 0x00451850
 void __cdecl ROSTER_FreeRosterLists(); // 0x004794B0
 void __cdecl ROSTERPETS_FreeRosterPets(); // 0x00478A50
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount); // 0x00687330
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds); // 0x006CC230
 void __cdecl WINMAIN_DrainPacketQueues(); // 0x0044C6E0
 
@@ -1583,7 +1558,6 @@ void __fastcall VIEW_AdjustViewPos(int* pX, int* pY); // 0x00476D40
 void __fastcall VIEW_PrepareView(D2ViewStrc* pView, int nArg); // 0x00476140
 void __cdecl GFX_UpdateWeather(); // 0x00473F50
 void __stdcall ENVIRONMENT_GetLightColorFromAct(void* pAct, unsigned char* pRed, unsigned char* pGreen, unsigned char* pBlue); // 0x0061C0B0
-void __stdcall D2GFX_SetAmbientColor(int nRed, int nGreen, int nBlue); // 0x004F6430
 void __cdecl AUTOMAP_UpdateAutomapOrigin(); // 0x0045B440
 void __fastcall UI_DrawUIPanels(D2ViewStrc* pView); // 0x00456EE0
 void __fastcall sub_00468820_Nop(int nArg1, int nArg2); // 0x00468820
@@ -4534,7 +4508,7 @@ D2StormListAStrc::D2StormListAStrc(const D2StormListAStrc& source)
     m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
 }
 
-inline void* __cdecl operator new(D2_SIZE_T nSize, void* pWhere) throw()
+inline void* __cdecl operator new(unsigned int nSize, void* pWhere) throw()
 {
     return pWhere;
 }

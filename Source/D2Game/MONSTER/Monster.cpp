@@ -275,10 +275,7 @@ void __fastcall MONSTER_DeleteEvents(D2GameStrc* pGame, D2UnitStrc* pUnit)
     D2GAME_EVENTS_Delete(pGame, pUnit, EVENTTYPE_STATREGEN, 0);
 }
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDest, int nValue, D2_SIZE_T nSize);
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize);
 
 
 

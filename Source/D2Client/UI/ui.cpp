@@ -78,10 +78,7 @@ extern int gbAutomapPartyNames; // 0x007113E8
 
 D2CelFileStrc* gpBoxPiecesCel; // 0x007A2798
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 
 void __fastcall CUNIT_ForEachPlayer(void (__fastcall* pfnCallback)(D2UnitStrc*)); // 0x00464950
@@ -282,7 +279,7 @@ extern "C" __declspec(dllimport) int __stdcall SetRect(tagRECT* lprc, int xLeft,
 
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);                                    // 0x006823FD
 
-extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
+extern "C" unsigned int __cdecl strlen(const char* szString);
 
 
 const Unicode* __fastcall UI_GetLevelName(int nLevelId); // 0x00453E70
@@ -446,7 +443,7 @@ extern "C" const char gszNew[];                                                 
 
 struct D2UiControlBaseStrc
 {
-    static void* operator new(D2_SIZE_T nSize)
+    static void* operator new(unsigned int nSize)
     {
         return SMemAlloc(nSize, gszNew, -1, 0);
     }

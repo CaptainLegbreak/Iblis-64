@@ -176,10 +176,7 @@ extern "C" const unsigned char gabExponent[]; // 0x006D8D14
 extern "C" const unsigned char gabModulus[]; // 0x006D8D18
 extern "C" int __cdecl SStrPrintf(char* szDest, unsigned int nMaxCount, const char* szFormat, ...); // 0x00413A40
 extern "C" int __cdecl _stricmp(const char* szString1, const char* szString2); // 0x006841E9
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" int __cdecl _strnicmp(const char* szString1, const char* szString2, D2_SIZE_T nCount); // 0x00686040
+extern "C" int __cdecl _strnicmp(const char* szString1, const char* szString2, unsigned int nCount); // 0x00686040
 extern "C" int __cdecl fclose(_iobuf* pFile); // 0x00681FDC
 extern "C" int __cdecl isdigit(int c); // 0x00686F0F
 extern "C" int __cdecl isspace(int c); // 0x00687006
@@ -1895,10 +1892,7 @@ struct D2WeatherParticleStrc
     short pad0x26;
 };
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-typedef D2_SIZE_T size_t;
+typedef unsigned int size_t;
 
 typedef unsigned short u16;
 

@@ -1,0 +1,1824 @@
+diff -ruN a/Source/D2Sound/Unknown_00513BC0.cpp b/Source/D2Sound/Unknown_00513BC0.cpp
+--- a/Source/D2Sound/Unknown_00513BC0.cpp	2026-12-01 13:41:25.519551163 -0800
++++ b/Source/D2Sound/Unknown_00513BC0.cpp	2026-12-01 13:41:25.534470643 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2GameTypes.h"
+ 
+ #include "D2GfxTypes.h"
+@@ -600,7 +603,7 @@
+ extern "C" void __fastcall D2SOUND_CreateStreamChannel(int nArg)
+ {
+     gnStreamChannelArg = nArg;
+-    SFileDdaInitialize((int)D2SOUND_GetDirectSound());
++    SFileDdaInitialize((D2_INTPTR)D2SOUND_GetDirectSound());
+     gpSoundChannel = D2SOUNDSMP_CreateSound(1, gnStreamChannelArg);
+ }
+ 
+diff -ruN a/Source/Include/D2StormAutoLink.h b/Source/Include/D2StormAutoLink.h
+--- a/Source/Include/D2StormAutoLink.h	2026-12-01 13:41:25.529064778 -0800
++++ b/Source/Include/D2StormAutoLink.h	2026-12-01 13:41:25.534550092 -0800
+@@ -2,6 +2,12 @@
+ // Storm: the list link with a constructor and a destructor that unlinks it (the form Storm's list templates use
+ // for links they own). Include/D2StormLink.h has the plain link without them; a unit uses one or the other.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2Check.h"
+ 
+ struct D2StormLinkStrc
+@@ -20,8 +26,8 @@
+     }
+     D2StormLinkStrc* NextLink(int nLinkOffset)
+     {
+-        if ((int)m_next < 0)
+-            return (D2StormLinkStrc*)~(unsigned int)m_next;
++        if ((D2_INTPTR)m_next < 0)
++            return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
+         if (nLinkOffset < 0)
+             nLinkOffset = (char*)this - m_prevlink->m_next;
+         return (D2StormLinkStrc*)(m_next + nLinkOffset);
+@@ -38,7 +44,7 @@
+     }
+     char* Next()
+     {
+-        return (int)m_next <= 0 ? 0 : m_next;
++        return (D2_INTPTR)m_next <= 0 ? 0 : m_next;
+     }
+     D2StormLinkStrc* sub_0041E900_NextLink(int nLinkOffset); // 0x0041E900
+     D2StormLinkStrc* sub_004203F0_NextLink(int nLinkOffset); // 0x004203F0
+diff -ruN a/Source/Include/D2StormLink.h b/Source/Include/D2StormLink.h
+--- a/Source/Include/D2StormLink.h	2026-12-01 13:41:25.529116758 -0800
++++ b/Source/Include/D2StormLink.h	2026-12-01 13:41:25.534592339 -0800
+@@ -1,6 +1,12 @@
+ #pragma once
+ // Storm: the link node of Storm's intrusive lists.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2Check.h"
+ #include "D2Structs.h"
+ 
+@@ -13,15 +19,15 @@
+ 
+     D2StormLinkStrc* NextLink(int nLinkOffset)
+     {
+-        if ((int)m_next < 0)
+-            return (D2StormLinkStrc*)~(unsigned int)m_next;
++        if ((D2_INTPTR)m_next < 0)
++            return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
+         if (nLinkOffset < 0)
+             nLinkOffset = (char*)this - m_prevlink->m_next;
+         return (D2StormLinkStrc*)(m_next + nLinkOffset);
+     }
+     char* Next()
+     {
+-        return (int)m_next <= 0 ? 0 : m_next;
++        return (D2_INTPTR)m_next <= 0 ? 0 : m_next;
+     }
+     char* Prev()
+     {
+diff -ruN a/Source/Include/D2StormTypes.h b/Source/Include/D2StormTypes.h
+--- a/Source/Include/D2StormTypes.h	2026-12-01 13:41:25.529195057 -0800
++++ b/Source/Include/D2StormTypes.h	2026-12-01 13:41:25.534635240 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // Storm: memory manager heaps and blocks, error reports, archive headers and event dispatch records.
+ 
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2Check.h"
+ #include "D2Structs.h"
+ 
+@@ -122,7 +125,7 @@
+ struct D2StormEventTypeStrc
+ {
+     unsigned int nType; // 0x00
+-    unsigned int nSubType; // 0x04
++    D2_UINTPTR nSubType; // 0x04
+     unsigned int nSequence; // 0x08
+     _IDHASHTABLE* pHandlers; // 0x0C
+     D2StormEventTypeStrc* pNext; // 0x10
+diff -ruN a/Source/Include/StormApi.h b/Source/Include/StormApi.h
+--- a/Source/Include/StormApi.h	2026-12-01 13:41:25.530391164 -0800
++++ b/Source/Include/StormApi.h	2026-12-01 13:41:25.534676524 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // Storm's exports that the other modules call: strings, the registry and the message dispatcher.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct SMSGHANDLER_PARAMS;
+ 
+ unsigned int __stdcall SStrCopy(char* dest,const char* source,unsigned int limit); // 0x004135D0
+@@ -30,4 +33,4 @@
+ int __stdcall SFileCloseArchive(void* hArchive); // 0x00419A80
+ unsigned int __stdcall SStrHashHT(const char* szPath); // 0x00414150
+ int __cdecl SFileDdaDestroy(); // 0x00419F30
+-extern "C" int __stdcall SFileDdaInitialize(int nValue); // 0x00415EE0
++extern "C" int __stdcall SFileDdaInitialize(D2_INTPTR nValue); // 0x00415EE0
+diff -ruN a/Source/Include/StormApi2.h b/Source/Include/StormApi2.h
+--- a/Source/Include/StormApi2.h	2026-12-01 13:41:25.530418798 -0800
++++ b/Source/Include/StormApi2.h	2026-12-01 13:41:25.534730169 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // Storm's exports that the other modules call and StormApi.h doesn't declare; included only by the units that use it.
+ 
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ struct D2SCmdArgStrc;
+ struct D2SMemHeapStrc;
+ struct D2StormBigStrc;
+@@ -50,7 +53,7 @@
+ void __stdcall SBigMod(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigStrc* pB); // 0x00424ED0
+ void __stdcall SBigMul(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigStrc* pB); // 0x00424F10
+ int __stdcall SBigIsPrime(D2StormBigStrc* pBig); // 0x004255C0
+-int __stdcall SEvtPopState(unsigned int nType, unsigned int nSubType); // 0x004269C0
++int __stdcall SEvtPopState(unsigned int nType, D2_UINTPTR nSubType); // 0x004269C0
+ void __cdecl sub_0042B9D0_Nop(); // 0x0042B9D0
+ void __cdecl sub_00650EA0_Nop(); // 0x00650EA0
+ int __stdcall SCmdRegisterArgList(const D2SCmdArgStrc* pArgs, unsigned int nCount); // 0x006C4E50
+diff -ruN a/Source/Include/stpl.h b/Source/Include/stpl.h
+--- a/Source/Include/stpl.h	2026-12-01 13:41:25.530447550 -0800
++++ b/Source/Include/stpl.h	2026-12-01 13:41:25.534790480 -0800
+@@ -2,6 +2,12 @@
+ // Storm's list and array templates: an intrusive doubly linked list whose terminator link carries the complemented
+ // address of the list head, and the base/fixed/growable arrays.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ extern "C" void* __stdcall SMemAlloc(unsigned int nBytes, const char* szFile, int nLine, unsigned int nFlags); // 0x00413020
+ extern "C" void* __stdcall SMemReAlloc(void* pMemory, unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x004133D0
+ extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, unsigned int dwFlags); // 0x00412650
+@@ -71,8 +77,8 @@
+     }
+     TSLink<T>* NextLink(int linkoffset)
+     {
+-        if ((int)m_next < 0)
+-            return (TSLink<T>*)~(unsigned int)m_next;
++        if ((D2_INTPTR)m_next < 0)
++            return (TSLink<T>*)~(D2_UINTPTR)m_next;
+         if (linkoffset < 0)
+             linkoffset = (char*)this - (char*)m_prevlink->m_next;
+         return (TSLink<T>*)((char*)m_next + linkoffset);
+@@ -89,7 +95,7 @@
+     }
+     T* Next()
+     {
+-        return (int)m_next > 0 ? m_next : 0;
++        return (D2_INTPTR)m_next > 0 ? m_next : 0;
+     }
+     T* Prev()
+     {
+@@ -160,7 +166,7 @@
+     void InitializeTerminator()
+     {
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (T*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (T*)~(D2_UINTPTR)&m_terminator;
+     }
+     T* Head()
+     {
+diff -ruN a/Source/Storm/D2SFileTypes.h b/Source/Storm/D2SFileTypes.h
+--- a/Source/Storm/D2SFileTypes.h	2026-12-01 13:41:25.531273948 -0800
++++ b/Source/Storm/D2SFileTypes.h	2026-12-01 13:41:25.534880270 -0800
+@@ -1,6 +1,12 @@
+ #pragma once
+ // Storm SFILE: archive, file, block, stream and request records shared by the SFILE pieces.
+ 
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2StormLink.h"
+ #include "stpl.h"
+ #include "D2Win32Base.h"
+@@ -48,7 +54,7 @@
+     union
+     {
+         int nMode;                              // 0x110
+-        int nKind;
++        D2_INTPTR nKind;
+     };
+     int bNoDiskSearch;                          // 0x114
+     union
+@@ -128,7 +134,7 @@
+     union
+     {
+         void* hFile;                            // 0x110
+-        int nKind;
++        D2_INTPTR nKind;
+     };
+     union
+     {
+@@ -225,7 +231,7 @@
+     union
+     {
+         void* hEvent;                           // 0x08
+-        int nUser;
++        D2_INTPTR nUser;
+     };
+     FILEREC* pFile;                  // 0x0C
+     unsigned int location;                     // 0x10
+@@ -233,7 +239,7 @@
+     unsigned int nDueTime;                      // 0x18
+     int nArg9;                                  // 0x1C
+     unsigned char* pDest;                       // 0x20
+-    unsigned int nDestSize;                     // 0x24
++    D2_UINTPTR nDestSize;                       // 0x24
+     D2DSoundBufferStrc* pBuffer;            // 0x28
+     unsigned int soundbufferoffset;                 // 0x2C
+     AUDIOSTREAM* stream;                 // 0x30
+@@ -259,7 +265,7 @@
+     D2StormLinkStrc m_terminator;
+     char* Head()
+     {
+-        return (int)m_terminator.m_next > 0 ? m_terminator.m_next : 0;
++        return (D2_INTPTR)m_terminator.m_next > 0 ? m_terminator.m_next : 0;
+     }
+     D2StormLinkStrc* Link(char* pNode)
+     {
+@@ -299,7 +305,7 @@
+ 
+     char* Head()
+     {
+-        return (int)m_terminator.m_next > 0 ? m_terminator.m_next : 0;
++        return (D2_INTPTR)m_terminator.m_next > 0 ? m_terminator.m_next : 0;
+     }
+ };
+ 
+diff -ruN a/Source/Storm/SOURCE/SBMP.CPP b/Source/Storm/SOURCE/SBMP.CPP
+--- a/Source/Storm/SOURCE/SBMP.CPP	2026-12-01 13:41:25.531583135 -0800
++++ b/Source/Storm/SOURCE/SBMP.CPP	2026-12-01 13:41:25.535022291 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "Storm.h"
+ #include "StormApi.h"
+ 
+@@ -87,7 +93,7 @@
+     int unknown20;
+     int nNextCode;
+     void* pHashTable;
+-    int unknown2C;
++    D2_INTPTR unknown2C;
+     int nBlockLength;
+     unsigned char pBlock[256];
+ };
+@@ -113,7 +119,7 @@
+ 
+ 
+ 
+-struct D2CopyStackArg { unsigned int value; };
++struct D2CopyStackArg { D2_UINTPTR value; };
+ 
+ #ifndef D2_SIZE_T
+ #define D2_SIZE_T unsigned int
+@@ -1174,12 +1180,12 @@
+         {
+ 
+             const unsigned char* pColors = pData + 0x36;
+-            for (pPalette = 0; (int)pPalette < 256; ++pPalette)
++            for (pPalette = 0; (D2_INTPTR)pPalette < 256; ++pPalette)
+             {
+-                pOut[4 * (int)pPalette + 0] = pColors[4 * (int)pPalette + 2];
+-                pOut[4 * (int)pPalette + 1] = pColors[4 * (int)pPalette + 1];
+-                pOut[4 * (int)pPalette + 2] = pColors[4 * (int)pPalette + 0];
+-                pOut[4 * (int)pPalette + 3] = 0;
++                pOut[4 * (D2_INTPTR)pPalette + 0] = pColors[4 * (D2_INTPTR)pPalette + 2];
++                pOut[4 * (D2_INTPTR)pPalette + 1] = pColors[4 * (D2_INTPTR)pPalette + 1];
++                pOut[4 * (D2_INTPTR)pPalette + 2] = pColors[4 * (D2_INTPTR)pPalette + 0];
++                pOut[4 * (D2_INTPTR)pPalette + 3] = 0;
+             }
+         }
+ 
+@@ -1254,7 +1260,7 @@
+         nPitch = width - (width & 3) + 4;
+     int bufferSize = nPitch * height;
+     BYTE* buffer = (BYTE*)SMemAlloc(bufferSize, ".\\SOURCE\\SBMP.CPP", 660, 0);
+-    D2CopyStackArg copySource = { (unsigned int)pixels };
++    D2CopyStackArg copySource = { (D2_UINTPTR)pixels };
+     D2CopyStackArg copySize = { (unsigned int)bufferSize };
+     D2CopyStackArg copyPitch = { nPitch };
+     D2CopyStackArg copyWidth = { (unsigned int)width };
+@@ -1357,7 +1363,7 @@
+     tState.nNextCode = 0x102;
+     tState.unknown14[1] = 1;
+     tState.pHashTable = SMemAlloc(0x4E2C, ".\\SOURCE\\SBMP.CPP", 0x388, 8);
+-    tState.unknown2C = (int)SMemAlloc(0x4E2C, ".\\SOURCE\\SBMP.CPP", 0x389, 8);
++    tState.unknown2C = (D2_INTPTR)SMemAlloc(0x4E2C, ".\\SOURCE\\SBMP.CPP", 0x389, 8);
+     Output(&tState, &pOutput, tState.nClearCode);
+ 
+     while (nCount)
+diff -ruN a/Source/Storm/SOURCE/SCMD.CPP b/Source/Storm/SOURCE/SCMD.CPP
+--- a/Source/Storm/SOURCE/SCMD.CPP	2026-12-01 13:41:25.531689389 -0800
++++ b/Source/Storm/SOURCE/SCMD.CPP	2026-12-01 13:41:25.535185885 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "Storm.h"
+ #include "D2StormTypes.h"
+ #include "SValidate.h"
+@@ -33,7 +39,7 @@
+ struct sub_006C40B0_Link
+ {
+     sub_006C40B0_Link* pPrev;
+-    unsigned int dwNext;
++    D2_UINTPTR dwNext;
+ };
+ 
+ struct sub_006C40B0_List
+@@ -69,7 +75,7 @@
+ struct D2ScmdLinkStrc
+ {
+     D2ScmdLinkStrc* m_prevlink;
+-    int m_next;
++    D2_INTPTR m_next;
+ 
+     D2ScmdLinkStrc() { m_prevlink = 0; m_next = 0; }
+ };
+@@ -194,7 +200,7 @@
+ 
+ static inline CMDDEF* OPTION_Next(CMDDEF* pLink)
+ {
+-    return (int)pLink > 0 ? pLink : 0;
++    return (D2_INTPTR)pLink > 0 ? pLink : 0;
+ }
+ 
+ template CMDDEF* TSLink<CMDDEF>::Next();
+@@ -359,7 +365,7 @@
+ {
+     sub_006C40B0_Link* pLink = &pList->tLink;
+     pLink->pPrev = pLink;
+-    pList->tLink.dwNext = ~(unsigned int)pLink;
++    pList->tLink.dwNext = ~(D2_UINTPTR)pLink;
+ }
+ 
+ // 0x006C40C0
+@@ -371,7 +377,7 @@
+ // 0x006C40D0
+ char* __fastcall sub_006C40D0_Head(sub_006C40D0_Link* pLink)
+ {
+-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
++    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
+ }
+ 
+ // 0x006C4100
+@@ -382,7 +388,7 @@
+ {
+     pList->m_terminator.m_prevlink = &pList->m_terminator;
+     pList->m_linkoffset = 0;
+-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
++    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
+ }
+ 
+ // 0x006C42E0
+@@ -391,7 +397,7 @@
+     int nStringLength = SStrLen(szString);
+     int nBestLength = nMinLength - 1;
+     CMDDEF* pBest = 0;
+-    for (CMDDEF* pNode = pHead; pNode; pNode = (int)pNode->m_link.m_next > 0 ? pNode->m_link.m_next : 0)
++    for (CMDDEF* pNode = pHead; pNode; pNode = (D2_INTPTR)pNode->m_link.m_next > 0 ? pNode->m_link.m_next : 0)
+     {
+         if (pNode->nNameLength > nBestLength && pNode->nNameLength <= nStringLength)
+         {
+@@ -417,7 +423,7 @@
+     D2ScmdLinkStrc* pLink = &m_terminator;
+     pLink->m_prevlink = pLink;
+     m_linkoffset = 0;
+-    m_terminator.m_next = ~(unsigned int)pLink;
++    m_terminator.m_next = ~(D2_UINTPTR)pLink;
+ }
+ 
+ // 0x006C43A0
+@@ -517,7 +523,7 @@
+     do
+     {
+         TSList<CMDDEF>* pList = nPass ? &gOptionList_0074C498 : &gOptionList_0074C48C;
+-        for (CMDDEF* pOther = pList->m_terminator.m_next; (int)pOther > 0; pOther = pOther->m_link.m_next)
++        for (CMDDEF* pOther = pList->m_terminator.m_next; (D2_INTPTR)pOther > 0; pOther = pOther->m_link.m_next)
+         {
+             if (pOther->dwId == pOption->dwId
+                 && (pOther->dwFlags & 0x30000) == (pOption->dwFlags & 0x30000)
+@@ -650,7 +656,7 @@
+             return 0;
+         }
+ 
+-        *ppOption = (int)(*ppOption)->m_link.m_next <= 0 ? 0 : (*ppOption)->m_link.m_next;
++        *ppOption = (D2_INTPTR)(*ppOption)->m_link.m_next <= 0 ? 0 : (*ppOption)->m_link.m_next;
+         return 1;
+     }
+ 
+@@ -673,7 +679,7 @@
+     for (int i = 0; i <= 1; ++i)
+     {
+         TSList<CMDDEF>* pList = i ? &gOptionList_0074C498 : &gOptionList_0074C48C;
+-        for (CMDDEF* pNode = pList->m_terminator.m_next; (int)pNode > 0; pNode = pNode->m_link.m_next)
++        for (CMDDEF* pNode = pList->m_terminator.m_next; (D2_INTPTR)pNode > 0; pNode = pNode->m_link.m_next)
+         {
+             if (pNode->dwId == nId)
+                 return pNode->bSet;
+@@ -688,7 +694,7 @@
+     for (int i = 0; i <= 1; ++i)
+     {
+         TSList<CMDDEF>* pList = i ? &gOptionList_0074C498 : &gOptionList_0074C48C;
+-        for (CMDDEF* pNode = pList->m_terminator.m_next; (int)pNode > 0; pNode = pNode->m_link.m_next)
++        for (CMDDEF* pNode = pList->m_terminator.m_next; (D2_INTPTR)pNode > 0; pNode = pNode->m_link.m_next)
+         {
+             if ((pNode->dwFlags & 0x30000) == 0x20000 && pNode->szValue)
+             {
+@@ -709,7 +715,7 @@
+     for (int i = 0; i <= 1; ++i)
+     {
+         TSList<CMDDEF>* pList = i ? &gOptionList_0074C498 : &gOptionList_0074C48C;
+-        for (CMDDEF* pNode = pList->m_terminator.m_next; (int)pNode > 0; pNode = pNode->m_link.m_next)
++        for (CMDDEF* pNode = pList->m_terminator.m_next; (D2_INTPTR)pNode > 0; pNode = pNode->m_link.m_next)
+         {
+             if (pNode->dwId == nId)
+             {
+@@ -736,7 +742,7 @@
+     for (int i = 0; i <= 1; ++i)
+     {
+         TSList<CMDDEF>* pList = i ? &gOptionList_0074C498 : &gOptionList_0074C48C;
+-        for (CMDDEF* pNode = pList->m_terminator.m_next; (int)pNode > 0; pNode = pNode->m_link.m_next)
++        for (CMDDEF* pNode = pList->m_terminator.m_next; (D2_INTPTR)pNode > 0; pNode = pNode->m_link.m_next)
+         {
+             if (pNode->dwId == nId)
+             {
+@@ -818,7 +824,7 @@
+         {
+             bResult = 0;
+         }
+-        else if ((int)pCmd->m_link.m_next > 0)
++        else if ((D2_INTPTR)pCmd->m_link.m_next > 0)
+         {
+             pCmd = pCmd->m_link.m_next;
+         }
+diff -ruN a/Source/Storm/SOURCE/SCOMP.CPP b/Source/Storm/SOURCE/SCOMP.CPP
+--- a/Source/Storm/SOURCE/SCOMP.CPP	2026-12-01 13:41:25.531413491 -0800
++++ b/Source/Storm/SOURCE/SCOMP.CPP	2026-12-01 13:41:25.535315491 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "Storm.h"
+ #include "CCritSect.h"
+ #include "D2GameTypes.h"
+@@ -1044,7 +1050,7 @@
+ }
+ 
+ // 0x0041E720
+-int __stdcall SCompDecompress(void* pDest, unsigned int* pdwDestSize, unsigned char* pSrc, unsigned int dwSrcSize, int nExtra)
++int __stdcall SCompDecompress(void* pDest, unsigned int* pdwDestSize, unsigned char* pSrc, unsigned int dwSrcSize, D2_INTPTR nExtra)
+ {
+     unsigned int dwDestSize = *pdwDestSize;
+     VALIDATEBEGIN;
+@@ -1115,13 +1121,13 @@
+ }
+ 
+ // 0x0041E930
+-char* D2SCompLinkNextAStrc::sub_0041E930_Next() { return (int)tLink.m_next <= 0 ? 0 : tLink.m_next; }
++char* D2SCompLinkNextAStrc::sub_0041E930_Next() { return (D2_INTPTR)tLink.m_next <= 0 ? 0 : tLink.m_next; }
+ 
+ // 0x0041E940
+ char* D2SCompLinkPrevStrc::sub_0041E940_Prev()
+ {
+     D2SCompLinkStrc* pLink = tLink.m_prevlink->m_prevlink;
+-    return (int)pLink->m_next <= 0 ? 0 : pLink->m_next;
++    return (D2_INTPTR)pLink->m_next <= 0 ? 0 : pLink->m_next;
+ }
+ 
+ // 0x0041E960
+@@ -1134,7 +1140,7 @@
+ void D2SCompListTermStrc::sub_0041E9B0_InitializeTerminator()
+ {
+     tList.m_terminator.m_prevlink = &tList.m_terminator;
+-    tList.m_terminator.m_next = (char*)~(unsigned int)&tList.m_terminator;
++    tList.m_terminator.m_next = (char*)~(D2_UINTPTR)&tList.m_terminator;
+ }
+ 
+ // 0x0041E9D0
+@@ -1149,7 +1155,7 @@
+ char* D2SCompListTailStrc::sub_0041EAC0_Tail()
+ {
+     D2SCompLinkStrc* pLink = tList.m_terminator.m_prevlink->m_prevlink;
+-    return (int)pLink->m_next <= 0 ? 0 : pLink->m_next;
++    return (D2_INTPTR)pLink->m_next <= 0 ? 0 : pLink->m_next;
+ }
+ 
+ // 0x0041EB20
+@@ -1157,7 +1163,7 @@
+ {
+     tList.m_linkoffset = 0;
+     tList.m_terminator.m_prevlink = &tList.m_terminator;
+-    tList.m_terminator.m_next = (char*)~(unsigned int)&tList.m_terminator;
++    tList.m_terminator.m_next = (char*)~(D2_UINTPTR)&tList.m_terminator;
+ }
+ 
+ // 0x0041EE80
+@@ -1192,8 +1198,8 @@
+ // 0x0041E900
+ D2StormLinkStrc* D2SCompNextLinkStrc::sub_0041E900_NextLink(int nLinkOffset)
+ {
+-    if ((int)m_next < 0)
+-        return (D2StormLinkStrc*)~(unsigned int)m_next;
++    if ((D2_INTPTR)m_next < 0)
++        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
+     if (nLinkOffset < 0)
+         nLinkOffset = (char*)this - m_prevlink->m_next;
+     return (D2StormLinkStrc*)(m_next + nLinkOffset);
+diff -ruN a/Source/Storm/SOURCE/SERR.CPP b/Source/Storm/SOURCE/SERR.CPP
+--- a/Source/Storm/SOURCE/SERR.CPP	2026-12-01 13:41:25.531719878 -0800
++++ b/Source/Storm/SOURCE/SERR.CPP	2026-12-01 13:41:25.535423575 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "Storm.h"
+ #include "D2StormLink.h"
+ #include "D2GameTypes.h"
+@@ -297,7 +303,7 @@
+ void __fastcall sub_00601DF0_InitTerminator(D2StormListStrc* pList)
+ {
+     pList->m_terminator.m_prevlink = &pList->m_terminator;
+-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
++    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
+ }
+ 
+ // 0x0041C420
+@@ -344,7 +350,7 @@
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x0041C900
+@@ -437,8 +443,8 @@
+     }
+     unsigned long nFlags=(bRecoverable?3:1)|0x52010;
+     int nChoice=7;
+-    HANDLER* pHandler=(int)gHandlerList_00708420.m_terminator.m_next<=0?0:gHandlerList_00708420.m_terminator.m_next;
+-    while((int)pHandler>0)
++    HANDLER* pHandler=(D2_INTPTR)gHandlerList_00708420.m_terminator.m_next<=0?0:gHandlerList_00708420.m_terminator.m_next;
++    while((D2_INTPTR)pHandler>0)
+     {
+         if(!pHandler->pfnHandler(nErrorCode,szError,szName,nLine,szDescription?szDescription:"")) goto DialogDone;
+         pHandler=pHandler->m_link.m_next;
+@@ -509,7 +515,7 @@
+     LockErrorState();
+     HANDLER* pHead = gHandlerList_00708420.Head();
+     HANDLER* pNode = pHead;
+-    while ((int)pNode > 0)
++    while ((D2_INTPTR)pNode > 0)
+     {
+         if (pNode->pfnHandler == pfnHandler)
+             pNode = gHandlerList_00708420.DeleteNode(pNode);
+@@ -528,7 +534,7 @@
+     if (gdwStormOwnerThread_007790C8 == GetCurrentThreadId())
+     {
+         szFile = (const char*)gpStormOwnerA_007790C0;
+-        nLine = (int)gpStormOwnerB_007790C4;
++        nLine = (int)(D2_INTPTR)gpStormOwnerB_007790C4;
+         SMemZero(&gpStormOwnerA_007790C0, 12);
+     }
+     UnlockErrorState();
+diff -ruN a/Source/Storm/SOURCE/SEVT.CPP b/Source/Storm/SOURCE/SEVT.CPP
+--- a/Source/Storm/SOURCE/SEVT.CPP	2026-12-01 13:41:25.531748695 -0800
++++ b/Source/Storm/SOURCE/SEVT.CPP	2026-12-01 13:41:25.535511203 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "Storm.h"
+ #include "D2GameTypes.h"
+ #include "D2StormTypes.h"
+@@ -30,7 +36,7 @@
+ 
+ void __cdecl operator delete(void* pMemory);                                                                // 0x004053F0
+ 
+-static inline D2StormEventTypeStrc* FindEventType(unsigned int nType, unsigned int nSubType); // 0x00426270
++static inline D2StormEventTypeStrc* FindEventType(unsigned int nType, D2_UINTPTR nSubType); // 0x00426270
+ 
+ struct BREAKCMD : TSLinkedNode<BREAKCMD>
+ {
+@@ -53,13 +59,13 @@
+     SEvtBreakCmdStrc* pNext;
+ 
+     SEvtLinkStrc() { pPrevLink = 0; pNext = 0; }
+-    SEvtLinkStrc* NextLink(int nLinkOffset = -1)
++    SEvtLinkStrc* NextLink(D2_INTPTR nLinkOffset = -1)
+     {
+-        if ((int)pNext < 0)
+-            return (SEvtLinkStrc*)~(unsigned int)pNext;
++        if ((D2_INTPTR)pNext < 0)
++            return (SEvtLinkStrc*)~(D2_UINTPTR)pNext;
+         if (nLinkOffset < 0)
+-            nLinkOffset = (int)this - (int)pPrevLink->pNext;
+-        return (SEvtLinkStrc*)((int)pNext + nLinkOffset);
++            nLinkOffset = (D2_INTPTR)this - (D2_INTPTR)pPrevLink->pNext;
++        return (SEvtLinkStrc*)((D2_INTPTR)pNext + nLinkOffset);
+     }
+     void Unlink()
+     {
+@@ -112,7 +118,7 @@
+ 
+ void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
+ 
+-int __stdcall SEvtDispatch(unsigned int nType, unsigned int nSubType, unsigned int nId, void* pData);
++int __stdcall SEvtDispatch(unsigned int nType, D2_UINTPTR nSubType, unsigned int nId, void* pData);
+ 
+ // 0x00426180
+ void __stdcall CopyIdHashTable(_IDHASHTABLE* pDest, _IDHASHTABLE* pSource)
+@@ -150,7 +156,7 @@
+ }
+ 
+ // 0x00426270
+-static inline D2StormEventTypeStrc* FindEventType(unsigned int nType, unsigned int nSubType)
++static inline D2StormEventTypeStrc* FindEventType(unsigned int nType, D2_UINTPTR nSubType)
+ {
+     if (!gppSEvtTypes_00779300 || !gnSEvtTypeTableSize_00779304)
+         return 0;
+@@ -193,7 +199,7 @@
+ }
+ 
+ // 0x00426370
+-int __stdcall SEvtPushState(unsigned int nType, unsigned int nSubType)
++int __stdcall SEvtPushState(unsigned int nType, D2_UINTPTR nSubType)
+ {
+     int bResult = 0;
+     EnterCriticalSection(&gtSEvtLock);
+@@ -220,7 +226,7 @@
+ }
+ 
+ // 0x00426420
+-int __stdcall SEvtRegisterHandler(unsigned int nType, unsigned int nSubType, unsigned int nId, unsigned int dwFlags, SEVTHANDLER pfnHandler)
++int __stdcall SEvtRegisterHandler(unsigned int nType, D2_UINTPTR nSubType, unsigned int nId, unsigned int dwFlags, SEVTHANDLER pfnHandler)
+ {
+     VALIDATEBEGIN;
+     VALIDATE(pfnHandler);
+@@ -316,7 +322,7 @@
+ }
+ 
+ // 0x00426720
+-int __stdcall SEvtUnregisterHandler(unsigned int nType, unsigned int nSubType, unsigned int nId, void* pfnHandler)
++int __stdcall SEvtUnregisterHandler(unsigned int nType, D2_UINTPTR nSubType, unsigned int nId, void* pfnHandler)
+ {
+     int bResult = 0;
+     EnterCriticalSection(&gtSEvtLock);
+@@ -345,7 +351,7 @@
+ }
+ 
+ // 0x00426810
+-int __stdcall SEvtUnregisterType(unsigned int nType, unsigned int nSubType)
++int __stdcall SEvtUnregisterType(unsigned int nType, D2_UINTPTR nSubType)
+ {
+     int bResult = 0;
+     EnterCriticalSection(&gtSEvtLock);
+@@ -381,7 +387,7 @@
+ #define UNREGISTER_TYPE SEvtUnregisterType
+ 
+ // 0x004269C0
+-int __stdcall SEvtPopState(unsigned int nType, unsigned int nSubType)
++int __stdcall SEvtPopState(unsigned int nType, D2_UINTPTR nSubType)
+ {
+     int bResult = 0;
+     EnterCriticalSection(&gtSEvtLock);
+@@ -441,7 +447,7 @@
+ // 0x00426900
+ char* __fastcall sub_00426900_Next(D2StormLinkStrc* pLink)
+ {
+-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
++    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
+ }
+ 
+ // 0x00426910
+@@ -460,8 +466,8 @@
+ // 0x00426930
+ D2StormLinkStrc* D2StormLinkStrc::sub_00426930_NextLink(int nLinkOffset)
+ {
+-    if ((int)m_next < 0)
+-        return (D2StormLinkStrc*)~(unsigned int)m_next;
++    if ((D2_INTPTR)m_next < 0)
++        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
+     if (nLinkOffset < 0)
+         nLinkOffset = (char*)this - m_prevlink->m_next;
+     return (D2StormLinkStrc*)(m_next + nLinkOffset);
+@@ -471,7 +477,7 @@
+ void __fastcall sub_004269A0_InitTerminator(D2SEvtListStrc* pList)
+ {
+     pList->m_terminator.m_prevlink = &pList->m_terminator;
+-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
++    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
+ }
+ 
+ // 0x004269B0
+@@ -527,7 +533,7 @@
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x00426E80
+@@ -541,7 +547,7 @@
+ }
+ 
+ // 0x00426F90
+-int __stdcall SEvtDispatch(unsigned int nType, unsigned int nSubType, unsigned int nId, void* pData)
++int __stdcall SEvtDispatch(unsigned int nType, D2_UINTPTR nSubType, unsigned int nId, void* pData)
+ {
+     InterlockedIncrement(&gnSEvtDispatchDepth_007792FC);
+     int bResult = 0;
+@@ -556,7 +562,7 @@
+             int nDelete = 0;
+             BREAKCMD* pHead = gtSEvtBreakCmdList_007088E8.Head();
+             BREAKCMD* pNode = pHead;
+-            while ((int)pNode > 0)
++            while ((D2_INTPTR)pNode > 0)
+             {
+                 if (pNode->pData == pData)
+                 {
+@@ -628,7 +634,7 @@
+         EnterCriticalSection(&gtSEvtLock);
+         BREAKCMD* pHead = gtSEvtBreakCmdList_007088E8.Head();
+         BREAKCMD* pNode = pHead;
+-        while ((int)pNode > 0)
++        while ((D2_INTPTR)pNode > 0)
+         {
+             if (pNode->pData == pData)
+                 pNode = gtSEvtBreakCmdList_007088E8.DeleteNode(pNode);
+diff -ruN a/Source/Storm/SOURCE/SFILE.CPP b/Source/Storm/SOURCE/SFILE.CPP
+--- a/Source/Storm/SOURCE/SFILE.CPP	2026-12-01 13:41:25.531780892 -0800
++++ b/Source/Storm/SOURCE/SFILE.CPP	2026-12-01 13:41:25.535747442 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "Storm.h"
+ #include "D2SFileTypes.h"
+ #include "D2GameTypes.h"
+@@ -200,11 +206,11 @@
+ 
+ int __stdcall SFileOpenArchive(const char* szMpqName, int nPriority, unsigned int dwFlags, void** phMpq);
+ 
+-int __stdcall SFileAuthenticateArchiveEx(void* hArchive, unsigned int* pnResult, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00415BB0
++int __stdcall SFileAuthenticateArchiveEx(void* hArchive, unsigned int* pnResult, D2_INTPTR nArg3, int nArg4, D2_INTPTR nArg5, int nArg6); // 0x00415BB0
+ 
+ int __stdcall DecompressLzw(char* pDest, const char* pSource, unsigned int nSourceSize); // 0x00415240
+ 
+-int __stdcall SCompDecompress(void* pDest, unsigned int* pdwDestSize, unsigned char* pSrc, unsigned int dwSrcSize, int nExtra); // 0x0041E720
++int __stdcall SCompDecompress(void* pDest, unsigned int* pdwDestSize, unsigned char* pSrc, unsigned int dwSrcSize, D2_INTPTR nExtra); // 0x0041E720
+ 
+ unsigned int __stdcall InternalReadAligned(FILEREC* pFile, unsigned int nOffset, unsigned char* pBuffer, unsigned int nSize); // 0x00416AD0
+ 
+@@ -307,11 +313,11 @@
+ 
+     char* MaskNext()
+     {
+-        return (char*)((((int)m_next <= 0) - 1) & (int)m_next);
++        return (char*)((((D2_INTPTR)m_next <= 0) - 1) & (D2_INTPTR)m_next);
+     }
+     char* Next()
+     {
+-        return (int)m_next > 0 ? m_next : 0;
++        return (D2_INTPTR)m_next > 0 ? m_next : 0;
+     }
+     char* sub_00417790_Next();
+     char* sub_004178A0_Next();
+@@ -967,7 +973,7 @@
+     unsigned int nBest = 0xFFFFFFFF;
+     unsigned long nNow = GetTickCount();
+     REQUEST* pHead = gRequestList_00708360.Head();
+-    for (REQUEST* p = pHead; (int)p > 0; p = p->m_link.m_next)
++    for (REQUEST* p = pHead; (D2_INTPTR)p > 0; p = p->m_link.m_next)
+     {
+         if (p->nDestSize)
+         {
+@@ -1025,7 +1031,7 @@
+             nWait = gnReadUnit_00708348 * 1000 / gnReadRate_0077904C;
+         gBasePathLock_00779068.Enter();
+         EVENTREC* pHead = gEventList_00708378.Head();
+-        for (EVENTREC* pNode = pHead; (int)pNode > 0; )
++        for (EVENTREC* pNode = pHead; (D2_INTPTR)pNode > 0; )
+         {
+             SetEvent(pNode->hEvent);
+             pNode = gEventList_00708378.DeleteNode(pNode);
+@@ -1706,7 +1712,7 @@
+ // 0x004167A0
+ char* __fastcall sub_004167A0_LinkNext(D2StormLinkStrc* pLink)
+ {
+-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
++    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
+ }
+ 
+ // 0x004167B0
+@@ -1718,7 +1724,7 @@
+ // 0x004167F0
+ char* __fastcall sub_004167F0_LinkNext(D2StormLinkStrc* pLink)
+ {
+-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
++    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
+ }
+ 
+ // 0x00416800
+@@ -1730,13 +1736,13 @@
+ // 0x00416820
+ char* __fastcall sub_00416820_LinkNext(D2StormLinkStrc* pLink)
+ {
+-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
++    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
+ }
+ 
+ // 0x00416830
+ char* __fastcall sub_00416830_LinkNext(D2StormLinkStrc* pLink)
+ {
+-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
++    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
+ }
+ 
+ // 0x00416840
+@@ -1748,21 +1754,21 @@
+ // 0x00416850
+ char* __fastcall sub_00416850_LinkNext(D2StormLinkStrc* pLink)
+ {
+-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
++    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
+ }
+ 
+ // 0x00416860
+ char* __fastcall sub_00416860_LinkPrev(D2StormLinkStrc* pLink)
+ {
+     D2StormLinkStrc* pPrev = pLink->m_prevlink->m_prevlink;
+-    return (int)pPrev->m_next > 0 ? pPrev->m_next : 0;
++    return (D2_INTPTR)pPrev->m_next > 0 ? pPrev->m_next : 0;
+ }
+ 
+ // 0x004177A0
+ char* __fastcall sub_004177A0_LinkPrev(D2StormLinkStrc* pLink)
+ {
+     D2StormLinkStrc* pPrev = pLink->m_prevlink->m_prevlink;
+-    return (int)pPrev->m_next > 0 ? pPrev->m_next : 0;
++    return (D2_INTPTR)pPrev->m_next > 0 ? pPrev->m_next : 0;
+ }
+ 
+ // 0x00416880
+@@ -1781,35 +1787,35 @@
+ void __fastcall sub_004169F0_InitTerminator(D2StormListStrc* pList)
+ {
+     pList->m_terminator.m_prevlink = &pList->m_terminator;
+-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
++    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
+ }
+ 
+ // 0x00416A00
+ void __fastcall sub_00416A00_InitTerminator(D2StormListStrc* pList)
+ {
+     pList->m_terminator.m_prevlink = &pList->m_terminator;
+-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
++    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
+ }
+ 
+ // 0x00416A10
+ void __fastcall sub_00416A10_InitTerminator(D2StormListStrc* pList)
+ {
+     pList->m_terminator.m_prevlink = &pList->m_terminator;
+-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
++    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
+ }
+ 
+ // 0x00416A20
+ void __fastcall sub_00416A20_InitTerminator(D2StormListStrc* pList)
+ {
+     pList->m_terminator.m_prevlink = &pList->m_terminator;
+-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
++    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
+ }
+ 
+ // 0x00416A30
+ void __fastcall sub_00416A30_InitTerminator(D2StormListStrc* pList)
+ {
+     pList->m_terminator.m_prevlink = &pList->m_terminator;
+-    pList->m_terminator.m_next = (char*)~(unsigned int)&pList->m_terminator;
++    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)&pList->m_terminator;
+ }
+ 
+ // 0x00416A90
+@@ -1831,8 +1837,8 @@
+ // 0x00416770
+ D2StormLinkStrc* D2StormLinkStrc::sub_00416770_NextLink(int nLinkOffset)
+ {
+-    if ((int)m_next < 0)
+-        return (D2StormLinkStrc*)~(unsigned int)m_next;
++    if ((D2_INTPTR)m_next < 0)
++        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
+     if (nLinkOffset < 0)
+         nLinkOffset = (char*)this - m_prevlink->m_next;
+     return (D2StormLinkStrc*)(m_next + nLinkOffset);
+@@ -1841,8 +1847,8 @@
+ // 0x004168C0
+ D2StormLinkStrc* D2StormLinkStrc::sub_004168C0_NextLink(int nLinkOffset)
+ {
+-    if ((int)m_next < 0)
+-        return (D2StormLinkStrc*)~(unsigned int)m_next;
++    if ((D2_INTPTR)m_next < 0)
++        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
+     if (nLinkOffset < 0)
+         nLinkOffset = (char*)this - m_prevlink->m_next;
+     return (D2StormLinkStrc*)(m_next + nLinkOffset);
+@@ -1851,8 +1857,8 @@
+ // 0x00416930
+ D2StormLinkStrc* D2StormLinkStrc::sub_00416930_NextLink(int nLinkOffset)
+ {
+-    if ((int)m_next < 0)
+-        return (D2StormLinkStrc*)~(unsigned int)m_next;
++    if ((D2_INTPTR)m_next < 0)
++        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
+     if (nLinkOffset < 0)
+         nLinkOffset = (char*)this - m_prevlink->m_next;
+     return (D2StormLinkStrc*)(m_next + nLinkOffset);
+@@ -1861,8 +1867,8 @@
+ // 0x00416970
+ D2StormLinkStrc* D2StormLinkStrc::sub_00416970_NextLink(int nLinkOffset)
+ {
+-    if ((int)m_next < 0)
+-        return (D2StormLinkStrc*)~(unsigned int)m_next;
++    if ((D2_INTPTR)m_next < 0)
++        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
+     if (nLinkOffset < 0)
+         nLinkOffset = (char*)this - m_prevlink->m_next;
+     return (D2StormLinkStrc*)(m_next + nLinkOffset);
+@@ -1871,8 +1877,8 @@
+ // 0x004169B0
+ D2StormLinkStrc* D2StormLinkStrc::sub_004169B0_NextLink(int nLinkOffset)
+ {
+-    if ((int)m_next < 0)
+-        return (D2StormLinkStrc*)~(unsigned int)m_next;
++    if ((D2_INTPTR)m_next < 0)
++        return (D2StormLinkStrc*)~(D2_UINTPTR)m_next;
+     if (nLinkOffset < 0)
+         nLinkOffset = (char*)this - m_prevlink->m_next;
+     return (D2StormLinkStrc*)(m_next + nLinkOffset);
+@@ -1989,7 +1995,7 @@
+ D2StormLinkStrc* __fastcall sub_00416A80_Identity(D2IdentityView* value) {return &value->link;}
+ 
+ // 0x00417770
+-char* Link::sub_00417770() { return (int)next<=NO_NODE ? 0 : next; }
++char* Link::sub_00417770() { return (D2_INTPTR)next<=NO_NODE ? 0 : next; }
+ 
+ // 0x00417790
+ char* D2SFileStormLinkM114Strc::sub_00417790_Next()
+@@ -2156,7 +2162,7 @@
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // Four more lists whose node types are not known yet; each stands for one TSList<T>, whose head,
+@@ -2202,7 +2208,7 @@
+ // 0x004177D0
+ char* D2SFileList004177D0Strc::sub_004177D0_Head()
+ {
+-    return (char*)((((int)m_terminator.m_next <= 0) - 1) & (int)m_terminator.m_next);
++    return (char*)((((D2_INTPTR)m_terminator.m_next <= 0) - 1) & (D2_INTPTR)m_terminator.m_next);
+ }
+ 
+ // 0x00417A30
+@@ -2210,7 +2216,7 @@
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x00418640
+@@ -2218,13 +2224,13 @@
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x004177E0
+ char* D2SFileList004177E0Strc::sub_004177E0_Head()
+ {
+-    return (char*)((((int)m_terminator.m_next <= 0) - 1) & (int)m_terminator.m_next);
++    return (char*)((((D2_INTPTR)m_terminator.m_next <= 0) - 1) & (D2_INTPTR)m_terminator.m_next);
+ }
+ 
+ // 0x00417C30
+@@ -2232,7 +2238,7 @@
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x004186B0
+@@ -2240,13 +2246,13 @@
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x004177F0
+ char* D2SFileList004177F0Strc::sub_004177F0_Head()
+ {
+-    return (char*)((((int)m_terminator.m_next <= 0) - 1) & (int)m_terminator.m_next);
++    return (char*)((((D2_INTPTR)m_terminator.m_next <= 0) - 1) & (D2_INTPTR)m_terminator.m_next);
+ }
+ 
+ // 0x00418CA0
+@@ -2254,13 +2260,13 @@
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x00417800
+ char* D2SFileList00417800Strc::sub_00417800_Head()
+ {
+-    return (char*)((((int)m_terminator.m_next <= 0) - 1) & (int)m_terminator.m_next);
++    return (char*)((((D2_INTPTR)m_terminator.m_next <= 0) - 1) & (D2_INTPTR)m_terminator.m_next);
+ }
+ 
+ // 0x00418D80
+@@ -2268,7 +2274,7 @@
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x00417B40
+@@ -2276,7 +2282,7 @@
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x00417D40
+@@ -2284,7 +2290,7 @@
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x00418490
+@@ -2809,7 +2815,7 @@
+ 
+     gBasePathLock_00779068.Enter();
+     AUDIOSTREAM* pStream = gDdaList_00708384.m_terminator.m_next;
+-    if ((int)pStream > 0)
++    if ((D2_INTPTR)pStream > 0)
+     {
+         do
+         {
+@@ -2906,7 +2912,7 @@
+                     {
+                         unsigned int outputSize = destSize;
+                         if (file->bCrc && file->nCrcState != 1 && (packed[sourceOffset] & 0xC0)) file->nCrcState = 1;
+-                        if (!SCompDecompress(buffer + destOffset, &outputSize, packed + sourceOffset, sourceSize, (int)file->archive->szName))
++                        if (!SCompDecompress(buffer + destOffset, &outputSize, packed + sourceOffset, sourceSize, (D2_INTPTR)file->archive->szName))
+                             SErrDisplayError(0x85100083, file->archive->szName, -4, 0, 0, 1);
+                     }
+                     break;
+@@ -2929,7 +2935,7 @@
+         return;
+     gBasePathLock_00779068.Enter();
+     REQUEST* pHead = gRequestList_00708360.Head();
+-    for (REQUEST* p = pHead; (int)p > 0; p = p->m_link.m_next)
++    for (REQUEST* p = pHead; (D2_INTPTR)p > 0; p = p->m_link.m_next)
+     {
+         if ((void*)p->nDestSize == pBuffer)
+             p->nArg9 = nValue;
+@@ -2946,7 +2952,7 @@
+     int bResult = 0;
+     REQUEST* pHead = gRequestList_00708360.Head();
+     REQUEST* pRequest = pHead;
+-    while ((int)pRequest > 0)
++    while ((D2_INTPTR)pRequest > 0)
+     {
+         if ((pBuffer && (void*)pRequest->nDestSize == pBuffer) || (pOther && pRequest->pBuffer == pOther))
+         {
+@@ -3012,7 +3018,7 @@
+         return 0;
+     }
+     AUDIOSTREAM* pStream = gDdaList_00708384.m_terminator.m_next;
+-    if ((int)pStream > 0)
++    if ((D2_INTPTR)pStream > 0)
+     {
+         do
+         {
+@@ -3048,7 +3054,7 @@
+ }
+ 
+ // 0x00419790
+-static REQUEST* __stdcall IssueRequest(FILEREC* pFile, unsigned int nPosition, void* pDest, unsigned int nDestSize, D2DSoundBufferStrc* pBuffer, unsigned int nBufferOffset, AUDIOSTREAM* pStream, unsigned int nBytes, unsigned int nDelay, int nArg9, int nUser, int bDelete, int bSignal, D2StormRequestCallbackStrc* pCallback)
++static REQUEST* __stdcall IssueRequest(FILEREC* pFile, unsigned int nPosition, void* pDest, D2_UINTPTR nDestSize, D2DSoundBufferStrc* pBuffer, unsigned int nBufferOffset, AUDIOSTREAM* pStream, unsigned int nBytes, unsigned int nDelay, int nArg9, D2_INTPTR nUser, int bDelete, int bSignal, D2StormRequestCallbackStrc* pCallback)
+ {
+     VALIDATEBEGIN;
+     VALIDATE(pDest || pBuffer);
+@@ -3178,7 +3184,7 @@
+             int last = i == parts - 1;
+             unsigned int offset = i * chunk;
+             unsigned int n = chunk < count - offset ? chunk : count - offset;
+-            request = IssueRequest(file, pos + i * chunk, dest + offset, (unsigned int)dest, 0, 0, 0, n, 0x7FFFFFFF, !overlap, (int)(last ? event : 0), (overlap || !last) ? 1 : 0, last, last ? (D2StormRequestCallbackStrc*)callback : 0);
++            request = IssueRequest(file, pos + i * chunk, dest + offset, (D2_UINTPTR)dest, 0, 0, 0, n, 0x7FFFFFFF, !overlap, (D2_INTPTR)(last ? event : 0), (overlap || !last) ? 1 : 0, last, last ? (D2StormRequestCallbackStrc*)callback : 0);
+             if (!last)
+                 total += n;
+         }
+@@ -3223,7 +3229,7 @@
+     if (gbStreamsPaused_00779044)
+         return;
+     AUDIOSTREAM* pHead = gDdaList_00708384.Head();
+-    for (AUDIOSTREAM* pStream = pHead; (int)pStream > 0; pStream = pStream->m_link.m_next)
++    for (AUDIOSTREAM* pStream = pHead; (D2_INTPTR)pStream > 0; pStream = pStream->m_link.m_next)
+     {
+         if (pStream->fillstatus == 3 || (pStream->fillstatus == 2 && pStream->pFile->nPosition >= pStream->waveheadersize + pStream->nSize))
+         {
+@@ -3710,7 +3716,7 @@
+ }
+ 
+ // 0x00415EE0
+-extern "C" int __stdcall SFileDdaInitialize(int nValue)
++extern "C" int __stdcall SFileDdaInitialize(D2_INTPTR nValue)
+ {
+     VALIDATEBEGIN;
+     VALIDATE(nValue);
+@@ -3749,13 +3755,13 @@
+ }
+ 
+ // 0x00415BB0
+-int __stdcall SFileAuthenticateArchiveEx(void* hArchive, unsigned int* pnResult, int nArg3, int nArg4, int nArg5, int nArg6)
++int __stdcall SFileAuthenticateArchiveEx(void* hArchive, unsigned int* pnResult, D2_INTPTR nArg3, int nArg4, D2_INTPTR nArg5, int nArg6)
+ {
+     if (!nArg3 && !nArg5)
+     {
+-        nArg3 = (int)gabSignatureModulus_006CEF78;
++        nArg3 = (D2_INTPTR)gabSignatureModulus_006CEF78;
+         nArg4 = 0x100;
+-        nArg5 = (int)gabSignatureExponent_006CF078;
++        nArg5 = (D2_INTPTR)gabSignatureExponent_006CF078;
+         nArg6 = 4;
+     }
+     if (!pnResult)
+@@ -3860,12 +3866,12 @@
+ }
+ 
+ // 0x0041B080
+-int __stdcall SFileReadFileEx(void* hFile, void* pBuffer, int nToRead, int* pnRead, void* pOverlapped, int nArg6)
++int __stdcall SFileReadFileEx(void* hFile, void* pBuffer, int nToRead, int* pnRead, void* pOverlapped, D2_INTPTR nArg6)
+ {
+     return SFileReadFileEx2(hFile, (unsigned char*)pBuffer, nToRead, (unsigned int*)pnRead, (D2StormOverlappedStrc*)pOverlapped, 0, (void*)nArg6);
+ }
+ 
+-static REQUEST* __stdcall IssueRequest(unsigned int nPosition, void* pDest, unsigned int nDestSize, D2DSoundBufferStrc* pBuffer, unsigned int nBufferOffset, AUDIOSTREAM* pStream, unsigned int nBytes, unsigned int nDelay, int nArg9, int nUser, int nArg11, int bSignal, void* pCallback, FILEREC* pFile);
++static REQUEST* __stdcall IssueRequest(unsigned int nPosition, void* pDest, D2_UINTPTR nDestSize, D2DSoundBufferStrc* pBuffer, unsigned int nBufferOffset, AUDIOSTREAM* pStream, unsigned int nBytes, unsigned int nDelay, int nArg9, D2_INTPTR nUser, int nArg11, int bSignal, void* pCallback, FILEREC* pFile);
+ 
+ // 0x00419760
+ static inline void RemoveFileRef(FILEREC* pFile)
+@@ -4151,7 +4157,7 @@
+ }
+ 
+ // 0x0041BCA0
+-int __stdcall SFileOpenFileAsArchive(unsigned int hMpq, const char* szName, int nPriority, unsigned int nFlags, void** phArchive)
++int __stdcall SFileOpenFileAsArchive(D2_UINTPTR hMpq, const char* szName, int nPriority, unsigned int nFlags, void** phArchive)
+ {
+     void* hFile;
+     if (!SFileOpenFileEx((void*)hMpq, szName, GetDefaultOpenFlags(), &hFile))
+diff -ruN a/Source/Storm/SOURCE/SLOG.CPP b/Source/Storm/SOURCE/SLOG.CPP
+--- a/Source/Storm/SOURCE/SLOG.CPP	2026-12-01 13:41:25.531450449 -0800
++++ b/Source/Storm/SOURCE/SLOG.CPP	2026-12-01 13:41:25.536061984 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "Storm.h"
+ #include "D2GameTypes.h"
+ #include "D2StormTypes.h"
+@@ -72,7 +75,7 @@
+         *pIndex = (unsigned long)-1;
+         return 0;
+     }
+-    unsigned long nIndex = (unsigned long)hLog & 3;
++    unsigned long nIndex = (D2_UINTPTR)hLog & 3;
+     EnterCriticalSection(&gaSLogLocks[nIndex]);
+     *pIndex = nIndex;
+     D2SLogStrc** ppNext = &gapSLogBuckets[nIndex];
+diff -ruN a/Source/Storm/SOURCE/SMEM.CPP b/Source/Storm/SOURCE/SMEM.CPP
+--- a/Source/Storm/SOURCE/SMEM.CPP	2026-12-01 13:41:25.531836471 -0800
++++ b/Source/Storm/SOURCE/SMEM.CPP	2026-12-01 13:41:25.536155684 -0800
+@@ -1,8 +1,35 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2GameTypes.h"
+ #include "D2StormTypes.h"
+ #include "D2Win32SystemInfo.h"
+ #include "StormApi.h"
+ #include "D2ClientApi.h"
++#ifdef _WIN64
++#include <intrin.h>
++#endif
++
++#ifdef _WIN64
++// A block's signature keeps 16 bits for its heap: in 1.14d the heap's address >> 16 (every heap is 64K-aligned below
++// 4 GB). A 64-bit heap can sit anywhere, so the 16 bits hold the heap's slot in this table instead.
++static void* gapSMemHeapSlots[0x10000];
++
++static unsigned short SMemTakeHeapSlot(D2SMemHeapStrc* pHeap)
++{
++    for (unsigned int nSlot = 1; nSlot < 0x10000; ++nSlot)
++    {
++        if (!_InterlockedCompareExchangePointer(&gapSMemHeapSlots[nSlot], pHeap, 0))
++            return static_cast<unsigned short>(nSlot);
++    }
++    return 0;                                   // no slot left: slot 0 holds no heap
++}
++
++static D2SMemHeapStrc* SMemHeapFromSig(const D2SMemBlockSigStrc& tSig)
++{
++    return static_cast<D2SMemHeapStrc*>(gapSMemHeapSlots[tSig.wHeapHigh]);
++}
++#endif
+ 
+ enum D2SMemBlockFlags
+ {
+@@ -37,7 +64,7 @@
+ int gnCallerLine;                                                                                  // 0x007768B0
+ const char* gszCallerFile;                                                                         // 0x007768B4
+ D2SMemHeapStrc* gapFreeBlocks_007768B8[0x100]; // 0x007768B8
+-static unsigned int gnPageSize;                                                                    // 0x00776CB8
++static D2_UINTPTR gnPageSize;                                                                      // 0x00776CB8
+ extern unsigned long gnFlag2;                                                                                // 0x00776CBC
+ D2CriticalSectionStrc gaFreeBlockLocks_00776CC0[0x100];                                                     // 0x00776CC0
+ extern int gnFlag1;                                                                                // 0x007784C0
+@@ -67,7 +94,11 @@
+ // 0x00411660
+ static inline unsigned int SMemGetBlockHeapId(D2SMemBlockStrc* pBlock)
+ {
++#ifdef _WIN64
++    return SMemHeapFromSig(pBlock->tSig)->dwId;
++#else
+     return ((D2SMemHeapStrc*)(pBlock->tSig.wHeapHigh << 16))->dwId;
++#endif
+ }
+ static inline void* SMemGetBlockData(D2SMemBlockStrc* pBlock)
+ {
+@@ -121,7 +152,11 @@
+ // 0x00411710
+ static D2SMemHeapStrc* __stdcall LockHeap(int* pLockIndex, D2SMemBlockStrc* pBlock)
+ {
++#ifdef _WIN64
++    D2SMemHeapStrc* pHeap = SMemHeapFromSig(pBlock->tSig);
++#else
+     D2SMemHeapStrc* pHeap = (D2SMemHeapStrc*)(pBlock->tSig.wHeapHigh << 16);
++#endif
+     EnterCriticalSection(&gaFreeBlockLocks_00776CC0[pHeap->nLockIndex]);
+     *pLockIndex = pHeap->nLockIndex;
+     return pHeap;
+@@ -211,7 +246,11 @@
+         SMemCopy(pHeap->szFile, szFile, nNameSize);
+     else
+         pHeap->szFile[0] = 0;
++#ifdef _WIN64
++    tHeader.tSig.wHeapHigh = SMemTakeHeapSlot(pHeap);
++#else
+     tHeader.tSig.wHeapHigh = (unsigned short)((unsigned int)pHeap >> 16);
++#endif
+     tHeader.tSig.wMagic = 0x6F6D;
+     pHeap->tSig = tHeader.tSig;
+     gapFreeBlocks_007768B8[nLockIndex] = pHeap;
+@@ -278,7 +317,7 @@
+         {
+             nSize = pLarge[-1].nSize;
+             pHeap->nLargeBytes -= nSize;
+-            VirtualFree((void*)((unsigned int)(pLarge - 1) & ~(gnPageSize - 1)), 0, 0x8000);
++            VirtualFree((void*)((D2_UINTPTR)(pLarge - 1) & ~(gnPageSize - 1)), 0, 0x8000);
+         }
+         else
+             nSize = 0;
+@@ -525,7 +564,11 @@
+     if (!CheckPointer(pMemory, 1, szFile, nLine))
+         return 0;
+     D2SMemBlockStrc* pBlock = SMemGetBlockHeader(pMemory);
++#ifdef _WIN64
++    D2SMemHeapStrc* pHeap = SMemHeapFromSig(pBlock->tSig);
++#else
+     D2SMemHeapStrc* pHeap = (D2SMemHeapStrc*)(pBlock->tSig.wHeapHigh << 16);
++#endif
+     EnterCriticalSection(&gaFreeBlockLocks_00776CC0[pHeap->nLockIndex]);
+     int nLockIndex = pHeap->nLockIndex;
+     FillAndFreeBlock(pMemory, pHeap, pBlock);
+@@ -1339,6 +1382,9 @@
+ {
+     D2SMemHeapStrc* pBlock = *ppLink;
+     *ppLink = pBlock->pNext;
++#ifdef _WIN64
++    gapSMemHeapSlots[pBlock->tSig.wHeapHigh] = 0;
++#endif
+     VirtualFree(pBlock, 0, 0x8000);
+ }
+ 
+diff -ruN a/Source/Storm/SOURCE/SMSG.CPP b/Source/Storm/SOURCE/SMSG.CPP
+--- a/Source/Storm/SOURCE/SMSG.CPP	2026-12-01 13:41:25.531928278 -0800
++++ b/Source/Storm/SOURCE/SMSG.CPP	2026-12-01 13:41:25.536298972 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2StormTypes.h"
+ #include "Storm.h"
+ #include "D2GameTypes.h"
+@@ -37,12 +43,12 @@
+ extern "C" __declspec(dllimport) int __stdcall TranslateMessage(const D2WinMsgStrc* pMsg);                  // 0x006CC47C
+ 
+ int __stdcall SEvtBreakHandlerChain(void* pData); // 0x00426E80
+-int __stdcall SEvtDispatch(unsigned int nType, unsigned int nSubType, unsigned int nId, void* pData); // 0x00426F90
+-int __stdcall SEvtPushState(unsigned int nType, unsigned int nSubtype); // 0x00426370
+-int __stdcall SEvtRegisterHandler(unsigned int nType, unsigned int nSubType, unsigned int nId, unsigned int dwFlags, SEVTHANDLER pfnHandler); // 0x00426420
+-int __stdcall SEvtUnregisterHandler(unsigned int nType, unsigned int nSubType, unsigned int nId, void* pfnHandler); // 0x00426720
+-int __stdcall SEvtUnregisterType(unsigned int nType, unsigned int nSubType); // 0x00426810
+-int __stdcall SEvtPopState(unsigned int nType, unsigned int nSubType); // 0x004269C0
++int __stdcall SEvtDispatch(unsigned int nType, D2_UINTPTR nSubType, unsigned int nId, void* pData); // 0x00426F90
++int __stdcall SEvtPushState(unsigned int nType, D2_UINTPTR nSubtype); // 0x00426370
++int __stdcall SEvtRegisterHandler(unsigned int nType, D2_UINTPTR nSubType, unsigned int nId, unsigned int dwFlags, SEVTHANDLER pfnHandler); // 0x00426420
++int __stdcall SEvtUnregisterHandler(unsigned int nType, D2_UINTPTR nSubType, unsigned int nId, void* pfnHandler); // 0x00426720
++int __stdcall SEvtUnregisterType(unsigned int nType, D2_UINTPTR nSubType); // 0x00426810
++int __stdcall SEvtPopState(unsigned int nType, D2_UINTPTR nSubType); // 0x004269C0
+ 
+ int __stdcall SMsgRegisterCommand(HWND__* hWnd, unsigned int nId, SMSGHANDLER pHandler);
+ int __stdcall SMsgRegisterKeyDown(HWND__* hWnd, unsigned int nId, SMSGHANDLER pHandler);
+@@ -99,8 +105,8 @@
+     }
+     D2SMsgLinkStrc* NextLink(int nLinkOffset)
+     {
+-        if ((int)m_next < 0)
+-            return (D2SMsgLinkStrc*)~(unsigned int)m_next;
++        if ((D2_INTPTR)m_next < 0)
++            return (D2SMsgLinkStrc*)~(D2_UINTPTR)m_next;
+         if (nLinkOffset < 0)
+             nLinkOffset = (char*)this - m_prevlink->m_next;
+         return (D2SMsgLinkStrc*)(m_next + nLinkOffset);
+@@ -184,7 +190,7 @@
+ // 0x004204F0
+ char* __fastcall sub_00601B60_LinkNext(D2SMsgLinkStrc* pLink)
+ {
+-    return (int)pLink->m_next > 0 ? pLink->m_next : 0;
++    return (D2_INTPTR)pLink->m_next > 0 ? pLink->m_next : 0;
+ }
+ 
+ // 0x00420500
+@@ -192,7 +198,7 @@
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x00420D80
+@@ -245,10 +251,10 @@
+ // 0x00420320
+ int __stdcall SMsgPopRegisterState(void* pContext)
+ {
+-    SEvtPopState(0x534D5348, (unsigned int)pContext);
+-    SEvtPopState(0x534D5349, (unsigned int)pContext);
+-    SEvtPopState(0x534D534A, (unsigned int)pContext);
+-    SEvtPopState(0x534D5347, (unsigned int)pContext);
++    SEvtPopState(0x534D5348, (D2_UINTPTR)pContext);
++    SEvtPopState(0x534D5349, (D2_UINTPTR)pContext);
++    SEvtPopState(0x534D534A, (D2_UINTPTR)pContext);
++    SEvtPopState(0x534D5347, (D2_UINTPTR)pContext);
+     return 1;
+ }
+ 
+@@ -279,7 +285,7 @@
+ // 0x004209E0
+ static WNDREC* FindWindow(void* hWnd)
+ {
+-    for (WNDREC* pNode = gWndRecList_00708860.Head(); _ReadWriteBarrier(), (int)pNode > 0; pNode = pNode->m_link.m_next)
++    for (WNDREC* pNode = gWndRecList_00708860.Head(); _ReadWriteBarrier(), (D2_INTPTR)pNode > 0; pNode = pNode->m_link.m_next)
+     {
+         if (pNode->hWnd == hWnd)
+             return pNode;
+@@ -297,10 +303,10 @@
+     WNDREC* pRec = FindWindow(hWnd);
+     if (pRec)
+     {
+-        SEvtUnregisterType(0x534D5347, (unsigned int)hWnd);
+-        SEvtUnregisterType(0x534D5348, (unsigned int)hWnd);
+-        SEvtUnregisterType(0x534D534A, (unsigned int)hWnd);
+-        SEvtUnregisterType(0x534D5349, (unsigned int)hWnd);
++        SEvtUnregisterType(0x534D5347, (D2_UINTPTR)hWnd);
++        SEvtUnregisterType(0x534D5348, (D2_UINTPTR)hWnd);
++        SEvtUnregisterType(0x534D534A, (D2_UINTPTR)hWnd);
++        SEvtUnregisterType(0x534D5349, (D2_UINTPTR)hWnd);
+         gWndRecList_00708860.DeleteNode(pRec);
+     }
+ }
+@@ -315,7 +321,7 @@
+     {
+         AddWindow(hWnd);
+     }
+-    return nValid ? SEvtRegisterHandler(nType, (unsigned int)hWnd, nId, 0, (SEVTHANDLER)pHandler) : 0;
++    return nValid ? SEvtRegisterHandler(nType, (D2_UINTPTR)hWnd, nId, 0, (SEVTHANDLER)pHandler) : 0;
+ }
+ 
+ // 0x00420AB0
+@@ -325,7 +331,7 @@
+     {
+         AddWindow(hWnd);
+     }
+-    return SEvtUnregisterHandler(nType, (unsigned int)hWnd, nId, pHandler);
++    return SEvtUnregisterHandler(nType, (D2_UINTPTR)hWnd, nId, pHandler);
+ }
+ 
+ // 0x00420AE0
+@@ -367,18 +373,18 @@
+     void* hTarget = hWnd;
+     for (;;)
+     {
+-        SEvtDispatch(0x534D5347, (unsigned int)hTarget, uMsg, &tParams);
++        SEvtDispatch(0x534D5347, (D2_UINTPTR)hTarget, uMsg, &tParams);
+         if (uMsg == 0x111)
+         {
+-            SEvtDispatch(0x534D5348, (unsigned int)hTarget, (unsigned short)wParam, &tParams);
++            SEvtDispatch(0x534D5348, (D2_UINTPTR)hTarget, (unsigned short)wParam, &tParams);
+         }
+         else if (uMsg == 0x100)
+         {
+-            SEvtDispatch(0x534D5349, (unsigned int)hTarget, wParam, &tParams);
++            SEvtDispatch(0x534D5349, (D2_UINTPTR)hTarget, wParam, &tParams);
+         }
+         else if (uMsg == 0x101)
+         {
+-            SEvtDispatch(0x534D534A, (unsigned int)hTarget, wParam, &tParams);
++            SEvtDispatch(0x534D534A, (D2_UINTPTR)hTarget, wParam, &tParams);
+         }
+         if (!hTarget || hTarget != gdwGlobal_007792F4)
+         {
+@@ -460,12 +466,12 @@
+ }
+ 
+ // 0x00420D50
+-int __stdcall SMsgGetDispatcher(int a1)
++D2_INTPTR __stdcall SMsgGetDispatcher(int a1)
+ {
+     VALIDATEBEGIN;
+     VALIDATE(!a1);
+     VALIDATEEND;
+-    return nValid ? (int)&DispatcherWindowProc : 0;
++    return nValid ? (D2_INTPTR)&DispatcherWindowProc : 0;
+ }
+ 
+ // 0x00420D90
+diff -ruN a/Source/Storm/SOURCE/SREG.CPP b/Source/Storm/SOURCE/SREG.CPP
+--- a/Source/Storm/SOURCE/SREG.CPP	2026-12-01 13:41:25.531477620 -0800
++++ b/Source/Storm/SOURCE/SREG.CPP	2026-12-01 13:41:25.536381732 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "SValidate.h"
+ #include "Storm.h"
+ #include "StormApi.h"
+@@ -61,7 +64,7 @@
+     long nUserError = 0;
+     if ((nFlags & 5) != 4)
+     {
+-        long nError = RegOpenKeyExA((void*)0x80000001, szKey, 0, 0x20019, &hKey);
++        long nError = RegOpenKeyExA((void*)(D2_INTPTR)(int)0x80000001, szKey, 0, 0x20019, &hKey);
+         if (!nError)
+         {
+             nError = RegDeleteValueA(hKey, szValue);
+@@ -84,7 +87,7 @@
+     long nMachineError = 0;
+     if ((nFlags & 5) != 1)
+     {
+-        long nError = RegOpenKeyExA((void*)0x80000002, szKey, 0, 0x20019, &hKey);
++        long nError = RegOpenKeyExA((void*)(D2_INTPTR)(int)0x80000002, szKey, 0, 0x20019, &hKey);
+         if (!nError)
+         {
+             nError = RegDeleteValueA(hKey, szValue);
+@@ -133,7 +136,7 @@
+     SStrPack(szKey, szKeyName, 0x104);
+     if (!(nFlags & 4))
+     {
+-        nError = RegOpenKeyExA((void*)0x80000001, szKey, 0, 0x20019, &hKey);
++        nError = RegOpenKeyExA((void*)(D2_INTPTR)(int)0x80000001, szKey, 0, 0x20019, &hKey);
+         if (!nError)
+         {
+             *pcbData = nSize;
+@@ -143,7 +146,7 @@
+     }
+     if (nError && !(nFlags & 1))
+     {
+-        nError = RegOpenKeyExA((void*)0x80000002, szKey, 0, 0x20019, &hKey);
++        nError = RegOpenKeyExA((void*)(D2_INTPTR)(int)0x80000002, szKey, 0, 0x20019, &hKey);
+         if (!nError)
+         {
+             *pcbData = nSize;
+@@ -171,7 +174,7 @@
+     SStrPack(szKey, szKeyName, 0x104);
+     void* hKey;
+     unsigned long nDisposition;
+-    long nError = RegCreateKeyExA((nFlags & 4) ? (void*)0x80000002 : (void*)0x80000001, szKey, 0, 0, 0, 0x20006, 0, &hKey, &nDisposition);
++    long nError = RegCreateKeyExA((nFlags & 4) ? (void*)(D2_INTPTR)(int)0x80000002 : (void*)(D2_INTPTR)(int)0x80000001, szKey, 0, 0, 0, 0x20006, 0, &hKey, &nDisposition);
+     if (!nError)
+     {
+         nError = RegSetValueExA(hKey, szValueName, 0, dwType, pData, cbData);
+diff -ruN a/Source/Storm/SOURCE/SSTR.CPP b/Source/Storm/SOURCE/SSTR.CPP
+--- a/Source/Storm/SOURCE/SSTR.CPP	2026-12-01 13:41:25.531958624 -0800
++++ b/Source/Storm/SOURCE/SSTR.CPP	2026-12-01 13:41:25.536454378 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "SValidate.h"
+ #include "Storm.h"
+ #include "D2GameTypes.h"
+@@ -101,7 +107,7 @@
+     VALIDATEEND;
+     unsigned int dwOnes = 0xFFFFFFFF;
+     const char* p = szString;
+-    while ((unsigned int)p & 3)
++    while ((D2_UINTPTR)p & 3)
+     {
+         if (!*p)
+         {
+@@ -154,9 +160,9 @@
+  valid&=source?-1:0;
+  if(!valid) { SErrSetLastError(87); return 0; }
+  if(!limit) return 0;
+- unsigned int end=(unsigned int)dest+limit-1;
+- int offset=(unsigned int)dest-end;
+- while((unsigned int)source&3) {
++ D2_UINTPTR end=(D2_UINTPTR)dest+limit-1;
++ D2_INTPTR offset=(D2_UINTPTR)dest-end;
++ while((D2_UINTPTR)source&3) {
+   if(!offset) break;
+   char ch=*source++;
+   ((char*)end)[offset]=ch;
+@@ -220,7 +226,7 @@
+  }
+  *(char*)end=0;
+ Done:
+- return valid ? offset-(unsigned int)dest+end : 0;
++ return valid ? offset-(D2_UINTPTR)dest+end : 0;
+ }
+ 
+ // 0x00414370
+@@ -301,9 +307,9 @@
+  if(!limit) return 0;
+  unsigned int dwOnes = 0xFFFFFFFF;
+  const char* p = dest;
+- unsigned int end=(unsigned int)dest+limit-1;
++ D2_UINTPTR end=(D2_UINTPTR)dest+limit-1;
+  if(limit!=0x7FFFFFFF) *(char*)end=0;
+- while ((unsigned int)p & 3)
++ while ((D2_UINTPTR)p & 3)
+  {
+   if (!*p) goto scanned;
+   ++p;
+@@ -326,8 +332,8 @@
+   }
+  }
+ scanned:
+- int offset=(unsigned int)p-end;
+- while((unsigned int)source&3) {
++ D2_INTPTR offset=(D2_UINTPTR)p-end;
++ while((D2_UINTPTR)source&3) {
+   if(!offset) break;
+   char ch=*source++;
+   ((char*)end)[offset]=ch;
+@@ -390,7 +396,7 @@
+  }
+  *(char*)end=0;
+ Done:
+- return valid ? offset-(unsigned int)dest+end : 0;
++ return valid ? offset-(D2_UINTPTR)dest+end : 0;
+ }
+ 
+ #ifndef D2_SIZE_T
+diff -ruN a/Source/Storm/SOURCE/SUNI.CPP b/Source/Storm/SOURCE/SUNI.CPP
+--- a/Source/Storm/SOURCE/SUNI.CPP	2026-12-01 13:41:25.531553981 -0800
++++ b/Source/Storm/SOURCE/SUNI.CPP	2026-12-01 13:41:25.536539551 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "Storm.h"
+ 
+ extern const unsigned int gadwUtf8FirstByteMarks[]; // 0x006FCDA0
+@@ -327,7 +330,7 @@
+     const unsigned char* pSrcEnd;
+     if (nSrcMax == 0x7FFFFFFF)
+     {
+-        pSrcEnd = (const unsigned char*)0xFFFFFFFF;
++        pSrcEnd = (const unsigned char*)(D2_INTPTR)-1;
+     }
+     else
+     {
+diff -ruN a/Source/Storm/Storm.h b/Source/Storm/Storm.h
+--- a/Source/Storm/Storm.h	2026-12-01 13:41:25.532688675 -0800
++++ b/Source/Storm/Storm.h	2026-12-01 13:41:25.536609438 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2Structs.h"
+ #pragma once
+ 
+@@ -207,15 +213,15 @@
+ 
+     D2ChatStormLinkStrc* NextLink(int nLinkOffset)
+     {
+-        if ((int)m_next < 0)
+-            return (D2ChatStormLinkStrc*)~(unsigned int)m_next;
++        if ((D2_INTPTR)m_next < 0)
++            return (D2ChatStormLinkStrc*)~(D2_UINTPTR)m_next;
+         if (nLinkOffset < 0)
+             nLinkOffset = (char*)this - m_prevlink->m_next;
+         return (D2ChatStormLinkStrc*)(m_next + nLinkOffset);
+     }
+     char* MaskNext()
+     {
+-        return (char*)((((int)m_next <= 0) - 1) & (int)m_next);
++        return (char*)((((D2_INTPTR)m_next <= 0) - 1) & (D2_INTPTR)m_next);
+     }
+     void Unlink()
+     {
+@@ -244,7 +250,7 @@
+     void InitializeTerminator()
+     {
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+     }
+     void IGNORELIST_InitStringListTerminator();
+     char* IGNORELIST_GetStringListHead();
+@@ -283,7 +289,7 @@
+     void InitializeTerminator()
+     {
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+     }
+     void IGNORELIST_InitMappingListTerminator();
+     char* IGNORELIST_GetMappingListHead();
+@@ -358,8 +364,8 @@
+     }
+     D2CommonStormSlotLinkStrc* NextLink(int nLinkOffset)
+     {
+-        if ((int)m_next < 0)
+-            return (D2CommonStormSlotLinkStrc*)~(unsigned int)m_next;
++        if ((D2_INTPTR)m_next < 0)
++            return (D2CommonStormSlotLinkStrc*)~(D2_UINTPTR)m_next;
+         if (nLinkOffset < 0)
+             nLinkOffset = (char*)this - m_prevlink->m_next;
+         return (D2CommonStormSlotLinkStrc*)(m_next + nLinkOffset);
+@@ -540,8 +546,8 @@
+ 
+     D2SCompLinkStrc* NextLink(int nLinkOffset)
+     {
+-        if ((int)m_next < 0)
+-            return (D2SCompLinkStrc*)~(unsigned int)m_next;
++        if ((D2_INTPTR)m_next < 0)
++            return (D2SCompLinkStrc*)~(D2_UINTPTR)m_next;
+         if (nLinkOffset < 0)
+             nLinkOffset = (char*)this - m_prevlink->m_next;
+         return (D2SCompLinkStrc*)(m_next + nLinkOffset);
+@@ -620,7 +626,7 @@
+ 
+ struct D2StormRequestCallbackStrc
+ {
+-    void (__stdcall* pfnDone)(unsigned int nSize, unsigned char* pEnd, D2StormRequestCallbackStrc* pCallback);
++    void (__stdcall* pfnDone)(D2_UINTPTR nSize, unsigned char* pEnd, D2StormRequestCallbackStrc* pCallback);
+ };
+ 
+ struct D2StormRequestLinkStrc
+@@ -630,8 +636,8 @@
+ 
+     D2StormRequestLinkStrc* NextLink(int nLinkOffset)
+     {
+-        if ((int)m_next < 0)
+-            return (D2StormRequestLinkStrc*)~(unsigned int)m_next;
++        if ((D2_INTPTR)m_next < 0)
++            return (D2StormRequestLinkStrc*)~(D2_UINTPTR)m_next;
+         if (nLinkOffset < 0)
+             nLinkOffset = (char*)this - m_prevlink->m_next;
+         return (D2StormRequestLinkStrc*)(m_next + nLinkOffset);
+diff -ruN a/Source/Storm/Unknown_0041E9C0.cpp b/Source/Storm/Unknown_0041E9C0.cpp
+--- a/Source/Storm/Unknown_0041E9C0.cpp	2026-12-01 13:41:25.532719098 -0800
++++ b/Source/Storm/Unknown_0041E9C0.cpp	2026-12-01 13:41:25.536688281 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "Storm.h"
+ #include "D2GameTypes.h"
+ #include "D2StormTypes.h"
+@@ -233,7 +236,7 @@
+     return nLow;
+ }
+ 
+-unsigned int __fastcall sub_M119_Emit_00420E90(unsigned __int64* pValue, int nOther)
++unsigned int __fastcall sub_M119_Emit_00420E90(unsigned __int64* pValue, D2_INTPTR nOther)
+ {
+     return ExtractLowPart(pValue) + ExtractLowPartSx((unsigned __int64*)nOther);
+ }
+diff -ruN a/Source/Storm/zlib/crc32.c b/Source/Storm/zlib/crc32.c
+--- a/Source/Storm/zlib/crc32.c	2026-12-01 13:41:25.532349021 -0800
++++ b/Source/Storm/zlib/crc32.c	2026-12-01 13:41:25.536750871 -0800
+@@ -1,4 +1,7 @@
+ // Altered from the original zlib source.
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #define ZSWAP32(q) ((((q) >> 24) & 0xff) + (((q) >> 8) & 0xff00) + \
+                     (((q) & 0xff00) << 8) + (((q) & 0xff) << 24))
+ #define DOLIT4 c ^= *buf4++; \
+@@ -47,7 +50,7 @@
+ 
+     c = (unsigned long)crc;
+     c = ~c;
+-    while (len && ((int)buf & 3)) {
++    while (len && ((D2_INTPTR)buf & 3)) {
+         c = crc_table[0][(c ^ *buf++) & 0xff] ^ (c >> 8);
+         len--;
+     }
+@@ -78,7 +81,7 @@
+ 
+     c = ZSWAP32((unsigned long)crc);
+     c = ~c;
+-    while (len && ((int)buf & 3)) {
++    while (len && ((D2_INTPTR)buf & 3)) {
+         c = crc_table[4][(c >> 24) ^ *buf++] ^ (c << 8);
+         len--;
+     }

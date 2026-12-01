@@ -8,10 +8,7 @@
 
 extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-inline void* operator new(D2_SIZE_T, void* pPlace) throw()
+inline void* operator new(unsigned int, void* pPlace) throw()
 {
     return pPlace;
 }

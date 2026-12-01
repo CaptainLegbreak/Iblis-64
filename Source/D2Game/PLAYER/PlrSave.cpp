@@ -221,10 +221,7 @@ int __stdcall UNITS_GetInventoryGoldLimit(D2UnitStrc* pUnit); // 0x00622E70
 
 #include "D2CorpseSave.h"
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
 
 
@@ -274,7 +271,7 @@ void __stdcall SUNITPROXY_UpdateVendorInventory(D2GameStrc* pGame, unsigned char
 
 extern "C" _iobuf* __cdecl fopen(const char* szFileName, const char* szMode); // 0x0068239A
 
-extern "C" D2_SIZE_T __cdecl fwrite(const void* pBuffer, D2_SIZE_T nSize, D2_SIZE_T nCount, _iobuf* pFile);
+extern "C" unsigned int __cdecl fwrite(const void* pBuffer, unsigned int nSize, unsigned int nCount, _iobuf* pFile);
 
 extern "C" int __cdecl fclose(_iobuf* pFile); // 0x00681FDC
 

@@ -27,6 +27,7 @@ class SpinnerImplementation;
 #include "D2ClientUiWidget.h"
 #include "D2ClientDecls.h"
 #include "D2LangDecls.h"
+#include "D2GfxApi.h"
 
 
 
@@ -100,11 +101,7 @@ public:
 
 
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 extern D2ButtonStringStrc gaButtonStrings[]; // 0x007275A8
 
 
@@ -176,7 +173,7 @@ extern "C" unsigned int __stdcall CelGetHeight(D2CelStrc* pCel);                
 
 
 
-extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
+extern "C" unsigned int __cdecl strlen(const char* szString);
 
 extern "C" int __cdecl atoi(const char* szString);                                                          // 0x00681EBB
 

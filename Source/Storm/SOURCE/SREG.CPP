@@ -209,7 +209,7 @@ int __stdcall SRegDeleteValue(const char* szKeyName, const char* szValueName, un
 }
 
 // 0x00414DE0
-int __stdcall SRegLoadData(const char* szKeyName, const char* szValueName, unsigned int nFlags, unsigned char* pData, unsigned long nSize, unsigned long* pcbData)
+int __stdcall SRegLoadData(const char* szKeyName, const char* szValueName, unsigned int nFlags, void* pData, unsigned long nSize, unsigned long* pcbData)
 {
     VALIDATEBEGIN;
     VALIDATE(szKeyName);
@@ -222,7 +222,7 @@ int __stdcall SRegLoadData(const char* szKeyName, const char* szValueName, unsig
     unsigned long dwBytesRead;
     if (!pcbData)
         pcbData = &dwBytesRead;
-    return LoadRegistryEntry(szKeyName, szValueName, nFlags, &dwType, pData, nSize, pcbData);
+    return LoadRegistryEntry(szKeyName, szValueName, nFlags, &dwType, static_cast<unsigned char*>(pData), nSize, pcbData);
 }
 
 // 0x00414E50

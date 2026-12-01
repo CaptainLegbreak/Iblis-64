@@ -43,10 +43,7 @@ struct D2ItemStatCostTxt;
 
 struct D2StatesTxt;
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-typedef D2_SIZE_T size_t;
+typedef unsigned int size_t;
 
 extern D2DataTablesStrc* sgptDataTables;
 
@@ -64,7 +61,7 @@ extern "C" int __cdecl SStrVPrintf(char* szDest, unsigned int nMaxCount, const c
 
 extern "C" char* __cdecl strcat(char* szDest, const char* szSource);
 
-extern "C" D2_SIZE_T __cdecl strlen(const char* sz);
+extern "C" unsigned int __cdecl strlen(const char* sz);
 
 // 0x00624700
 void __fastcall LOGGING_SetLogValue(int nValue)

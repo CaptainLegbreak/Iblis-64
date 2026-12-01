@@ -54,10 +54,7 @@ static int __stdcall InternalRegister(unsigned int nType, HWND__* hWnd, unsigned
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-inline void* operator new(D2_SIZE_T, void* pPlace) throw()
+inline void* operator new(unsigned int, void* pPlace) throw()
 {
     return pPlace;
 }

@@ -14,6 +14,7 @@
 #include "D2DDrawApi.h"
 #include "D2Direct3DApi.h"
 #include "D2GdiDecls.h"
+#include "D2GfxApi.h"
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 
@@ -46,8 +47,6 @@ extern "C" __declspec(dllimport) int __stdcall GdiFlush();
 
 extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* hDC);
 
-void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
-
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern const char gszEmptyAssertText; // 0x006CC837
@@ -66,7 +65,7 @@ extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* ho);
 
 extern tagPALETTEENTRY gatGamePalette[256]; // 0x007C8CC8
 
-void* gpSurfaceBits; // 0x007C9154
+unsigned char* gpSurfaceBits; // 0x007C9154
 
 void* ghBufferBitmap; // 0x0098A164
 
@@ -78,10 +77,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalS
 
 extern "C" __declspec(dllimport) unsigned int __stdcall SetPaletteEntries(void* hPalette, unsigned int nStart, unsigned int nEntries, const tagPALETTEENTRY* pEntries);
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 
 extern D2RgbQuad006C7FA0Strc gatGdiColors[256];                                                                // 0x00989C40
 
@@ -117,7 +113,7 @@ int __stdcall CelGetOffsetX(D2CelStrc* pCel);                                   
 int __stdcall CelGetOffsetY(D2CelStrc* pCel);                                                               // 0x00601950
 
 
-void __stdcall CelDrawEx(D2GfxDataStrc* pContext, int nX, int nY, int nOriginX, int nModeWidth, unsigned char* pBuffer, int nHeight, int nWidth, int nArg9, unsigned char* pCaps, int nSkipTop, int nDrawHeight, int nArg13); // 0x00601650
+void __stdcall CelDrawEx(D2GfxDataStrc* pContext, int nX, int nY, int nOriginX, int nModeWidth, unsigned char* pBuffer, int nHeight, int nWidth, int nArg9, int nCaps, int nSkipTop, int nDrawHeight, int nArg13); // 0x00601650
 
 void __stdcall CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, unsigned char* pShadowTable, int nArg10); // 0x00601730
 
@@ -257,12 +253,11 @@ extern "C" __declspec(dllimport) int __stdcall GetClientRect(void* hWnd, tagRECT
 extern "C" __declspec(dllimport) int __stdcall StretchBlt(void* hDest, int nX, int nY, int nWidth, int nHeight, void* hSrc, int nSrcX, int nSrcY, int nSrcWidth, int nSrcHeight, unsigned long nRop);
 extern "C" __declspec(dllimport) int __stdcall GdiFlush();
 extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* hDC);
-void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
 extern void* ghPalette; // 0x0098A160
 
 
 extern "C" __declspec(dllimport) unsigned int __stdcall SetPaletteEntries(void* hPalette, unsigned int nStart, unsigned int nEntries, const tagPALETTEENTRY* pEntries);
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 extern D2RgbQuad006C7FA0Strc gatGdiColors[256]; // 0x00989C40
 extern tagPALETTEENTRY gatGamePalette[256]; // 0x007C8CC8
 
@@ -776,7 +771,7 @@ void __fastcall GDICORE_DrawImageRows(D2GfxDataStrc* pContext, int nX, int nY, i
         return;
 
     CelDrawEx(pContext, nX, nY, gnGdiOriginX, gnModeWidth, gpScreenBuffer_007C9154,
-        gnRenderHeight, gnRenderWidth, 0, (unsigned char*)GDICORE_GetSetting(nDrawMode, &nDrawHeight),
+        gnRenderHeight, gnRenderWidth, 0, GDICORE_GetSetting(nDrawMode, &nDrawHeight),
         nSkipTop, nDrawHeight, 0);
 }
 
@@ -809,7 +804,7 @@ void __fastcall GDICORE_DrawCelClipped(D2GfxDataStrc* pContext, int nX, int nY, 
         return;
 
     CelDrawEx(pContext, nX, nY, tClip.nLeft, tClip.nRight, gpScreenBuffer_007C9154, gnRenderHeight, gnRenderWidth, 0,
-        (unsigned char*)GDICORE_GetSetting(nDrawMode, (int*)&pClip), tClip.nFirstRow, tClip.nRows, 0);
+        GDICORE_GetSetting(nDrawMode, (int*)&pClip), tClip.nFirstRow, tClip.nRows, 0);
 }
 // 0x006C88A0
 void __stdcall GDICORE_CelDrawHilight(int nUnused1, int nUnused2)

@@ -102,10 +102,7 @@ extern D2MsgHandlerEntryStrc gaTextMsgHandlers[]; // 0x00722600
 
 extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int nCodePage, unsigned long dwFlags, const char* szSource, int nSource, Unicode* wszDest, int nDest); // 0x006CC29C
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
+extern "C" unsigned int __cdecl strlen(const char* szString);
 
 
 Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource); // 0x005267E0
@@ -442,7 +439,7 @@ extern D2RectStrc gtTextRect_007BF1D0; // 0x007BF1D0
 static int __stdcall TEXT_AdvanceTextBox(int bIgnore, D2TextBoxStrc* pTextBox); // 0x004A0770
 
 
-inline void* operator new(D2_SIZE_T, void* pWhere) { return pWhere; }
+inline void* operator new(unsigned int, void* pWhere) { return pWhere; }
 
 
 
@@ -972,8 +969,6 @@ bool __stdcall TEXT_IsStatButtonHidden(int nArg)
         return true;
     return (bool)GAME_GetUIVarState(0xC);
 }
-
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
 // 0x004A6A70
 void __cdecl TEXT_DrawLeftPanelButton()

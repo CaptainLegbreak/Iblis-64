@@ -139,10 +139,7 @@ extern "C" __declspec(dllimport) int __stdcall DispatchMessageA(const D2WinMsgSt
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned int nMilliseconds); // 0x006CC258
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x00683840
+extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize); // 0x00683840
 
 
 
@@ -224,7 +221,7 @@ extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern void* gpBloodRemap; // 0x007BB384
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 
 
@@ -380,7 +377,7 @@ struct D2Packet96RecordStrc
 
 
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
 
 int gnPacketBytes; // 0x007A6AF4
@@ -396,7 +393,7 @@ extern "C" const char gszSCmdSourceFile[];
 int gnPacketRecordSize; // 0x007A5230
 
 
-extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
+extern "C" unsigned int __cdecl strlen(const char* szString);
 
 
 #pragma pack(push, 1)

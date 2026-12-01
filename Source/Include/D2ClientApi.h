@@ -141,7 +141,7 @@ extern int gbMcpPacket0FReceived; // 0x00798F5C
 extern int gbMcpCreateQueued; // 0x00798F7C
 extern unsigned short gwMcpReplyRequestId; // 0x00798F80
 extern int gbMcpServerAddressReceived; // 0x00798F84
-extern void* gpMcpConnection; // 0x00798FB4
+extern struct D2ThreadRecord006BC5A0Strc* gpMcpConnection; // 0x00798FB4
 extern int gbMcpPacket0BReceived; // 0x00799100
 extern int gnMcpCreateQueuePosition; // 0x00799104
 extern char gabMcpReply[4]; // 0x00799108

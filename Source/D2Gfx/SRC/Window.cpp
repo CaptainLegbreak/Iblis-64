@@ -36,10 +36,7 @@ int gbIsWindowed; // 0x007C8CB4
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds); // 0x006CC258
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 
 void __cdecl WINDOW_HideSystemCursor(); // 0x004F5510
 
@@ -155,7 +152,7 @@ struct D2DevModeStrc
 };
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GdiSetBatchLimit(unsigned long dwLimit); // 0x006CC0DC
 

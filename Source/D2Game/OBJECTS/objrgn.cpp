@@ -43,10 +43,7 @@ union D2SeedStrc;
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDest, int nValue, D2_SIZE_T nSize);
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize);
 
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
@@ -355,7 +352,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volati
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);  // 0x006CC204
 
-extern "C" int __cdecl strncmp(const char*,const char*,D2_SIZE_T);
+extern "C" int __cdecl strncmp(const char*,const char*,unsigned int);
 
 
 enum { MODE_MASK = 15 };

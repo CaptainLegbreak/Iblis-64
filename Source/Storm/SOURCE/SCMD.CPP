@@ -149,11 +149,8 @@ extern "C" __declspec(dllimport) int __stdcall LoadStringA(void*, unsigned int, 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char*, const char*, ...);
 extern "C" __declspec(dllimport) char* __stdcall GetCommandLineA(); // 0x006CC3AC
 extern "C" char* __cdecl strstr(const char*, const char*);
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" int __cdecl strncmp(const char* szLeft, const char* szRight, D2_SIZE_T nCount); // 0x00682591
-extern "C" int __cdecl _strnicmp(const char* szString1, const char* szString2, D2_SIZE_T nCount); // 0x00686040
+extern "C" int __cdecl strncmp(const char* szLeft, const char* szRight, unsigned int nCount); // 0x00682591
+extern "C" int __cdecl _strnicmp(const char* szString1, const char* szString2, unsigned int nCount); // 0x00686040
 extern "C" long __cdecl strtol(const char* szString, char** ppEnd, int nRadix); // 0x0068676E
 extern "C" unsigned long __cdecl strtoul(const char* szString, char** ppEnd, int nRadix); // 0x006867B2
 
@@ -184,7 +181,7 @@ int __stdcall SCmdGetNum(int nId); // 0x006C4D70
 int __stdcall SCmdProcess(const char* szCommandLine, int bSkipFirst, OptionCallbackToken pfnExtra, D2ErrorCallback pfnError);
 int __stdcall SCmdRegisterArgument(unsigned int dwFlags, unsigned int dwId, const char* szName, void* pVariable, unsigned int nBytes, int nSetValue, int nSetMask, OptionCallback pfnCallback);
 
-inline void* operator new(D2_SIZE_T, void* pMemory) throw() { return pMemory; }
+inline void* operator new(unsigned int, void* pMemory) throw() { return pMemory; }
 
 inline void CMDDEF::operator delete(void* pMemory)
 {

@@ -20,8 +20,8 @@ replay tests' expected outputs from stock 1.14d.
 - **Gameplay is 1.14d's.** Every replay case must give the same output as stock 1.14d. A difference is a bug.
 - **No Blizzard data in the repository.** No game files, art, sound, video, MPQ or CASC contents, RSA keys. The
   game reads the player's own install at run time (1.14d's MPQs; optionally D2R's CASC store).
-- **Game-code fixes go into Codex**, under Codex's rules (its 2005 build stays byte-identical). This repository
-  holds only a synced copy of Codex's source plus what a 64-bit build needs around it.
+- **Codex stays strictly the 1.14d source reconstruction.** Nothing 64-bit goes into it. This repository holds a
+  synced, untouched copy of Codex's source and, on top of it, the 64-bit port's changes as a patch layer.
 
 See [docs/PLAN.md](docs/PLAN.md) for the steps.
 
@@ -30,6 +30,11 @@ See [docs/PLAN.md](docs/PLAN.md) for the steps.
 `Source/` is Iblis-Codex's game source as `tools/codex_sync.py` writes it (initialised data rendered into the
 files, Codex build markers dropped); `tools/CODEX_SYNC` names the Codex commit. To update:
 `python3 tools/codex_sync.py PATH_TO_CODEX_CHECKOUT`. Don't edit `Source/` by hand.
+
+The 64-bit changes are the ordered patches in `x64/patches/` (see [docs/X64_PATCHES.md](docs/X64_PATCHES.md)).
+`python3 tools/x64_apply.py` copies `Source/` to `x64/tree/Source` and applies them; the 64-bit build compiles
+`x64/tree`. After a sync, a patch that no longer applies is fixed in place: edit `x64/tree`, then
+`python3 tools/x64_apply.py --refresh NNNN-name.patch`.
 
 ## Licence
 

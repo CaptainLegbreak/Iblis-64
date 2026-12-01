@@ -13,10 +13,7 @@ extern "C" const char gszEmptyAssertText;                                       
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);                          // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);                          // 0x006829C0
 
 
 
@@ -26,7 +23,7 @@ char* gpMcpPacket; // 0x007992F4
 
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
 
-extern "C" void* __cdecl memset(void* pDest, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize); // 0x00681EF0
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
@@ -46,7 +43,7 @@ void __cdecl D2MCPClientCloseMCP(); // 0x00449AD0
 
 int __stdcall CHATDLG_RequestCharLogon(const char* szName);                                                    // 0x00449E10
 
-void __stdcall D2QSSOCKET_DestroyRecord(void* pConnection);                                                             // 0x006BC780
+void __stdcall D2QSSOCKET_DestroyRecord(D2ThreadRecord006BC5A0Strc* pConnection);                                                             // 0x006BC780
 
 extern char gszMcpGameServerIP[]; // 0x007992CC
 
@@ -54,7 +51,7 @@ extern int gnMcpGameToken; // 0x00798FB0
 
 extern int gdwMcpGameHash; // 0x00798F88
 
-void* gpMcpConnection; // 0x00798FB4
+D2ThreadRecord006BC5A0Strc* gpMcpConnection; // 0x00798FB4
 
 struct D2QSSOCKET_SetPacketFormat;
 
@@ -83,7 +80,7 @@ void __stdcall D2QSSOCKET_ConnectAndWait(D2ThreadRecord006BC5A0Strc* pConnection
 
 void __stdcall D2QSSOCKET_Close(D2ThreadRecord006BC5A0Strc* pConnection);                                                       // 0x006BC680
 
-FSafeSock* __stdcall D2QSSOCKET_GetSafeSock(void* pConnection);                                          // 0x006BC810
+FSafeSock* __stdcall D2QSSOCKET_GetSafeSock(D2ThreadRecord006BC5A0Strc* pConnection);                                          // 0x006BC810
 
 D2LaunchThreadRecordStrc gtThreadRecord;                                                           // 0x00798FB8
 

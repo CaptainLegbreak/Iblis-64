@@ -1,0 +1,439 @@
+diff -ruN a/Source/Bnclient/Bnclient.h b/Source/Bnclient/Bnclient.h
+--- a/Source/Bnclient/Bnclient.h	2026-12-01 13:41:25.395561229 -0800
++++ b/Source/Bnclient/Bnclient.h	2026-12-01 13:41:25.432722205 -0800
+@@ -11,7 +11,10 @@
+ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds); // 0x006CC258
+ extern "C" const char gszEmptyAssertText; // 0x006CC837
+ extern "C" int __cdecl rand(); // 0x00687461
+-extern "C" unsigned int __security_cookie; // 0x00749DE0
++#ifndef D2_SIZE_T
++#define D2_SIZE_T unsigned int
++#endif
++extern "C" D2_SIZE_T __security_cookie; // 0x00749DE0
+ extern "C" void __cdecl srand(unsigned int nSeed); // 0x00687454
+ #ifndef D2_SIZE_T
+ #define D2_SIZE_T unsigned int
+diff -ruN a/Source/D2BNClient/D2BNClient.h b/Source/D2BNClient/D2BNClient.h
+--- a/Source/D2BNClient/D2BNClient.h	2026-12-01 13:41:25.395806979 -0800
++++ b/Source/D2BNClient/D2BNClient.h	2026-12-01 13:41:25.432813555 -0800
+@@ -42,7 +42,7 @@
+ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
+ extern "C" int __cdecl toupper(int nChar); // 0x00685385
+ extern "C" int __stdcall WSAGetLastError(); // 0x006B0168
+-extern "C" unsigned int __security_cookie; // 0x00749DE0
++extern "C" D2_SIZE_T __security_cookie; // 0x00749DE0
+ extern "C" unsigned long __stdcall inet_addr(const char* szAddress); // 0x006B0150
+ extern D2BnMessageStrc* gpMessageHead; // 0x00882020
+ extern D2BnMessageStrc* gpMessageTail; // 0x00882024
+diff -ruN a/Source/D2Client/GAME/SCmd.cpp b/Source/D2Client/GAME/SCmd.cpp
+--- a/Source/D2Client/GAME/SCmd.cpp	2026-12-01 13:41:25.397065192 -0800
++++ b/Source/D2Client/GAME/SCmd.cpp	2026-12-01 13:41:25.433062444 -0800
+@@ -1,3 +1,6 @@
++#ifdef _WIN64
++#include <intrin.h>
++#endif
+ #include "D2StateIds.h"
+ #include "D2LevelIds.h"
+ #include "D2StatIds.h"
+@@ -2526,12 +2529,18 @@
+     {
+         return 0;
+     }
++#ifdef _WIN64
++    unsigned long nIndex64;
++    _BitScanReverse(&nIndex64, nValue);
++    nValue = nIndex64 + 1;
++#else
+     __asm
+     {
+         bsr eax, nValue
+         inc eax
+         mov nValue, eax
+     }
++#endif
+     return nValue;
+ }
+ 
+diff -ruN a/Source/D2Client/UI/automap.cpp b/Source/D2Client/UI/automap.cpp
+--- a/Source/D2Client/UI/automap.cpp	2026-12-01 13:41:25.397980634 -0800
++++ b/Source/D2Client/UI/automap.cpp	2026-12-01 13:41:25.433427644 -0800
+@@ -1,3 +1,6 @@
++#ifdef _WIN64
++#include <intrin.h>
++#endif
+ #include "D2Client.h"
+ #include "D2ClientFuncs.h"
+ #include "D2Constants.h"
+@@ -1406,12 +1409,16 @@
+ unsigned __int64 __cdecl AUTOMAP_ReadTimeStampCounter()
+ {
+     unsigned __int64 nTicks;
++#ifdef _WIN64
++    nTicks = __rdtsc();
++#else
+     __asm
+     {
+         rdtsc
+         mov dword ptr nTicks[0], eax
+         mov dword ptr nTicks[4], edx
+     }
++#endif
+     return nTicks;
+ }
+ 
+diff -ruN a/Source/D2Common/DATATBLS/ItemTbls.cpp b/Source/D2Common/DATATBLS/ItemTbls.cpp
+--- a/Source/D2Common/DATATBLS/ItemTbls.cpp	2026-12-01 13:41:25.401166595 -0800
++++ b/Source/D2Common/DATATBLS/ItemTbls.cpp	2026-12-01 13:41:25.433668696 -0800
+@@ -223,7 +223,7 @@
+ 
+ extern int DATATBLS_LoadFromBin; // 0x00744308
+ 
+-extern "C" unsigned int __security_cookie; // 0x00749DE0
++extern "C" D2_SIZE_T __security_cookie; // 0x00749DE0
+ 
+ extern "C" void __fastcall __security_check_cookie(unsigned int nCookie); // 0x00681A48
+ 
+diff -ruN a/Source/D2Game/D2Game.h b/Source/D2Game/D2Game.h
+--- a/Source/D2Game/D2Game.h	2026-12-01 13:41:25.408627745 -0800
++++ b/Source/D2Game/D2Game.h	2026-12-01 13:41:25.433832662 -0800
+@@ -178,7 +178,7 @@
+ int __stdcall MISSILE_GetSkill(D2UnitStrc* pMissile); // 0x0064A280
+ int __stdcall DATATBLS_GetMonsterChainInfo(int nMonsterId, int* pMaxChainId, int* pChainId); // 0x006510C0
+ extern "C" D2_SIZE_T __cdecl fread(void* pBuffer, D2_SIZE_T nSize, D2_SIZE_T nCount, _iobuf* pFile); // 0x00684782
+-extern "C" unsigned int __security_cookie; // 0x00749DE0
++extern "C" D2_SIZE_T __security_cookie; // 0x00749DE0
+ extern "C" void __cdecl _chkstk(); // 0x006831B0
+ void __fastcall D2GAME_BOSSES_AssignUMod(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int bUnique); // 0x005A4850
+ extern "C" void __fastcall AITHINK_ExecuteAiFn(Game*, Unit*, AiState*, int); // 0x005B0E00
+diff -ruN a/Source/D2Game/GAME/SCmd.cpp b/Source/D2Game/GAME/SCmd.cpp
+--- a/Source/D2Game/GAME/SCmd.cpp	2026-12-01 13:41:25.404455761 -0800
++++ b/Source/D2Game/GAME/SCmd.cpp	2026-12-01 13:41:25.434071138 -0800
+@@ -1,3 +1,6 @@
++#ifdef _WIN64
++#include <intrin.h>
++#endif
+ #include "D2StateIds.h"
+ #include "D2StatIds.h"
+ #include "D2MonModes.h"
+@@ -2275,12 +2278,18 @@
+     {
+         return 0;
+     }
++#ifdef _WIN64
++    unsigned long nIndex64;
++    _BitScanReverse(&nIndex64, nValue);
++    nValue = nIndex64 + 1;
++#else
+     __asm
+     {
+         bsr eax, nValue
+         inc eax
+         mov nValue, eax
+     }
++#endif
+     return nValue;
+ }
+ 
+diff -ruN a/Source/D2Hell/SRC/Fault.cpp b/Source/D2Hell/SRC/Fault.cpp
+--- a/Source/D2Hell/SRC/Fault.cpp	2026-12-01 13:41:25.409649934 -0800
++++ b/Source/D2Hell/SRC/Fault.cpp	2026-12-01 13:41:25.434275069 -0800
+@@ -1,3 +1,6 @@
++#ifdef _WIN64
++#include <intrin.h>
++#endif
+ // D2Hell's fault object: the message sources and fault handler list, the assert and error boxes, the
+ // file-trust check. Its fallback message names the file: "D2Hell Fault.cpp error." (0x006DEBE8).
+ #include "D2Hell.h"
+@@ -293,6 +296,17 @@
+ {
+     int nSourceSkip = nSourcePitch - nWidth;
+     int nDestSkip = nDestPitch - nWidth;
++#ifdef _WIN64
++    for (int nRow = nRows; nRow > 0; --nRow)
++    {
++        for (int nByte = 0; nByte < nWidth; ++nByte)
++        {
++            *pDest++ = *pSource++;
++        }
++        pSource += nSourceSkip;
++        pDest += nDestSkip;
++    }
++#else
+     __asm
+     {
+         mov edi, pDest
+@@ -337,11 +351,23 @@
+         dec ebx
+         jne nextrow
+     }
++#endif
+ }
+ 
+ // 0x00517A36
+ int __fastcall HELL_CompareMemory(const void* pFirst, const void* pSecond, unsigned int nSize)
+ {
++#ifdef _WIN64
++    const unsigned char* pFirstByte = static_cast<const unsigned char*>(pFirst);
++    const unsigned char* pSecondByte = static_cast<const unsigned char*>(pSecond);
++    for (unsigned int nByte = 0; nByte < nSize; ++nByte)
++    {
++        if (pFirstByte[nByte] != pSecondByte[nByte])
++        {
++            goto different;
++        }
++    }
++#else
+     __asm
+     {
+         mov edi, pFirst
+@@ -393,6 +419,7 @@
+         repe cmpsd
+         jne different
+     }
++#endif
+     return 1;
+ different:
+     return 0;
+@@ -404,12 +431,18 @@
+     int nIndex;
+     if (!dwMask)
+         return 0;
++#ifdef _WIN64
++    unsigned long nIndex64;
++    _BitScanForward(&nIndex64, dwMask);
++    nIndex = (int)nIndex64 + 1;
++#else
+     __asm
+     {
+         bsf eax, dwMask
+         inc eax
+         mov nIndex, eax
+     }
++#endif
+     return nIndex;
+ }
+ 
+diff -ruN a/Source/D2Win/D2Win.h b/Source/D2Win/D2Win.h
+--- a/Source/D2Win/D2Win.h	2026-12-01 13:41:25.412994159 -0800
++++ b/Source/D2Win/D2Win.h	2026-12-01 13:41:25.434434994 -0800
+@@ -32,7 +32,7 @@
+ extern "C" const char gszDataGlobal[]; // 0x006D4118
+ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
+ int __cdecl HELL_FindLowestSetBit(unsigned int dwMask); // 0x00517ABB
+-extern "C" unsigned int __security_cookie; // 0x00749DE0
++extern "C" D2_SIZE_T __security_cookie; // 0x00749DE0
+ extern "C" void __fastcall __security_check_cookie(unsigned int nCookie); // 0x00681A48
+ extern D2ArchiveHandleStrc* gpD2XVideoMPQ; // 0x007D562C
+ extern D2GraphicsInterfaceStrc* gpGraphicsInterface; // 0x007C8CC0
+diff -ruN a/Source/Fog/Src/ErrorManager.cpp b/Source/Fog/Src/ErrorManager.cpp
+--- a/Source/Fog/Src/ErrorManager.cpp	2026-12-01 13:41:25.414089602 -0800
++++ b/Source/Fog/Src/ErrorManager.cpp	2026-12-01 13:41:25.434644309 -0800
+@@ -1,3 +1,6 @@
++#ifdef _WIN64
++#include <intrin.h>
++#endif
+ #include "Fog.h"
+ #include "D2FogTypes.h"
+ #include "D2NetTypes.h"
+@@ -2876,6 +2879,16 @@
+ {
+     char szVendor[16];
+     memset(szVendor, 0, sizeof(szVendor));
++#ifdef _WIN64
++    int anRegs[4];
++    __cpuid(anRegs, 0);
++    for (int nByte = 0; nByte < 4; ++nByte)
++    {
++        szVendor[nByte] = static_cast<char>(anRegs[1] >> (nByte * 8));
++        szVendor[nByte + 4] = static_cast<char>(anRegs[3] >> (nByte * 8));
++        szVendor[nByte + 8] = static_cast<char>(anRegs[2] >> (nByte * 8));
++    }
++#else
+     __asm
+     {
+         mov eax, 0
+@@ -2884,6 +2897,7 @@
+         mov dword ptr szVendor[4], edx
+         mov dword ptr szVendor[8], ecx
+     }
++#endif
+     if (!strcmp(szVendor, "GenuineIntel")) return 1;
+     if (!strcmp(szVendor, "AuthenticAMD")) return 2;
+     return !strcmp(szVendor, "CyrixInstead") ? 3 : 0;
+@@ -2923,12 +2937,18 @@
+ unsigned int __cdecl ERRORMANAGER_GetCpuSignature()
+ {
+     unsigned int nSignature;
++#ifdef _WIN64
++    int anRegs[4];
++    __cpuid(anRegs, 1);
++    nSignature = (unsigned int)anRegs[0];
++#else
+     __asm
+     {
+         mov eax, 1
+         cpuid
+         mov nSignature, eax
+     }
++#endif
+     return nSignature;
+ }
+ 
+@@ -2940,12 +2960,18 @@
+     const unsigned int nFamily = (nSignature >> 8) & 0xF;
+     if (ERRORMANAGER_GetCpuVendor() == 1 && (nFamily >= 7 || (nFamily == 6 && (nSignature & 0xF0) >= 0x80)))
+     {
++#ifdef _WIN64
++        int anRegs[4];
++        __cpuid(anRegs, 1);
++        nResult = (unsigned int)anRegs[1];
++#else
+         __asm
+         {
+             mov eax, 1
+             cpuid
+             mov nResult, ebx
+         }
++#endif
+     }
+     return nResult;
+ }
+@@ -2954,12 +2980,18 @@
+ unsigned int __fastcall ERRORMANAGER_GetCpuidEdx(unsigned int nFunction)
+ {
+     unsigned int nEdx;
++#ifdef _WIN64
++    int anRegs[4];
++    __cpuid(anRegs, (int)nFunction);
++    nEdx = (unsigned int)anRegs[3];
++#else
+     __asm
+     {
+         mov eax, nFunction
+         cpuid
+         mov nEdx, edx
+     }
++#endif
+     return nEdx;
+ }
+ 
+@@ -3287,12 +3319,18 @@
+     {
+         return 0;
+     }
++#ifdef _WIN64
++    unsigned long nIndex64;
++    _BitScanReverse(&nIndex64, nValue);
++    nValue = nIndex64 + 1;
++#else
+     __asm
+     {
+         bsr eax, nValue
+         inc eax
+         mov nValue, eax
+     }
++#endif
+     return nValue;
+ }
+ 
+@@ -3625,6 +3663,11 @@
+ // 0x00409220
+ int __fastcall ERRORMANAGER_FindZeroBit(unsigned int dwMask)
+ {
++#ifdef _WIN64
++    unsigned long nIndex64 = 0;
++    _BitScanForward(&nIndex64, ~dwMask);
++    dwMask = nIndex64;
++#else
+     __asm
+     {
+         mov ebx, dwMask
+@@ -3632,6 +3675,7 @@
+         bsf eax, ebx
+         mov dwMask, eax
+     }
++#endif
+     return dwMask;
+ }
+ 
+diff -ruN a/Source/Fog/Src/Exceptions.cpp b/Source/Fog/Src/Exceptions.cpp
+--- a/Source/Fog/Src/Exceptions.cpp	2026-12-01 13:41:25.414165319 -0800
++++ b/Source/Fog/Src/Exceptions.cpp	2026-12-01 13:41:25.434944414 -0800
+@@ -1,3 +1,6 @@
++#ifdef _WIN64
++#include <intrin.h>
++#endif
+ #include "Fog.h"
+ #include "D2GameTypes.h"
+ #include "D2NetTypes.h"
+@@ -1274,6 +1277,12 @@
+ 
+         memset(&tContext, 0, sizeof(tContext));
+         tContext.ContextFlags = 0x10007;
++#ifdef _WIN64
++        // x64: no 32-bit register context to capture here; the walk starts from an empty one.
++        dwEip = 0;
++        dwEsp = 0;
++        dwEbp = 0;
++#else
+         __asm
+         {
+             call next
+@@ -1284,6 +1293,7 @@
+             push ebp
+             pop dwEbp
+         }
++#endif
+         tContext.Eip = dwEip;
+         tContext.Esp = dwEsp;
+         tContext.Ebp = dwEbp;
+diff -ruN a/Source/Fog/Src/System/system.cpp b/Source/Fog/Src/System/system.cpp
+--- a/Source/Fog/Src/System/system.cpp	2026-12-01 13:41:25.413884868 -0800
++++ b/Source/Fog/Src/System/system.cpp	2026-12-01 13:41:25.435070849 -0800
+@@ -1,3 +1,6 @@
++#ifdef _WIN64
++#include <intrin.h>
++#endif
+ #include "Fog.h"
+ #include "D2GameTypes.h"
+ #include "D2Win32System.h"
+@@ -88,6 +91,7 @@
+     DeleteCriticalSection(&gtTimeLock);
+ }
+ 
++#ifndef _WIN64
+ // 0x004107B0
+ __declspec(naked) void __fastcall SYSTEM_AtomicStore64(void* pDest, const void* pSource)
+ {
+@@ -108,7 +112,16 @@
+         ret
+     }
+ }
++#else
++void __fastcall SYSTEM_AtomicStore64(void* pDest, const void* pSource)
++{
++    __int64* pDest64 = static_cast<__int64*>(pDest);
++    const __int64* pSource64 = static_cast<const __int64*>(pSource);
++    _InterlockedExchange64(pDest64, *pSource64);
++}
++#endif
+ 
++#ifndef _WIN64
+ // 0x004107D0
+ __declspec(naked) void __fastcall SYSTEM_AtomicRead64(void* pDest, const void* pSource)
+ {
+@@ -127,6 +140,14 @@
+         ret
+     }
+ }
++#else
++void __fastcall SYSTEM_AtomicRead64(void* pDest, const void* pSource)
++{
++    __int64* pDest64 = static_cast<__int64*>(pDest);
++    __int64* pSource64 = static_cast<__int64*>(const_cast<void*>(pSource));
++    *pDest64 = _InterlockedCompareExchange64(pSource64, 0, 0);
++}
++#endif
+ 
+ // 0x004107F0
+ unsigned __int64 __cdecl SYSTEM_GetSaveDiskFreeSpace()

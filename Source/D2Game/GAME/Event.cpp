@@ -33,10 +33,7 @@ typedef void(__fastcall* EventDefault3)(D2GameStrc*, D2UnitStrc*, int);
 static void EVENT_FreeTimer(D2GameStrc* pGame, D2EventTimerStrc* pTimer); // 0x00540CD0
 
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void*, int, D2_SIZE_T); // 0x00681EF0
+extern "C" void* __cdecl memset(void*, int, unsigned int); // 0x00681EF0
 
 static D2EventTimerSlabListStrc* EVENT_AllocTimerSlab(D2GameStrc* pGame);
 

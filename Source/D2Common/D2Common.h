@@ -87,13 +87,10 @@ extern "C" int __stdcall sub_0064B1D0_GetMissileElementMax(Unit*, Unit*, int, in
 extern "C" unsigned char gVar_006CE268; // 0x006CE268
 extern "C" unsigned char gdwBitMask6; // 0x006CE280
 extern "C" unsigned char gdwBitMask7; // 0x006CE284
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" D2_SIZE_T __cdecl fwrite(const void* pBuffer, D2_SIZE_T nSize, D2_SIZE_T nCount, _iobuf* pFile); // 0x00684449
-extern "C" D2_SIZE_T __cdecl strcspn(const char* szString, const char* szSet); // 0x00688990
+extern "C" unsigned int __cdecl fwrite(const void* pBuffer, unsigned int nSize, unsigned int nCount, _iobuf* pFile); // 0x00684449
+extern "C" unsigned int __cdecl strcspn(const char* szString, const char* szSet); // 0x00688990
 extern "C" void __cdecl _chkstk(); // 0x006831B0
-extern "C" void __cdecl qsort(void* pBase, D2_SIZE_T nCount, D2_SIZE_T nSize, int (__cdecl* pfCompare)(const void*, const void*)); // 0x00685B50
+extern "C" void __cdecl qsort(void* pBase, unsigned int nCount, unsigned int nSize, int (__cdecl* pfCompare)(const void*, const void*)); // 0x00685B50
 extern "C" void __stdcall sub_00622E90_EndWeapon(Unit*, int); // 0x00622E90
 extern "C" void __stdcall sub_00623C80_BeginWeapon(Unit*, int); // 0x00623C80
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304

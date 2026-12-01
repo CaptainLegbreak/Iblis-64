@@ -20,6 +20,7 @@
 #include "D2GfxApi.h"
 #include "D2CMPApi.h"
 #include "D2HellApi.h"
+#include "D2GfxDecls.h"
 
 struct D2CelFileStrc;
 
@@ -33,12 +34,9 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();                                    // 0x006CC260
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
 
-extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
+extern "C" unsigned int __cdecl strlen(const char* szString);
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
@@ -51,7 +49,7 @@ D2CharStrc* __fastcall FONT_GetCharInfoByIndex(unsigned short wChar);           
 D2CharStrc* __fastcall FONT_FindCharInfo(unsigned short wChar);                                                  // 0x00501690
 
 
-void __fastcall UNICODE_ToUnicode(wchar_t* pDest, const char* szSource, int nLength);                  // 0x00526320
+Unicode* __fastcall UNICODE_ToUnicode(Unicode* pDest, const char* szSource, int nLength);                  // 0x00526320
 
 extern "C" const char gszDataGlobal[];                                                             // 0x006D4118
 
@@ -81,7 +79,6 @@ unsigned int gdwLastShiftedTickCount;                                           
 bool gbKoreanFonts;                                                                                // 0x00841EC6
 
 struct D2CelStrc;
-void __stdcall TEXTURE_CelDrawEx(D2GfxDataStrc* pData, int nXPos, int nYPos, int nSkipLines, int nDrawLines, int eDrawMode); // 0x004F64E0
 extern "C" const char gszD2WinFontSourceFile[]; // 0x006DC9FC
 
 Unicode gwszFramedText[1024];                                                                      // 0x00841EC8
@@ -118,10 +115,7 @@ int gnFramedTextY;                                                              
 int __fastcall FONT_GetPartialTextWidth(const Unicode* wszText, int nTextLength);                                        // 0x005017D0
 
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-typedef D2_SIZE_T size_t;
+typedef unsigned int size_t;
 
 static int FONT_GetMaxLineWidth(const Unicode* pText); // 0x00501840
 
@@ -1322,9 +1316,9 @@ void __fastcall D2Win_10115_FONT()
     gpFontCache = &gatFontCache[1];
     memset(gwszFramedText, 0, 0x800);
     *(unsigned short*)szFile = 'c';
-    UNICODE_ToUnicode((wchar_t*)gwszColorCode_008426E0, szFile, 2);
+    UNICODE_ToUnicode(gwszColorCode_008426E0, szFile, 2);
     *(unsigned short*)szFile = 'm';
-    UNICODE_ToUnicode((wchar_t*)gwszMonsterCode_008426DC, szFile, 2);
+    UNICODE_ToUnicode(gwszMonsterCode_008426DC, szFile, 2);
 }
 
 // 0x00502EF0

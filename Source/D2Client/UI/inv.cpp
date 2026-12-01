@@ -466,10 +466,7 @@ extern int gbStashGoldButtonDown; // 0x007BCE34
 
 static int __stdcall INV_IsMouseInBox(int nLeft, int nBottom, int nWidth, int nHeight); // 0x00486820
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 extern "C" size_t __cdecl strlen(const char* szString);
 
@@ -533,11 +530,6 @@ int __cdecl NPCMENU_IsAnyDialogOpen();                                          
 void __cdecl NPCMENU_CloseNpcShop();                                                                                // 0x004B3ED0
 
 int __fastcall sub_004DF9D0_CheckCacheEntry(int nId);                                                       // 0x004DF9D0
-
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
-
-
-
 
 void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit);                       // 0x00648B90
 
@@ -1293,10 +1285,7 @@ struct D2SendPacket6BStrc
     unsigned char nHeader;
 };
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-typedef D2_SIZE_T size_t;
+typedef unsigned int size_t;
 #include "D2PanelTab.h"
 D2CelFileStrc* __cdecl GAME_GetBuySellButtonCells(); // 0x00454600
 

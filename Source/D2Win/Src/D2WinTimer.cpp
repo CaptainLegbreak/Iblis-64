@@ -43,10 +43,7 @@ enum D2ControlTypes
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
 
 int __stdcall CONTROL_AppendToList(D2WinControlStrc* pControl); // 0x004F9210
 
@@ -60,12 +57,12 @@ int __fastcall TIMER_UpdateDefault(D2WinControlStrc* pControl);                 
 
 int __fastcall TIMER_UpdateRepeating(D2WinControlStrc* pControl);                                                    // 0x004FD8F0
 
-void __stdcall CONTROL_RemoveFromList(void* pArg); // 0x004F9310
+int __stdcall CONTROL_RemoveFromList(D2WinControlStrc* pControl); // 0x004F9310
 
 // 0x004FD820
-void __fastcall TIMER_Destroy(void* pArg)
+int __fastcall TIMER_Destroy(D2WinControlStrc* pControl)
 {
-    CONTROL_RemoveFromList(pArg);
+    return CONTROL_RemoveFromList(pControl);
 }
 
 // 0x004FD830

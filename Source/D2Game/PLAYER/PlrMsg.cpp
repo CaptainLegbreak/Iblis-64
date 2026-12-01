@@ -236,10 +236,7 @@ struct D2GSPacketSrv26Args
 
 typedef void (__fastcall *ClientCallback)(D2ClientStrc*, void*);
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memcpy(void*, const void*, D2_SIZE_T);
+extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 
 void __fastcall GAME_ForEachIngameClient(D2GameStrc*, ClientCallback, void*); // 0x0052DED0
 
@@ -359,7 +356,7 @@ struct D2GSPacketClt15 { unsigned char nHeader; unsigned char nType; unsigned ch
 
 typedef void (__fastcall* D2ClientCallback)(D2ClientStrc*, void*);
 
-extern "C" void* __cdecl memset(void*, int, D2_SIZE_T);
+extern "C" void* __cdecl memset(void*, int, unsigned int);
 
 extern int gbWhispReceiverNotListening; // 0x008846E0
 

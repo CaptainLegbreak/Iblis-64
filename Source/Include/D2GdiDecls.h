@@ -29,5 +29,5 @@ void __fastcall GDISMACK_GdiDecodeSmacker(const char* szFile, D2SmackRecordStrc*
 void __fastcall GDISMACK_PlaySmacker(D2SmackRecordStrc* pRecord); // 0x006C9900
 extern unsigned long gdwGdiDebugTextColor; // 0x0074C5C0
 extern int gnRenderHeight; // 0x007C913C
-extern void* gpSurfaceBits; // 0x007C9154
+extern unsigned char* gpSurfaceBits; // 0x007C9154
 extern void* ghGdiDebugFont; // 0x0098A170

@@ -30,14 +30,11 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" FILE* __cdecl fopen(const char* szFileName, const char* szMode); // 0x0068239A
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" D2_SIZE_T __cdecl fread(void* pBuffer, D2_SIZE_T nSize, D2_SIZE_T nCount, FILE* pFile); // 0x00684782
+extern "C" unsigned int __cdecl fread(void* pBuffer, unsigned int nSize, unsigned int nCount, FILE* pFile); // 0x00684782
 
 extern "C" int __cdecl fclose(FILE* pFile); // 0x00681FDC
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 
 
 

@@ -71,10 +71,7 @@ struct D2CoordStrc;
 
 struct D2SuperUniquesTxt;
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void*,int,D2_SIZE_T);
+extern "C" void* __cdecl memset(void*,int,unsigned int);
 
 typedef void (__fastcall* AiFn)(D2GameStrc*,D2UnitStrc*,D2AiTickParamStrc*);
 

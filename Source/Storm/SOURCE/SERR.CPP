@@ -96,10 +96,7 @@ struct HANDLER : TSLinkedNode<HANDLER>
 
 struct D2FindDataStrc { unsigned int dwAttributes; unsigned int timesAndSize[10]; char szFileName[260]; char szAlternateName[16]; };
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-inline void* operator new(D2_SIZE_T, void* pWhere) throw()
+inline void* operator new(unsigned int, void* pWhere) throw()
 {
     return pWhere;
 }

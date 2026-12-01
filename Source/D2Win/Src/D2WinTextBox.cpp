@@ -31,6 +31,7 @@
 #include "D2GlideApi.h"
 #include "D2ClientDecls.h"
 #include "D2LangDecls.h"
+#include "D2GfxDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -44,16 +45,11 @@ struct D2WinTextBoxStrc;
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-void __stdcall D2GFX_SetPalette(tagPALETTEENTRY* pPalette); // 0x004F63D0
-
 void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int bSet); // 0x004F9740
 
 void __fastcall SCROLLBAR_Destroy(D2WinScrollBarStrc* pScrollBar); // 0x00507EE0
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 extern tagPOINT gtMousePosition; // 0x007D55A4
 
@@ -117,7 +113,7 @@ int __fastcall SCROLLBAR_SetCurrentStep(D2WinScrollBarStrc* pScrollBar, int nCur
 
 extern "C" int __fastcall SCROLLBAR_GetScrollBarField4C(D2WinScrollBarStrc* pScrollBar); // 0x00507FA0
 
-int __fastcall SCROLLBAR_SetScrollCallback(D2WinScrollBarStrc* pScrollBar, void(__stdcall* pfScrollCallback)(SMSGHANDLER_PARAMS*)); // 0x00508000
+extern "C" int __fastcall SCROLLBAR_SetScrollCallback(D2WinScrollBarStrc* pScrollBar, void(__stdcall* pfScrollCallback)(SMSGHANDLER_PARAMS*)); // 0x00508000
 
 extern "C" int __fastcall SCROLLBAR_GetPageStep(D2WinScrollBarStrc* pScrollBar); // 0x005080F0
 
@@ -135,7 +131,7 @@ enum DrawMode
     DRAWMODE_NORMAL = 5,
 };
 
-int __fastcall D2Win_10058_0(D2WinControlStrc* pControl, const Unicode* pText, int nLineNum, int nColumn); // 0x004FB790
+int __fastcall D2Win_10058_0(D2WinTextBoxStrc* pTextBox, const Unicode* pText, int nLineNum, int nColumn); // 0x004FB790
 
 
 
@@ -161,7 +157,7 @@ int __fastcall FONT_GetPartialTextWidth(const Unicode* wszText, int nTextLength)
 
 int __fastcall TEXTBOX_AddLine(D2WinTextBoxStrc* pTextBox, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
 
-int __fastcall EDITBOX_SetText(D2WinControlStrc* pControl, const Unicode* pText); // 0x004FF5A0
+int __fastcall EDITBOX_SetText(D2WinEditBoxStrc* pEditBox, const Unicode* pText); // 0x004FF5A0
 
 
 struct D2WinScrollBarStrc;
@@ -217,7 +213,7 @@ extern D2ArchiveHandleStrc* gpD2MusicMPQ; // 0x007D5628
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
 extern int gbPaletteFlash; // 0x0072DE50
 
@@ -1438,13 +1434,13 @@ int __fastcall TEXTBOX_SetColumnTextA(D2WinControlStrc* pControl, const char* sz
 {
     Unicode wszText[1024];
     Unicode::win2Unicode(wszText, szText, 1024);
-    return D2Win_10058_0(pControl, wszText, nLineNum, nColumn);
+    return D2Win_10058_0(static_cast<D2WinTextBoxStrc*>(pControl), wszText, nLineNum, nColumn);
 }
 
 // 0x004FCD90
 int __fastcall TEXTBOX_SetColumnText(D2WinControlStrc* pControl, const Unicode* pText, int nLineNum, int nColumn)
 {
-    return D2Win_10058_0(pControl, pText, nLineNum, nColumn);
+    return D2Win_10058_0(static_cast<D2WinTextBoxStrc*>(pControl), pText, nLineNum, nColumn);
 }
 
 // 0x004FCDA0
@@ -1538,7 +1534,7 @@ int __fastcall EDITBOX_SetAnsiText(D2WinControlStrc* pControl, const char* szTex
 {
     Unicode wszText[256];
     Unicode::win2Unicode(wszText, szText, 256);
-    return EDITBOX_SetText(pControl, wszText);
+    return EDITBOX_SetText(static_cast<D2WinEditBoxStrc*>(pControl), wszText);
 }
 
 #pragma pack(push, 1)

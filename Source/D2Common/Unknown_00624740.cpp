@@ -12,10 +12,7 @@ struct D2StatsArrayStrc;
 struct D2ItemStatCostTxt;
 struct D2StatesTxt;
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-typedef D2_SIZE_T size_t;
+typedef unsigned int size_t;
 
 
 extern D2DataTablesStrc* sgptDataTables;

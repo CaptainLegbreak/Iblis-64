@@ -53,14 +53,11 @@ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x00
 extern "C" int __stdcall connect(unsigned int nSocket, const D2SockAddrInStrc* pName, int nNameLength); // 0x006B014A
 extern "C" int __stdcall getsockname(unsigned int nSocket, D2SockAddrInStrc* pName, int* pnNameLength); // 0x006B0144
 extern "C" long __cdecl ftell(_iobuf* pFile); // 0x00684935
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" D2_SIZE_T __cdecl fwrite(const void* pBuffer, D2_SIZE_T nSize, D2_SIZE_T nCount, _iobuf* pFile); // 0x00684449
+extern "C" unsigned int __cdecl fwrite(const void* pBuffer, unsigned int nSize, unsigned int nCount, _iobuf* pFile); // 0x00684449
 extern "C" unsigned int __stdcall accept(unsigned int s, D2SockAddrInStrc* pAddr, int* pAddrLen); // 0x006C9B6A
 extern "C" unsigned long __stdcall inet_addr(const char* szAddress); // 0x006B0150
 extern "C" void __cdecl free(void* pMemory); // 0x00683FC0
-extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x00683840
+extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize); // 0x00683840
 extern "C" void* __stdcall CreateToolhelp32Snapshot(unsigned long dwFlags, unsigned long dwProcessId); // 0x006B1446
 extern _iobuf* gapLogFiles[20]; // 0x0075E790
 extern char gaszLogNames[20][0x10]; // 0x0075D148
@@ -108,10 +105,7 @@ void* __fastcall ERRORMANAGER_PoolReallocLarge(D2PoolSystemStrc* pSystem, void* 
 
 typedef char* va_list;
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-typedef D2_SIZE_T size_t;
+typedef unsigned int size_t;
 
 struct AsyncDataLoadFileCallback
 {

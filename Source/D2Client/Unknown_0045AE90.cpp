@@ -445,7 +445,7 @@ void __stdcall AUTOMAP_DrawRoomCollision(D2ActiveRoomStrc* pRoom)
             D2GFX_UtilDiamond(&tRect, 0x46);
             nScreenX = nScreenX - 7 - gnAutomapOriginX;
             nScreenY = nScreenY - gnAutomapOriginY;
-            D2GFX_OutputString(nScreenX, nScreenY, gszFormatInt_006D57BC, nCollision);
+            D2GFX_OutputString(nScreenX, nScreenY, gszFormatD, nCollision);
         }
     }
 }

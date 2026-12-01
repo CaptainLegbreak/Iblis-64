@@ -398,10 +398,7 @@ struct D2StormOverlappedStrc;
 
 int __stdcall SFileReadFileEx2(void* hFile, unsigned char* buffer, unsigned int size, unsigned int* read, D2StormOverlappedStrc* overlap, int nArg6, void* callback); // 0x0041AAD0
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-inline void* operator new(D2_SIZE_T, void* pWhere) throw();
+inline void* operator new(unsigned int, void* pWhere) throw();
 
 static int GetArchiveRec(void* hArchive, ARCHIVEREC** ppRec); // 0x00415930
 
@@ -662,7 +659,7 @@ void __fastcall sub_M103_Emit_00415740(D2SFileRecordViewStrc* pRecord, D2SFileOt
 
 static REQUEST* gpCurrentRequest_0077902C; // 0x0077902C
 
-inline void* operator new(D2_SIZE_T, void* pWhere) throw()
+inline void* operator new(unsigned int, void* pWhere) throw()
 {
     return pWhere;
 }

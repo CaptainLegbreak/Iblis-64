@@ -5,14 +5,11 @@
 #include "StormApi2.h"
 
 extern "C" int __cdecl strncmp(const char* szLeft, const char* szRight, size_t nCount);
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount);
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount);
 extern "C" char* __cdecl strtok(char* szText, const char* szDelim);
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
-extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
+extern "C" unsigned int __cdecl strlen(const char* szString);
 
 void* __fastcall ARCHIVE_AllocateBufferAndReadFile(void* hArchive, const char* szFileName, unsigned int* pnSize, const char* szFile, int nLine); // 0x00517079
 

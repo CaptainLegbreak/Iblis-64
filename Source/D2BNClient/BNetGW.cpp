@@ -19,12 +19,9 @@ struct Table;
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 
-extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
+extern "C" unsigned int __cdecl strlen(const char* szString);
 
 
 char* __stdcall BNETGW_LoadGatewayFile(unsigned int* pSize); // 0x00518300
@@ -157,7 +154,7 @@ void __stdcall BNGatewayAccess::SetCurGateway(int nGateway)
 void BNGatewayAccess::GetGatewayList(const char* szValueName)
 {
     D2_ASSERT(!m_pGatewayList, 0x146);
-    unsigned int nSize = 0;
+    unsigned long nSize = 0;
     if (!SRegLoadData("Configuration", szValueName, 0x82, 0, 0, &nSize) || !nSize)
         return;
     m_nGatewayListSize = nSize;

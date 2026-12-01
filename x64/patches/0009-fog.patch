@@ -1,0 +1,1449 @@
+diff -ruN a/Source/D2CMP/D2CMP.h b/Source/D2CMP/D2CMP.h
+--- a/Source/D2CMP/D2CMP.h	2026-12-01 13:41:26.027052541 -0800
++++ b/Source/D2CMP/D2CMP.h	2026-12-01 13:41:26.060817245 -0800
+@@ -14,7 +14,7 @@
+ struct D2CriticalSectionStrc;
+ 
+ D2TileLibraryHashStrc* __cdecl FindTileCreateTable(); // 0x0060CDB0
+-AsyncData* __fastcall FOG_AsyncDataLoadFileEx(D2PoolSystemStrc* pMemPool, const char* szFileName, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, const char* szFile, int nLine); // 0x0040A620
++AsyncData* __fastcall FOG_AsyncDataLoadFileEx(D2PoolSystemStrc* pMemPool, const char* szFileName, int nArg3, int nArg4, int nArg5, int nArg6, D2_INTPTR nArg7, int nArg8, const char* szFile, int nLine); // 0x0040A620
+ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
+ extern "C" __declspec(dllimport) int __stdcall ReadFile(void* hFile, void* pBuffer, unsigned long nToRead, unsigned long* pnRead, void* pOverlapped); // 0x006CC1A4
+ extern "C" __declspec(dllimport) unsigned int __stdcall GetTickCount(); // 0x006CC260
+diff -ruN a/Source/D2CMP/SRC/CelCmp.cpp b/Source/D2CMP/SRC/CelCmp.cpp
+--- a/Source/D2CMP/SRC/CelCmp.cpp	2026-12-01 13:41:26.026790743 -0800
++++ b/Source/D2CMP/SRC/CelCmp.cpp	2026-12-01 13:41:26.061150795 -0800
+@@ -2164,7 +2164,7 @@
+ 
+ 
+ // 0x00603860
+-void __stdcall CelCompressAddImage(unsigned int hCelList, void* pSrc, unsigned int nSrcSize, unsigned int dwPixelWidth, unsigned int dwPixelHeight, int nArg6, int nArg7, int nArg8)
++void __stdcall CelCompressAddImage(D2_UINTPTR hCelList, void* pSrc, unsigned int nSrcSize, unsigned int dwPixelWidth, unsigned int dwPixelHeight, int nArg6, int nArg7, int nArg8)
+ {
+     D2_ASSERT(dwPixelWidth && dwPixelHeight, 0x229);
+     D2_ASSERT(nSrcSize >= dwPixelHeight, 0x22A);
+@@ -2185,7 +2185,7 @@
+ }
+ 
+ // 0x006039C0
+-void __stdcall CelCompressDestroy(unsigned int hCelList)
++void __stdcall CelCompressDestroy(D2_UINTPTR hCelList)
+ {
+     HLOCKEDCELLIST__* hLock;
+     CELLIST* pList = gCelListTable.Lock((HCELLIST__*)hCelList, &hLock, 0);
+@@ -2200,7 +2200,7 @@
+ }
+ 
+ // 0x00603A70
+-unsigned int __stdcall CelCompressCreateCelFile(unsigned int hCelList, D2CelFileStrc** ppCelFile)
++unsigned int __stdcall CelCompressCreateCelFile(D2_UINTPTR hCelList, D2CelFileStrc** ppCelFile)
+ {
+     HLOCKEDCELLIST__* hLock;
+     CELLIST* pList = gCelListTable.Lock((HCELLIST__*)hCelList, &hLock, 0);
+@@ -2250,7 +2250,7 @@
+ #define D2CMP_BITCOUNT(x) (((D2CMP_BITCOUNT_BX(x) + (D2CMP_BITCOUNT_BX(x) >> 4)) & 0x0F0F0F0F) % 255)
+ 
+ // 0x00604940
+-unsigned int __stdcall CelCompressCreate(int nType, unsigned int nDirections, int* pData, int bHasData)
++D2_UINTPTR __stdcall CelCompressCreate(int nType, unsigned int nDirections, int* pData, int bHasData)
+ {
+     D2_ASSERT(D2CMP_BITCOUNT(nDirections) == 1, 0x1FF);
+     D2_ASSERT(nDirections <= 32, 0x200);
+@@ -2492,6 +2492,51 @@
+ // 0x00600FB0
+ void __stdcall CelFileConvertOldToNew(unsigned* cell,unsigned** output,unsigned* outputSize)
+ {
++#ifdef _WIN64
++ // 1.14d first turns each frame's file offset into its address, in the file's own 32-bit slot; a 64-bit
++ // address doesn't fit there, so this keeps the offsets and adds the file's address wherever a frame is read.
++ unsigned* cellCopy = cell;
++ unsigned char* base = reinterpret_cast<unsigned char*>(cellCopy);
++ D2_ASSERT(cellCopy[1]&1,0x2cb);
++ D2_ASSERT(cellCopy[0]==5,0x2cc);
++ cellCopy[1]|=2;
++ unsigned count=cellCopy[4]*cellCopy[5];
++ for(unsigned i=0;i<count;++i) {
++  unsigned* frame=reinterpret_cast<unsigned*>(base+cellCopy[13+i]);
++  if(!frame[7])frame[8]=0;
++ }
++ unsigned header=24+4*count;
++ unsigned size=header;
++ for(unsigned i=0;i<count;++i) {
++  unsigned* frame=reinterpret_cast<unsigned*>(base+cellCopy[13+i]);
++  size+=frame[9]+frame[7]+35;
++ }
++ unsigned* result=static_cast<unsigned*>(FOG_Alloc(size,gszCelCmp,0x2e3,0));
++ result[0]=6;
++ result[1]=((unsigned char)cellCopy[1]&4)|1;
++ result[2]=0;result[3]=0;
++ result[4]=cellCopy[4];result[5]=cellCopy[5];
++ unsigned char* cursor=reinterpret_cast<unsigned char*>(result)+header;
++ for(unsigned i=0;i<count;++i) {
++  const unsigned* frame=reinterpret_cast<const unsigned*>(base+cellCopy[13+i]);
++  result[6+i]=static_cast<unsigned>(cursor-reinterpret_cast<unsigned char*>(result));
++  unsigned* out=reinterpret_cast<unsigned*>(cursor);
++  out[0]=frame[1];
++  out[1]=frame[3];
++  out[2]=frame[4];
++  out[3]=frame[5];
++  out[4]=frame[6];
++  out[5]=frame[7];
++  out[7]=frame[9];
++  memcpy(out+8,frame+10,out[7]);
++  cursor+=out[7]+35;
++  if(frame[8]) {
++   memcpy(cursor,frame+8,frame[7]);
++   out[6]=static_cast<unsigned>(cursor-reinterpret_cast<unsigned char*>(result));
++   cursor+=frame[7];
++  }else out[6]=0;
++ }
++#else
+  unsigned* cellCopy = cell;
+  D2_ASSERT(cellCopy[1]&1,0x2cb);
+  D2_ASSERT(cellCopy[0]==5,0x2cc);
+@@ -2533,6 +2578,7 @@
+   }else out[6]=0;
+  }
+  *output=result;*outputSize=size;
++#endif
+ }
+ 
+ // 0x005FE1F0
+diff -ruN a/Source/D2CMP/SRC/Codec.cpp b/Source/D2CMP/SRC/Codec.cpp
+--- a/Source/D2CMP/SRC/Codec.cpp	2026-12-01 13:41:26.026819066 -0800
++++ b/Source/D2CMP/SRC/Codec.cpp	2026-12-01 13:41:26.061372284 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -654,7 +657,7 @@
+ }
+ 
+ // CodecDecodeDccData takes the sprite file as an unsigned int.
+-static inline const D2CmpSpriteFileStrc* DccGetFile(unsigned int dwFile)
++static inline const D2CmpSpriteFileStrc* DccGetFile(D2_UINTPTR dwFile)
+ {
+     return (const D2CmpSpriteFileStrc*)dwFile;
+ }
+@@ -676,7 +679,7 @@
+ }
+ 
+ // 0x0060BFF0
+-int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPool, int nSize, unsigned int dwFile, D2CmpDC6HeaderStrc* pTable, int nFirstDir, int nDirs, int* pnOutSize, const char* szFile)
++D2_INTPTR __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPool, int nSize, D2_UINTPTR dwFile, D2CmpDC6HeaderStrc* pTable, int nFirstDir, int nDirs, int* pnOutSize, const char* szFile)
+ {
+     D2CmpBitCursorStrc tCursor;
+     D2CmpBitCursorStrc tEqual;
+diff -ruN a/Source/D2CMP/SRC/SpriteCache.cpp b/Source/D2CMP/SRC/SpriteCache.cpp
+--- a/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-01 13:41:26.026911061 -0800
++++ b/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-01 13:41:26.061523651 -0800
+@@ -129,7 +129,7 @@
+ 
+ void __fastcall D2CMPSpriteCacheFreeAll(D2SpriteCacheStrc* pCache); // 0x005FFBE0
+ 
+-void __fastcall D2CMPSpriteCacheCreate(D2SpriteCacheStrc* pCache, D2PoolSystemStrc* pMemPool, unsigned int nMaxSize, int nArg); // 0x005FEE90
++void __fastcall D2CMPSpriteCacheCreate(D2SpriteCacheStrc* pCache, D2PoolSystemStrc* pMemPool, unsigned int nMaxSize, D2_INTPTR nArg); // 0x005FEE90
+ 
+ void __fastcall SPRITECACHE_SpriteCacheFreeCallback(void* pNode); // 0x005FE170
+ 
+@@ -692,7 +692,7 @@
+ }
+ 
+ // 0x005FEE90
+-void __fastcall D2CMPSpriteCacheCreate(D2SpriteCacheStrc* pCache, D2PoolSystemStrc* pMemPool, unsigned int nMaxSize, int nArg)
++void __fastcall D2CMPSpriteCacheCreate(D2SpriteCacheStrc* pCache, D2PoolSystemStrc* pMemPool, unsigned int nMaxSize, D2_INTPTR nArg)
+ {
+     pCache->nMaxSize = nMaxSize;
+     pCache->nArg = nArg;
+@@ -1085,7 +1085,7 @@
+         D2CMPSpriteCacheFreeAll(&gCmpTileCache);
+         memset(&gCmpTileCache, 0, sizeof(gCmpTileCache));
+     }
+-    D2CMPSpriteCacheCreate(&gCmpTileCache, pMemPool, nMaxSize, (int)SPRITECACHE_SpriteCacheFreeCallback);
++    D2CMPSpriteCacheCreate(&gCmpTileCache, pMemPool, nMaxSize, (D2_INTPTR)SPRITECACHE_SpriteCacheFreeCallback);
+ }
+ 
+ // 0x005FEB80
+diff -ruN a/Source/D2CMP/SRC/Tilecmp.cpp b/Source/D2CMP/SRC/Tilecmp.cpp
+--- a/Source/D2CMP/SRC/Tilecmp.cpp	2026-12-01 13:41:26.026940808 -0800
++++ b/Source/D2CMP/SRC/Tilecmp.cpp	2026-12-01 13:41:26.061671634 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -79,7 +82,7 @@
+     unsigned char unk_00[0x0A];
+     unsigned short nSize;
+     unsigned char unk_0C[0x04];
+-    unsigned int pData;
++    D2_UINTPTR pData;
+ };
+ 
+ struct D2BlockSet0060A050Strc
+diff -ruN a/Source/D2Client/D2Client.h b/Source/D2Client/D2Client.h
+--- a/Source/D2Client/D2Client.h	2026-12-01 13:41:26.029085412 -0800
++++ b/Source/D2Client/D2Client.h	2026-12-01 13:41:26.061810721 -0800
+@@ -122,7 +122,7 @@
+ D2UnitStrc* __stdcall UNITS_GetWeaponForSkill(D2UnitStrc* pUnit, int a2); // 0x00623990
+ D2WinControlStrc* __fastcall MAINMENUS_CreateFromTemplate(int nTemplateId); // 0x0042F3A0
+ D2WinControlStrc* __fastcall MAINMENUS_CreateControl(int nId); // 0x0042F430
+-AsyncData* __fastcall FOG_AsyncDataLoadFileEx(void* hArchive, const char* szFileName, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, const char* szFile, int nLine); // 0x0040A620
++AsyncData* __fastcall FOG_AsyncDataLoadFileEx(void* hArchive, const char* szFileName, int nArg3, int nArg4, int nArg5, int nArg6, D2_INTPTR nArg7, int nArg8, const char* szFile, int nLine); // 0x0040A620
+ char* __fastcall FOG_inet_ntoa(int nAddress); // 0x0040E080
+ char* __fastcall MAINMENUS_GetSlotName(int nIndex); // 0x00430B50
+ char* __stdcall SStrUpper(char* szString); // 0x004141E0
+diff -ruN a/Source/Fog/Fog.h b/Source/Fog/Fog.h
+--- a/Source/Fog/Fog.h	2026-12-01 13:41:26.040677237 -0800
++++ b/Source/Fog/Fog.h	2026-12-01 13:41:26.061978318 -0800
+@@ -1,5 +1,8 @@
+ #pragma once
+ 
++#ifndef D2_ULONGPTR
++#define D2_ULONGPTR unsigned long
++#endif
+ #include "D2Win32Base.h"
+ 
+ struct D2PoolSystemStrc;
+@@ -151,7 +154,7 @@
+     void* pKey;
+     unsigned long dwLineNumber;
+     char* szFileName;
+-    unsigned long dwAddress;
++    D2_ULONGPTR dwAddress;                  // DWORD64 in IMAGEHLP_LINE64
+ };
+ 
+ struct D2InspectorInfoStrc
+@@ -498,7 +501,7 @@
+ int __fastcall FOG_SOCKET_Select(FSafeSock* pSafeSock); // 0x0040DDF0
+ void __fastcall LOGMANAGER_GetLogDirectory(char* szDirectory, int nSize); // 0x0040F000
+ void __cdecl LOGMANAGER_CloseLogFiles(); // 0x0040F960
+-void __cdecl LOGMANAGER_LogMemoryDump(const char* szPrefix, const char* szTitle, unsigned long dwAddress, unsigned int nSize, int nArg5, int bBadPointer, int nArg7); // 0x00410040
++void __cdecl LOGMANAGER_LogMemoryDump(const char* szPrefix, const char* szTitle, D2_ULONGPTR dwAddress, unsigned int nSize, int nArg5, int bBadPointer, int nArg7); // 0x00410040
+ void __cdecl LOGMANAGER_LogWritePrefixedLine(const char* szPrefix, const char* szFormat, ...); // 0x00410660
+ void __cdecl LOGMANAGER_LogWritePrefixedNoNewline(const char* szPrefix, const char* szFormat, ...); // 0x004106B0
+ int __cdecl SYSTEM_IsPlatformNT(); // 0x00410960
+diff -ruN a/Source/Fog/Src/ErrorManager.cpp b/Source/Fog/Src/ErrorManager.cpp
+--- a/Source/Fog/Src/ErrorManager.cpp	2026-12-01 13:41:26.040133277 -0800
++++ b/Source/Fog/Src/ErrorManager.cpp	2026-12-01 13:41:26.062214136 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_ULONGPTR
++#define D2_ULONGPTR unsigned long
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -131,7 +134,12 @@
+ 
+ extern "C" double __cdecl floor(double x); // 0x00683080
+ 
++#ifdef _WIN64
++extern "C" unsigned __int64 __readgsqword(unsigned long nOffset);
++#pragma intrinsic(__readgsqword)
++#else
+ extern "C" unsigned long __readfsdword(unsigned long nOffset);
++#endif
+ 
+ extern "C" __declspec(dllimport) int __stdcall WSAStartup(unsigned short wVersionRequested, D2WSADataStrc* pData); // 0x006CC564
+ 
+@@ -528,6 +536,13 @@
+ 
+ void __fastcall ERRORMANAGER_PoolFree(D2PoolSystemStrc* pSystem, void** ppMemory, const char* szFile, int nLine); // 0x00409AB0
+ 
++// GetThreadContext's flags for the control registers: CONTEXT_i386 | CONTEXT_CONTROL (CONTEXT_AMD64 in 64 bits)
++#ifdef _WIN64
++#define FOG_CONTEXT_CONTROL 0x100001
++extern "C" __declspec(dllimport) unsigned short __stdcall RtlCaptureStackBackTrace(unsigned long nSkip, unsigned long nCount, void** ppFrames, unsigned long* pHash);
++#else
++#define FOG_CONTEXT_CONTROL 0x10001
++#endif
+ // 0x00401000
+ static inline int __cdecl ERRORMANAGER_ConvertLocalTime(tm* pTm, const __int64* pTime)
+ {
+@@ -579,7 +594,7 @@
+ }
+ 
+ // 0x00401480
+-static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, unsigned long* pEnd, const void* pAddress)
++static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, D2_ULONGPTR* pEnd, const void* pAddress)
+ {
+     D2MemoryBasicInfoStrc tInfo;
+     if (!VirtualQuery(pAddress, &tInfo, sizeof(tInfo)))
+@@ -590,8 +605,8 @@
+         return 0;
+     if (tInfo.Protect != 4)
+         return 0;
+-    *pEnd = (unsigned long)tInfo.BaseAddress + tInfo.RegionSize;
+-    if (*pEnd <= (D2_UINTPTR)pAddress)
++    *pEnd = (D2_ULONGPTR)tInfo.BaseAddress + tInfo.RegionSize;
++    if (*pEnd <= (D2_ULONGPTR)pAddress)
+         return 0;
+     *ppBase = tInfo.AllocationBase;
+     if (!VirtualQuery(tInfo.AllocationBase, &tInfo, sizeof(tInfo)))
+@@ -600,7 +615,7 @@
+         return 0;
+     if (tInfo.BaseAddress != *ppBase)
+         return 0;
+-    unsigned long dwEnd = (unsigned long)*ppBase + tInfo.RegionSize;
++    D2_ULONGPTR dwEnd = (D2_ULONGPTR)*ppBase + tInfo.RegionSize;
+     if (tInfo.State == 0x1000)
+     {
+         if (dwEnd != *pEnd)
+@@ -619,11 +634,11 @@
+ }
+ 
+ // 0x00401540
+-static unsigned char __stdcall ERRORMANAGER_GetThreadStack(unsigned long* pStackSize, unsigned long dwThreadId, unsigned long* pStackTop, unsigned long* pStackPointer)
++static unsigned char __stdcall ERRORMANAGER_GetThreadStack(D2_ULONGPTR* pStackSize, unsigned long dwThreadId, D2_ULONGPTR* pStackTop, D2_ULONGPTR* pStackPointer)
+ {
+     D2ThreadContextStrc tContext;
+     void* hThread = 0;
+-    tContext.ContextFlags = 0x10001;
++    tContext.ContextFlags = FOG_CONTEXT_CONTROL;
+     if (GetCurrentThreadId() == dwThreadId)
+     {
+         RtlCaptureContext(&tContext);
+@@ -644,12 +659,12 @@
+     }
+     *pStackPointer = tContext.Esp;
+     void* pBase;
+-    unsigned long dwEnd;
++    D2_ULONGPTR dwEnd;
+     unsigned char bResult = ERRORMANAGER_GetStackRange(&pBase, &dwEnd, (const void*)tContext.Esp);
+     if (bResult)
+     {
+         *pStackTop = dwEnd;
+-        *pStackSize = dwEnd - (D2_UINTPTR)pBase;
++        *pStackSize = dwEnd - (D2_ULONGPTR)pBase;
+     }
+     if (hThread)
+     {
+@@ -678,6 +693,20 @@
+ 
+ int D2ThreadContextStrc::CaptureFrames(unsigned long dwThreadId, D2StackFrameStrc* pFrames, int nSkipFrames)
+ {
++#ifdef _WIN64
++    // 64-bit code keeps no frame-pointer chain to walk: the system unwinder walks this thread's own stack.
++    if (GetCurrentThreadId() != dwThreadId)
++        return 0;
++    void* apReturns[0x80];
++    const unsigned short nFrames = RtlCaptureStackBackTrace(nSkipFrames + 1, 0x80, apReturns, 0);
++    for (unsigned short i = 0; i < nFrames; ++i)
++    {
++        pFrames[i].dwPc = reinterpret_cast<D2_ULONGPTR>(apReturns[i]);
++        pFrames[i].dwStack = 0;
++        pFrames[i].dwFrame = 0;
++    }
++    return nFrames;
++#else
+     D2ThreadContextStrc tContext;
+     void* hThread = 0;
+     if (this)
+@@ -686,7 +715,7 @@
+     }
+     else
+     {
+-        tContext.ContextFlags = 0x10001;
++        tContext.ContextFlags = FOG_CONTEXT_CONTROL;
+         if (GetCurrentThreadId() == dwThreadId)
+         {
+             RtlCaptureContext(&tContext);
+@@ -758,6 +787,7 @@
+         CloseHandle(hThread);
+     }
+     return nCount;
++#endif
+ }
+ 
+ // 0x004016A0
+@@ -1038,7 +1068,11 @@
+ 
+ inline D2TebStrc* D2_NtCurrentTeb()
+ {
++#ifdef _WIN64
++    return reinterpret_cast<D2TebStrc*>(__readgsqword(0x30));
++#else
+     return (D2TebStrc*)__readfsdword(0x18);
++#endif
+ }
+ 
+ // 0x00404E60
+@@ -1371,7 +1405,7 @@
+ }
+ 
+ // 0x00406900
+-int __fastcall FOG_FReadFile(void* hFile, void* pBuffer, int nToRead, int* pnRead, void* pOverlapped, int nArg7, int nArg6)
++int __fastcall FOG_FReadFile(void* hFile, void* pBuffer, int nToRead, int* pnRead, void* pOverlapped, D2_INTPTR nArg7, int nArg6)
+ {
+     return SFileReadFileEx2(hFile, pBuffer, nToRead, pnRead, pOverlapped, nArg6, nArg7);
+ }
+@@ -2165,10 +2199,17 @@
+     return 2;
+ }
+ 
++// A large block starts with the link to the next block of its bucket: one pointer wide.
++#ifdef _WIN64
++#define FOG_LARGE_LINK_SIZE 8
++#else
++#define FOG_LARGE_LINK_SIZE 4
++#endif
++
+ // 0x00409770
+ void* __fastcall ERRORMANAGER_PoolAllocLarge(D2PoolSystemStrc* pSystem, int nSize, const char* szFile, int nLine)
+ {
+-    int* pBlock = (int*)malloc(nSize + 4);
++    D2_INTPTR* pBlock = (D2_INTPTR*)malloc(nSize + FOG_LARGE_LINK_SIZE);
+     if (!pBlock)
+     {
+         ERRORMANAGER_LogPoolError("(3) Pool Blocks overflowed at %d", pSystem->nPoolBlocks);
+@@ -2176,26 +2217,26 @@
+     }
+     const int nBucket = (D2_INTPTR)pBlock % 1023;
+     EnterCriticalSection(&pSystem->tLock);
+-    *pBlock = (int)pSystem->apLargeBlocks[nBucket];
++    *pBlock = (D2_INTPTR)pSystem->apLargeBlocks[nBucket];
+     pSystem->apLargeBlocks[nBucket] = pBlock;
+     LeaveCriticalSection(&pSystem->tLock);
+     return pBlock + 1;
+ }
+ 
+ // 0x00409810
+-void __fastcall ERRORMANAGER_PoolFreeLarge(D2PoolSystemStrc* pSystem, int* pBlock, const char* szFile, int nLine)
++void __fastcall ERRORMANAGER_PoolFreeLarge(D2PoolSystemStrc* pSystem, D2_INTPTR* pBlock, const char* szFile, int nLine)
+ {
+     pBlock -= 1;
+     const int nBucket = (D2_INTPTR)pBlock % 1023;
+-    int* pPrev = 0;
++    D2_INTPTR* pPrev = 0;
+     EnterCriticalSection(&pSystem->tLock);
+-    for (int* pEntry = pSystem->apLargeBlocks[nBucket]; pEntry; pEntry = (int*)*pEntry)
++    for (D2_INTPTR* pEntry = pSystem->apLargeBlocks[nBucket]; pEntry; pEntry = (D2_INTPTR*)*pEntry)
+     {
+         if (pEntry == pBlock)
+         {
+             if (!pPrev)
+             {
+-                pSystem->apLargeBlocks[nBucket] = (int*)*pEntry;
++                pSystem->apLargeBlocks[nBucket] = (D2_INTPTR*)*pEntry;
+             }
+             else
+             {
+@@ -3368,39 +3409,39 @@
+ }
+ 
+ // 0x004098B0
+-void* __fastcall ERRORMANAGER_PoolReallocLarge(D2PoolSystemStrc* pSystem, int* pBlock, int nSize, const char* szFile, int nLine)
++void* __fastcall ERRORMANAGER_PoolReallocLarge(D2PoolSystemStrc* pSystem, D2_INTPTR* pBlock, int nSize, const char* szFile, int nLine)
+ {
+     pBlock -= 1;
+     const int nBucket = (D2_INTPTR)pBlock % 1023;
+-    int* pPrevious = 0;
++    D2_INTPTR* pPrevious = 0;
+     EnterCriticalSection(&pSystem->tLock);
+-    int* pCurrent = pSystem->apLargeBlocks[nBucket];
++    D2_INTPTR* pCurrent = pSystem->apLargeBlocks[nBucket];
+     while (pCurrent)
+     {
+         if (pCurrent == pBlock)
+         {
+             if (!pPrevious)
+             {
+-                pSystem->apLargeBlocks[nBucket] = (int*)*pCurrent;
++                pSystem->apLargeBlocks[nBucket] = (D2_INTPTR*)*pCurrent;
+             }
+             else
+             {
+                 *pPrevious = *pCurrent;
+             }
+-            int* pNewBlock = (int*)realloc(pBlock, nSize + 4);
++            D2_INTPTR* pNewBlock = (D2_INTPTR*)realloc(pBlock, nSize + FOG_LARGE_LINK_SIZE);
+             if (!pNewBlock)
+             {
+                 ERRORMANAGER_LogPoolError("Unable to allocate free block of %s", nSize);
+                 D2_ASSERT(pNewBlock, 1057);
+             }
+             const int nNewBucket = (D2_INTPTR)pNewBlock % 1023;
+-            *pNewBlock = (int)pSystem->apLargeBlocks[nNewBucket];
++            *pNewBlock = (D2_INTPTR)pSystem->apLargeBlocks[nNewBucket];
+             pSystem->apLargeBlocks[nNewBucket] = pNewBlock;
+             LeaveCriticalSection(&pSystem->tLock);
+             return pNewBlock + 1;
+         }
+         pPrevious = pCurrent;
+-        pCurrent = (int*)*pCurrent;
++        pCurrent = (D2_INTPTR*)*pCurrent;
+     }
+     LeaveCriticalSection(&pSystem->tLock);
+     return 0;
+@@ -4090,10 +4131,10 @@
+     free(pSystem->pRecords);
+     for (int j = 0; j < 1023; j++)
+     {
+-        int* pEntry = pSystem->apLargeBlocks[j];
++        D2_INTPTR* pEntry = pSystem->apLargeBlocks[j];
+         while (pEntry)
+         {
+-            int* pNext = (int*)*pEntry;
++            D2_INTPTR* pNext = (D2_INTPTR*)*pEntry;
+             free(pEntry);
+             pEntry = pNext;
+         }
+diff -ruN a/Source/Fog/Src/Exceptions.cpp b/Source/Fog/Src/Exceptions.cpp
+--- a/Source/Fog/Src/Exceptions.cpp	2026-12-01 13:41:26.040231411 -0800
++++ b/Source/Fog/Src/Exceptions.cpp	2026-12-01 13:41:26.062512303 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_ULONGPTR
++#define D2_ULONGPTR unsigned long
++#endif
+ #ifdef _WIN64
+ #include <intrin.h>
+ #endif
+@@ -72,7 +75,7 @@
+ 
+ int (__stdcall* gpfnImageHlpSymInitialize)(void* hProcess, const char* szSearchPath, int bInvadeProcess); // 0x0075CFF8
+ 
+-unsigned long (__stdcall* gpfnSymLoadModule)(void* hProcess, void* hFile, const char* szImageName, const char* szModuleName, unsigned long dwBase, unsigned long dwSize); // 0x0075CFFC
++D2_ULONGPTR (__stdcall* gpfnSymLoadModule)(void* hProcess, void* hFile, const char* szImageName, const char* szModuleName, D2_ULONGPTR dwBase, unsigned long dwSize); // 0x0075CFFC
+ 
+ unsigned long (__stdcall* gpfnImageHlpSymSetOptions)(unsigned long dwOptions); // 0x0075D004
+ 
+@@ -86,11 +89,11 @@
+ 
+ typedef int (__stdcall* StackWalkFn)(unsigned long dwMachine, void* hProcess, void* hThread, D2ImageHlpStackFrameStrc* pFrame, void* pContext, void* pfnReadMemory, void* pfnFunctionTableAccess, void* pfnGetModuleBase, void* pfnTranslateAddress);
+ 
+-typedef int (__stdcall* SymGetSymFromAddrFn)(void* hProcess, unsigned long dwAddress, unsigned long* pdwDisplacement, D2ImageHlpSymbolStrc* pSymbol);
++typedef int (__stdcall* SymGetSymFromAddrFn)(void* hProcess, D2_ULONGPTR dwAddress, D2_ULONGPTR* pdwDisplacement, D2ImageHlpSymbolStrc* pSymbol);
+ 
+-typedef int (__stdcall* SymGetModuleInfoFn)(void* hProcess, unsigned long dwAddress, D2ImageHlpModuleStrc* pModuleInfo);
++typedef int (__stdcall* SymGetModuleInfoFn)(void* hProcess, D2_ULONGPTR dwAddress, D2ImageHlpModuleStrc* pModuleInfo);
+ 
+-typedef int (__stdcall* SymGetLineFromAddrFn)(void* hProcess, unsigned long dwAddress, unsigned long* pdwDisplacement, D2ImageHlpLineStrc* pLine);
++typedef int (__stdcall* SymGetLineFromAddrFn)(void* hProcess, D2_ULONGPTR dwAddress, unsigned long* pdwDisplacement, D2ImageHlpLineStrc* pLine);
+ 
+ #ifndef D2_SIZE_T
+ #define D2_SIZE_T unsigned int
+@@ -101,7 +104,7 @@
+ 
+ int __cdecl s_DoSymInitialize(); // 0x0040C620
+ 
+-int (__stdcall* gpfnSymGetLineFromAddr)(void* hProcess, unsigned long dwAddress, unsigned long* pdwDisplacement, D2ImageHlpLineStrc* pLine); // 0x0075CFE4
++int (__stdcall* gpfnSymGetLineFromAddr)(void* hProcess, D2_ULONGPTR dwAddress, unsigned long* pdwDisplacement, D2ImageHlpLineStrc* pLine); // 0x0075CFE4
+ 
+ void* gpfnSymFunctionTableAccess; // 0x0075CFE0
+ 
+@@ -158,7 +161,7 @@
+ extern "C" int __cdecl _stricmp(const char* szString1, const char* szString2); // 0x006841E9
+ 
+ 
+-D2ModuleInfoStrc* __fastcall EXCEPTIONS_FindModuleByAddress(unsigned long dwAddress, D2ModuleInfoStrc* pList); // 0x0040BCB0
++D2ModuleInfoStrc* __fastcall EXCEPTIONS_FindModuleByAddress(D2_ULONGPTR dwAddress, D2ModuleInfoStrc* pList); // 0x0040BCB0
+ 
+ extern const char gszStackEipLine[]; // 0x006CD938
+ 
+@@ -211,6 +214,20 @@
+ 
+ void __cdecl EXCEPTIONS_SETranslator(unsigned int nCode, D2ExceptionPointersStrc* pExceptionInfo); // 0x0040D540
+ 
++// dbghelp's machine and record sizes: i386 and the 32-bit records, or AMD64 and the "64" records
++#ifdef _WIN64
++#define FOG_IMAGE_FILE_MACHINE 0x8664
++#define FOG_IMAGEHLP_SYMBOL_SIZE 0x20
++#define FOG_IMAGEHLP_MODULE_SIZE 0x248
++#define FOG_IMAGEHLP_LINE_SIZE 0x28
++#define FOG_DBGHELP_NAME(szName) szName "64"
++#else
++#define FOG_IMAGE_FILE_MACHINE 0x14C
++#define FOG_IMAGEHLP_SYMBOL_SIZE 0x18
++#define FOG_IMAGEHLP_MODULE_SIZE 0x23C
++#define FOG_IMAGEHLP_LINE_SIZE 0x14
++#define FOG_DBGHELP_NAME(szName) szName
++#endif
+ // 0x0040B500
+ int __cdecl EXCEPTIONS_UnloadImageHlp()
+ {
+@@ -465,7 +482,7 @@
+ }
+ 
+ // 0x0040BCB0
+-inline D2ModuleInfoStrc* __fastcall EXCEPTIONS_FindModuleByAddress(unsigned long dwAddress, D2ModuleInfoStrc* pList)
++inline D2ModuleInfoStrc* __fastcall EXCEPTIONS_FindModuleByAddress(D2_ULONGPTR dwAddress, D2ModuleInfoStrc* pList)
+ {
+     for (D2ModuleInfoStrc* pModule = pList; pModule; pModule = pModule->pNext)
+     {
+@@ -483,14 +500,14 @@
+     char szLine[0x100];
+ 
+     unsigned char* pStack = (unsigned char*)pContext->Esp;
+-    tSymbol.tSymbol.dwSizeOfStruct = 0x18;
++    tSymbol.tSymbol.dwSizeOfStruct = FOG_IMAGEHLP_SYMBOL_SIZE;
+     tSymbol.tSymbol.dwMaxNameLength = 0x100;
+     LOGMANAGER_LogWritePrefixedLine("", "");
+     LOGMANAGER_LogWritePrefixedLine("", "Annotated stack dump");
+ 
+     {
+-        unsigned long dwDisplacement;
+-        unsigned long dwEip = pContext->Eip;
++        D2_ULONGPTR dwDisplacement;
++        D2_ULONGPTR dwEip = pContext->Eip;
+         D2ModuleInfoStrc* pModule = EXCEPTIONS_FindModuleByAddress(dwEip, pModules);
+         const char* szSymbol = gpfnSymGetSymFromAddr(hProcess, dwEip, &dwDisplacement, &tSymbol.tSymbol) ? tSymbol.tSymbol.szName : gszUnknown;
+         const char* szModule = pModule ? pModule->szName : gszUnknown;
+@@ -518,7 +535,7 @@
+         {
+             int nLen = strlen(szLine);
+             SStrPrintf(&szLine[nLen], 0x100 - nLen, " %02X%02X%02X%02X", pStack[i], pStack[i + 1], pStack[i + 2], pStack[i + 3]);
+-            if (EXCEPTIONS_FindModuleByAddress(*(unsigned long*)&pStack[i], pModules))
++            if (EXCEPTIONS_FindModuleByAddress(*(D2_ULONGPTR*)&pStack[i], pModules))
+             {
+                 bFound = 1;
+                 i += 4;
+@@ -542,10 +559,10 @@
+ 
+         if (bFound)
+         {
+-            unsigned long dwValue = *(unsigned long*)&pStack[nBytes - 4];
++            D2_ULONGPTR dwValue = *(D2_ULONGPTR*)&pStack[nBytes - 4];
+             D2ModuleInfoStrc* pValueModule = EXCEPTIONS_FindModuleByAddress(dwValue, pModules);
+             D2_ASSERT(pValueModule, 0x3A5);
+-            unsigned long dwValueDisplacement;
++            D2_ULONGPTR dwValueDisplacement;
+             const char* szName = gpfnSymGetSymFromAddr(hProcess, dwValue, &dwValueDisplacement, &tSymbol.tSymbol) ? tSymbol.tSymbol.szName : gszUnknown;
+             if (!_stricmp(szName, "`string'") && !dwValueDisplacement)
+                 LOGMANAGER_LogWritePrefixed("", gszStackStringLine, dwValue, pValueModule->szName, szName, STRING_Escape(szEscaped, (const char*)dwValue, 0x50, 0));
+@@ -848,7 +865,7 @@
+     pSymbol->dwSizeOfStruct = sizeof(D2ImageHlpSymbolStrc);
+     pSymbol->dwMaxNameLength = 0x100;
+ 
+-    unsigned long aStack[64];
++    D2_ULONGPTR aStack[64];
+     int nFailures = 0;
+     int nEntries;
+     for (nEntries = 0; nEntries < 16; ++nEntries)
+@@ -858,7 +875,7 @@
+             break;
+         }
+ 
+-        if (!gpfnStackWalk(0x14C, hProcess, hThread, &tFrame, pContext, 0, gpfnSymFunctionTableAccess, gpfnSymGetModuleBase, 0))
++        if (!gpfnStackWalk(FOG_IMAGE_FILE_MACHINE, hProcess, hThread, &tFrame, pContext, 0, gpfnSymFunctionTableAccess, gpfnSymGetModuleBase, 0))
+         {
+             aTotals[0] += aEnd[0] - aStart[0];
+             break;
+@@ -869,7 +886,7 @@
+         {
+             aStack[nEntries] = tFrame.tAddrPC.dwOffset;
+             const char* szSymbol;
+-            unsigned long dwDisplacement = 0;
++            D2_ULONGPTR dwDisplacement = 0;
+             D2ImageHlpLineStrc tLine;
+             memset(&tLine, 0, sizeof(tLine));
+             tLine.dwSizeOfStruct = sizeof(tLine);
+@@ -974,7 +991,7 @@
+ 
+     D2ImageHlpSymbolBufferStrc tSymbol;
+     D2ImageHlpSymbolStrc* pSymbol = &tSymbol.tSymbol;
+-    pSymbol->dwSizeOfStruct = 0x18;
++    pSymbol->dwSizeOfStruct = FOG_IMAGEHLP_SYMBOL_SIZE;
+     pSymbol->dwMaxNameLength = 0x100;
+ 
+     D2ImageHlpModuleStrc tModule;
+@@ -988,13 +1005,13 @@
+             break;
+         }
+ 
+-        if (!gpfnStackWalk(0x14C, hProcess, hThread, &tFrame, pContext, 0, gpfnSymFunctionTableAccess, gpfnSymGetModuleBase, 0))
++        if (!gpfnStackWalk(FOG_IMAGE_FILE_MACHINE, hProcess, hThread, &tFrame, pContext, 0, gpfnSymFunctionTableAccess, gpfnSymGetModuleBase, 0))
+         {
+             LOGMANAGER_LogWritePrefixedLine("", "Stack walk error: %d", GetLastError());
+             break;
+         }
+ 
+-        unsigned long dwSymDisplacement = 0;
++        D2_ULONGPTR dwSymDisplacement = 0;
+         D2ImageHlpLineStrc tLine;
+         memset(&tLine, 0, sizeof(tLine));
+         const char* szSymbol;
+@@ -1002,7 +1019,7 @@
+         {
+             szSymbol = pSymbol->szName;
+             unsigned long dwLineDisplacement = dwSymDisplacement;
+-            tLine.dwSizeOfStruct = 0x14;
++            tLine.dwSizeOfStruct = FOG_IMAGEHLP_LINE_SIZE;
+             if (!EXCEPTIONS_GetLineFromAddrRetry(hProcess, tFrame.tAddrPC.dwOffset, &dwLineDisplacement, &tLine))
+             {
+                 tLine.dwLineNumber = 0;
+@@ -1020,7 +1037,7 @@
+         const char* szModuleName = strrchr(szModule, '\\');
+         LOGMANAGER_LogWritePrefixedNoNewline("", "%08x %08x %-12s ", tFrame.tAddrPC.dwOffset, tFrame.tAddrFrame.dwOffset, szModuleName ? szModuleName + 1 : szModule);
+ 
+-        tModule.dwSizeOfStruct = 0x23C;
++        tModule.dwSizeOfStruct = FOG_IMAGEHLP_MODULE_SIZE;
+         if (gpfnSymGetModuleInfo(hProcess, tFrame.tAddrPC.dwOffset, &tModule))
+         {
+             LOGMANAGER_LogWritePrefixed("", "%s!", tModule.szModuleName);
+@@ -1239,17 +1256,17 @@
+         }
+     }
+     gpfnImageHlpSymCleanup = (int (__stdcall*)(void*))GetProcAddress(ghImageHlp, "SymCleanup");
+-    gpfnSymFunctionTableAccess = GetProcAddress(ghImageHlp, "SymFunctionTableAccess");
+-    gpfnSymGetLineFromAddr = (int (__stdcall*)(void*, unsigned long, unsigned long*, D2ImageHlpLineStrc*))GetProcAddress(ghImageHlp, "SymGetLineFromAddr");
+-    gpfnSymGetModuleBase = GetProcAddress(ghImageHlp, "SymGetModuleBase");
+-    gpfnSymGetModuleInfo = (SymGetModuleInfoFn)GetProcAddress(ghImageHlp, "SymGetModuleInfo");
++    gpfnSymFunctionTableAccess = GetProcAddress(ghImageHlp, FOG_DBGHELP_NAME("SymFunctionTableAccess"));
++    gpfnSymGetLineFromAddr = (int (__stdcall*)(void*, D2_ULONGPTR, unsigned long*, D2ImageHlpLineStrc*))GetProcAddress(ghImageHlp, FOG_DBGHELP_NAME("SymGetLineFromAddr"));
++    gpfnSymGetModuleBase = GetProcAddress(ghImageHlp, FOG_DBGHELP_NAME("SymGetModuleBase"));
++    gpfnSymGetModuleInfo = (SymGetModuleInfoFn)GetProcAddress(ghImageHlp, FOG_DBGHELP_NAME("SymGetModuleInfo"));
+     gpfnImageHlpSymGetOptions = (unsigned long (__stdcall*)())GetProcAddress(ghImageHlp, "SymGetOptions");
+-    gpfnSymGetSymFromAddr = (SymGetSymFromAddrFn)GetProcAddress(ghImageHlp, "SymGetSymFromAddr");
++    gpfnSymGetSymFromAddr = (SymGetSymFromAddrFn)GetProcAddress(ghImageHlp, FOG_DBGHELP_NAME("SymGetSymFromAddr"));
+     gpfnImageHlpSymInitialize = (int (__stdcall*)(void*, const char*, int))GetProcAddress(ghImageHlp, "SymInitialize");
+     gpfnImageHlpSymSetOptions = (unsigned long (__stdcall*)(unsigned long))GetProcAddress(ghImageHlp, "SymSetOptions");
+-    gpfnSymLoadModule = (unsigned long (__stdcall*)(void*, void*, const char*, const char*, unsigned long, unsigned long))GetProcAddress(ghImageHlp, "SymLoadModule");
+-    gpfnSymUnloadModule = GetProcAddress(ghImageHlp, "SymUnloadModule");
+-    gpfnStackWalk = (StackWalkFn)GetProcAddress(ghImageHlp, "StackWalk");
++    gpfnSymLoadModule = (D2_ULONGPTR (__stdcall*)(void*, void*, const char*, const char*, D2_ULONGPTR, unsigned long))GetProcAddress(ghImageHlp, FOG_DBGHELP_NAME("SymLoadModule"));
++    gpfnSymUnloadModule = GetProcAddress(ghImageHlp, FOG_DBGHELP_NAME("SymUnloadModule"));
++    gpfnStackWalk = (StackWalkFn)GetProcAddress(ghImageHlp, FOG_DBGHELP_NAME("StackWalk"));
+     gpfnUnDecorateSymbolName = GetProcAddress(ghImageHlp, "UnDecorateSymbolName");
+     gpfnImageHlpMiniDumpWriteDump = GetProcAddress(ghImageHlp, gszMiniDumpWriteDump);
+     if (gpfnImageHlpSymCleanup && gpfnSymFunctionTableAccess && gpfnSymGetModuleBase
+diff -ruN a/Source/Fog/Src/LogManager.cpp b/Source/Fog/Src/LogManager.cpp
+--- a/Source/Fog/Src/LogManager.cpp	2026-12-01 13:41:26.040197918 -0800
++++ b/Source/Fog/Src/LogManager.cpp	2026-12-01 13:41:26.062788922 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_ULONGPTR
++#define D2_ULONGPTR unsigned long
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -54,7 +57,7 @@
+ 
+ void __fastcall LOGMANAGER_CloseNamedLog(const char* szName); // 0x0040F470
+ 
+-void __cdecl LOGMANAGER_LogMemoryDump(const char* szPrefix, const char* szTitle, unsigned long dwAddress, unsigned int nSize, int nArg5, int nArg6, int nArg7); // 0x00410040
++void __cdecl LOGMANAGER_LogMemoryDump(const char* szPrefix, const char* szTitle, D2_ULONGPTR dwAddress, unsigned int nSize, int nArg5, int nArg6, int nArg7); // 0x00410040
+ 
+ void __cdecl LOGMANAGER_LogWritePrefixedLine(const char* szPrefix, const char* szFormat, ...); // 0x00410660
+ 
+@@ -430,7 +433,7 @@
+ }
+ 
+ // 0x00410040
+-void __cdecl LOGMANAGER_LogMemoryDump(const char* szPrefix, const char* szTitle, unsigned long dwAddress, unsigned int nSize, int nArg5, int bBadPointer, int nArg7)
++void __cdecl LOGMANAGER_LogMemoryDump(const char* szPrefix, const char* szTitle, D2_ULONGPTR dwAddress, unsigned int nSize, int nArg5, int bBadPointer, int nArg7)
+ {
+     if (gbLogThreadStop || !gbLogInitialized)
+         return;
+diff -ruN a/Source/Fog/Src/Safesock.cpp b/Source/Fog/Src/Safesock.cpp
+--- a/Source/Fog/Src/Safesock.cpp	2026-12-01 13:41:26.040344647 -0800
++++ b/Source/Fog/Src/Safesock.cpp	2026-12-01 13:41:26.062947035 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_ULONGPTR
++#define D2_ULONGPTR unsigned long
++#endif
+ #include "Fog.h"
+ #include "D2GameTypes.h"
+ #include "D2FogTypes.h"
+@@ -195,11 +198,11 @@
+ 
+ typedef int (__stdcall* StackWalkFn)(unsigned long dwMachine, void* hProcess, void* hThread, D2ImageHlpStackFrameStrc* pFrame, void* pContext, void* pfnReadMemory, void* pfnFunctionTableAccess, void* pfnGetModuleBase, void* pfnTranslateAddress);
+ 
+-typedef int (__stdcall* SymGetSymFromAddrFn)(void* hProcess, unsigned long dwAddress, unsigned long* pdwDisplacement, D2ImageHlpSymbolStrc* pSymbol);
++typedef int (__stdcall* SymGetSymFromAddrFn)(void* hProcess, D2_ULONGPTR dwAddress, D2_ULONGPTR* pdwDisplacement, D2ImageHlpSymbolStrc* pSymbol);
+ 
+-typedef int (__stdcall* SymGetModuleInfoFn)(void* hProcess, unsigned long dwAddress, D2ImageHlpModuleStrc* pModuleInfo);
++typedef int (__stdcall* SymGetModuleInfoFn)(void* hProcess, D2_ULONGPTR dwAddress, D2ImageHlpModuleStrc* pModuleInfo);
+ 
+-typedef int (__stdcall* SymGetLineFromAddrFn)(void* hProcess, unsigned long dwAddress, unsigned long* pdwDisplacement, D2ImageHlpLineStrc* pLine);
++typedef int (__stdcall* SymGetLineFromAddrFn)(void* hProcess, D2_ULONGPTR dwAddress, unsigned long* pdwDisplacement, D2ImageHlpLineStrc* pLine);
+ 
+ D2CriticalSectionStrc gtImageHlpLock; // 0x0075CFBC
+ 
+diff -ruN a/Source/Fog/Unknown_00401DF0.cpp b/Source/Fog/Unknown_00401DF0.cpp
+--- a/Source/Fog/Unknown_00401DF0.cpp	2026-12-01 13:41:26.040557942 -0800
++++ b/Source/Fog/Unknown_00401DF0.cpp	2026-12-01 13:41:26.063059346 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_ULONGPTR
++#define D2_ULONGPTR unsigned long
++#endif
+ #ifndef D2_UINTPTR
+ #define D2_UINTPTR unsigned int
+ #endif
+@@ -112,6 +115,13 @@
+ 
+ void __fastcall ERRORMANAGER_FormatStackFrame(const D2StackFrameStrc* frame,const D2SymbolInfoStrc* symbol,char* output); // 0x00402D60
+ 
++// GetThreadContext's flags for the control registers: CONTEXT_i386 | CONTEXT_CONTROL (CONTEXT_AMD64 in 64 bits)
++#ifdef _WIN64
++#define FOG_CONTEXT_CONTROL 0x100001
++extern "C" __declspec(dllimport) unsigned short __stdcall RtlCaptureStackBackTrace(unsigned long nSkip, unsigned long nCount, void** ppFrames, unsigned long* pHash);
++#else
++#define FOG_CONTEXT_CONTROL 0x10001
++#endif
+ // 0x00401A60
+ void __cdecl ERRORMANAGER_UnlockSymbols()
+ {
+@@ -147,7 +157,7 @@
+ 
+ 
+ // 0x00401480
+-static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, unsigned long* pEnd, const void* pAddress)
++static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, D2_ULONGPTR* pEnd, const void* pAddress)
+ {
+     D2MemoryBasicInfoStrc tInfo;
+     if (!VirtualQuery(pAddress, &tInfo, sizeof(tInfo)))
+@@ -158,8 +168,8 @@
+         return 0;
+     if (tInfo.Protect != 4)
+         return 0;
+-    *pEnd = (unsigned long)tInfo.BaseAddress + tInfo.RegionSize;
+-    if (*pEnd <= (D2_UINTPTR)pAddress)
++    *pEnd = (D2_ULONGPTR)tInfo.BaseAddress + tInfo.RegionSize;
++    if (*pEnd <= (D2_ULONGPTR)pAddress)
+         return 0;
+     *ppBase = tInfo.AllocationBase;
+     if (!VirtualQuery(tInfo.AllocationBase, &tInfo, sizeof(tInfo)))
+@@ -168,7 +178,7 @@
+         return 0;
+     if (tInfo.BaseAddress != *ppBase)
+         return 0;
+-    unsigned long dwEnd = (unsigned long)*ppBase + tInfo.RegionSize;
++    D2_ULONGPTR dwEnd = (D2_ULONGPTR)*ppBase + tInfo.RegionSize;
+     if (tInfo.State == 0x1000)
+     {
+         if (dwEnd != *pEnd)
+@@ -187,11 +197,11 @@
+ }
+ 
+ // 0x00401540
+-static unsigned char __stdcall ERRORMANAGER_GetThreadStack(unsigned long* pStackSize, unsigned long dwThreadId, unsigned long* pStackTop, unsigned long* pStackPointer)
++static unsigned char __stdcall ERRORMANAGER_GetThreadStack(D2_ULONGPTR* pStackSize, unsigned long dwThreadId, D2_ULONGPTR* pStackTop, D2_ULONGPTR* pStackPointer)
+ {
+     D2ThreadContextStrc tContext;
+     void* hThread = 0;
+-    tContext.ContextFlags = 0x10001;
++    tContext.ContextFlags = FOG_CONTEXT_CONTROL;
+     if (GetCurrentThreadId() == dwThreadId)
+     {
+         RtlCaptureContext(&tContext);
+@@ -212,12 +222,12 @@
+     }
+     *pStackPointer = tContext.Esp;
+     void* pBase;
+-    unsigned long dwEnd;
++    D2_ULONGPTR dwEnd;
+     unsigned char bResult = ERRORMANAGER_GetStackRange(&pBase, &dwEnd, (const void*)tContext.Esp);
+     if (bResult)
+     {
+         *pStackTop = dwEnd;
+-        *pStackSize = dwEnd - (D2_UINTPTR)pBase;
++        *pStackSize = dwEnd - (D2_ULONGPTR)pBase;
+     }
+     if (hThread)
+     {
+@@ -352,9 +362,9 @@
+             szName[0] = 0;
+         }
+ 
+-        unsigned long dwStackSize;
+-        unsigned long dwStackTop;
+-        unsigned long dwStackPointer;
++        D2_ULONGPTR dwStackSize;
++        D2_ULONGPTR dwStackTop;
++        D2_ULONGPTR dwStackPointer;
+         unsigned char bStack = ERRORMANAGER_GetThreadStack(&dwStackSize, dwThreadId, &dwStackTop, &dwStackPointer);
+         int nLength = _snprintf_s(szLine, 0x400, (unsigned int)-1, "Thread 0x%08x", dwThreadId);
+         if (szName[0])
+diff -ruN a/Source/Fog/Unknown_00402380.cpp b/Source/Fog/Unknown_00402380.cpp
+--- a/Source/Fog/Unknown_00402380.cpp	2026-12-01 13:41:26.040586996 -0800
++++ b/Source/Fog/Unknown_00402380.cpp	2026-12-01 13:41:26.063172884 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_ULONGPTR
++#define D2_ULONGPTR unsigned long
++#endif
+ #ifndef D2_UINTPTR
+ #define D2_UINTPTR unsigned int
+ #endif
+@@ -57,6 +60,13 @@
+ 
+ extern SymFindFileInPathFn gpfnSymFindFileInPath;                                                  // 0x0098A6EC
+ 
++// GetThreadContext's flags for the control registers: CONTEXT_i386 | CONTEXT_CONTROL (CONTEXT_AMD64 in 64 bits)
++#ifdef _WIN64
++#define FOG_CONTEXT_CONTROL 0x100001
++extern "C" __declspec(dllimport) unsigned short __stdcall RtlCaptureStackBackTrace(unsigned long nSkip, unsigned long nCount, void** ppFrames, unsigned long* pHash);
++#else
++#define FOG_CONTEXT_CONTROL 0x10001
++#endif
+ // 0x00402370
+ int __stdcall sub_00402370(int nUnused1, int nUnused2)
+ {
+@@ -112,7 +122,7 @@
+ }
+ 
+ 
+-static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, unsigned long* pEnd, const void* pAddress)
++static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, D2_ULONGPTR* pEnd, const void* pAddress)
+ {
+     D2MemoryBasicInfoStrc tInfo;
+     if (!VirtualQuery(pAddress, &tInfo, sizeof(tInfo)))
+@@ -123,8 +133,8 @@
+         return 0;
+     if (tInfo.Protect != 4)
+         return 0;
+-    *pEnd = (unsigned long)tInfo.BaseAddress + tInfo.RegionSize;
+-    if (*pEnd <= (D2_UINTPTR)pAddress)
++    *pEnd = (D2_ULONGPTR)tInfo.BaseAddress + tInfo.RegionSize;
++    if (*pEnd <= (D2_ULONGPTR)pAddress)
+         return 0;
+     *ppBase = tInfo.AllocationBase;
+     if (!VirtualQuery(tInfo.AllocationBase, &tInfo, sizeof(tInfo)))
+@@ -133,7 +143,7 @@
+         return 0;
+     if (tInfo.BaseAddress != *ppBase)
+         return 0;
+-    unsigned long dwEnd = (unsigned long)*ppBase + tInfo.RegionSize;
++    D2_ULONGPTR dwEnd = (D2_ULONGPTR)*ppBase + tInfo.RegionSize;
+     if (tInfo.State == 0x1000)
+     {
+         if (dwEnd != *pEnd)
+@@ -151,11 +161,11 @@
+     return 0;
+ }
+ 
+-static unsigned char __stdcall ERRORMANAGER_GetThreadStack(unsigned long* pStackSize, unsigned long dwThreadId, unsigned long* pStackTop, unsigned long* pStackPointer)
++static unsigned char __stdcall ERRORMANAGER_GetThreadStack(D2_ULONGPTR* pStackSize, unsigned long dwThreadId, D2_ULONGPTR* pStackTop, D2_ULONGPTR* pStackPointer)
+ {
+     D2ThreadContextStrc tContext;
+     void* hThread = 0;
+-    tContext.ContextFlags = 0x10001;
++    tContext.ContextFlags = FOG_CONTEXT_CONTROL;
+     if (GetCurrentThreadId() == dwThreadId)
+     {
+         RtlCaptureContext(&tContext);
+@@ -176,12 +186,12 @@
+     }
+     *pStackPointer = tContext.Esp;
+     void* pBase;
+-    unsigned long dwEnd;
++    D2_ULONGPTR dwEnd;
+     unsigned char bResult = ERRORMANAGER_GetStackRange(&pBase, &dwEnd, (const void*)tContext.Esp);
+     if (bResult)
+     {
+         *pStackTop = dwEnd;
+-        *pStackSize = dwEnd - (D2_UINTPTR)pBase;
++        *pStackSize = dwEnd - (D2_ULONGPTR)pBase;
+     }
+     if (hThread)
+     {
+diff -ruN a/Source/Fog/Unknown_004025F0.cpp b/Source/Fog/Unknown_004025F0.cpp
+--- a/Source/Fog/Unknown_004025F0.cpp	2026-12-01 13:41:26.040614840 -0800
++++ b/Source/Fog/Unknown_004025F0.cpp	2026-12-01 13:41:26.063262471 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_ULONGPTR
++#define D2_ULONGPTR unsigned long
++#endif
+ #ifndef D2_UINTPTR
+ #define D2_UINTPTR unsigned int
+ #endif
+@@ -118,6 +121,13 @@
+ 
+ void __fastcall ERRORMANAGER_FormatStackFrame(const D2StackFrameStrc* frame,const D2SymbolInfoStrc* symbol,char* output); // 0x00402D60
+ 
++// GetThreadContext's flags for the control registers: CONTEXT_i386 | CONTEXT_CONTROL (CONTEXT_AMD64 in 64 bits)
++#ifdef _WIN64
++#define FOG_CONTEXT_CONTROL 0x100001
++extern "C" __declspec(dllimport) unsigned short __stdcall RtlCaptureStackBackTrace(unsigned long nSkip, unsigned long nCount, void** ppFrames, unsigned long* pHash);
++#else
++#define FOG_CONTEXT_CONTROL 0x10001
++#endif
+ // 0x00401A60
+ void __cdecl ERRORMANAGER_UnlockSymbols()
+ {
+@@ -145,7 +155,7 @@
+ }
+ 
+ 
+-static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, unsigned long* pEnd, const void* pAddress)
++static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, D2_ULONGPTR* pEnd, const void* pAddress)
+ {
+     D2MemoryBasicInfoStrc tInfo;
+     if (!VirtualQuery(pAddress, &tInfo, sizeof(tInfo)))
+@@ -156,8 +166,8 @@
+         return 0;
+     if (tInfo.Protect != 4)
+         return 0;
+-    *pEnd = (unsigned long)tInfo.BaseAddress + tInfo.RegionSize;
+-    if (*pEnd <= (D2_UINTPTR)pAddress)
++    *pEnd = (D2_ULONGPTR)tInfo.BaseAddress + tInfo.RegionSize;
++    if (*pEnd <= (D2_ULONGPTR)pAddress)
+         return 0;
+     *ppBase = tInfo.AllocationBase;
+     if (!VirtualQuery(tInfo.AllocationBase, &tInfo, sizeof(tInfo)))
+@@ -166,7 +176,7 @@
+         return 0;
+     if (tInfo.BaseAddress != *ppBase)
+         return 0;
+-    unsigned long dwEnd = (unsigned long)*ppBase + tInfo.RegionSize;
++    D2_ULONGPTR dwEnd = (D2_ULONGPTR)*ppBase + tInfo.RegionSize;
+     if (tInfo.State == 0x1000)
+     {
+         if (dwEnd != *pEnd)
+@@ -184,11 +194,11 @@
+     return 0;
+ }
+ 
+-static unsigned char __stdcall ERRORMANAGER_GetThreadStack(unsigned long* pStackSize, unsigned long dwThreadId, unsigned long* pStackTop, unsigned long* pStackPointer)
++static unsigned char __stdcall ERRORMANAGER_GetThreadStack(D2_ULONGPTR* pStackSize, unsigned long dwThreadId, D2_ULONGPTR* pStackTop, D2_ULONGPTR* pStackPointer)
+ {
+     D2ThreadContextStrc tContext;
+     void* hThread = 0;
+-    tContext.ContextFlags = 0x10001;
++    tContext.ContextFlags = FOG_CONTEXT_CONTROL;
+     if (GetCurrentThreadId() == dwThreadId)
+     {
+         RtlCaptureContext(&tContext);
+@@ -209,12 +219,12 @@
+     }
+     *pStackPointer = tContext.Esp;
+     void* pBase;
+-    unsigned long dwEnd;
++    D2_ULONGPTR dwEnd;
+     unsigned char bResult = ERRORMANAGER_GetStackRange(&pBase, &dwEnd, (const void*)tContext.Esp);
+     if (bResult)
+     {
+         *pStackTop = dwEnd;
+-        *pStackSize = dwEnd - (D2_UINTPTR)pBase;
++        *pStackSize = dwEnd - (D2_ULONGPTR)pBase;
+     }
+     if (hThread)
+     {
+diff -ruN a/Source/Fog/Unknown_00402820.cpp b/Source/Fog/Unknown_00402820.cpp
+--- a/Source/Fog/Unknown_00402820.cpp	2026-12-01 13:41:26.040645243 -0800
++++ b/Source/Fog/Unknown_00402820.cpp	2026-12-01 13:41:26.063381412 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_ULONGPTR
++#define D2_ULONGPTR unsigned long
++#endif
+ #ifndef D2_UINTPTR
+ #define D2_UINTPTR unsigned int
+ #endif
+@@ -150,6 +153,13 @@
+ 
+ D2CriticalSectionStrc gtSymbolLock; // 0x0098A6F0
+ 
++// GetThreadContext's flags for the control registers: CONTEXT_i386 | CONTEXT_CONTROL (CONTEXT_AMD64 in 64 bits)
++#ifdef _WIN64
++#define FOG_CONTEXT_CONTROL 0x100001
++extern "C" __declspec(dllimport) unsigned short __stdcall RtlCaptureStackBackTrace(unsigned long nSkip, unsigned long nCount, void** ppFrames, unsigned long* pHash);
++#else
++#define FOG_CONTEXT_CONTROL 0x10001
++#endif
+ // 0x004013A0
+ int __cdecl ERRORMANAGER_IsDebuggerAttached()
+ {
+@@ -971,7 +981,7 @@
+ }
+ 
+ // 0x00401480
+-static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, unsigned long* pEnd, const void* pAddress)
++static unsigned char __stdcall ERRORMANAGER_GetStackRange(void** ppBase, D2_ULONGPTR* pEnd, const void* pAddress)
+ {
+     D2MemoryBasicInfoStrc tInfo;
+     if (!VirtualQuery(pAddress, &tInfo, sizeof(tInfo)))
+@@ -982,8 +992,8 @@
+         return 0;
+     if (tInfo.Protect != 4)
+         return 0;
+-    *pEnd = (unsigned long)tInfo.BaseAddress + tInfo.RegionSize;
+-    if (*pEnd <= (D2_UINTPTR)pAddress)
++    *pEnd = (D2_ULONGPTR)tInfo.BaseAddress + tInfo.RegionSize;
++    if (*pEnd <= (D2_ULONGPTR)pAddress)
+         return 0;
+     *ppBase = tInfo.AllocationBase;
+     if (!VirtualQuery(tInfo.AllocationBase, &tInfo, sizeof(tInfo)))
+@@ -992,7 +1002,7 @@
+         return 0;
+     if (tInfo.BaseAddress != *ppBase)
+         return 0;
+-    unsigned long dwEnd = (unsigned long)*ppBase + tInfo.RegionSize;
++    D2_ULONGPTR dwEnd = (D2_ULONGPTR)*ppBase + tInfo.RegionSize;
+     if (tInfo.State == 0x1000)
+     {
+         if (dwEnd != *pEnd)
+@@ -1011,11 +1021,11 @@
+ }
+ 
+ // 0x00401540
+-static unsigned char __stdcall ERRORMANAGER_GetThreadStack(unsigned long* pStackSize, unsigned long dwThreadId, unsigned long* pStackTop, unsigned long* pStackPointer)
++static unsigned char __stdcall ERRORMANAGER_GetThreadStack(D2_ULONGPTR* pStackSize, unsigned long dwThreadId, D2_ULONGPTR* pStackTop, D2_ULONGPTR* pStackPointer)
+ {
+     D2ThreadContextStrc tContext;
+     void* hThread = 0;
+-    tContext.ContextFlags = 0x10001;
++    tContext.ContextFlags = FOG_CONTEXT_CONTROL;
+     if (GetCurrentThreadId() == dwThreadId)
+     {
+         RtlCaptureContext(&tContext);
+@@ -1036,12 +1046,12 @@
+     }
+     *pStackPointer = tContext.Esp;
+     void* pBase;
+-    unsigned long dwEnd;
++    D2_ULONGPTR dwEnd;
+     unsigned char bResult = ERRORMANAGER_GetStackRange(&pBase, &dwEnd, (const void*)tContext.Esp);
+     if (bResult)
+     {
+         *pStackTop = dwEnd;
+-        *pStackSize = dwEnd - (D2_UINTPTR)pBase;
++        *pStackSize = dwEnd - (D2_ULONGPTR)pBase;
+     }
+     if (hThread)
+     {
+@@ -1054,6 +1064,20 @@
+ // 0x00405060
+ int D2ThreadContextStrc::CaptureFrames(unsigned long dwThreadId, D2StackFrameStrc* pFrames, int nSkipFrames)
+ {
++#ifdef _WIN64
++    // 64-bit code keeps no frame-pointer chain to walk: the system unwinder walks this thread's own stack.
++    if (GetCurrentThreadId() != dwThreadId)
++        return 0;
++    void* apReturns[0x80];
++    const unsigned short nFrames = RtlCaptureStackBackTrace(nSkipFrames + 1, 0x80, apReturns, 0);
++    for (unsigned short i = 0; i < nFrames; ++i)
++    {
++        pFrames[i].dwPc = reinterpret_cast<D2_ULONGPTR>(apReturns[i]);
++        pFrames[i].dwStack = 0;
++        pFrames[i].dwFrame = 0;
++    }
++    return nFrames;
++#else
+     D2StackFrameStrc* pOut = pFrames;
+     unsigned int nMaxFrames = 0x80;
+     D2ThreadContextStrc tContext;
+@@ -1066,12 +1090,12 @@
+     {
+         if (GetCurrentThreadId() == dwThreadId)
+         {
+-            tContext.ContextFlags = 0x10001;
++            tContext.ContextFlags = FOG_CONTEXT_CONTROL;
+             RtlCaptureContext(&tContext);
+         }
+         else
+         {
+-            tContext.ContextFlags = 0x10001;
++            tContext.ContextFlags = FOG_CONTEXT_CONTROL;
+             hThread = OpenThread(0x4A, 0, dwThreadId);
+             if (!hThread)
+                 return 0;
+@@ -1137,4 +1161,5 @@
+         CloseHandle(hThread);
+     }
+     return nCount;
++#endif
+ }
+diff -ruN a/Source/Fog/Unknown_00404100.cpp b/Source/Fog/Unknown_00404100.cpp
+--- a/Source/Fog/Unknown_00404100.cpp	2026-12-01 13:41:26.040756767 -0800
++++ b/Source/Fog/Unknown_00404100.cpp	2026-12-01 13:41:26.063503607 -0800
+@@ -7,8 +7,13 @@
+ extern "C" char* __cdecl strrchr(const char* szString, int nChar);                                          // 0x00682990
+ extern "C" wchar_t* __cdecl wcsrchr(const wchar_t* szString, wchar_t nChar);
+ extern "C" int __cdecl _vsnprintf(char* szDest, size_t nCount, const char* szFormat, va_list args);         // 0x00682F22
++#ifdef _WIN64
++extern "C" unsigned __int64 __readgsqword(unsigned long nOffset);
++#pragma intrinsic(__readgsqword)
++#else
+ extern "C" unsigned long __readfsdword(unsigned long nOffset);
+ #pragma intrinsic(__readfsdword)
++#endif
+ 
+ static inline wchar_t* wcsrchr(wchar_t* szString, wchar_t nChar)
+ {
+@@ -26,7 +31,11 @@
+ // 0x004046D0
+ void* __cdecl ERRORMANAGER_GetCurrentTeb()
+ {
++#ifdef _WIN64
++    return reinterpret_cast<void*>(__readgsqword(0x30));
++#else
+     return (void*)__readfsdword(0x18);
++#endif
+ }
+ 
+ // 0x004046E0
+diff -ruN a/Source/Include/D2CMPDecls.h b/Source/Include/D2CMPDecls.h
+--- a/Source/Include/D2CMPDecls.h	2026-12-01 13:41:26.051155212 -0800
++++ b/Source/Include/D2CMPDecls.h	2026-12-01 13:41:26.063579414 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // D2CMP's exports that the other modules call; included only by the units that use it.
+ 
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -55,7 +58,7 @@
+ D2CmpGfxHashEntryStrc* __fastcall GfxHashFind(D2CmpGfxHashStrc* pHash, D2GfxDataStrc* pKey, int* pValue, unsigned int* pAux, D2CmpSpriteFileStrc* pFile); // 0x0060ACE0
+ D2CmpGfxHashEntryStrc* __fastcall GfxHashAdd(D2PoolSystemStrc* pMemPool, D2CmpGfxHashStrc* pHash, D2CmpSpriteEntryStrc* pInfo, D2GfxDataStrc* pKey, D2CmpSpriteFileStrc* pFile); // 0x0060ADC0
+ int __fastcall CodecLoadTileHeader(const char* szFile, D2CmpSpriteFileStrc* pTarget); // 0x0060BF20
+-int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPool, int nSize, unsigned int dwFile, D2CmpDC6HeaderStrc* pTable, int nFirstDir, int nDirs, int* pnOutSize, const char* szFile); // 0x0060BFF0
++D2_INTPTR __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPool, int nSize, D2_UINTPTR dwFile, D2CmpDC6HeaderStrc* pTable, int nFirstDir, int nDirs, int* pnOutSize, const char* szFile); // 0x0060BFF0
+ void __cdecl CodecInitLock(); // 0x0060CD30
+ void __cdecl CodecReleaseLock(); // 0x0060CD50
+ void __fastcall FindTileDestroyTable(D2TileLibraryHashStrc* pHash); // 0x0060CE00
+diff -ruN a/Source/Include/D2CmpCache.h b/Source/Include/D2CmpCache.h
+--- a/Source/Include/D2CmpCache.h	2026-12-01 13:41:26.044613302 -0800
++++ b/Source/Include/D2CmpCache.h	2026-12-01 13:41:26.063658742 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // D2CMP sprite cache, tile records, DCC decoder and Storm container records
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Check.h"
+ #include "D2Structs.h"
+ #include "D2StormLink.h"
+@@ -66,7 +69,7 @@
+     int nHeight; // 0x08
+     int nX0; // 0x0C
+     int nY0; // 0x10
+-    int nCellsX; // 0x14
++    D2_INTPTR nCellsX; // 0x14
+     int nCellsY; // 0x18
+     int nCellRow; // 0x1C
+     int nCell; // 0x20
+@@ -88,7 +91,7 @@
+     int nOptBytes; // 0x14
+     unsigned char* pOptData; // 0x18
+     int nCodedBytes; // 0x1C
+-    int nCellsX; // 0x20
++    D2_INTPTR nCellsX; // 0x20
+     int nCellsY; // 0x24
+     int bBottomUp; // 0x28
+ };
+diff -ruN a/Source/Include/D2CmpTypes.h b/Source/Include/D2CmpTypes.h
+--- a/Source/Include/D2CmpTypes.h	2026-12-01 13:41:26.044764208 -0800
++++ b/Source/Include/D2CmpTypes.h	2026-12-01 13:41:26.063730251 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // D2CMP sprite, DC6, tile library and COF layouts
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Check.h"
+ #include "D2CelContext.h"
+ #include "D2CmpTileColor.h"
+@@ -97,7 +100,7 @@
+     D2CmpDC6HeaderStrc* pEntry; // 0x08
+     int nFirstFrame; // 0x0C
+     int nFrames; // 0x10
+-    int nResult; // 0x14
++    D2_INTPTR nResult; // 0x14
+     int nSize; // 0x18
+ };
+ 
+diff -ruN a/Source/Include/D2FogTypes.h b/Source/Include/D2FogTypes.h
+--- a/Source/Include/D2FogTypes.h	2026-12-01 13:41:26.051925963 -0800
++++ b/Source/Include/D2FogTypes.h	2026-12-01 13:41:26.064222228 -0800
+@@ -5,6 +5,12 @@
+ // input, the debugger thread-name record, the service table entry and the run-mode table, and the imagehlp
+ // stack-walk, symbol and module records, the toolhelp module entry and the module list of the exception reporter.
+ 
++#ifndef D2_ULONGPTR
++#define D2_ULONGPTR unsigned long
++#endif
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Check.h"
+ #include "D2SysTypes.h"
+ 
+@@ -61,7 +67,7 @@
+     int nPoolBlocks; // 0x7A0
+     int nMaxPoolBlocks; // 0x7A4
+     D2PoolRecordStrc* pRecords; // 0x7A8
+-    int* apLargeBlocks[1023]; // 0x7AC
++    D2_INTPTR* apLargeBlocks[1023]; // 0x7AC
+     int nCount; // 0x17A8
+     char szName[32]; // 0x17AC
+ };
+@@ -89,6 +95,36 @@
+     unsigned long Cr0NpxState; // 0x6C
+ };
+ 
++#ifdef _WIN64
++// The 64-bit thread context (winnt.h's AMD64 CONTEXT, 16-byte aligned), with the names the 1.14d code reads:
++// Esp, Ebp and Eip are the stack, frame and instruction pointers (Rsp, Rbp, Rip); FloatSave and
++// ExtendedRegisters share the FXSAVE area.
++struct __declspec(align(16)) D2ThreadContextStrc
++{
++    unsigned __int64 P1Home, P2Home, P3Home, P4Home, P5Home, P6Home; // 0x00
++    unsigned long ContextFlags; // 0x30
++    unsigned long MxCsr; // 0x34
++    unsigned short SegCs, SegDs, SegEs, SegFs, SegGs, SegSs; // 0x38
++    unsigned long EFlags; // 0x44
++    unsigned __int64 Dr0, Dr1, Dr2, Dr3, Dr6, Dr7; // 0x48
++    unsigned __int64 Eax, Ecx, Edx, Ebx; // 0x78 (Rax, Rcx, Rdx, Rbx)
++    unsigned __int64 Esp; // 0x98 (Rsp)
++    unsigned __int64 Ebp; // 0xA0 (Rbp)
++    unsigned __int64 Esi, Edi; // 0xA8 (Rsi, Rdi)
++    unsigned __int64 R8, R9, R10, R11, R12, R13, R14, R15; // 0xB8
++    unsigned __int64 Eip; // 0xF8 (Rip)
++    union
++    {
++        D2FloatSaveStrc FloatSave;
++        unsigned char ExtendedRegisters[512];
++    }; // 0x100
++    unsigned char aVectorRegisters[26 * 16]; // 0x300
++    unsigned __int64 VectorControl, DebugControl; // 0x4A0
++    unsigned __int64 LastBranchToRip, LastBranchFromRip, LastExceptionToRip, LastExceptionFromRip; // 0x4B0
++
++    int CaptureFrames(unsigned long dwThreadId, D2StackFrameStrc* pFrames, int nSkipFrames);
++};
++#else
+ struct D2ThreadContextStrc
+ {
+     unsigned long ContextFlags; // 0x00
+@@ -119,13 +155,14 @@
+ 
+     int CaptureFrames(unsigned long dwThreadId, D2StackFrameStrc* pFrames, int nSkipFrames); // 0x00405060
+ };
++#endif
+ 
+ struct D2StackFrameStrc
+ {
+-    unsigned long dwPc; // 0x00
+-    unsigned long dwFrame; // 0x04
+-    unsigned long dwStack; // 0x08
+-    unsigned long dwReturn; // 0x0C
++    D2_ULONGPTR dwPc; // 0x00
++    D2_ULONGPTR dwFrame; // 0x04
++    D2_ULONGPTR dwStack; // 0x08
++    D2_ULONGPTR dwReturn; // 0x0C
+     unsigned char bHasArgs; // 0x10
+     void* apArgs[4]; // 0x14
+ 
+@@ -360,6 +397,55 @@
+ D2_CHECK_SIZE(D2ProcessEntryStrc, 0x128);
+ D2_CHECK_SIZE(D2CrashInputStrc, 0x1C);
+ 
++#ifdef _WIN64
++// dbghelp's 64-bit records (ADDRESS64, STACKFRAME64, IMAGEHLP_SYMBOL64, IMAGEHLP_MODULE64): a 64-bit process
++// walks its stack and reads symbols through the "64" functions.
++struct D2ImageHlpAddressStrc
++{
++    unsigned __int64 dwOffset;
++    unsigned short wSegment;
++    int nMode;
++};
++
++struct D2ImageHlpStackFrameStrc
++{
++    D2ImageHlpAddressStrc tAddrPC;
++    D2ImageHlpAddressStrc tAddrReturn;
++    D2ImageHlpAddressStrc tAddrFrame;
++    D2ImageHlpAddressStrc tAddrStack;
++    D2ImageHlpAddressStrc tAddrBStore;
++    void* pFuncTableEntry;
++    unsigned __int64 dwParams[4];
++    int bFar;
++    int bVirtual;
++    unsigned __int64 dwReserved[3];
++    unsigned __int64 dwKdHelp[20];          // KDHELP64, with room for its later fields
++};
++
++struct D2ImageHlpSymbolStrc
++{
++    unsigned long dwSizeOfStruct;
++    unsigned __int64 dwAddress;
++    unsigned long dwSize;
++    unsigned long dwFlags;
++    unsigned long dwMaxNameLength;
++    char szName[1];
++};
++
++struct D2ImageHlpModuleStrc
++{
++    unsigned long dwSizeOfStruct;
++    unsigned __int64 dwBaseOfImage;
++    unsigned long dwImageSize;
++    unsigned long dwTimeDateStamp;
++    unsigned long dwCheckSum;
++    unsigned long dwNumSyms;
++    int nSymType;
++    char szModuleName[32];
++    char szImageName[256];
++    char szLoadedImageName[256];
++};
++#else
+ struct D2ImageHlpAddressStrc
+ {
+     unsigned long dwOffset;
+@@ -404,6 +490,7 @@
+     char szImageName[256];
+     char szLoadedImageName[256];
+ };
++#endif
+ 
+ struct D2ToolhelpModuleEntryStrc
+ {
+diff -ruN a/Source/Include/D2SpriteCache.h b/Source/Include/D2SpriteCache.h
+--- a/Source/Include/D2SpriteCache.h	2026-12-01 13:41:26.049322760 -0800
++++ b/Source/Include/D2SpriteCache.h	2026-12-01 13:41:26.064388784 -0800
+@@ -1,4 +1,7 @@
+ #pragma once
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct D2PoolSystemStrc;
+ // D2CMP sprite cache: the cache record shared by SpriteCache and CelCmp.
+ 
+@@ -19,7 +22,7 @@
+     D2SpriteCacheNodeStrc* pTailB; // 0x20
+     D2SpriteCacheNodeStrc* pFreeHead; // 0x24
+     D2SpriteCacheNodeStrc* pFreeTail; // 0x28
+-    int nArg; // 0x2C
++    D2_INTPTR nArg; // 0x2C
+     D2CriticalSectionStrc tLock; // 0x30
+     unsigned int nHits; // 0x48
+     unsigned int nRequests; // 0x4C
+diff -ruN a/Source/Include/FogApi.h b/Source/Include/FogApi.h
+--- a/Source/Include/FogApi.h	2026-12-01 13:41:26.051236843 -0800
++++ b/Source/Include/FogApi.h	2026-12-01 13:41:26.064464559 -0800
+@@ -24,7 +24,7 @@
+ int __fastcall FOG_WriteFile(void* hFile, const void* pBuffer, unsigned long nToWrite, unsigned long* pnWritten, void* pOverlapped); // 0x004069D0
+ int __fastcall FOG_ReadFile(void* hFile, void* pBuffer, unsigned long nToRead, unsigned long* pnRead, void* pOverlapped); // 0x004069B0
+ int __fastcall FOG_FOpenFile(const char* szFileName, void** phFile); // 0x004068E0
+-int __fastcall FOG_FReadFile(void* hFile, void* pBuffer, int nToRead, int* pnRead, void* pOverlapped, int nArg7, int nArg6); // 0x00406900
++int __fastcall FOG_FReadFile(void* hFile, void* pBuffer, int nToRead, int* pnRead, void* pOverlapped, D2_INTPTR nArg7, int nArg6); // 0x00406900
+ int __fastcall FOG_FGetFileSize(void* hFile, unsigned int* pnSizeHigh); // 0x00406930
+ unsigned long __fastcall FOG_SetFilePointer(void* hFile, long nDistance, long* pnDistanceHigh, unsigned long dwMoveMethod); // 0x004069F0
+ int __stdcall BITMANIP_ReadSigned(D2BitBufferStrc* pBuffer, int nBits); // 0x00411030
+diff -ruN a/Source/Storm/SOURCE/SLOG.CPP b/Source/Storm/SOURCE/SLOG.CPP
+--- a/Source/Storm/SOURCE/SLOG.CPP	2026-12-01 13:41:26.053078931 -0800
++++ b/Source/Storm/SOURCE/SLOG.CPP	2026-12-01 13:41:26.064555001 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_ULONGPTR
++#define D2_ULONGPTR unsigned long
++#endif
+ #ifndef D2_UINTPTR
+ #define D2_UINTPTR unsigned int
+ #endif
+@@ -75,7 +78,7 @@
+         *pIndex = (unsigned long)-1;
+         return 0;
+     }
+-    unsigned long nIndex = (D2_UINTPTR)hLog & 3;
++    unsigned long nIndex = (D2_ULONGPTR)hLog & 3;
+     EnterCriticalSection(&gaSLogLocks[nIndex]);
+     *pIndex = nIndex;
+     D2SLogStrc** ppNext = &gapSLogBuckets[nIndex];

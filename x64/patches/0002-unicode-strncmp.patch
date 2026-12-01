@@ -1,0 +1,12 @@
+diff -ruN a/Source/D2Lang/Unknown_00526490.cpp b/Source/D2Lang/Unknown_00526490.cpp
+--- a/Source/D2Lang/Unknown_00526490.cpp	2026-12-01 13:41:25.164977486 -0800
++++ b/Source/D2Lang/Unknown_00526490.cpp	2026-12-01 13:41:25.182679047 -0800
+@@ -92,7 +92,7 @@
+ }
+ 
+ // 0x00526540
+-int __fastcall Unicode::strncmp(const Unicode* str1, const Unicode* str2, unsigned int count)
++int __fastcall Unicode::strncmp(const Unicode* str1, const Unicode* str2, D2_SIZE_T count)
+ {
+     while (str1->wChar && str2->wChar && count--)
+     {

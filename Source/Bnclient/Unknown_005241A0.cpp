@@ -33,10 +33,7 @@ extern "C" int __cdecl tolower(int nChar);
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 D2BnHashCtxStrc gatBnHashCtx[3]; // 0x00882760
 
@@ -44,7 +41,7 @@ extern D2IdeaKeyScheduleStrc gaIdeaKeySchedules[]; // 0x00882878
 
 #define IDEA_MUL(x, y) (x = IdeaMul((x) & 0xFFFF, y))
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
 
 
 typedef unsigned int D2IdeaUInt16;
@@ -193,12 +190,12 @@ void __cdecl BSHA_ClearContexts()
 }
 
 // 0x005241C0
-void __fastcall BSHA_GetDigest(int nIndex, unsigned int* pDigest)
+void __fastcall BSHA_GetDigest(int nIndex, void* pDigest)
 {
     if (pDigest)
     {
         for (int i = 0; i < 5; ++i)
-            pDigest[i] = gatBnHashCtx[nIndex].aState[i];
+            static_cast<unsigned int*>(pDigest)[i] = gatBnHashCtx[nIndex].aState[i];
     }
 }
 

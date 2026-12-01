@@ -65,10 +65,7 @@ extern "C" __declspec(dllimport) int __stdcall BinkCopyToBuffer(D2BinkStrc* pBin
 
 extern "C" __declspec(dllimport) int __stdcall BinkDoFrame(D2BinkStrc* pBink); // 0x006CC5C4
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
 void __cdecl DDCORE_ReleaseSurfaces(); // 0x00511A80
 
@@ -111,7 +108,7 @@ int gnGlideDebugX; // 0x008800D0
 
 int gnGlideDebugY; // 0x008800D4
 
-void** gppGlideDebugBuffer; // 0x00880454
+struct D2GlideDebugCellStrc** gppGlideDebugBuffer; // 0x00880454
 
 unsigned int gnGlideBinkY; // 0x00880C04
 
@@ -125,7 +122,7 @@ unsigned int gnDDrawBinkY; // 0x008816B8
 
 unsigned int gnDDrawBinkFlags; // 0x008816C8
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
 
 
 int gbDDrawReady;                                                                                  // 0x00881264
@@ -183,7 +180,7 @@ extern int gaDDrawCapsTypes[8];                                                 
 D2PaletteTableStrc* gpGfxPaletteView;                                                                      // 0x007C9150
 
 
-int __stdcall SRegLoadData(const char* szKeyName, const char* szValueName, unsigned int nFlags, void* pBuffer, unsigned int nBufferSize, unsigned int* pnBytesRead); // 0x00414DE0
+int __stdcall SRegLoadData(const char* szKeyName, const char* szValueName, unsigned int nFlags, void* pBuffer, unsigned long nBufferSize, unsigned long* pnBytesRead); // 0x00414DE0
 
 int gbDDrawPlatformFlag; // 0x0088125C
 
@@ -225,7 +222,7 @@ int __fastcall DDCORE_Detect(void* hInstance)
             return 1;
         }
 
-        unsigned int nSize = sizeof(gabDDrawDeviceGuid);
+        unsigned long nSize = sizeof(gabDDrawDeviceGuid);
         if (SRegLoadData(szKey, "GUID", 0, gabDDrawDeviceGuid, sizeof(gabDDrawDeviceGuid), &nSize)
             && nSize == sizeof(gabDDrawDeviceGuid))
         {
@@ -884,7 +881,7 @@ struct D2DDrawSurfaceStrc;
 
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 extern D2GrTexInfoStrc gtGlideTileTexInfo; // 0x0072F6A8
 
