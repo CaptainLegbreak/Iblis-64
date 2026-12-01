@@ -2,6 +2,7 @@
 """Compile every game source file for x64 and count what the compiler reports, by module and by kind.
 
     python3 tools/x64_measure.py --cl PATH_TO_X64_CL [--jobs N] [--out report.json] [--files a.cpp,b.cpp]
+                                 [--define NAME=VALUE ...]
 
 The options are Iblis-Engine's (MSVC 2005 compatibility, /W1, the runtime2005.h forced include) without
 /arch:IA32, which x64 doesn't have. Each file is compiled on its own (/c) to a scratch object; nothing is linked.
@@ -46,12 +47,14 @@ def main():
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--out", default="x64_report.json")
     ap.add_argument("--files")
+    ap.add_argument("--define", action="append", default=[], help="an extra /D, e.g. D2_SIZE_T=\"unsigned __int64\"")
     a = ap.parse_args()
     if a.files:
         files = a.files.split(",")
     else:
         files = sorted(os.path.relpath(os.path.join(d, f), ROOT) for d, _, fs in os.walk(os.path.join(ROOT, "Source"))
                        for f in fs if f.lower().endswith((".cpp", ".c")))
+    OPTIONS.extend("/D" + d for d in a.define)
     scratch = tempfile.mkdtemp(prefix="x64obj")
     results = []
     with concurrent.futures.ThreadPoolExecutor(a.jobs) as ex:

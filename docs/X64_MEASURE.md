@@ -65,4 +65,15 @@ Top files: D2Launch `MainMenus.cpp` (523), D2Client `ui.cpp` (363), D2Multi `Cha
 4. **Pointer width:** 1,184 truncations and 819 widenings, worked module by module (`intptr_t` or the real pointer
    type), in the order of the table above.
 
-Reproduce: `python3 tools/x64_measure.py --cl PATH_TO_X64_CL --jobs 8 --out x64_report.json`.
+## Pass 5: with Codex lane14/size-t (5ff79a84b)
+
+The `size_t` fix, done in Codex as `D2_SIZE_T` (byte-exact on the 2005 build, no unit moves): the 29 typedefs say
+`typedef D2_SIZE_T size_t;` and 526 C-runtime / `operator new` declarations use `D2_SIZE_T`, which defaults to
+`unsigned int`. Measured with `--define "D2_SIZE_T=unsigned __int64"`, the layout checks neutralised as in pass 3,
+and the engine's runtime header (`Source/Runtime/runtime2005.h/.cpp`, engine-own, not Codex) declaring its two
+counts as `D2_SIZE_T` too (scratch copy only; where Iblis-64's own runtime files live is decided with its build).
+
+**38 of 514 files fail** (was 73): local layout checks 29, inline assembly 4, Unicode method declared with
+`unsigned int` 1, the naked attribute 1, and 3 others. Pointer-width warnings unchanged (1,188 / 818).
+
+Reproduce: `python3 tools/x64_measure.py --cl PATH_TO_X64_CL --jobs 8 [--define NAME=VALUE] --out x64_report.json`.
