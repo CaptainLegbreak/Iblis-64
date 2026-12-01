@@ -1,0 +1,11 @@
+/out/
+/build*/
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.dll
+*.mpq
+*.webm
+*.bik
+*.smk
