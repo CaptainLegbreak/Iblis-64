@@ -22,12 +22,16 @@ build needs changed in the game source lives here, as ordered patches over the s
 | 0013-layout-classes | The layout checks in three classes (below): 464 checks on structures that only live in memory move to `D2_CHECK_MEM_*` / `D2_MEM_LAYOUT_CHECK_FAIL`; the file images the x64 loaders don't convert yet move to `D2_CHECK_IMAGE_*` / `D2_IMAGE_LAYOUT_CHECK_FAIL` (and the DC6 frame and file headers get the image checks they lacked). Every other check stays hard on x64. 101 files. |
 | 0014-bin-tables | `DATATBLS_CompileTxt` under `_WIN64`: LvlSub and Sets are compiled, written and read in their 1.14d image (0x15C, 0x128), then widened run by run into x64 records; the .bin buffer keeps its 4-byte count prefix so `DATATBLS_UnloadBin` is unchanged. Their size checks become memory checks; the image field offsets get hard checks. |
 | 0015-dc6 | DC6 cel files under `_WIN64`: `CelFileNormalize` rebuilds the file with an 8-byte frame-pointer table and the frames after it byte for byte; `D2CelStrc` keeps the frame header's layout, with the block pointer's 4 bytes at 0x18 holding a handle (`CelBlockGet`/`CelBlockRegister`/`CelBlockRelease`, a table in CelCmp.cpp), so the sprite cache's in-place DC6 frames work unchanged; `CelFileSerialize` writes the 1.14d image (4-byte offsets). All block-pointer uses go through `D2_CEL_BLOCK`, `D2_CEL_SET_BLOCK`, `D2_CEL_CLEAR_BLOCK`. The DC6 frame and header checks are hard. |
+| 0016-dt1-cof | DT1 tile libraries and the COF pack under `_WIN64`. `TileProjectNormalizeHeaders` rebuilds the 0x114-byte header and 0x60-byte tile headers as x64 records; `D2CMPGetTileHeadersSize` gives the file's size; `D2CMPTileValidate` reads a tile's blocks after room for the 0x18-byte x64 block headers and widens the file's 0x14-byte ones in place. The whole-file DT1 tools `TileProjectNormalize` and `TileProjectSerialize` (exports no game code calls) assert on x64 rather than read or write x64 records. `GFX_LoadHashedFile` builds the COF pack's entries apart from the pack (data left in place, hashed in the same order). The file-field offsets get hard checks. |
 
 Every macro defaults to the 2005 type (`int`, `unsigned int`, `long`, `unsigned long`), so the patched tree still
 means the same on 32 bits; the x64 build defines them 64 bits wide:
 
     /DD2_SIZE_T="unsigned __int64" /DD2_INTPTR=__int64 /DD2_UINTPTR="unsigned __int64" /DD2_LONGPTR=__int64
-    /DD2_ULONGPTR="unsigned __int64" /DD2_MEM_LAYOUT_CHECK_FAIL=1 /DD2_IMAGE_LAYOUT_CHECK_FAIL=1
+    /DD2_ULONGPTR="unsigned __int64" /DD2_MEM_LAYOUT_CHECK_FAIL=1
+
+(`D2_IMAGE_LAYOUT_CHECK_FAIL` was defined too until 0016 converted the last file image; no check is in that class now,
+so a new one fails the x64 build until its loader is converted.)
 
 ## Layout checks on x64 (step 2)
 
@@ -38,16 +42,16 @@ writes. Since 0013 a check is in one of three classes:
 |---|---|---|
 | hard: `D2_CHECK_SIZE` / `D2_CHECK_OFFSET`, `typedef char …[… ? 1 : D2_LAYOUT_CHECK_FAIL]` | `D2_LAYOUT_CHECK_FAIL` | always checked. Every packet, save, `.bin`-loaded record without pointers, string-table, font, COF, animdata, key-config and DCC header check is here, and all of them hold on x64. A new check is hard unless it is put in another class. |
 | memory: `D2_CHECK_MEM_*` | `D2_MEM_LAYOUT_CHECK_FAIL` | switched off: the structure never leaves the process (units, rooms, UI controls, caches, vtables), so pointer-wide members may move it. 464 checks. |
-| file image, not converted yet: `D2_CHECK_IMAGE_*` | `D2_IMAGE_LAYOUT_CHECK_FAIL` | switched off until the x64 loader for that format lands (below); then the in-memory record becomes a memory check and a 32-bit image record gets hard checks. |
+| file image, not converted yet: `D2_CHECK_IMAGE_*` | `D2_IMAGE_LAYOUT_CHECK_FAIL` | for a file format whose x64 loader has not landed. Empty since 0016 (x64 no longer defines the switch); a converted format's in-memory record is a memory check and the file fields it shares with the image get hard checks. |
 
-The file images x64 must convert on load (each read raw from the file and given pointers in place):
+The file images x64 converts on load (each read raw from the file and given pointers in place in 1.14d):
 
 | Format | Structures | Loader |
 |---|---|---|
 | `.bin` tables (done, 0014) | `D2LvlSubTxt` (0x15C; a file pointer and 10 grids from 0x50), `D2SetsTxt` (0x128; 6 set-item pointers at 0x110) | `DATATBLS_CompileTxt` |
-| DT1 tile libraries | `D2TileLibraryHeaderStrc`, `D2TileLibraryEntryStrc` (0x60), `D2GlideTileStrc` | `TileProjectNormalize`, `TileProjectNormalizeHeaders` |
+| DT1 tile libraries (done, 0016) | `D2TileLibraryHeaderStrc`, `D2TileLibraryEntryStrc` (0x60), `D2GlideTileStrc` (0x14) | `TileProjectNormalizeHeaders`, `D2CMPTileValidate` |
 | DC6 cel files (done, 0015) | `D2CelFileStrc` (frame offsets at 0x18), `D2CelStrc` (block pointer kept at 0x18) | `CelFileNormalize`; the sprite cache's DC6 frames |
-| COF pack | `D2HashedFileEntryStrc` (0x18-byte entry headers with a next pointer and a data pointer) | `GFX_LoadHashedFile` |
+| COF pack (done, 0016) | `D2HashedFileEntryStrc` (0x18-byte entry headers with a next pointer and a data pointer) | `GFX_LoadHashedFile` |
 
 Found by compiling every unit with each failing check turned into a warning (so no unit stops at 100 errors):
 470 failing sites in 368 structures, then by reading every place a game file is read into memory (35 files) for
