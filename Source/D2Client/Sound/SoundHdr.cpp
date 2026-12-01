@@ -35,7 +35,10 @@ unsigned int gnCacheMax; // 0x007BC9CC
 
 unsigned int gdwCacheUsed; // 0x007BC9D0
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szDest, const char* szFormat, ...);
 
@@ -65,7 +68,7 @@ extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
 extern "C" char* __cdecl strcat(char* szDest, const char* szSource);
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 
 

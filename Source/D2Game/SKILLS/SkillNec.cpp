@@ -1102,12 +1102,12 @@ static inline unsigned int SEED_RollRandomNumber_Inline(D2SeedStrc* pSeed)
     return (unsigned int)lSeed;
 }
 
-static inline int sub_0044BE50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     return !pUnit ? 6 : pUnit->dwUnitType;
 }
 
-static inline int sub_0044BE50_Inline(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitTypeInline(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
@@ -1155,7 +1155,7 @@ int __fastcall SKILLS_SrvDo059_Attract(D2GameStrc* pGame, D2UnitStrc* pUnit, int
     arg.nSkillId = nSkillId;
     arg.nSkillLevel = nSkillLevel;
     arg.nLength = nLength;
-    arg.nUnitType = sub_0044BE50_Inline(pTarget);
+    arg.nUnitType = UNITS_GetUnitTypeInline(pTarget);
     arg.nUnitGUID = UNITS_GetUnitId(pTarget);
     SKILLS_IterateTargetsAroundTarget(pGame, pSkillsTxtRecord->dwAuraFilter, pUnit, nRange, SKILLS_AuraCallback_SetAttractTarget, &arg);
 
@@ -2060,7 +2060,7 @@ int __fastcall SKILLS_SrvDo058_Revive(D2GameStrc* pGame, D2UnitStrc* pUnit, int 
     return 1;
 }
 
-static inline int sub_00451F50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitIdInline(D2UnitStrc* pUnit)
 {
     return !pUnit ? -1 : pUnit->dwUnitId;
 }
@@ -2101,7 +2101,7 @@ int __fastcall SKILLS_SrvDo060_BoneWall(D2GameStrc* pGame, D2UnitStrc* pUnit, in
     summon.nPetMax = SKILLS_EvaluateSkillFormula(pUnit, pSkills->dwPetMax, nSkillId, nSkillLevel);
     D2UnitStrc* pPet = D2GAME_SummonPet(pGame, &summon);
     if (!pPet) return 0;
-    AIGENERAL_SetOwnerData(pGame, pPet, sub_00451F50(pUnit), sub_0044BE50(pUnit), 0, 1);
+    AIGENERAL_SetOwnerData(pGame, pPet, UNITS_GetUnitIdInline(pUnit), UNITS_GetUnitType(pUnit), 0, 1);
     D2GAME_BOSSES_AssignUMod(pGame, pPet, 15, 0);
     D2GAME_SetSummonPassiveStats(pGame, pUnit, pPet, nSkillId, nSkillLevel, 0);
     TARGETS_InsertUnitNode(pGame, pPet, 0, 9);
@@ -2128,7 +2128,7 @@ int __fastcall SKILLS_SrvDo060_BoneWall(D2GameStrc* pGame, D2UnitStrc* pUnit, in
             D2UnitStrc* pMissile = MISSILES_CreateMissileFromParams(pGame, &missile);
             if (pMissile)
             {
-                MISSILE_SetTargetX(pMissile, sub_00451F50(pPet));
+                MISSILE_SetTargetX(pMissile, UNITS_GetUnitIdInline(pPet));
                 MISSILE_SetTargetY(pMissile, nLength);
             }
             missile.nTargetX = nX + nDeltaY;
@@ -2136,7 +2136,7 @@ int __fastcall SKILLS_SrvDo060_BoneWall(D2GameStrc* pGame, D2UnitStrc* pUnit, in
             pMissile = MISSILES_CreateMissileFromParams(pGame, &missile);
             if (pMissile)
             {
-                MISSILE_SetTargetX(pMissile, sub_00451F50(pPet));
+                MISSILE_SetTargetX(pMissile, UNITS_GetUnitIdInline(pPet));
                 MISSILE_SetTargetY(pMissile, nLength);
             }
         }

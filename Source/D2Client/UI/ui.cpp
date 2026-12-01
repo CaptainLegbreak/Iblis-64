@@ -29,6 +29,8 @@
 #include "D2LaunchApi.h"
 #include "D2TxtTables.h"
 #include "D2GfxApi.h"
+#include "D2ClientDecls.h"
+#include "D2ClientApi.h"
 
 struct D2CelFileStrc;
 
@@ -76,7 +78,10 @@ extern int gbAutomapPartyNames; // 0x007113E8
 
 D2CelFileStrc* gpBoxPiecesCel; // 0x007A2798
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 void __fastcall CUNIT_ForEachPlayer(void (__fastcall* pfnCallback)(D2UnitStrc*)); // 0x00464950
@@ -98,16 +103,6 @@ struct D2PanelHotkeysStrc
     int nIndex2C;
     D2MsgHandlerEntryStrc* f_20;
 };
-
-void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
-
-void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
-
-
-
-
-
-
 
 extern D2MsgHandlerEntryStrc gaGameUIHandlers[]; // 0x006D5F28
 
@@ -204,12 +199,6 @@ void __cdecl UI_CloseGoldDialog(); // 0x00453EE0
 
 
 
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
-
-void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog); // 0x004B8100
-
-
-
 D2UiControlAStrc* gpGoldControlA; // 0x007A27A4
 
 D2UiControlBStrc* gpGoldControlB; // 0x007A27A8
@@ -236,25 +225,10 @@ extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
-Unicode* __fastcall INV_PrefixColorCode(Unicode* pText, int nDigit); // 0x004521C0
-
-
-D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
-
-const Unicode* __fastcall CUNIT_GetUnitName(D2UnitStrc* pUnit); // 0x00464A60
-
-
-
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
 
 int __fastcall UI_GetHoverRect(D2RectStrc* pRect); // 0x00454880
-
-int __fastcall AUTOMAP_GetHoverMonsterName(D2UnitStrc* pUnit, unsigned short nArg); // 0x00452580
-
-void __fastcall GAME_SetHoverLine(const Unicode* pText, int nColor); // 0x00452520
-
-
 
 extern const D2ImmunityTextStrc gaImmunityTexts[6]; // 0x006D6418
 
@@ -292,8 +266,6 @@ extern "C" const char gszFormatI[]; // 0x006D6454
 
 extern "C" const char gszUiCpp[]; // 0x006D6458
 
-void __fastcall INV_BuildItemName(D2UnitStrc* pItem, Unicode* pText, int nMaxLength); // 0x0048C060
-
 int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
@@ -310,7 +282,7 @@ extern "C" __declspec(dllimport) int __stdcall SetRect(tagRECT* lprc, int xLeft,
 
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);                                    // 0x006823FD
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 
 const Unicode* __fastcall UI_GetLevelName(int nLevelId); // 0x00453E70
@@ -363,19 +335,6 @@ struct D2Block0xA0Strc
 
 
 
-
-
-
-
-
-
-
-
-
-
-void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
-
-void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 
 
 
@@ -471,39 +430,6 @@ extern const int gaUIVarDefaults[];                                             
 
 
 
-void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
-
-
-
-
-
-void __fastcall GFX_InitLevelWeather(D2DrlgActStrc* pAct); // 0x00472890
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-extern D2DrlgActStrc* gnTownLevelId; // 0x007A063C
-
 D2CelFileStrc* gpPentspinCel; // 0x007A2878
 
 D2CelFileStrc* gpFocus16Cel; // 0x007A2880
@@ -520,7 +446,7 @@ extern "C" const char gszNew[];                                                 
 
 struct D2UiControlBaseStrc
 {
-    static void* operator new(unsigned int nSize)
+    static void* operator new(D2_SIZE_T nSize)
     {
         return SMemAlloc(nSize, gszNew, -1, 0);
     }
@@ -596,11 +522,7 @@ struct D2UiControlCStrc : D2UiControlBaseStrc
 
 D2ClientDialogStrc* __fastcall DIALOG_CreateDialogFromFile(int nX, int nY, int (__cdecl* pfnCallback)(), int nArg4, int nArg5, int nArg6); // 0x004B7CD0
 
-void __fastcall ROSTER_SetCtrlState(D2ClientDialogStrc* pDialog, int nValue);                                                     // 0x004B8370
-
 void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* wszText, int nHeight, int nArg4, int nType, int nFont, int (__cdecl* pfnCallback)(), int bEnabled); // 0x004B85F0
-
-void __fastcall DIALOG_AddWidget(D2ClientDialogStrc* pDialog, void* pWidget, int nArg8, int nArgC); // 0x004B7C00
 
 int __cdecl UI_GoldPanelCloseCallback();                                                                                 // 0x00453FC0
 
@@ -1223,7 +1145,7 @@ static int UI_CanSetUIVar(int nUIVar, int nState)
                     MSG_SendHeaderOnly(0x41);
                     if (WINMAIN_IsHardcore())
                     {
-                        sub_00477EE0();
+                        INV_SendLeaveGame();
                         gbPositionalSound = 0;
                         gbGameServerReady = 0;
                         WINMAIN_SetCharDiedFlag();
@@ -1804,7 +1726,7 @@ void __fastcall UICloseLoadScreen()
         INV_InitColorTable();
         PANEL_SetRedColour();
         PANEL_SetBlackColour();
-        sub_004AB2F0();
+        SKILLTREE_SetBlackColor();
         VIEW_InitTextColorRed();
         HIREABLES_InitTextColorA();
         VIEW_InitBeltColors();
@@ -1896,7 +1818,7 @@ D2Block0xA0Strc* __fastcall UI_ClearTextBlock(D2Block0xA0Strc* pBlock)
 
 static __forceinline int SetHoverPositionFromUnit(D2UnitStrc* pUnit)
 {
-    if (sub_004F51D0_IsPerspective())
+    if (D2GFX_CheckPerspective())
     {
         const int nPrecisionX = UNITS_GetPrecisionX(pUnit);
         const int nPrecisionY = UNITS_GetPrecisionY(pUnit);
@@ -2397,7 +2319,7 @@ void __fastcall UI_ClearPanelHandlers(int nPanel)
         UI_StartUIVarDelay();
         return;
     case 0x17:
-        if (sub_004B9180())
+        if (MONSTER_PollWait())
             return;
         PLAYER_SetPanelSlide(0);
         UI_CloseGoldDialog();
@@ -3333,102 +3255,102 @@ void __fastcall UI_DrawUnitHoverName(D2UnitStrc* pUnit)
     D2Win_10127_SetFont(nOld);
 }
 
-extern "C" void __cdecl TEXT_QuestButtonDownMsg(); // 0x004A2A20
-extern "C" void __cdecl SCMD_HandleResetMessage(); // 0x00452090
-extern "C" void __cdecl ESCMENU_OptionMouseDown(); // 0x0047D7F0
-extern "C" void __cdecl ESCMENU_OptionMouseUp(); // 0x0047D840
-extern "C" void __cdecl ESCMENU_SelectNextOption(); // 0x0047D8A0
-extern "C" void __cdecl ESCMENU_SelectPreviousOption(); // 0x0047D920
-extern "C" void __cdecl ESCMENU_OptionKeyLeft(); // 0x0047D9A0
-extern "C" void __cdecl ESCMENU_OptionKeyRight(); // 0x0047DA90
-extern "C" void __cdecl ESCMENU_OptionActivate(); // 0x0047DB80
-extern "C" void __cdecl INV_NpcPanelMouseMove(); // 0x00486EF0
-extern "C" void __cdecl INV_UpdateInventoryHover(); // 0x004873A0
-extern "C" void __cdecl INV_ResetShopCursorMsg(); // 0x00488910
-extern "C" void __cdecl INV_NpcShopMouseMoveMsg(); // 0x004889D0
+void __stdcall TEXT_QuestButtonDownMsg(SMSGHANDLER_PARAMS*); // 0x004A2A20
+void __stdcall SCMD_HandleResetMessage(SMSGHANDLER_PARAMS*); // 0x00452090
+void __stdcall ESCMENU_OptionMouseDown(SMSGHANDLER_PARAMS*); // 0x0047D7F0
+void __stdcall ESCMENU_OptionMouseUp(SMSGHANDLER_PARAMS*); // 0x0047D840
+void __stdcall ESCMENU_SelectNextOption(SMSGHANDLER_PARAMS*); // 0x0047D8A0
+void __stdcall ESCMENU_SelectPreviousOption(SMSGHANDLER_PARAMS*); // 0x0047D920
+void __stdcall ESCMENU_OptionKeyLeft(SMSGHANDLER_PARAMS*); // 0x0047D9A0
+void __stdcall ESCMENU_OptionKeyRight(SMSGHANDLER_PARAMS*); // 0x0047DA90
+void __stdcall ESCMENU_OptionActivate(SMSGHANDLER_PARAMS*); // 0x0047DB80
+void __stdcall INV_NpcPanelMouseMove(SMSGHANDLER_PARAMS*); // 0x00486EF0
+void __stdcall INV_UpdateInventoryHover(SMSGHANDLER_PARAMS*); // 0x004873A0
+void __stdcall INV_ResetShopCursorMsg(SMSGHANDLER_PARAMS*); // 0x00488910
+void __stdcall INV_NpcShopMouseMoveMsg(SMSGHANDLER_PARAMS*); // 0x004889D0
 extern "C" void __cdecl sub_00488B00(); // 0x00488B00
-extern "C" void __cdecl INV_ConsumeMsg(); // 0x00488DF0
-extern "C" void __cdecl INV_OpenChatKeyMsg(); // 0x00488E70
-extern "C" void __cdecl INV_TradeMouseMoveMsg(); // 0x004894D0
-extern "C" void __cdecl INV_TradePanelMsg(); // 0x00489580
-extern "C" void __cdecl INV_TradeCancelMsg(); // 0x004897A0
-extern "C" void __cdecl INV_StashMouseMoveMsg(); // 0x00489A30
-extern "C" void __cdecl INV_StashClickMsg(); // 0x00489AC0
-extern "C" void __cdecl INV_StashCloseMsg(); // 0x00489CE0
-extern "C" void __cdecl INV_KeyNoRepeatMsg(); // 0x00489D70
-extern "C" void __cdecl INV_CubeMouseMoveMsg(); // 0x0048A0F0
-extern "C" void __cdecl INV_CubeClickMsg(); // 0x0048A190
-extern "C" void __cdecl INV_CubeCloseMsg(); // 0x0048A3E0
-extern "C" void __cdecl INV_MercPanelClickMsg(); // 0x0048B680
-extern "C" void __cdecl INV_MercInvClickMsg(); // 0x0048B7C0
-extern "C" void __cdecl INV_MercPanelHoverMsg(); // 0x0048BA50
-extern "C" void __cdecl INV_CloseRecipeScrollClickMsg(); // 0x0048BD80
-extern "C" void __cdecl INV_HandlePanelClick(); // 0x004912A0
-extern "C" void __cdecl INV_GridClickMsg(); // 0x004917C0
-extern "C" void __cdecl INV_InventoryClickMsg(); // 0x00491AD0
+void __stdcall INV_ConsumeMsg(SMSGHANDLER_PARAMS*); // 0x00488DF0
+void __stdcall INV_OpenChatKeyMsg(SMSGHANDLER_PARAMS*); // 0x00488E70
+void __stdcall INV_TradeMouseMoveMsg(SMSGHANDLER_PARAMS*); // 0x004894D0
+void __stdcall INV_TradePanelMsg(SMSGHANDLER_PARAMS*); // 0x00489580
+void __stdcall INV_TradeCancelMsg(SMSGHANDLER_PARAMS*); // 0x004897A0
+void __stdcall INV_StashMouseMoveMsg(SMSGHANDLER_PARAMS*); // 0x00489A30
+void __stdcall INV_StashClickMsg(SMSGHANDLER_PARAMS*); // 0x00489AC0
+void __stdcall INV_StashCloseMsg(SMSGHANDLER_PARAMS*); // 0x00489CE0
+void __stdcall INV_KeyNoRepeatMsg(SMSGHANDLER_PARAMS*); // 0x00489D70
+void __stdcall INV_CubeMouseMoveMsg(SMSGHANDLER_PARAMS*); // 0x0048A0F0
+void __stdcall INV_CubeClickMsg(SMSGHANDLER_PARAMS*); // 0x0048A190
+void __stdcall INV_CubeCloseMsg(SMSGHANDLER_PARAMS*); // 0x0048A3E0
+void __stdcall INV_MercPanelClickMsg(SMSGHANDLER_PARAMS*); // 0x0048B680
+void __stdcall INV_MercInvClickMsg(SMSGHANDLER_PARAMS*); // 0x0048B7C0
+void __stdcall INV_MercPanelHoverMsg(SMSGHANDLER_PARAMS*); // 0x0048BA50
+void __stdcall INV_CloseRecipeScrollClickMsg(SMSGHANDLER_PARAMS*); // 0x0048BD80
+void __stdcall INV_HandlePanelClick(SMSGHANDLER_PARAMS*); // 0x004912A0
+void __stdcall INV_GridClickMsg(SMSGHANDLER_PARAMS*); // 0x004917C0
+void __stdcall INV_InventoryClickMsg(SMSGHANDLER_PARAMS*); // 0x00491AD0
 extern "C" void __cdecl sub_00491D20(); // 0x00491D20
 extern "C" void __cdecl sub_00492310(); // 0x00492310
-extern "C" void __cdecl INV_StashButtonDownMsg(); // 0x00492510
-extern "C" void __cdecl INV_WeaponSwapKeyMsg(); // 0x00492770
-extern "C" void __cdecl INV_CubeButtonUpMsg(); // 0x004927C0
-extern "C" void __cdecl HIREABLES_PetIconClickMsg(); // 0x00493430
-extern "C" void __cdecl WARDENCLIENT_HandlePetIconClick(); // 0x004936E0
-extern "C" void __cdecl PANEL_CloseUIVarsMsg(); // 0x00498C00
-extern "C" void __cdecl TEXT_OnRosterMouseDown(); // 0x0049BB60
+void __stdcall INV_StashButtonDownMsg(SMSGHANDLER_PARAMS*); // 0x00492510
+void __stdcall INV_WeaponSwapKeyMsg(SMSGHANDLER_PARAMS*); // 0x00492770
+void __stdcall INV_CubeButtonUpMsg(SMSGHANDLER_PARAMS*); // 0x004927C0
+void __stdcall HIREABLES_PetIconClickMsg(SMSGHANDLER_PARAMS*); // 0x00493430
+void __stdcall WARDENCLIENT_HandlePetIconClick(SMSGHANDLER_PARAMS*); // 0x004936E0
+void __stdcall PANEL_CloseUIVarsMsg(SMSGHANDLER_PARAMS*); // 0x00498C00
+void __stdcall TEXT_OnRosterMouseDown(SMSGHANDLER_PARAMS*); // 0x0049BB60
 extern "C" void __cdecl sub_0049BDD0(); // 0x0049BDD0
-extern "C" void __cdecl TEXT_WaypointKeyMsg(); // 0x0049CEC0
-extern "C" void __cdecl TEXT_WaypointMouseDown(); // 0x0049D160
-extern "C" void __cdecl TEXT_PanelClickMsg(); // 0x0049FEA0
-extern "C" void __cdecl TEXT_CloseQuestPanelMsg(); // 0x004A2840
+void __stdcall TEXT_WaypointKeyMsg(SMSGHANDLER_PARAMS*); // 0x0049CEC0
+void __stdcall TEXT_WaypointMouseDown(SMSGHANDLER_PARAMS*); // 0x0049D160
+void __stdcall TEXT_PanelClickMsg(SMSGHANDLER_PARAMS*); // 0x0049FEA0
+void __stdcall TEXT_CloseQuestPanelMsg(SMSGHANDLER_PARAMS*); // 0x004A2840
 extern "C" void __cdecl sub_004A3E40(); // 0x004A3E40
-extern "C" void __cdecl TEXT_QuestButtonUpMsg(); // 0x004A4110
-extern "C" void __cdecl TEXT_QuestLButtonUpMsg(); // 0x004A42A0
+void __stdcall TEXT_QuestButtonUpMsg(SMSGHANDLER_PARAMS*); // 0x004A4110
+void __stdcall TEXT_QuestLButtonUpMsg(SMSGHANDLER_PARAMS*); // 0x004A42A0
 extern "C" void __cdecl sub_004A66E0(); // 0x004A66E0
 extern "C" void __cdecl sub_004A6790(); // 0x004A6790
-extern "C" void __cdecl TEXT_StatButtonUpMsg(); // 0x004A6840
-extern "C" void __cdecl TEXT_SkillButtonUpMsg(); // 0x004A6920
-extern "C" void __cdecl TEXT_OnLButtonDown(); // 0x004A7720
-extern "C" void __cdecl TEXT_OnLButtonUp(); // 0x004A78C0
-extern "C" void __cdecl SPELLSEL_SkillSelectClickMsg(); // 0x004A9BD0
-extern "C" void __cdecl SKILLTREE_OnLButtonDown(); // 0x004AB7E0
+void __stdcall TEXT_StatButtonUpMsg(SMSGHANDLER_PARAMS*); // 0x004A6840
+void __stdcall TEXT_SkillButtonUpMsg(SMSGHANDLER_PARAMS*); // 0x004A6920
+void __stdcall TEXT_OnLButtonDown(SMSGHANDLER_PARAMS*); // 0x004A7720
+void __stdcall TEXT_OnLButtonUp(SMSGHANDLER_PARAMS*); // 0x004A78C0
+void __stdcall SPELLSEL_SkillSelectClickMsg(SMSGHANDLER_PARAMS*); // 0x004A9BD0
+void __stdcall SKILLTREE_OnLButtonDown(SMSGHANDLER_PARAMS*); // 0x004AB7E0
 extern "C" void __cdecl sub_004ABC30(); // 0x004ABC30
-extern "C" void __cdecl ROSTERPETS_HandlePanelButtonDown(); // 0x004A5980
-extern "C" void __cdecl TEXT_KeyConfigWheelMsg(); // 0x004A59D0
-extern "C" void __cdecl TEXT_PrevEntryMsg(); // 0x004A5A40
-extern "C" void __cdecl TEXT_NextEntryMsg(); // 0x004A5AB0
-extern "C" void __cdecl TEXT_SelectSecondaryColumnMsg(); // 0x004A5B30
-extern "C" void __cdecl TEXT_SelectPrimaryColumnMsg(); // 0x004A5B90
-extern "C" void __cdecl TEXT_ClearEntryKeyMsg(); // 0x004A5BF0
-extern "C" void __cdecl TEXT_KeyConfigButtonUpMsg(); // 0x004A5F10
-extern "C" void __cdecl TEXT_ApplyEntryMsg(); // 0x004A5F70
-extern "C" void __cdecl TEXT_CancelKeyConfigMsg(); // 0x004A5C70
-extern "C" void __cdecl MINIPANEL_SlotsClickMsg(); // 0x0047ED90
-extern "C" void __cdecl MINIPANEL_SlotsClick(); // 0x0047EF30
-extern "C" void __cdecl ROSTERPETS_HandleHelpButtonDown(); // 0x00494F30
-extern "C" void __cdecl INV_HelpCloseButtonMsg(); // 0x00496720
+void __stdcall ROSTERPETS_HandlePanelButtonDown(SMSGHANDLER_PARAMS*); // 0x004A5980
+int __stdcall TEXT_KeyConfigWheelMsg(SMSGHANDLER_PARAMS*); // 0x004A59D0
+void __stdcall TEXT_PrevEntryMsg(SMSGHANDLER_PARAMS*); // 0x004A5A40
+void __stdcall TEXT_NextEntryMsg(SMSGHANDLER_PARAMS*); // 0x004A5AB0
+void __stdcall TEXT_SelectSecondaryColumnMsg(SMSGHANDLER_PARAMS*); // 0x004A5B30
+void __stdcall TEXT_SelectPrimaryColumnMsg(SMSGHANDLER_PARAMS*); // 0x004A5B90
+void __stdcall TEXT_ClearEntryKeyMsg(SMSGHANDLER_PARAMS*); // 0x004A5BF0
+void __stdcall TEXT_KeyConfigButtonUpMsg(SMSGHANDLER_PARAMS*); // 0x004A5F10
+void __stdcall TEXT_ApplyEntryMsg(SMSGHANDLER_PARAMS*); // 0x004A5F70
+void __stdcall TEXT_CancelKeyConfigMsg(SMSGHANDLER_PARAMS*); // 0x004A5C70
+void __stdcall MINIPANEL_SlotsClickMsg(SMSGHANDLER_PARAMS*); // 0x0047ED90
+void __stdcall MINIPANEL_SlotsClick(SMSGHANDLER_PARAMS*); // 0x0047EF30
+void __stdcall ROSTERPETS_HandleHelpButtonDown(SMSGHANDLER_PARAMS*); // 0x00494F30
+void __stdcall INV_HelpCloseButtonMsg(SMSGHANDLER_PARAMS*); // 0x00496720
 extern "C" char gData_007A28A0[]; // 0x007A28A0
 extern "C" char gData_007A2938[]; // 0x007A2938
 extern "C" char gData_007A29D0[]; // 0x007A29D0
-extern "C" void __cdecl PANEL_BeltMouseReleaseMsg(); // 0x004996A0
+void __stdcall PANEL_BeltMouseReleaseMsg(SMSGHANDLER_PARAMS*); // 0x004996A0
 extern "C" void __cdecl PANEL_BeltMouseMove(); // 0x00499BB0
-extern "C" void __cdecl PANEL_BeltClickMsg(); // 0x00499D10
-extern "C" void __cdecl TEXT_OnWaypointMouseUp(); // 0x0049D010
-extern "C" void __cdecl INV_OnKeyCloseHelp(); // 0x004967A0
-extern "C" void __cdecl PANEL_OnMouseClick(); // 0x00499500
+void __stdcall PANEL_BeltClickMsg(SMSGHANDLER_PARAMS*); // 0x00499D10
+void __stdcall TEXT_OnWaypointMouseUp(SMSGHANDLER_PARAMS*); // 0x0049D010
+void __stdcall INV_OnKeyCloseHelp(SMSGHANDLER_PARAMS*); // 0x004967A0
+void __stdcall PANEL_OnMouseClick(SMSGHANDLER_PARAMS*); // 0x00499500
 extern "C" void __cdecl sub_0049D010_WaypointMouseUp(); // 0x0049D010
-extern "C" void __cdecl AUTOMAP_IncreaseBaseY(); // 0x004574D0
-extern "C" void __cdecl AUTOMAP_DecreaseBaseY(); // 0x004574E0
-extern "C" void __cdecl AUTOMAP_DecreaseBaseX(); // 0x004574F0
-extern "C" void __cdecl AUTOMAP_IncreaseBaseX(); // 0x00457500
+void __stdcall AUTOMAP_IncreaseBaseY(int); // 0x004574D0
+void __stdcall AUTOMAP_DecreaseBaseY(int); // 0x004574E0
+void __stdcall AUTOMAP_DecreaseBaseX(int); // 0x004574F0
+void __stdcall AUTOMAP_IncreaseBaseX(int); // 0x00457500
 extern "C" void __cdecl sub_004967A0_KeyCloseHelp(); // 0x004967A0
 extern "C" void __cdecl sub_00499500_Click(); // 0x00499500
-extern "C" void __cdecl HIREABLES_HirelingIconHoverMsg(); // 0x00493760
-extern "C" void __cdecl HIREABLES_HirelingIconClickMsg(); // 0x004938E0
-extern "C" void __cdecl HIREABLES_ButtonDownMsg(); // 0x004952B0
-extern "C" void __cdecl HIREABLES_ButtonUpMsg(); // 0x00495320
-extern "C" void __cdecl sub_0048BDF0_Nop(); // 0x0048BDF0
-extern "C" void __cdecl sub_00494FB0_Nop(); // 0x00494FB0
-extern "C" void __cdecl sub_00457510_Nop(); // 0x00457510
+void __stdcall HIREABLES_HirelingIconHoverMsg(SMSGHANDLER_PARAMS*); // 0x00493760
+void __stdcall HIREABLES_HirelingIconClickMsg(SMSGHANDLER_PARAMS*); // 0x004938E0
+void __stdcall HIREABLES_ButtonDownMsg(SMSGHANDLER_PARAMS*); // 0x004952B0
+void __stdcall HIREABLES_ButtonUpMsg(SMSGHANDLER_PARAMS*); // 0x00495320
+void __stdcall sub_0048BDF0_Nop(int); // 0x0048BDF0
+void __stdcall sub_00494FB0_Nop(int); // 0x00494FB0
+void __stdcall sub_00457510_Nop(int); // 0x00457510
 
 #pragma pack(push, 1)
 struct d2data_006D6204_t

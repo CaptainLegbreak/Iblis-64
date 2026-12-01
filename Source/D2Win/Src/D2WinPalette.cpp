@@ -13,7 +13,10 @@ struct D2TransPaletteStrc
     unsigned char data[65536];
 };
 
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned int nSize); // 0x006829C0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, D2_SIZE_T nSize); // 0x006829C0
 
 
 void __cdecl PALETTE_ApplyPaletteTables(); // 0x004FB010

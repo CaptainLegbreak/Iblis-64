@@ -36,7 +36,10 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" __declspec(dllimport) int __stdcall SetRect(tagRECT* lprc, int xLeft, int yTop, int xRight, int yBottom); // 0x006CC498
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 
@@ -142,7 +145,7 @@ void __fastcall WALL2_PrepareWallCells(D2ViewStrc* pCtx, int nValue)
     D2WallRoomArgStrc tArg;
     tArg.pCtx = pCtx;
     tArg.nValue = nValue;
-    if (sub_004F51D0_IsPerspective())
+    if (D2GFX_CheckPerspective())
         SetRect(&tArg.tRect, pCtx->nPosX - 0x30, pCtx->nPosY - 0x30, pCtx->tViewRect.right - pCtx->tViewRect.left + pCtx->nPosX + 0x30, pCtx->tViewRect.bottom - pCtx->tViewRect.top + pCtx->nPosY);
     else
         SetRect(&tArg.tRect, pCtx->nPosX, pCtx->nPosY, pCtx->tViewRect.right - pCtx->tViewRect.left + pCtx->nPosX, pCtx->tViewRect.bottom - pCtx->tViewRect.top + pCtx->nPosY);
@@ -724,7 +727,7 @@ struct D2FloorTileViewStrc
     int nMaxY;
     int nOffsetX;
     int nOffsetY;
-    void __thiscall sub_004DE410_DrawFloorTile(D2TileStrc* pTile, int nArg, int nScreenX, int nScreenY, int nX, int nY);
+    void __thiscall sub_004DE410_DrawFloorTile(D2TileStrc* pTile, int nArg, int nScreenX, int nScreenY, int nX, int nY); // 0x004DE410
     void __thiscall DrawTileAt(int nX, int nY); // 0x004DE630
     void __thiscall DrawTileTriple(int nX, int nY, int nStepX, int nStepY); // 0x004DE6C0
     void __thiscall UpdateView(void* pArgument); // 0x004DE730
@@ -1004,11 +1007,11 @@ void __thiscall D2GridLightStrc::ApplyUnitLight(D2GridUnitStrc* pUnit, int nArg,
         const int nFixY = nSubY << 16;
         if (bEffectA && nRoll < nLimitA)
         {
-            sub_00472DA0(nX, nY, nFixX, nFixY);
+            GFX_CreateSplash(nX, nY, nFixX, nFixY);
         }
         if (bEffectB && nRoll < 100)
         {
-            sub_00472EC0(nX, nY, nFixX, nFixY);
+            GFX_CreateBubble(nX, nY, nFixX, nFixY);
         }
     }
 

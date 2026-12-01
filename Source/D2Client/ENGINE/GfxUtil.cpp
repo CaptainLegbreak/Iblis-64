@@ -103,7 +103,10 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDest, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 
@@ -119,6 +122,7 @@ struct D2KeyedNodeStrc
 
 #include "D2ClientGridLight.h"
 #include "D2ClientDecls.h"
+#include "D2CMPDecls.h"
 
 extern "C" double __cdecl sqrt(double x); // 0x006879C0
 
@@ -197,8 +201,6 @@ int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nL
 
 
 int __stdcall INVENTORY_GetEquippedShield(D2InventoryStrc* pInventory, D2UnitStrc** ppItem);                // 0x0063C8F0
-
-int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3);                // 0x006001F0
 
 struct D2GfxCodeRecordStrc;
 
@@ -621,7 +623,7 @@ int __fastcall GFXUTIL_UpdateUnitGfx(D2UnitStrc* pUnit, int nArg)
 {
     int nX = 0;
     int nY = 0;
-    if (sub_004F51D0_IsPerspective())
+    if (D2GFX_CheckPerspective())
     {
         SCALE_AdjustPerspectivePosition(UNITS_GetPrecisionX(pUnit), UNITS_GetPrecisionY(pUnit), 0, &nX, &nY);
         switch (UI_GetPanelSlideMode())

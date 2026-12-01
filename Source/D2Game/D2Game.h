@@ -94,7 +94,7 @@ D2AnimSeqTxt* __stdcall DATATBLS_GetMonSeqTxtRecordFromUnit(D2UnitStrc* pUnit); 
 D2ArenaTxt* __fastcall DATATBLS_GetArenaTxtRecord(int nArenaType); // 0x00664AB0
 D2ClientStrc* __fastcall CLIENTS_GetFirstClient(D2GameStrc* pGame); // 0x00539070
 D2CubeMainTxt* __stdcall DATATBLS_GetCubemainTxtRecord(int nIndex); // 0x0066A1B0
-D2GameStrc* __cdecl sub_0052F6E0_LockFirstGame(); // 0x0052F6E0
+D2GameStrc* __fastcall GAME_LockDebugGame(); // 0x0052F6E0
 D2GameStrc* __fastcall GAME_GetGameByClientId(int nClientId); // 0x0052FEE0
 D2GameStrc* __fastcall SUNIT_GetGameFromUnit(D2UnitStrc* pUnit); // 0x00554010
 D2HirelingTxt* __stdcall DATATBLS_GetHirelingTxtRecordFromIdAndLevel(int bExpansion, int nId, int nLevel); // 0x006562F0
@@ -141,7 +141,10 @@ extern "C" Unit* __stdcall INVENTORY_UnitIsItem(Unit*); // 0x0063DFD0
 extern "C" __declspec(dllimport) int __stdcall CopyRect(tagRECT* lprcDst, const tagRECT* lprcSrc); // 0x006CC458
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC1FC
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC210
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount); // 0x00687330
 extern "C" const char gszA1Q2SourceFile[]; // 0x006E1B98
 extern "C" const char gszA1Q4SourceFile[]; // 0x006E1C48
 extern "C" const char gszFormatD[]; // 0x006D57BC
@@ -174,7 +177,7 @@ extern "C" int __stdcall PATH_GetYPosition(StaticPath*); // 0x00648900
 int __stdcall MISSILE_GetLevel(D2UnitStrc* pMissile); // 0x0064A210
 int __stdcall MISSILE_GetSkill(D2UnitStrc* pMissile); // 0x0064A280
 int __stdcall DATATBLS_GetMonsterChainInfo(int nMonsterId, int* pMaxChainId, int* pChainId); // 0x006510C0
-extern "C" unsigned int __cdecl fread(void* pBuffer, unsigned int nSize, unsigned int nCount, _iobuf* pFile); // 0x00684782
+extern "C" D2_SIZE_T __cdecl fread(void* pBuffer, D2_SIZE_T nSize, D2_SIZE_T nCount, _iobuf* pFile); // 0x00684782
 extern "C" unsigned int __security_cookie; // 0x00749DE0
 extern "C" void __cdecl _chkstk(); // 0x006831B0
 void __fastcall D2GAME_BOSSES_AssignUMod(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int bUnique); // 0x005A4850
@@ -191,7 +194,7 @@ extern "C" void __stdcall INVENTORY_SetCursorItem(void*, Unit*); // 0x0063C180
 extern "C" void __stdcall INVENTORY_AddItemToTradeInventory(void*, Unit*); // 0x0063CC70
 extern "C" void* __cdecl sub_00681EF0_memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 extern "C" void* __stdcall sub_00620BB0_Room(Unit*); // 0x00620BB0
-extern D2DataTablesStrc* sgptDataTable; // 0x00744304
+extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 extern D2EventTimerStrc* __fastcall SUNIT_GetTimerFromUnit(D2UnitStrc*); // 0x00553980
 extern Difficulty* __stdcall sub_00611D30_Difficulty(int); // 0x00611D30
 extern Tables* tables; // 0x00744304
@@ -265,7 +268,7 @@ int __fastcall ACT1Q2_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D2Uni
 int __fastcall ACT1Q3_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData); // 0x00591340
 int __fastcall ACT1Q4_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData); // 0x00592130
 int __fastcall ACT2Q1_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData); // 0x005989E0
-int __fastcall ACT3Q4_UnitIterate_UpdateCurrentQuestState(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData); // 0x005BA290
+void __fastcall ACT3Q4_UnitIterate_UpdateCurrentQuestState(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData); // 0x005BA290
 int __fastcall ACT5Q6_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData); // 0x0058D8B0
 int __fastcall AIUTIL_CheckAiControlFlag(D2AiControlStrc* pAiControl, unsigned short nFlag); // 0x005DD220
 int __fastcall DATATBLS_GetCubemainTxtRecordCount(); // 0x0066A200
@@ -427,7 +430,7 @@ short __fastcall ITEMS_RollMagicAffixesWithGroup(D2UnitStrc* pItem, int bRequire
 unsigned short __stdcall COLLISION_CheckMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nCollisionPattern, unsigned short nMask); // 0x0064D870
 unsigned short __stdcall ITEMS_GetAutoAffix(D2UnitStrc* pItem); // 0x00627F20
 void __cdecl LOGMANAGER_LogWritePrefixedLine(const char* szPrefix, const char* szFormat, ...); // 0x00410660
-void __cdecl sub_0052DF40_UnlockFirstGame(); // 0x0052DF40
+void __fastcall GAME_UnlockDebugGame(); // 0x0052DF40
 void __fastcall ACT1Q4_SpawnCainPortalInTown(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005944F0
 void __fastcall ACT2Q2_Callback10_PlayerLeavesGame(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg); // 0x00599A10
 void __fastcall AIUTIL_ToggleAiControlFlag(D2AiControlStrc* pAiControl, unsigned short nFlag, int bSet); // 0x005DD230
@@ -850,10 +853,7 @@ struct D2MissileUnitFindTableStrc
     int nCollisionMask;
 };
 
-struct D2MonLvlTxt
-{
-    int nValues[10][3];
-};
+#include "D2MonLvlTxt.h"
 
 struct D2MonModeInfoTableStrc
 {
@@ -1125,7 +1125,7 @@ struct D2QuestIntroTableStrc
     unsigned char pad0x05[3]; // 0x05
 };
 
-typedef void (__fastcall* LevelCallback)(unsigned int, int);
+typedef void (__fastcall* LevelCallback)(unsigned int, char*, int, int);
 
 struct D2ServerCallbacks
 {
@@ -1162,6 +1162,9 @@ D2_CHECK_SIZE(D2Unk0056DCC0Strc, 0x24);
 D2_CHECK_SIZE(D2UnkMonCreateStrc3, 0x0C);
 D2_CHECK_SIZE(D2UnkMonCreateStrc2, 0x3C);
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 
 typedef unsigned __int64 uint64_t;

@@ -1,5 +1,8 @@
 #include "D2FogTypes.h"
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);
 #include "D2MultiTypes.h"
 #include "FogApi.h"

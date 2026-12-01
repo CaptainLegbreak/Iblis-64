@@ -33,7 +33,10 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();                                    // 0x006CC260
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* szText);                     // 0x006CC200
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);                                    // 0x006823FD
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
 
 extern const unsigned int gdwBitMasks[];                                                                          // 0x006CE268
 static int gbHoverLocked;                                                                              // 0x007A6A98
@@ -270,7 +273,7 @@ static int __stdcall SELECT_CheckWarpTileHover(D2UnitStrc* pPlayer, D2HoverCoord
 // 0x004670A0
 static void __stdcall SELECT_AdjustCursorPerspective(int* pnX, int* pnY)
 {
-    if (sub_004F51D0_IsPerspective())
+    if (D2GFX_CheckPerspective())
     {
         *pnY -= *pnY / 40;
         const int nHalfWidth = gnScreenWidth / 2;

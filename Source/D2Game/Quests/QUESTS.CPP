@@ -154,7 +154,10 @@ D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, in
 
 
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x00681CE0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x00681CE0
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468
 
@@ -190,13 +193,13 @@ extern "C" const char gszObjRgnSourceFile[]; // 0x006E0C40
 extern "C" const char gszPlrMsgSourceFile[]; // 0x006E1050
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 void __fastcall QUESTS_SendCurrentFlags(D2GameStrc* pGame, D2ClientStrc* pClient); // 0x00544520
 
 extern D2QuestInitTableStrc sgQuestInit[]; // 0x00731510
 
-void __fastcall sub_0058CFD0(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x0058CFD0
+void __fastcall sub_0058CFD0_Nop(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x0058CFD0
 
 void __fastcall ACT5Q3_RemoveNihlathakFromTown(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x00589540
 
@@ -1133,7 +1136,7 @@ void __fastcall QUESTS_SendCurrentFlags(D2GameStrc* pGame, D2ClientStrc* pClient
     D2GAME_PACKETS_SendPacket0x29(pClient, &packet29);
 }
 
-static inline int sub_00544590_CheckMonStatsFlag(int nMonsterId, int nFlag)
+static inline int QUESTS_CheckMonStatsFlag(int nMonsterId, int nFlag)
 {
     D2MonStatsTxt* pMonStatsTxtRecord = 0;
     if (nMonsterId >= 0 && nMonsterId < sgptDataTables->nMonStatsTxtRecordCount)
@@ -1159,7 +1162,7 @@ int __fastcall QUESTS_ActiveCycler(D2GameStrc* pGame, D2UnitStrc* hPlayer, D2Uni
     D2_ASSERT(nNPCType == 1, 2029);
 
     const int nNpcId = pNPC->dwClassId;
-    if (!sub_00544590_CheckMonStatsFlag(nNpcId, 9))
+    if (!QUESTS_CheckMonStatsFlag(nNpcId, 9))
     {
         return 0;
     }
@@ -2177,7 +2180,7 @@ void __fastcall QUESTS_MonsterSpawn(D2GameStrc* pGame, D2UnitStrc* pUnit)
     }
     else
     {
-        sub_0058CFD0(pGame, pUnit);
+        sub_0058CFD0_Nop(pGame, pUnit);
     }
 }
 

@@ -3,8 +3,11 @@
 #define ZLIB_VERSION "1.2.8"
 #define ERR_MSG(err) z_errmsg[Z_NEED_DICT - (err)]
 
-void* __cdecl malloc(unsigned int nSize); // 0x00683EFD
-void* __cdecl calloc(unsigned int nCount, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+void* __cdecl malloc(D2_SIZE_T nSize); // 0x00683EFD
+void* __cdecl calloc(D2_SIZE_T nCount, D2_SIZE_T nSize);
 void __cdecl free(void* pMemory); // 0x00683FC0
 extern const char* const z_errmsg[10]; // 0x006D3848
 

@@ -1,10 +1,14 @@
 #include "D2Lang.h"
 #include "D2LangTypes.h"
 #include "D2Unicode.h"
+#include "D2LangDecls.h"
 
 struct D2UtfConvertSpecStrc;
 
-extern "C" unsigned int __cdecl strlen(const char* sz);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* sz);
 
 
 extern D2UtfConvertSpecStrc gaUtf8ConvertTable[7]; // 0x007309B8
@@ -123,9 +127,6 @@ int __fastcall UNICODE_Utf8CountChars(const char* pSrc, int nCount)
     }
     return n;
 }
-
-int __fastcall UNICODE_UnicodeCharUtf8Length(const Unicode* pChar); // 0x005262F0
-
 
 // 0x00526320
 Unicode* __fastcall UNICODE_ToUnicode(Unicode* pDest, const char* szSource, int nLength)

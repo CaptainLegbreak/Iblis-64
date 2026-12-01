@@ -141,7 +141,7 @@ D2ActiveRoomStrc* __fastcall D2GAME_GetFreeSpaceEx(D2ActiveRoomStrc* pRoom, D2Co
 
 void __fastcall D2GAME_DropItem(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00558AA0
 
-unsigned int __stdcall UNITS_GetInventoryGoldLimit(D2UnitStrc* pUnit); // 0x00622E70
+int __stdcall UNITS_GetInventoryGoldLimit(D2UnitStrc* pUnit); // 0x00622E70
 
 
 
@@ -1365,7 +1365,7 @@ int __fastcall PLRMODE_UpdateMovement(D2GameStrc* pGame, D2UnitStrc* pPlayer, in
         }
         else
         {
-            if (nPathResult) nPreviousIndex = nHistoryIndex - 1; else nPreviousIndex = nHistoryIndex - 1;
+            nPreviousIndex = nHistoryIndex - 1;
         }
 
         const int nPlayerX = sub_F05_PlrGetUnitX(pPlayer);
@@ -1388,9 +1388,10 @@ int __fastcall PLRMODE_UpdateMovement(D2GameStrc* pGame, D2UnitStrc* pPlayer, in
 
     if (nPathResult == 2)
     {
+        // Shape from Diablo II Hausos 1.00, MIT (PlrModeUpdateMove): each arm clears the pending flag itself, and
+        // the function has one return.
         if (sub_F05_IsInteracting(pPlayer))
         {
-            int nResult;
             const int nAction = sub_F05_GetInteractAction(pPlayer);
             if (nAction >= 0)
             {
@@ -1405,20 +1406,19 @@ int __fastcall PLRMODE_UpdateMovement(D2GameStrc* pGame, D2UnitStrc* pPlayer, in
                 {
                     PLRMODE_StartXY_Neutral(pGame, pPlayer, 1, 0, 0);
                 }
-                nResult = nPathResult;
+                sub_F05_SetInteractFlag(pPlayer, 0);
             }
             else
             {
                 PLRMODE_StartXY_Neutral(pGame, pPlayer, 1, 0, 0);
                 PLRMSG_InteractWithUnit(pPlayer, sub_F05_GetInteractUnitType(pPlayer), sub_F05_GetInteractUnitGUID(pPlayer), nAction == -2, pGame);
-                nResult = *(volatile int*)&nPathResult; // volatile only gives nPathResult the original's stack slot
+                sub_F05_SetInteractFlag(pPlayer, 0);
             }
-
-            if (nPathResult) sub_F05_SetInteractFlag(pPlayer, 0); else sub_F05_SetInteractFlag(pPlayer, 0);
-            return nResult;
         }
-
-        PLRMODE_StartXY_Neutral(pGame, pPlayer, 1, 0, 0);
+        else
+        {
+            PLRMODE_StartXY_Neutral(pGame, pPlayer, 1, 0, 0);
+        }
     }
 
     return nPathResult;

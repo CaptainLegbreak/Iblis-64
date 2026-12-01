@@ -32,7 +32,10 @@ CCritSect gtCacheLock;                                                          
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 
 
 extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* szFileName, unsigned long dwDesiredAccess, unsigned long dwShareMode, void* pSecurityAttributes, unsigned long dwCreationDisposition, unsigned long dwFlagsAndAttributes, void* hTemplateFile); // 0x006CC19C
@@ -97,7 +100,7 @@ extern "C" int __cdecl _stricmp(const char* szString1, const char* szString2);
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);                          // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);                          // 0x006829C0
 
 void* __stdcall sub_00413020_Alloc(unsigned int nSize, const char* szFile, int nLine, unsigned int nFlags); // 0x00413020
 
@@ -574,7 +577,7 @@ int __fastcall CACHE_LoadCachedFile(const char* szName,D2FileTimeStrc* time,void
  unsigned int block=gpCacheHashTable[index].dwBlockIndex;
  if(block>=gpCacheHeader->nBlockTableSize) archiveError=1;
  else if(sub_00519920_ReadEntry(szName,time,data,size,block,&archiveError,&fileError)) goto unlock;
- if(archiveError){BNDOWNLOAD_LogPrintf(gszCorruptCache,archiveError);CACHE_ResetCache();}
+ if(archiveError){BNDOWNLOAD_LogPrintf("bncache.dat is corrupt (%d) - rebuilding archive",archiveError);CACHE_ResetCache();}
  else {BNDOWNLOAD_LogPrintf(gszCorruptFile,szName,fileError);CACHE_DeleteHashEntries(szName);}
  if(*data){SMemFree(*data,".\\CACHE.CPP",0x2DE,0);*data=0;}*size=0;
 unlock: gtCacheLock.Leave();return !fileError&&!archiveError;

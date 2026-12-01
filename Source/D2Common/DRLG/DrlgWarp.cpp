@@ -114,7 +114,7 @@ struct D2LvlWarpTxt
 unsigned int __fastcall DRLGROOM_CheckWaypointFlags(D2DrlgRoomStrc* pDrlgRoom); // 0x0066BAA0
 
 
-void __fastcall DRLGOUTPLACE_CreateLevelConnections(D2DrlgStrc* pDrlg); // 0x00678AD0
+void __fastcall DRLGOUTPLACE_CreateLevelConnections(D2DrlgStrc* pDrlg, unsigned char nAct); // 0x00678AD0
 
 static D2DrlgRoomStrc* __stdcall DRLGWARP_GetWaypointRoomExFromLevel(D2DrlgLevelStrc* pLevel, int* pX, int* pY);
 
@@ -454,9 +454,9 @@ D2PresetUnitStrc* __fastcall DRLGWARP_FindPresetTileUnit(D2DrlgRoomStrc* pDrlgRo
 }
 
 // 0x0066B030
-void __fastcall DRLGWARP_InitializeConnectedLevels(D2DrlgStrc* pDrlg,int unused,int nLevel1,int nLevel2)
+void __fastcall DRLGWARP_InitializeConnectedLevels(D2DrlgStrc* pDrlg,int nAct,int nLevel1,int nLevel2)
 {
- DRLGOUTPLACE_CreateLevelConnections(pDrlg);
+ DRLGOUTPLACE_CreateLevelConnections(pDrlg, nAct);
  D2DrlgLevelStrc* pLevel1=DRLG_GetLevel(pDrlg,nLevel1);
  if(!pLevel1->ptRoomFirst)DRLG_InitLevel(pLevel1);
  D2DrlgLevelStrc* pLevel2=DRLG_GetLevel(pDrlg,nLevel2);

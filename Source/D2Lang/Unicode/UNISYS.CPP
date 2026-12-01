@@ -5,13 +5,16 @@
 #include "StormApi2.h"
 
 extern "C" int __cdecl strncmp(const char* szLeft, const char* szRight, size_t nCount);
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount);
 extern "C" char* __cdecl strtok(char* szText, const char* szDelim);
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
-extern "C" unsigned int __cdecl strlen(const char* szString);
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
-void* __fastcall sub_00517079_LoadFile(void* hArchive, const char* szFileName, unsigned int* pnSize, const char* szFile, int nLine);
+void* __fastcall ARCHIVE_AllocateBufferAndReadFile(void* hArchive, const char* szFileName, unsigned int* pnSize, const char* szFile, int nLine); // 0x00517079
 
 extern "C" const char gszNewline[];                                                                // 0x006FFCB0
 
@@ -101,7 +104,7 @@ void __cdecl UNISYS_FreeCodePageTables()
 int __fastcall UNISYS_LoadSysMap(void* hArchive, const char* szPath)
 {
     char szName[0x28];
-    unsigned char* pData = (unsigned char*)sub_00517079_LoadFile(hArchive, szPath, 0, ".\\Unicode\\UNISYS.CPP", 0x61);
+    unsigned char* pData = (unsigned char*)ARCHIVE_AllocateBufferAndReadFile(hArchive, szPath, 0, ".\\Unicode\\UNISYS.CPP", 0x61);
     if (strncmp((const char*)pData, "KAMAP\n", 5))
     {
         FOG_Free(pData, ".\\Unicode\\UNISYS.CPP", 0x65, 0);
@@ -190,7 +193,7 @@ int __fastcall UNISYS_LoadSysMap(void* hArchive, const char* szPath)
     return 1;
 }
 
-static __forceinline int sub_00527A50_FindIndex(const D2LangCharMapEntryStrc* pMap, unsigned short wChar)
+static __forceinline int UNISYS_FindCharMapIndex(const D2LangCharMapEntryStrc* pMap, unsigned short wChar)
 {
     int nLow = 0;
     int nHigh = gnCharMapCount - 1;
@@ -219,7 +222,7 @@ static int UNISYS_MapCodePageChar(unsigned short wChar)
 {
     if (wChar < 0x20)
         return wChar;
-    const int nIndex = sub_00527A50_FindIndex(gpCharMap, wChar);
+    const int nIndex = UNISYS_FindCharMapIndex(gpCharMap, wChar);
     if (nIndex < 0)
         return -1;
     return gpCharMap[gpCharMapIndex[nIndex]].wChar;

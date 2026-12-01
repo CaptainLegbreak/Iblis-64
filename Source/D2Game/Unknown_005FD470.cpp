@@ -11,7 +11,7 @@
 struct D2SkillsTxt;
 
 
-struct D2SkillsTxt { char unk_00[8]; unsigned char nFlags[4]; char unk_0C[0x22]; unsigned short wSrvDoFunc; char unk_30[0x20C]; };
+#include "D2Txt.h"
 
 
 extern const unsigned int gdwBitMasks[32]; // 0x006CE268
@@ -39,7 +39,7 @@ int __fastcall MONSTERSPAWN_CheckSkillPlacement(D2GameStrc* pGame, D2UnitStrc* p
     D2SkillsTxt* pSkillsTxt = GetSkillsRecord(nSkillId);
     if (!pSkillsTxt) return 0;
     if (nSkillId == SKILL_NEST) return 0;
-    if (pSkillsTxt->nFlags[0] & gdwBitMasks[0])
+    if (pSkillsTxt->nFlags[4] & gdwBitMasks[0])
     {
         if (!UnitHasFlag(pTarget, 2)) return 0;
         const int nPattern = PATH_GetUnitCollisionPattern(pTarget);

@@ -407,7 +407,7 @@ static __forceinline void TASK_CloseGame(int nGameHashKey, int nTaskNumber, D2Ta
     LeaveCriticalSection(&gTaskSlotsCriticalSection);
 }
 
-static __forceinline int sub_005645E0_IsEmptyGameExpired(D2GameStrc* pGame)
+static __forceinline int TASK_IsEmptyGameExpired(D2GameStrc* pGame)
 {
     int bExpired = 0;
     const unsigned long nTick = GetTickCount();
@@ -450,7 +450,7 @@ IoTimeout:
                 ClientRemoveFromGame(pGame, pCurrentClient->dwClientId, 0);
             }
         }
-        else if (!sub_005645E0_IsEmptyGameExpired(pGame))
+        else if (!TASK_IsEmptyGameExpired(pGame))
         {
             GAME_LeaveGamesCriticalSection(pGame);
             const int nTaskSlotIdx = nTaskNumber & 0x1F;

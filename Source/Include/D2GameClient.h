@@ -140,6 +140,8 @@ struct D2ClientStrc
     int nExpLoss; // 0x508
     unsigned int dwLocale; // 0x50C
     int unused0x510[2]; // 0x510
+
+    void PARTYSCREEN_SendEventUpdateToClient(int nUnitGUID, unsigned char nType); // 0x005A5690
 };
 
 D2_CHECK_SIZE(D2ClientUnitUpdateStrc, 0x9);

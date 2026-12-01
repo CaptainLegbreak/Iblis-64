@@ -25,7 +25,7 @@ D2CelFileStrc* __fastcall ARCHIVE_LoadCellFile(const char* szFile, int nType)
 }
 
 // 0x004FAA40
-D2CelFileStrc* __fastcall ARCHIVE_LoadCellFileWithFileSize(const char* szFile, unsigned int* pFileSize, int nType)
+D2CelFileStrc* __fastcall D2WIN_LoadCellFileWithFileSize(const char* szFile, unsigned int* pFileSize, int nType)
 {
     char szPath[260];
     strcpy(szPath, szFile);

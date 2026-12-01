@@ -8,12 +8,17 @@
 #include "StormApi2.h"
 #include "D2GlideApi.h"
 #include "D2GdiApi.h"
+#include "D2Direct3DDecls.h"
+#include "D2GdiDecls.h"
 
 struct D2CriticalSectionStrc;
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pCriticalSection); // 0x006CC214
@@ -21,7 +26,6 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 extern "C" __declspec(dllimport) void __stdcall BinkNextFrame(D2BinkStrc* pBink); // 0x006CC5BC
 extern "C" __declspec(dllimport) int __stdcall BinkCopyToBuffer(D2BinkStrc* pBink, void* pDest, int nDestPitch, unsigned int nDestHeight, unsigned int nDestX, unsigned int nDestY, unsigned int nFlags); // 0x006CC5C0
 extern "C" __declspec(dllimport) int __stdcall BinkDoFrame(D2BinkStrc* pBink); // 0x006CC5C4
-extern D2DDSurfaceStrc* gpPrimarySurface; // 0x00970E68
 extern unsigned int gnBinkX; // 0x00989C0C
 extern D2BinkStrc* gpBink; // 0x00989C10
 extern int gbBinkDone; // 0x00989C1C
@@ -38,7 +42,6 @@ extern "C" __declspec(dllimport) unsigned int __stdcall BinkDDSurfaceType(D2DDSu
 extern "C" __declspec(dllimport) int __stdcall BinkSetSoundSystem(void* pfOpen, unsigned long nParam); // 0x006CC5D4
 extern "C" __declspec(dllimport) void* __stdcall BinkOpenDirectSound(unsigned long nParam); // 0x006CC5D8
 void __cdecl D3D_RenderVideoFrame(); // 0x006BBBF0
-extern int gnRenderHeight; // 0x007C913C
 extern unsigned int gnBinkY; // 0x00989C08
 extern unsigned int gnBinkFlags; // 0x00989C18
 

@@ -73,8 +73,11 @@ struct config
     compress_func func;
 };
 
-void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);                         // 0x006829C0
-void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);                         // 0x006829C0
+void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
 unsigned long __fastcall adler32(unsigned long adler, const unsigned char* buf, unsigned int len);          // 0x0042B660
 unsigned long __fastcall crc32(unsigned long crc, const unsigned char* buf, unsigned int len);              // 0x0042DC00
 void __fastcall _tr_stored_block(deflate_state* s, char* buf, unsigned long stored_len, int last);         // 0x0042D0A0

@@ -13,7 +13,7 @@ extern unsigned char* gpSurfaceBits_007C9154; // 0x007C9154
 
 
 // 0x006C8DA0
-void __fastcall sub_006C8DA0_DrawLine(D2CoordPairStrc* pFrom, D2CoordPairStrc* pTo, unsigned char nColor)
+void __fastcall D2GDI_DrawClippedLine(D2CoordPairStrc* pFrom, D2CoordPairStrc* pTo, unsigned char nColor)
 {
     const int nStartX = pTo->nX;
     const int nStartY = pTo->nY;

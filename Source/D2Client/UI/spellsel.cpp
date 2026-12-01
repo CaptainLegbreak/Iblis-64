@@ -21,6 +21,7 @@
 #include "D2GfxApi.h"
 #include "D2WinApi2.h"
 #include "D2ClientDecls.h"
+#include "D2LangDecls.h"
 
 struct D2SkillStrc;
 
@@ -53,7 +54,10 @@ int gaSkillRowY[4];                                                             
 
 extern const unsigned int gdwBitMasks[];                                                                  // 0x006CE268
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                               // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                               // 0x00681EF0
 
 
 
@@ -119,8 +123,6 @@ unsigned short gawIconValues[8]; // 0x007C07A8
     }
 
 extern "C" char* __cdecl _itoa(int nValue, char* szOut, int nRadix);
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 // 0x004A8C00
 void __cdecl SPELLSEL_FreeSkillIcons()

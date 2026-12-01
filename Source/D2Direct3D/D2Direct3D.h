@@ -9,7 +9,7 @@ extern "C" __declspec(dllimport) unsigned int __stdcall SmackWait(D2SmackStrc* s
 extern "C" __declspec(dllimport) void __stdcall SmackNextFrame(D2SmackStrc* smack); // 0x006CC600
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern D2CriticalSectionStrc* gpRenderCriticalSection; // 0x007C9134
-extern D2D3DDeviceStrc* gpD3DDevice_00970E78; // 0x00970E78
+extern D2D3DDeviceStrc* gpD3DDevice; // 0x00970E78
 extern const char gszAssertExpr_006CC837[]; // 0x006CC837
 extern const char gszFloorPoolSourceFile[]; // 0x006FC3E4
 extern const char gszSubtilePoolSourceFile[]; // 0x006FC3A8

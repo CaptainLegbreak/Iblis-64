@@ -1275,7 +1275,10 @@ void __cdecl CMDTBL_SaveHotkeyFile(); // 0x00469780
 
 void __cdecl CMDTBL_BindMouseHotkeys(); // 0x004694A0
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
 
 
 void __stdcall CMDTBL_LoadKeyConfig(int bInstallDir); // 0x004698D0
@@ -1297,7 +1300,7 @@ struct Unicode;
 
 Unicode gwszKeyText_007A741C[4]; // 0x007A741C
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 
 const Unicode* __fastcall CMDTBL_GetKeyText(int nKey, int nArg2); // 0x00469DE0
 
@@ -2910,9 +2913,9 @@ void __stdcall CMDTBL_DispatchHotkey(SMSGHANDLER_PARAMS* pMsg)
     }
 }
 
-extern "C" void __cdecl D2Win_10168_WINMAIN_CreateScreenshot(); // 0x004FA7A0
+void __stdcall D2Win_10168_WINMAIN_CreateScreenshot(void); // 0x004FA7A0
 extern "C" void __cdecl SCMD_ShowHelpOnce(); // 0x004689D0
-extern "C" void __cdecl HIREABLES_TogglePetIconPopup(); // 0x00493840
+void __cdecl HIREABLES_TogglePetIconPopup(void); // 0x00493840
 
 #pragma pack(push, 1)
 struct d2data_007121E0_t

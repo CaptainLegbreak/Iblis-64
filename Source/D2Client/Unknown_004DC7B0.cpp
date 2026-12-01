@@ -74,7 +74,7 @@ void __fastcall sub_004DC7B0_DrawUnitByType(D2UnitStrc* pUnit, int nColor, int b
         if (STATES_CheckState(pUnit, STATE_INVIS))
             return;
     }
-    const int bPerspective = sub_004F51D0_IsPerspective();
+    const int bPerspective = D2GFX_CheckPerspective();
     const int nPrecisionX = UNITS_GetPrecisionX(pUnit);
     const int nPrecisionY = UNITS_GetPrecisionY(pUnit);
     if (bPerspective && !SCALE_CheckPerspectivePosition(nPrecisionX, nPrecisionY))

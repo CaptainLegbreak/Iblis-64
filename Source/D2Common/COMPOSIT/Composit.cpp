@@ -13,7 +13,7 @@
 struct D2InventoryStrc;
 struct D2CompositStrc;
 struct D2UnitStrc;
-struct D2ModeTypeTxt;
+#include "D2TokRecord.h"
 struct D2MonStatsTxt;
 struct D2DataTablesStrc;
 
@@ -34,7 +34,6 @@ extern "C" const char gszCompositSourceFile[]; // 0x006EB7B0
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-struct D2ModeTypeTxt {char pad[0x20]; unsigned int token;};
 
 
 
@@ -51,9 +50,9 @@ extern const char gszObjectsDir[]; // 0x006E3628
 extern const char gszCofPathFormat[]; // 0x006D6C94
 extern const char gszCofTokenFormat[]; // 0x006D5514
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char*,const char*,...); // 0x006CC468
-D2ModeTypeTxt* __stdcall DATATBLS_GetPlrModeTypeTxtRecord(int,int); // 0x0065B480
-D2ModeTypeTxt* __stdcall DATATBLS_GetMonModeTxtRecord(int,int); // 0x0065B500
-D2ModeTypeTxt* __stdcall DATATBLS_GetObjModeTypeTxtRecord(int,int); // 0x0065B570
+D2TokRecord* __stdcall DATATBLS_GetPlrModeTypeTxtRecord(unsigned int,int); // 0x0065B480
+D2TokRecord* __stdcall DATATBLS_GetMonModeTxtRecord(unsigned int,int); // 0x0065B500
+D2TokRecord* __stdcall DATATBLS_GetObjModeTypeTxtRecord(unsigned int,int); // 0x0065B570
 
 // 0x0064F020
 int __stdcall COMPOSIT_GetWeaponClassIdFromCode(int nWeaponClassCode)
@@ -380,8 +379,8 @@ void __stdcall D2Common_10884_COMPOSIT_unk(D2UnitStrc* unit,int cls,int mode,int
  switch(type){
  case 0:{
   char w[4],c[4],m[4];
-  clsCode=DATATBLS_GetPlrModeTypeTxtRecord(cls,0)->token;
-  modeCode=DATATBLS_GetPlrModeTypeTxtRecord(mode,1)->token;
+  clsCode=DATATBLS_GetPlrModeTypeTxtRecord(cls,0)->dwToken;
+  modeCode=DATATBLS_GetPlrModeTypeTxtRecord(mode,1)->dwToken;
   if(determine){if(mode && mode!=17){int weaponId;*weapon=COMPOSIT_GetWeaponClassCode(unit,0,cls,mode,inv,&weaponId);}else *weapon=0x20687468;}
   for(unsigned int i=0;i<gnCompositPlayerModeCount;++i)if(mode==gaCompositPlayerModes[i].nWeaponClassId)modeCode=gaCompositPlayerModes[i].code;
   if(mode==11 && *weapon!=0x20736831 && *weapon!=0x20746831 && *weapon!=0x20736A31 && *weapon!=0x20746A31 && *weapon!=0x20737331 && *weapon!=0x20747331)*weapon=0x20687468;
@@ -391,15 +390,15 @@ void __stdcall D2Common_10884_COMPOSIT_unk(D2UnitStrc* unit,int cls,int mode,int
   char w[4],c[4],m[4];
   D2MonStatsTxt* record=DATATBLS_GetMonStatsTxtRecord(cls);if(!record)return;
   clsCode=record->dwCode;
-  modeCode=DATATBLS_GetMonModeTxtRecord(mode,1)->token;
+  modeCode=DATATBLS_GetMonModeTxtRecord(mode,1)->dwToken;
   if(mode && mode!=12){int weaponId;*weapon=COMPOSIT_GetWeaponClassCode(unit,1,cls,mode,inv,&weaponId);}
   else{if(MONSTERREGION_CheckMonStats2Flag(cls,16)){int weaponId;*weapon=COMPOSIT_GetWeaponClassCode(unit,1,cls,mode,inv,&weaponId);}else *weapon=0x20687468;}
   for(unsigned int i=0;i<gnCompositMonsterModeCount;++i)if(mode==gaCompositMonsterModes[i].nWeaponClassId)modeCode=gaCompositMonsterModes[i].code;
   COMPOSIT_FormatPathInto(path,clsCode,modeCode,weapon,gszMonstersDir,full,w,c,m);return;
  }
  case 2:
-  clsCode=DATATBLS_GetObjModeTypeTxtRecord(cls,0)->token;
-  modeCode=DATATBLS_GetObjModeTypeTxtRecord(mode,1)->token;
+  clsCode=DATATBLS_GetObjModeTypeTxtRecord(cls,0)->dwToken;
+  modeCode=DATATBLS_GetObjModeTypeTxtRecord(mode,1)->dwToken;
   {int weaponId;*weapon=COMPOSIT_GetWeaponClassCode(unit,2,cls,mode,inv,&weaponId);}
   break;
  default:

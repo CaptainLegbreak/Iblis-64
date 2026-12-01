@@ -1,6 +1,7 @@
 #include "D2Sound.h"
 #include "D2SoundTypes.h"
 #include "D2GlideApi.h"
+#include "D2SoundDecls.h"
 
 extern "C" int __cdecl strcmp(const char* szLeft, const char* szRight);
 
@@ -35,8 +36,6 @@ int __cdecl D2SOUND_IsExpansion()
 {
     return gfSoundExpansion;
 }
-
-extern D2KsPropertySetStrc* gpEaxListenerPropertySet; // 0x008816D8
 
 // 0x00513AF0
 void __cdecl D2SOUND_ReleaseSoundObjects()

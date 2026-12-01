@@ -8,9 +8,12 @@ void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
 
 extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
 
-extern "C" int __cdecl strncmp(const char* szLeft, const char* szRight, unsigned int nCount);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" int __cdecl strncmp(const char* szLeft, const char* szRight, D2_SIZE_T nCount);
 
-extern "C" int __cdecl _strnicmp(const char* szString1, const char* szString2, unsigned int nCount); // 0x00686040
+extern "C" int __cdecl _strnicmp(const char* szString1, const char* szString2, D2_SIZE_T nCount); // 0x00686040
 
 unsigned int gdwSStrScanWord; // 0x007788D8
 
@@ -390,7 +393,10 @@ Done:
  return valid ? offset-(unsigned int)dest+end : 0;
 }
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 
 typedef char* va_list;
 

@@ -20,7 +20,10 @@ extern "C" __declspec(dllimport) int __stdcall TranslateMessage(const tagMSG* pM
 extern "C" __declspec(dllimport) long __stdcall DispatchMessageA(const tagMSG* pMsg); // 0x006CC478
 extern "C" __declspec(dllimport) short __stdcall GetKeyState(int nVirtKey); // 0x006CC45C
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds); // 0x006CC258
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount); // 0x00687330
 extern "C" const char gszCharsDir[]; // 0x006DCC34
 extern "C" const char gszCofPathFormat[]; // 0x006D6C94
 extern "C" const char gszD2CompSourceFile[]; // 0x006DCC20
@@ -28,7 +31,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" const char gszMonstersDir[]; // 0x006D6CAC
 extern "C" const char gszDataGlobal[]; // 0x006D4118
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
-extern "C" int __cdecl HELL_FindLowestSetBit(unsigned int nValue); // 0x00517ABB
+int __cdecl HELL_FindLowestSetBit(unsigned int dwMask); // 0x00517ABB
 extern "C" unsigned int __security_cookie; // 0x00749DE0
 extern "C" void __fastcall __security_check_cookie(unsigned int nCookie); // 0x00681A48
 extern D2ArchiveHandleStrc* gpD2XVideoMPQ; // 0x007D562C
@@ -71,7 +74,7 @@ int __stdcall SRegLoadValue(const char* szKeyName, const char* szValueName, unsi
 int __stdcall WINDOW_GetState(); // 0x004F6070
 int __stdcall EDITBOX_HandleMultiLineMouseDown(SMSGHANDLER_PARAMS* pMsg); // 0x004FE710
 int __stdcall D2COMP_IsItemTypeDescendant(int nItemType, int nCheckType); // 0x00504A20
-int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3); // 0x006001F0
+int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* context, int async, int flags); // 0x006001F0
 int __stdcall CelGetWidth(D2CelStrc* pCel); // 0x006018C0
 int __stdcall CelGetOffsetX(D2CelStrc* pCel); // 0x00601920
 int __stdcall CelGetOffsetY(D2CelStrc* pCel); // 0x00601950
@@ -82,7 +85,7 @@ void __fastcall ARCHIVE_FreeCellFile(D2CelFileStrc* pCellFile); // 0x004FAAE0
 void __fastcall D2Win_10176_StartPaletteFlash(int bActive); // 0x004FB130
 void __stdcall D2GFX_SetPaletteTables(D2PaletteTableStrc* pPaletteTables); // 0x004F6410
 void __stdcall TEXTURE_CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY); // 0x004F6540
-void* __fastcall ARCHIVE_AllocateBufferAndReadFile(void* hArchive, const char* szFileName, unsigned int* pnSize, const char* szFile, int nLine); // 0x00517079
+void* __fastcall ARCHIVE_AllocateBufferAndReadFile(void* hArchive, const char* szFilePath, unsigned int* pdwBytesWritten, const char* szSrcPath, int nLine); // 0x00517079
 extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
 void* __stdcall D2Win_GetArchive(); // 0x004FAC80
 

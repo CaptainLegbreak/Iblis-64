@@ -23,7 +23,10 @@
 struct D2PoolSystemStrc;
 extern D2DataTablesStrc* sgptDataTables;                                                                    // 0x00744304
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0);    // 0x0040B430
 
@@ -596,7 +599,7 @@ static void MISSILE_ScaleElements(D2MissileDamageDataStrc* damage, int factor)
 }
 
 // 0x0064ABA0
-static int sub_0064ABA0_ElementBonus(D2UnitStrc* unit, int kind, int amount)
+static int MISSILE_GetElementBonus(D2UnitStrc* unit, int kind, int amount)
 {
     int bonus;
     switch (kind)
@@ -1202,8 +1205,8 @@ void __stdcall MISSILE_CalculateDamageData(D2MissileDamageDataStrc* pMissileDama
         elementLength = MISSILE_GetElementalLength(pMissile, pOwner, missileId, nLevel);
         if (pMissilesTxtRecord->nMissileFlags[1] & gdwBitMasks[0])
         {
-            elementMin += sub_0064ABA0_ElementBonus(pOwner, element, elementMin);
-            elementMax += sub_0064ABA0_ElementBonus(pOwner, element, elementMax);
+            elementMin += MISSILE_GetElementBonus(pOwner, element, elementMin);
+            elementMax += MISSILE_GetElementBonus(pOwner, element, elementMax);
         }
     }
     else

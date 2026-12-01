@@ -24,14 +24,17 @@
 #include "D2ClientApi.h"
 #include "D2BNClientApi.h"
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
 
 
-int __stdcall CHARSEL_OnCreateAccountTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B8E0
+int __stdcall CHARSEL_OnCreateAccountTick(int nArg); // 0x0043B8E0
 
-int __stdcall CHARSEL_OnChangePasswordTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B940
+int __stdcall CHARSEL_OnChangePasswordTick(int nArg); // 0x0043B940
 
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* szText);                     // 0x006CC200
 
@@ -58,9 +61,7 @@ int __stdcall sub_00436E90_AlwaysOne(int nArg); // 0x00436E90
 
 int __stdcall CHARSEL_OnLogonTick(int nArg); // 0x0043B890
 
-int __stdcall CHARSEL_OnCreateAccountTick(int nArg); // 0x0043B8E0
 
-int __stdcall CHARSEL_OnChangePasswordTick(int nArg); // 0x0043B940
 
 int __fastcall CHARSEL_HandleStatus(D2StatusStrc* pStatus); // 0x0043B9F0
 
@@ -118,7 +119,7 @@ int __cdecl CHARSEL_IsBattleNetConnected()
 }
 
 // 0x0043B850
-int __stdcall CHARSEL_OnDownloadTick(SMSGHANDLER_PARAMS* pMsg)
+int __stdcall CHARSEL_OnDownloadTick(int nArg)
 {
     if (gpFuncTable->pfnGetPatchState() != 0x65 && !GAME_GetStopMainLoop())
     {
@@ -130,7 +131,7 @@ int __stdcall CHARSEL_OnDownloadTick(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x0043B890
-int __stdcall CHARSEL_OnLogonTick(SMSGHANDLER_PARAMS* pMsg)
+int __stdcall CHARSEL_OnLogonTick(int nArg)
 {
     if (gpFuncTable->pfnGetLogonInfo())
         D2Win_StopMessageLoop();
@@ -140,7 +141,7 @@ int __stdcall CHARSEL_OnLogonTick(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x0043B8E0
-int __stdcall CHARSEL_OnCreateAccountTick(SMSGHANDLER_PARAMS* pMsg)
+int __stdcall CHARSEL_OnCreateAccountTick(int nArg)
 {
     int nValue;
     if (gpFuncTable->pfnGetCreateAccountResult(&nValue))
@@ -154,7 +155,7 @@ int __stdcall CHARSEL_OnCreateAccountTick(SMSGHANDLER_PARAMS* pMsg)
 }
 
 // 0x0043B940
-int __stdcall CHARSEL_OnChangePasswordTick(SMSGHANDLER_PARAMS* pMsg)
+int __stdcall CHARSEL_OnChangePasswordTick(int nArg)
 {
     int nValue;
     if (gpFuncTable->pfnGetChangePasswordResult(&nValue))
@@ -181,10 +182,7 @@ void __cdecl CHARSEL_DisconnectBattleNet()
     }
 }
 
-struct UnicodeChar : Unicode
-{
-    UnicodeChar();
-};
+#include "D2UnicodeChar.h"
 void __fastcall MAINMENUS_ShowTwoTexts(const Unicode* pText1, const Unicode* pText2, D2LaunchDoneFn pfnDone); // 0x00433130
 void __fastcall MAINMENUS_ShowThreeTexts(const Unicode* pText1, const Unicode* pText2, const Unicode* pText3, D2LaunchDoneFn pfnDone); // 0x004331C0
 void __fastcall MAINMENUS_ShowFourTexts(const Unicode* pText1, const Unicode* pText2, const Unicode* pText3, const Unicode* pText4, D2LaunchDoneFn pfnDone); // 0x004332B0

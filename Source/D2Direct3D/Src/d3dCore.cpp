@@ -13,6 +13,10 @@
 #include "D2HellApi.h"
 #include "D2GlideApi.h"
 #include "D2DDrawApi.h"
+#include "D2GameApi.h"
+#include "D2GdiApi.h"
+#include "D2GdiDecls.h"
+#include "D2GlideDecls.h"
 
 extern "C" __declspec(dllimport) long __stdcall RegCloseKey(void* hKey);
 extern "C" __declspec(dllimport) long __stdcall RegCreateKeyExA(void* hKey, const char* lpSubKey, unsigned long Reserved, char* lpClass, unsigned long dwOptions, unsigned long samDesired, void* lpSecurityAttributes, void** phkResult, unsigned long* lpdwDisposition);
@@ -295,10 +299,6 @@ extern unsigned long gnWidth; // 0x007C9138
 
 extern unsigned long gnHeight; // 0x007C913C
 
-extern void* ghRenderWindow; // 0x007C9140
-
-extern int gbRenderPaused; // 0x007C9144
-
 extern WindowOptions* gpOptions; // 0x007C9148
 
 extern Draw* gpDraw; // 0x00970E60
@@ -364,7 +364,10 @@ extern const char gAgpError[]; // 0x006FBA1C
 
 extern "C" __declspec(noreturn) void __cdecl exit(int); // 0x00681E09
 
-extern "C" void* __cdecl memset(void*,int,unsigned int); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void*,int,D2_SIZE_T); // 0x00681EF0
 
 extern "C" __declspec(dllimport) int __stdcall MoveWindow(void*,int,int,int,int,int); // 0x006CC444
 
@@ -447,7 +450,7 @@ void __fastcall sub_006BBCE0_Run(int a, int b, int c); // 0x006BBCE0
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pCriticalSection);
 
-D2D3DDeviceStrc* gpDevice_00970E78; // 0x00970E78
+D2D3DDeviceStrc* gpD3DDevice; // 0x00970E78
 
 int __cdecl D3DCORE_Close(); // 0x006B5550
 
@@ -471,8 +474,6 @@ struct D2ComObject006B5550Strc
 };
 
 extern int gbD3DInitialized; // 0x00970E48
-
-extern void* ghRenderWindow; // 0x007C9140
 
 extern D2ComObject006B5550Strc* gpObject_00970E60; // 0x00970E60
 
@@ -548,7 +549,7 @@ extern unsigned long gdwRenderFlags; // 0x0096F3A8
 extern int gnGammaScale;                                                                           // 0x0074C020
 
 
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned int nBytes);
+extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, D2_SIZE_T nBytes);
 
 D2ComObject006B5550Strc* gpObject_00970E64; // 0x00970E64
 
@@ -596,9 +597,11 @@ struct D2Cache006BA830Strc
 
 void __fastcall sub_006BA830_FreeCache(D2Cache006BA830Strc* pCache, int bFree); // 0x006BA830
 
-void __fastcall D3DSUBTILECACHE_SubtileCacheDestroy(D2Object006BADC0Strc* pObject, int bFree); // 0x006BADC0
+struct D2SubtilePoolStrc;
+void __fastcall D3DSUBTILECACHE_SubtileCacheDestroy(D2SubtilePoolStrc* pPool, int bReleaseAll); // 0x006BADC0
 
-void __fastcall D3DFLOORCACHE_FloorCacheDestroy(D2Object006BB3E0Strc* pObject, int bFree); // 0x006BB3E0
+struct D2FloorPoolStrc;
+void __fastcall D3DFLOORCACHE_FloorCacheDestroy(D2FloorPoolStrc* pPool, int bReleaseAll); // 0x006BB3E0
 
 
 extern D2Object006BADC0Strc gtSubtileCache; // 0x0096FC80
@@ -611,12 +614,8 @@ extern D2Cache006BA830Strc gtTextureCache2; // 0x00970EE4
 
 extern D2Cache006BA830Strc gtTextureCache3; // 0x00970F00
 
-extern void* ghRenderWindow; // 0x007C9140
-
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
-
-extern int gnRenderHeight; // 0x007C913C
 
 void __fastcall D3DCORE_SaveVideoConfig(int nRender, int nDevice); // 0x006B2F60
 
@@ -637,12 +636,9 @@ extern int gnGammaScale; // 0x0074C020
 
 void __fastcall D3DCORE_LogDDrawError(const char* szMessage, int nResult); // 0x006B20E0
 
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned int nBytes);
+extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, D2_SIZE_T nBytes);
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
-
-extern int gnRenderHeight; // 0x007C913C
-
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 struct D2ComObjectVtbl006B3730Strc
 {
@@ -728,7 +724,7 @@ extern "C" HRESULT __stdcall DirectDrawEnumerateA(LPDDENUMCALLBACKA pCallback, v
 
 void __cdecl LOGMANAGER_WriteLogLine(const char* szFormat, ...) throw();                                                  // 0x00410610
 
-void __fastcall D3DCORE_LogDDrawError(const char* szMessage, long hResult) throw();                      // 0x006B20E0
+void __fastcall D3DCORE_LogDDrawError(const char* szMessage, int hResult) throw();                      // 0x006B20E0
 
 void __fastcall D3DCORE_SaveVideoConfig(int nRender, int nDevice);                                     // 0x006B2F60
 
@@ -818,7 +814,7 @@ typedef char CheckD3DCapsSize[sizeof(D3DDEVICEDESC)==0xfc?1:-1];
 typedef char CheckIdentifierSize[sizeof(DDDEVICEIDENTIFIER)==0x428?1:-1];
 typedef char CheckRendererSize[sizeof(D2RendererInfoStrc)==0x3c0?1:-1];
 extern "C" char* __cdecl sub_00687330_Strncpy(char*,const char*,unsigned int); // 0x00687330
-void __fastcall D3DCORE_LogDDrawError(const char*,HRESULT) throw(); // 0x006B20E0
+void __fastcall D3DCORE_LogDDrawError(const char*,int) throw(); // 0x006B20E0
 int __stdcall D3DCORE_EnumerateDisplayMode(D2DDSurfaceDesc2Strc*,void*); // 0x006B3FD0
 int __stdcall D3D_EnumTextureFormatCallback(void*,void*); // 0x006B1B60
 extern IDirectDraw4* gpIDirectDraw4_00970E60; // 0x00970E60
@@ -878,7 +874,7 @@ extern const char gszEnumDirectDrawCreateFailed[]; // 0x006FBED8
 extern const char gszMaxDisplayCountFormat[]; // 0x006FBEFC
 
 extern "C" char* __cdecl strcpy(char*, const char*);
-extern "C" void* __cdecl memset(void*, int, unsigned int);
+extern "C" void* __cdecl memset(void*, int, D2_SIZE_T);
 
 struct D2FloorCacheStrc;
 struct D2SubtileCacheStrc;
@@ -2127,7 +2123,7 @@ int __fastcall D3DCORE_StartDraw(int clear, int unused, int unusedA, int unusedB
     gnAlphaBlendMode = 0;
     gnFilterMode = 0;
     D3D_SetAmbientColor(255, 255, 255);
-    long result = gpDevice_00970E78->lpVtbl->BeginScene(gpDevice_00970E78);
+    long result = gpD3DDevice->lpVtbl->BeginScene(gpD3DDevice);
     if (result) D3DCORE_ShowD3DError("BeginScene failed!", result);
     return 1;
 }
@@ -2135,7 +2131,7 @@ int __fastcall D3DCORE_StartDraw(int clear, int unused, int unusedA, int unusedB
 // 0x006B57D0
 int __cdecl D3DCORE_EndDraw()
 {
-    const long nResult = gpDevice_00970E78->lpVtbl->EndScene(gpDevice_00970E78);
+    const long nResult = gpD3DDevice->lpVtbl->EndScene(gpD3DDevice);
     if (nResult)
     {
         D3DCORE_ShowD3DError("EndScene failed!", nResult);
@@ -2442,18 +2438,13 @@ extern D2Cache006BA830Strc gtTextureCache3; // 0x00970F00
 
 void __cdecl D3DCORE_ReleaseResources(); // 0x006B3320
 
-extern void* ghRenderWindow; // 0x007C9140
-
-
-
-
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0
@@ -2465,8 +2456,6 @@ extern int gnVideoState; // 0x00970E44
 
 
 
-
-extern int gnRenderHeight; // 0x007C913C
 
 // 0x006B2F60
 void __fastcall D3DCORE_SaveVideoConfig(int nRender, int nDevice)
@@ -2498,10 +2487,6 @@ int gnFloorTextureHeight; // 0x009702B8
 extern int gnDeviceTextureFlag; // 0x00970E4C
 int gnBytesPerPixel; // 0x00970E80
 extern unsigned int gPrimaryBudget; // 0x007C90C8
-extern unsigned int gnTileCacheSize; // 0x007C90D4
-extern unsigned int gnTexCacheSize1; // 0x007C90E0
-extern unsigned int gnTexCacheSize2; // 0x007C90E4
-extern unsigned int gnTexCacheSize3; // 0x007C90E8
 extern BufferPool gTilePool; // 0x0096FC9C
 extern BufferPool gAuxiliaryPool; // 0x0096FC80
 BufferPool gLargePool; // 0x00970EC8
@@ -2511,7 +2496,6 @@ char* __fastcall D3D_InitVertices(char*); // 0x006B76D0
 char* __fastcall D3DFLOORCACHE_FloorCacheInit(BufferPool*,char*,char*,unsigned int); // 0x006BAFC0
 char* __fastcall D3DSUBTILECACHE_SubtileCacheInit(BufferPool*,char*,char*,unsigned int); // 0x006BA9A0
 char* __fastcall D3DTEXTURECACHE_InitPool(BufferPool*,char*,char*,unsigned int,unsigned int); // 0x006BA420
-void __stdcall TileSetHardwareFreeCallback(void*); // 0x00604A30
 extern D2ComObjectStrc* gpInterface_00970E78; // 0x00970E78
 void __cdecl D3D_ReleaseGridBuffer(); // 0x006B9150
 int gbVideoUp; // 0x00970E40
@@ -2611,12 +2595,14 @@ void __fastcall D3D_DrawBoxAlpha(int, int, int, int, unsigned char, unsigned cha
 void __fastcall D3D_DrawLine(int, int, int, int, unsigned char, unsigned char); // 0x006B7B30
 void __fastcall D3D_UtilDiamond(D2RectStrc*, int); // 0x006B7C90
 void __fastcall D3D_UtilRect(D2RectStrc*, int); // 0x006B7D80
-int __fastcall D3D_UtilFilledRect(D2RectStrc*, int); // 0x006B7ED0
-extern "C" void __cdecl D3D_UtilPoint(); // 0x006B7F20
+void __fastcall D3D_UtilFilledRect(D2RectStrc*, int); // 0x006B7ED0
+struct D2Point006B7F20Strc;
+void __fastcall D3D_UtilPoint(D2Point006B7F20Strc*, unsigned char, int); // 0x006B7F20
 int __fastcall D3D_ShadowTileDraw(void*, int, int, int, int); // 0x006B86F0
-extern "C" void __cdecl D3D_TileDrawTrans(); // 0x006B8E60
-extern "C" void __cdecl D3D_TileDrawLit(); // 0x006B8E90
-extern "C" void __cdecl D3D_FloorTileDraw(); // 0x006B9170
+int __fastcall D3D_TileDrawTrans(D2TileLibraryEntryStrc*, int, int, unsigned int*, int, unsigned char); // 0x006B8E60
+int __fastcall D3D_TileDrawLit(D2TileLibraryEntryStrc*, int, int, unsigned int*, int); // 0x006B8E90
+struct D2GridPointStrc;
+void __fastcall D3D_FloorTileDraw(D2TileLibraryEntryStrc*, D2GridPointStrc*, int, int, int, int, unsigned char, int, int); // 0x006B9170
 void __fastcall D3D_UpdatePerspective(int, int); // 0x006B9850
 void __fastcall D3D_PerspectiveTransform(int, int, int, int*, int*); // 0x006B9860
 void __fastcall D3D_PerspectiveTransformScale(int, int, int, int*, int*, int); // 0x006B9910
@@ -3131,12 +3117,8 @@ void __fastcall D3D_DrawBoxAlpha(int, int, int, int, unsigned char, unsigned cha
 void __fastcall D3D_DrawLine(int, int, int, int, unsigned char, unsigned char); // 0x006B7B30
 void __fastcall D3D_UtilDiamond(D2RectStrc*, int); // 0x006B7C90
 void __fastcall D3D_UtilRect(D2RectStrc*, int); // 0x006B7D80
-int __fastcall D3D_UtilFilledRect(D2RectStrc*, int); // 0x006B7ED0
-extern "C" void __cdecl D3D_UtilPoint(); // 0x006B7F20
+void __fastcall D3D_UtilFilledRect(D2RectStrc*, int); // 0x006B7ED0
 int __fastcall D3D_ShadowTileDraw(void*, int, int, int, int); // 0x006B86F0
-extern "C" void __cdecl D3D_TileDrawTrans(); // 0x006B8E60
-extern "C" void __cdecl D3D_TileDrawLit(); // 0x006B8E90
-extern "C" void __cdecl D3D_FloorTileDraw(); // 0x006B9170
 void __fastcall D3D_UpdatePerspective(int, int); // 0x006B9850
 void __fastcall D3D_PerspectiveTransform(int, int, int, int*, int*); // 0x006B9860
 void __fastcall D3D_PerspectiveTransformScale(int, int, int, int*, int*, int); // 0x006B9910

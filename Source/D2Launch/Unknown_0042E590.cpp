@@ -16,7 +16,8 @@ void __cdecl sub_0042E5A0_Nop()
 {
 }
 
-extern "C" void __cdecl MAINMENUS_RunFrontEnd(); // 0x004359D0
+struct D2ConfigStrc;
+int __fastcall MAINMENUS_RunFrontEnd(D2ConfigStrc* pArg); // 0x004359D0
 
-extern "C" void (__cdecl* gData_0070896C[1])(void) = { &MAINMENUS_RunFrontEnd }; // 0x0070896C
+extern "C" int (__fastcall* gData_0070896C[1])(D2ConfigStrc* pConfig) = { &MAINMENUS_RunFrontEnd }; // 0x0070896C
 #pragma comment(linker, "/alternatename:?gaTable_0070896C@@3PADA=_gData_0070896C")

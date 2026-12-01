@@ -27,9 +27,12 @@ struct D2SetItemsTxt;
 
 extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
-int __stdcall FOG_GetLinkIndexByCode(D2TxtLinkStrc* pLinker, unsigned int dwCode, int bLogError); // 0x006BD130
+extern "C" int __stdcall FOG_GetLinkIndexByCode(D2TxtLinkStrc* pLink, unsigned int nCode, int bLogError); // 0x006BD130
 
 extern "C" const char gszComma[]; // 0x006EE82C
 
@@ -44,7 +47,7 @@ extern "C" const char gszPandemoniumFinalePortal[]; // 0x006EE85C
 
 static int __stdcall DATATBLS_CubeMainOutputParser(D2CubeOutputItem* pInput, char* szInput); // 0x00668A90
 
-static void sub_00668510_MakeCode(const char* szText, char* szCode);
+static void DATATBLS_MakeCubeItemCode(const char* szText, char* szCode);
 
 static char* DATATBLS_NextSetToken(char** ppString, const char* szSet); // 0x00668590
 
@@ -53,7 +56,7 @@ int __stdcall FOG_GetLinkIndex(D2TxtLinkStrc* pLink, const char* szText, int bLo
 static int __stdcall DATATBLS_CubeMainInputParser(D2CubeInputItem* pCubeInput, char* szInput); // 0x00668600
 
 // 0x00668510
-static void sub_00668510_MakeCode(const char* szText, char* szCode)
+static void DATATBLS_MakeCubeItemCode(const char* szText, char* szCode)
 {
     if (!szText[0])
     {
@@ -149,11 +152,11 @@ static inline int DATATBLS_NextSetTokenInt(char** ppString, const char* szSet)
 static inline int DATATBLS_StringToCode(const char* szText)
 {
     int nCode;
-    sub_00668510_MakeCode(szText, (char*)&nCode);
+    DATATBLS_MakeCubeItemCode(szText, (char*)&nCode);
     return nCode;
 }
 
-static __forceinline int sub_00668A90_LookupItem(D2CubeOutputItem* pInput, char* szText)
+static __forceinline int DATATBLS_CubeLookupItem(D2CubeOutputItem* pInput, char* szText)
 {
     int nLinkId;
     if (strlen(szText) <= 4 && (nLinkId = FOG_GetLinkIndexByCode(sgtDataTables.pItemTypesLinker, DATATBLS_StringToCode(szText), 0)) >= 0)
@@ -203,7 +206,7 @@ static __forceinline int sub_00668A90_LookupItem(D2CubeOutputItem* pInput, char*
     return 1;
 }
 
-static inline int sub_00668A90_TryItemCode(D2CubeOutputItem* pInput, char* szText)
+static inline int DATATBLS_CubeTryItemCode(D2CubeOutputItem* pInput, char* szText)
 {
     int nCode;
     if (strlen(szText) <= 4 && DATATBLS_GetItemRecordFromItemCode(DATATBLS_StringToCode(szText), &nCode))
@@ -215,7 +218,7 @@ static inline int sub_00668A90_TryItemCode(D2CubeOutputItem* pInput, char* szTex
     return 0;
 }
 
-static __forceinline int sub_00668A90_ParseItemName(D2CubeOutputItem* pInput, char* szText)
+static __forceinline int DATATBLS_CubeParseItemName(D2CubeOutputItem* pInput, char* szText)
 {
     if (!_stricmp(szText, gszCowPortal))
     {
@@ -494,7 +497,7 @@ static int __stdcall DATATBLS_CubeMainOutputParser(D2CubeOutputItem* pInput, cha
         szNext = 0;
     }
 
-    if (!sub_00668A90_ParseItemName(pInput, szText) && !sub_00668A90_TryItemCode(pInput, szText) && !sub_00668A90_LookupItem(pInput, szText))
+    if (!DATATBLS_CubeParseItemName(pInput, szText) && !DATATBLS_CubeTryItemCode(pInput, szText) && !DATATBLS_CubeLookupItem(pInput, szText))
     {
         return 0;
     }

@@ -16,6 +16,7 @@
 #include "D2WinApi.h"
 #include "D2ClientApi.h"
 #include "D2BNClientApi.h"
+#include "D2DDrawApi.h"
 
 struct D2PlayerDataStrc;
 
@@ -86,12 +87,6 @@ extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* hdc, int mode); /
 extern "C" __declspec(dllimport) int __stdcall SetRect(tagRECT* lprc, int xLeft, int yTop, int xRight, int yBottom); // 0x006CC498
 
 extern int gaDDrawDebugFontCharWidths[96]; // 0x00881428
-
-extern int gaDDrawDebugFontGlyphOffsets[96]; // 0x008812A8
-
-extern unsigned long gdwDDrawDebugFontBkColor; // 0x008815A8
-
-extern unsigned long gdwDDrawDebugFontTextColor; // 0x0072F7F0
 
 extern "C" const char gszCourier[]; // 0x006DD52C
 

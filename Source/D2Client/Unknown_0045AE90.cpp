@@ -230,7 +230,7 @@ void __fastcall AUTOMAP_ScreenToMap(int* pX, int* pY)
 {
     int nX = *pX;
     int nY = *pY;
-    if (sub_004F51D0_IsPerspective())
+    if (D2GFX_CheckPerspective())
     {
         nY += nY / -40;
         int nHalfWidth = gnScreenWidth / 2;

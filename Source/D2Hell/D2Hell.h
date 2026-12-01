@@ -1,7 +1,7 @@
 #pragma once
 
 
-char* __stdcall SStrChr(const char*,char); // 0x00413490
+const char* __stdcall SStrChr(const char*,char); // 0x00413490
 extern "C" __declspec(dllimport) int __stdcall GetVolumeInformationA(const char*,char*,unsigned long,unsigned long*,unsigned long*,unsigned long*,char*,unsigned long); // 0x006CC2E8
 extern "C" __declspec(dllimport) unsigned int __stdcall GetDriveTypeA(const char*); // 0x006CC2EC
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLogicalDriveStringsA(unsigned long,char*); // 0x006CC378

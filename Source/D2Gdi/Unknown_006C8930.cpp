@@ -1,6 +1,7 @@
 #include "D2Gdi.h"
 
 #include "D2Win32Base.h"
+#include "D2GdiDecls.h"
 
 extern "C" __declspec(dllimport) void* __stdcall CreateFontA(int height, int width, int escapement, int orientation, int weight, unsigned long italic, unsigned long underline, unsigned long strikeout, unsigned long charset, unsigned long outPrecision, unsigned long clipPrecision, unsigned long quality, unsigned long pitchAndFamily, const char* face); // 0x006CC0E0
 extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* object); // 0x006CC0D4
@@ -14,9 +15,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall SetBkColor(void* hdc, u
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* hdc, int mode); // 0x006CC0B4
 extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* hdc, const char* lpchText, int cchText, tagRECT* lprc, unsigned int format); // 0x006CC534
 extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* hdc); // 0x006CC0D8
-void* __cdecl GDICORE_GetBufferBitmap(); // 0x006C8020
-extern unsigned long gdwGdiDebugTextColor; // 0x0074C5C0
-
 void* ghGdiDebugFont; // 0x0098A170
 
 // 0x006C8930

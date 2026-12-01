@@ -53,7 +53,10 @@ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x00
 extern "C" int __cdecl tolower(int nChar); // 0x0068523E
 extern "C" int __cdecl toupper(int nChar); // 0x00685385
 extern "C" void __cdecl srand(unsigned int nSeed); // 0x00687454
-extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize); // 0x00683840
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x00683840
 extern D2CelFileStrc* gpChatBackground; // 0x0077BC04
 extern D2ComInterfaceStrc* gpFuncTable; // 0x0077ABF0
 extern D2LaunchCharEntryStrc* gpCharList; // 0x00779DBC
@@ -128,7 +131,7 @@ void __cdecl CHARSEL_RequestGameList(); // 0x00445020
 void __cdecl COMCALLBACK_RefreshChannelList(); // 0x00447BB0
 void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pTextBox, const char* szText, int nArg); // 0x004FCFF0
 int __fastcall MAINMENUS_JoinGame(const char* szGameName, unsigned short wFlags, char nMode, const char* szPassword); // 0x00434A00
-void __fastcall sub_0044B210_SetHandlers(void (__fastcall* pfnA)(int, int), void (__cdecl* pfnB)()); // 0x0044B210
+void __fastcall sub_0044B210_SetHandlers(void (__fastcall* pfnA)(int, int, int, unsigned char, struct D2LadderEntryStrc*), void (__cdecl* pfnB)()); // 0x0044B210
 void __fastcall CONTROL_SetEnabled(D2WinControlStrc* pControl, int nFlags); // 0x004F96F0
 void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int nFlags); // 0x004F9740
 void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int bSet); // 0x004F9740
@@ -136,21 +139,21 @@ void __fastcall sub_004FB6A0_ClearText(D2WinControlStrc* pControl); // 0x004FB6A
 void __fastcall sub_004FB9D0_Select(D2WinControlStrc* pControl, int nLine); // 0x004FB9D0
 void __fastcall sub_004FBC20(D2WinControlStrc* pList, int nValue); // 0x004FBC20
 void __fastcall sub_004FBC80(D2WinControlStrc* pList, int nColumn, int nWidth); // 0x004FBC80
-void __fastcall sub_004FCD40_SetCell(D2WinControlStrc* pControl, const char* szText, int nRow, int nColumn); // 0x004FCD40
+int __fastcall TEXTBOX_SetColumnTextA(D2WinControlStrc* pControl, const char* szText, int nLineNum, int nColumn); // 0x004FCD40
 void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
 void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pControl, const char* szText, int nArg); // 0x004FCFF0
 void __fastcall sub_004FDD50_SetMaxLength(D2WinControlStrc* pControl, int nLength); // 0x004FDD50
 void __fastcall sub_004FDDD0_LinkTab(D2WinControlStrc* pControl, D2WinControlStrc* pNext); // 0x004FDDD0
-void __fastcall sub_004FFE10_SetTextA(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
+int __fastcall EDITBOX_SetAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
 void __fastcall sub_00500B20_SetValue(D2WinControlStrc* pControl, int nValue); // 0x00500B20
 void __stdcall D2Win_10030_CONTROL_ToggleFourthFlag(D2WinControlStrc* pControl, int bSet); // 0x004FA420
 extern "C" void __stdcall SMemZero(void* pLocation, unsigned int nLength); // 0x0041D300
 void __stdcall sub_004F9160_SetLoopValue(int nValue); // 0x004F9160
-void __stdcall sub_004FA450_SetActive(D2WinControlStrc* pControl); // 0x004FA450
+void __stdcall CONTROL_SetEscapeButton(void* pControl); // 0x004FA450
 void __stdcall sub_00504F80_UpdateComposite(D2CompositeUnitStrc* pComposite, int nToken, int nMode, unsigned char* pComponents, unsigned char* pColors); // 0x00504F80
-void __stdcall sub_005051A0(D2CompositeUnitStrc* ptUnit, unsigned char nValue); // 0x005051A0
-void __stdcall sub_00505260(D2CompositeUnitStrc* ptUnit, int nFrame); // 0x00505260
-void __stdcall sub_005052F0(D2CompositeUnitStrc* ptUnit, int nY); // 0x005052F0
+void __stdcall D2COMP_SetDirection(D2CompositeUnitStrc* ptUnit, unsigned char nValue); // 0x005051A0
+void __stdcall D2COMP_SetFrame(D2CompositeUnitStrc* ptUnit, int nFrame); // 0x00505260
+void __stdcall D2COMP_SetY(D2CompositeUnitStrc* ptUnit, int nY); // 0x005052F0
 
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -170,7 +173,10 @@ typedef void (__cdecl* D2LaunchDoneFn)();
 
 #include "D2Win32Types.h"
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 
 
 void __cdecl CHATDLG_RefreshChatScreen(); // 0x0043FBD0

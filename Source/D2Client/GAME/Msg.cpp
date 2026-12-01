@@ -6,6 +6,8 @@
 #include "FogApi.h"
 
 #include "D2CMPApi.h"
+#include "D2ClientApi.h"
+#include "D2ClientDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -43,15 +45,9 @@ extern "C" size_t __cdecl fread(void* pBuffer, size_t nSize, size_t nCount, _iob
 
 void __fastcall MSG_ShowProgressSteps(int nDone, int nTotal); // 0x00478160
 
-extern char gszClientCharName[]; // 0x007A05C4
-
 extern "C" const char gszSavePathFormat_006D4230[]; // 0x006D4230
 
 extern "C" const char gszFileModeRb[]; // 0x006CDC90
-
-extern int gnSentBytes; // 0x007A6AF8
-
-extern int gnSentPackets; // 0x007A6B00
 
 int gnProgress; // 0x007BB3B4
 
@@ -60,9 +56,12 @@ struct D2PacketDwords9Strc;
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 
-extern "C" int __cdecl memcmp(const void* p1, const void* p2, unsigned int nSize);
+extern "C" int __cdecl memcmp(const void* p1, const void* p2, D2_SIZE_T nSize);
 
 unsigned char gaLastSentPacket[0x200]; // 0x007BB3B8
 
@@ -253,7 +252,7 @@ void __fastcall MSG_UploadSaveFile(int bAnimate)
         gnProgress = (nChunks << 8) / nChunks;
 }
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 
 // 0x00478350
 static void __stdcall MSG_SendToServer(const unsigned char* pPacket, int nSize)

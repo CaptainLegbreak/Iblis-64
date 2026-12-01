@@ -26,6 +26,7 @@ class SpinnerImplementation;
 
 #include "D2ClientUiWidget.h"
 #include "D2ClientDecls.h"
+#include "D2LangDecls.h"
 
 
 
@@ -99,8 +100,10 @@ public:
 
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 extern D2ButtonStringStrc gaButtonStrings[]; // 0x007275A8
 
@@ -110,8 +113,6 @@ extern D2ButtonStringStrc gaButtonStrings[]; // 0x007275A8
 
 
 
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
@@ -175,7 +176,7 @@ extern "C" unsigned int __stdcall CelGetHeight(D2CelStrc* pCel);                
 
 
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 extern "C" int __cdecl atoi(const char* szString);                                                          // 0x00681EBB
 

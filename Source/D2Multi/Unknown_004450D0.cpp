@@ -5,14 +5,15 @@
 #include "D2LangApi.h"
 #include "D2WinApi.h"
 #include "D2WinControls.h"
+#include "D2WinApi2.h"
+#include "D2MultiApi.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();                                    // 0x006CC260
-extern "C" unsigned int __cdecl strlen(const char* szString);
-const Unicode* __fastcall TEXTBOX_GetSelectedText(D2WinTextBoxStrc* pTextBox);                                 // 0x004FBB30
-int __fastcall EDITBOX_SetText(D2WinEditBoxStrc* pEditBox, const Unicode* pText); // 0x004FF5A0
-
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 extern D2LaunchGameRecStrc gaNewGames[];                                                           // 0x0077BDC8
-extern D2WinControlStrc* gpJoinName;                                                               // 0x00798BD4
 unsigned long gdwGameListLastClickTick;                                                                    // 0x00798CEC
 
 // 0x00442E30
@@ -31,12 +32,12 @@ static void CHATDLG_ShowGameInfo(int nIndex)
     TEXTBOX_SetCurrentLine(static_cast<D2WinTextBoxStrc*>(gpGameInfoText), 0);
     if (pGame->szName)
     {
-        sub_004FFE10_SetTextA(gpJoinName, pGame->szName);
+        EDITBOX_SetAnsiText(gpJoinName, pGame->szName);
         CONTROL_SetFocusedEditBox(0);
     }
 }
 
-static inline int sub_004450D0_IsDoubleClick(int nSelection)
+static inline int CHATDLG_IsDoubleClick(int nSelection)
 {
     const unsigned long dwTick = GetTickCount();
     if (nSelection == gnGameListLastSelection && dwTick - gdwGameListLastClickTick <= 500)
@@ -54,7 +55,7 @@ int __stdcall CHATDLG_OnGameListEvent(SMSGHANDLER_PARAMS* pMsg)
     sub_004FB6A0_ClearText(gpGameInfoText);
     if (nSelection != -1)
     {
-        if (pMsg->uMessage == 0x201 && sub_004450D0_IsDoubleClick(nSelection))
+        if (pMsg->uMessage == 0x201 && CHATDLG_IsDoubleClick(nSelection))
         {
             CHATDLG_JoinByName(0);
             return 0;

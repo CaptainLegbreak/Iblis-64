@@ -3,9 +3,12 @@
 
 #include "FogDataArray.h"
 
-extern "C" void* __cdecl memset(void*, int, unsigned int); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void*, int, D2_SIZE_T); // 0x00681EF0
 
-extern "C" char* __cdecl strncpy(char*, const char*, unsigned int); // 0x00687330
+extern "C" char* __cdecl strncpy(char*, const char*, D2_SIZE_T); // 0x00687330
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 

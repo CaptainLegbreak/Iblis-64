@@ -7,7 +7,7 @@ struct D2TileLibraryHashStrc;
 struct AsyncData;
 struct D2CriticalSectionStrc;
 
-D2TileLibraryHashStrc* __cdecl sub_0060CDB0_AllocTileHash(); // 0x0060CDB0
+D2TileLibraryHashStrc* __cdecl FindTileCreateTable(); // 0x0060CDB0
 AsyncData* __fastcall FOG_AsyncDataLoadFileEx(D2PoolSystemStrc* pMemPool, const char* szFileName, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, const char* szFile, int nLine); // 0x0040A620
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
 extern "C" __declspec(dllimport) int __stdcall ReadFile(void* hFile, void* pBuffer, unsigned long nToRead, unsigned long* pnRead, void* pOverlapped); // 0x006CC1A4
@@ -20,9 +20,9 @@ extern "C" const char gszNewline[]; // 0x006FFCB0
 extern "C" const char gszSpriteCacheSourceFile[]; // 0x006E364C
 extern "C" const char szFastCmpFile[]; // 0x006E5F08
 extern "C" const char szSubTileFile[]; // 0x006E61F8
-extern "C" const char szTileCodecFile[]; // 0x006E61F8
+extern "C" const char szSubTileFile[]; // 0x006E61F8
 extern "C" double __cdecl sqrt(double x); // 0x006879C0
-extern const char gszSubTileFile[]; // 0x006E61F8
+extern const char szSubTileFile[]; // 0x006E61F8
 extern const int gaDirectionIndex64[][64]; // 0x006E45A0
 extern int gbCmpCompressedDataMode; // 0x00741EFC
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
@@ -48,37 +48,9 @@ struct D2CelBlockStrc
     unsigned char* pPixels;
 };
 
-struct D2ChatStormBaseArrayAStrc
-{
-    unsigned int m_alloc;
-    unsigned int m_count;
-    void* m_data;
+#include "D2ChatStorm.h"
 
-    D2ChatStormBaseArrayAStrc();
-    unsigned int IGNORELIST_GetStringSlotArrayCount();
-};
 
-struct D2ChatStormBaseArrayBStrc
-{
-    unsigned int m_alloc;
-    unsigned int m_count;
-    void* m_data;
-
-    D2ChatStormBaseArrayBStrc();
-    unsigned int IGNORELIST_GetMappingSlotArrayCount();
-};
-
-struct D2ChatStormCtorLinkStrc
-{
-    D2ChatStormCtorLinkStrc* m_prevlink;
-    char* m_next;
-
-    D2ChatStormCtorLinkStrc()
-    {
-        m_prevlink = 0;
-        m_next = 0;
-    }
-};
 
 struct D2ChatStormLinkStrc
 {
@@ -141,21 +113,7 @@ struct D2ChatStormHashTableStrc
     char* IGNORELIST_GetStringTableHead();
 };
 
-struct D2ChatStormLinkAStrc
-{
-    D2ChatStormLinkAStrc* m_prevlink;
-    char* m_next;
 
-    D2ChatStormLinkAStrc();
-};
-
-struct D2ChatStormLinkBStrc
-{
-    D2ChatStormLinkBStrc* m_prevlink;
-    char* m_next;
-
-    D2ChatStormLinkBStrc();
-};
 
 struct D2ChatStormListBStrc
 {
@@ -172,37 +130,9 @@ struct D2ChatStormListBStrc
     void IGNORELIST_ResetMappingList();
 };
 
-struct D2ChatStormListCStrc
-{
-    int m_linkoffset;
-    D2ChatStormCtorLinkStrc m_terminator;
 
-    D2ChatStormListCStrc();
-};
 
-struct D2ChatStormListFStrc
-{
-    int m_linkoffset;
-    D2ChatStormCtorLinkStrc m_terminator;
 
-    D2ChatStormListFStrc();
-};
-
-struct D2ChatStormListDStrc
-{
-    int m_linkoffset;
-    D2ChatStormCtorLinkStrc m_terminator;
-
-    D2ChatStormListDStrc();
-};
-
-struct D2ChatStormListEStrc
-{
-    int m_linkoffset;
-    D2ChatStormCtorLinkStrc m_terminator;
-
-    D2ChatStormListEStrc();
-};
 
 struct D2ChatStormNodeStrc
 {
@@ -373,10 +303,7 @@ struct D2SpriteCacheLockStrc
     char data[0x18];
 };
 
-struct D2Storm408ElemStrc
-{
-    char unk0x00[0x408];
-};
+#include "D2Storm408Elem.h"
 
 struct D2Storm416A90Strc
 {
@@ -385,25 +312,7 @@ struct D2Storm416A90Strc
     int n150;
 };
 
-struct D2StormArray408Strc
-{
-    unsigned int m_alloc;
-    unsigned int m_count;
-    D2Storm408ElemStrc* m_data;
-    unsigned int m_chunk;
-
-    D2StormArray408Strc* sub_0051D2C0_InitBase();
-    unsigned int CalcChunkSize(unsigned int nCount);
-    void sub_0051D570_FreeData();
-    void ReallocData(unsigned int nCount);
-    void sub_0051D670_FreeData();
-    D2StormArray408Strc* sub_0051D690_Init();
-    void sub_0051D6A0_Clear();
-    D2StormArray408Strc* sub_0051D720_Init();
-    void sub_0051D730_FreeData();
-    D2Storm408ElemStrc* sub_0051D7A0_New();
-    void ReserveInline(unsigned int nCount, int bRound);
-};
+#include "D2StormArray408.h"
 
 struct D2TileListHeaderStrc
 {
@@ -414,7 +323,10 @@ struct D2TileListHeaderStrc
     int f_10;
 };
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 
 struct D2CelStrc;
 struct D2TileLibraryEntryStrc;

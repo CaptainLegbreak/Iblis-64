@@ -24,7 +24,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(dllimport) unsigned int __stdcall GetPrivateProfileIntA(const char* szAppName, const char* szKeyName, int nDefault, const char* szFileName); // 0x006CC150
 extern "C" __declspec(dllimport) unsigned long __stdcall GetPrivateProfileStringA(const char* szAppName, const char* szKeyName, const char* szDefault, char* szReturned, unsigned long nSize, const char* szFileName); // 0x006CC420
 
-struct Character { signed char value; };
+#include "D2CharacterName.h"
 
 enum { UPPER_FIRST = 65, UPPER_LAST = 90, CASE_DELTA = 32 };
 

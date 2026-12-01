@@ -220,8 +220,8 @@ static int __stdcall D3D_DrawGlyph(int nX, int nY, char nChar)
         gaVertices[3].fY = (float)nY;
 
         nChar -= 0x20;
-        gpD3DDevice_00970E78->lpVtbl->SetTexture(gpD3DDevice_00970E78, 0, gapGlyphTextures[nChar]);
-        gpD3DDevice_00970E78->lpVtbl->DrawPrimitive(gpD3DDevice_00970E78, 6, 0x1C4, gaVertices, 4, 0x1C);
+        gpD3DDevice->lpVtbl->SetTexture(gpD3DDevice, 0, gapGlyphTextures[nChar]);
+        gpD3DDevice->lpVtbl->DrawPrimitive(gpD3DDevice, 6, 0x1C4, gaVertices, 4, 0x1C);
         return ganGlyphWidths[nChar];
     }
 
@@ -366,13 +366,13 @@ void __fastcall D3D_DrawBox(int nX1, int nY1, int nX2, int nY2, unsigned char nC
     tVertices[1].dwColor = dwColor;
     tVertices[2].dwColor = dwColor;
     tVertices[3].dwColor = dwColor;
-    gpD3DDevice_00970E78->lpVtbl->DrawPrimitive(gpD3DDevice_00970E78, 6, 0x1C4, tVertices, 4, 0x1C);
+    gpD3DDevice->lpVtbl->DrawPrimitive(gpD3DDevice, 6, 0x1C4, tVertices, 4, 0x1C);
 }
 
 struct D2Point006B7F20Strc;
 extern "C" __declspec(noreturn) void __cdecl exit(int); // 0x00681E09
 
-int __fastcall D3D_DrawBox(int nLeft, int nTop, int nRight, int nBottom, int nValue, int nMode); // 0x006B77B0
+void __fastcall D3D_DrawBox(int nX1, int nY1, int nX2, int nY2, unsigned char nColor, int nMode); // 0x006B77B0
 
 struct D2Point006B7F20Strc
 {
@@ -436,7 +436,7 @@ void __fastcall D3D_DrawBoxAlpha(int left, int top, int right, int bottom, unsig
     vertices[1].dwColor = diffuse;
     vertices[2].dwColor = diffuse;
     vertices[3].dwColor = diffuse;
-    gpD3DDevice_00970E78->lpVtbl->DrawPrimitive(gpD3DDevice_00970E78, 6, 0x1C4, vertices, 4, 0x1C);
+    gpD3DDevice->lpVtbl->DrawPrimitive(gpD3DDevice, 6, 0x1C4, vertices, 4, 0x1C);
 }
 
 // 0x006B7B30
@@ -458,7 +458,7 @@ void __fastcall D3D_DrawLine(int x1,int y1,int x2,int y2,unsigned char index,uns
   D2TLVertexStrc point;
   point.fX=(float)x1;point.fY=(float)y1;point.fZ=0.5f;point.fRhw=1.0f;
   point.dwColor=color;point.fU=0.0f;point.fV=0.0f;
-  gpD3DDevice_00970E78->lpVtbl->DrawPrimitive(gpD3DDevice_00970E78,1,0x1C4,&point,1,0x1C);
+  gpD3DDevice->lpVtbl->DrawPrimitive(gpD3DDevice,1,0x1C4,&point,1,0x1C);
   return;
  } else {
  D2TLVertexStrc line[2];
@@ -466,7 +466,7 @@ void __fastcall D3D_DrawLine(int x1,int y1,int x2,int y2,unsigned char index,uns
  line[0].dwColor=color;line[0].fU=0.0f;line[0].fV=0.0f;
  line[1].fX=(float)x2;line[1].fY=(float)y2;line[1].fZ=0.5f;line[1].fRhw=1.0f;
  line[1].dwColor=color;line[1].fU=0.0f;line[1].fV=0.0f;
- gpD3DDevice_00970E78->lpVtbl->DrawPrimitive(gpD3DDevice_00970E78,2,0x1C4,line,2,0x1C);
+ gpD3DDevice->lpVtbl->DrawPrimitive(gpD3DDevice,2,0x1C4,line,2,0x1C);
  }
 }
 
@@ -522,11 +522,11 @@ void __fastcall D3D_UtilRect(D2RectStrc* rect,int color) {
 }
 
 // 0x006B7ED0
-int __fastcall D3D_UtilFilledRect(D2RectStrc* pRect, int nValue)
+void __fastcall D3D_UtilFilledRect(D2RectStrc* pRect, int nValue)
 {
     D2_ASSERT(pRect->nLeft <= pRect->nRight, 0x10C);
     D2_ASSERT(pRect->nTop <= pRect->nBottom, 0x10D);
-    return D3D_DrawBox(pRect->nLeft, pRect->nTop, pRect->nRight, pRect->nBottom, nValue, 5);
+    D3D_DrawBox(pRect->nLeft, pRect->nTop, pRect->nRight, pRect->nBottom, nValue, 5);
 }
 
 // 0x006B7F20

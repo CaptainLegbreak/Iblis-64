@@ -96,7 +96,10 @@ void __cdecl sub_0042B9D0_Nop()
 // 0x00515ED0
 // 0x0043CBF0
 // 0x00650EA0
-inline void* __cdecl operator new(unsigned int nSize, void* pWhere) throw()
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+inline void* __cdecl operator new(D2_SIZE_T nSize, void* pWhere) throw()
 {
     return pWhere;
 }

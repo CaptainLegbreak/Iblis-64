@@ -5,7 +5,10 @@
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
 
 extern "C" size_t __cdecl strlen(const char* szString);
-extern "C" void __cdecl qsort(void* pBase, unsigned int nCount, unsigned int nSize, int (__cdecl* pfCompare)(const void*, const void*)); // 0x00685B50
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void __cdecl qsort(void* pBase, D2_SIZE_T nCount, D2_SIZE_T nSize, int (__cdecl* pfCompare)(const void*, const void*)); // 0x00685B50
 static void ERRORMANAGER_InitModuleList(D2CrashModuleListStrc* pList); // 0x00402FE0
 static bool ERRORMANAGER_EnumModulesToolhelp(void* pContext); // 0x00404DC0
 static bool ERRORMANAGER_EnumModules(D2CrashModuleListStrc* pList); // 0x00404F20

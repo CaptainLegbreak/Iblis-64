@@ -75,7 +75,10 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
 
@@ -161,9 +164,6 @@ static int gnViewShiftY; // 0x007B8D20
 static int gnViewShiftX; // 0x007B9538
 
 extern D2SeedStrc* gpClientSeed; // 0x00712C4C
-
-extern int gnStarFieldHeight_007A521C; // 0x007A521C
-
 
 unsigned char gaStarShades[8]; // 0x007B8D24
 
@@ -502,7 +502,7 @@ void __fastcall VIEW_SetViewRects(D2ViewStrc* pView, int nLeft, int nTop, int nR
         return;
 
     SetRect(&pView->tViewRect, nLeft, nTop, nRight, nBottom);
-    nBottom = sub_004F51D0_IsPerspective();
+    nBottom = D2GFX_CheckPerspective();
     SetRect(&pView->tClipRect, -0x50, -0x50, gnScreenWidth + 0x50, gnScreenHeight - 0x2F);
     if (nBottom)
     {
@@ -676,7 +676,7 @@ void __stdcall VIEW_ResetStar(int nStar, int bRespawn)
     int* const pX = &gaStarX[nStar];
     D2SeedStrc* pSeed = gpClientSeed;
     const int nX = bRespawn ? (STARS_Roll(pSeed) & 7) + gnAutomapWidth - 1 : SEED_RollLimitedRandomNumber(pSeed, gnAutomapWidth);
-    const int nHeight = gnStarFieldHeight_007A521C;
+    const int nHeight = gnAutomapHeight;
     *pX = nX;
     gaStarY[nStar] = STARS_RollUpTo(pSeed, nHeight);
     gaStarSpeed[nStar] = -(int)(STARS_Roll(pSeed) % 5) - 1;

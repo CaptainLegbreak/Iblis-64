@@ -203,7 +203,10 @@ typedef char check_D2SetItemsTxt_size[sizeof(D2SetItemsTxt) == 0x1B8 ? 1 : -1];
 
 extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
 
-extern "C" unsigned int __cdecl strlen(const char* sz);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* sz);
 
 
 extern "C" const char gszTxtField_magic[]; // 0x006DCFBC
@@ -489,7 +492,7 @@ void __fastcall DATATBLS_MonPresetPlaceLinker(char* pSrc, D2MonPresetTxt* pRecor
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 D2ObjectsTxt* gpObjectsTxt; // 0x0096D470
 
@@ -504,7 +507,10 @@ int gnShrinesTxtRecordCount; // 0x0096D46C
 
 struct D2UniqueNameTablesStrc;
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 
 #include "D2UniqueNameTablesStrc.h"
 
@@ -729,9 +735,11 @@ void __cdecl DATATBLS_ComputeMonStatsDepths()
     {
         unsigned short nNext = ((D2ChainRecordStrc*)sgtDataTables.pMonStatsTxt)[i].wParent;
         int nDepth = 0;
+        // The original computed something here that its release build never uses: a loop left with nothing to do,
+        // like this one, or a local set from a condition (`a && b`, `c ? x : y`) that only a debug check read.
+        // Which of the two, and what it said, is not known. See DEAD_ORIGINAL in tools/status.py.
+        for (short j = 0; j < i; ++j) { }
         unsigned int nId = nNext;
-        // __assume: stands in for the original zero-extending the parent id twice (movzx then movzx ax)
-        __assume(nId != 0x10000);
         do
         {
             if ((short)nId == i)
@@ -1755,7 +1763,7 @@ void __stdcall DATATBLS_CompileTreasureClassExTxt(void* hArchive)
         { "unique", 3, 0, 46, 0 },
         { "set", 3, 0, 44, 0 },
         { "rare", 3, 0, 42, 0 },
-        { gszTxtField_magic, 3, 0, 40, 0 },
+        { "magic", 3, 0, 40, 0 },
         { "nodrop", 2, 0, 52, 0 },
         { "item1", 1, 64, 56, 0 },
         { "prob1", 2, 0, 696, 0 },
@@ -2107,7 +2115,7 @@ void __fastcall DATATBLS_LoadHirelingTxt(void* hArchive)
         { FIELD_TEXT("act"), 2, 0, 0xC, 0 },
         { FIELD_TEXT("difficulty"), 2, 0, 0x10, 0 },
         { FIELD_TEXT("seller"), 2, 0, 0x14, 0 },
-        { FIELD_TEXT(gszTxtField_gold), 2, 0, 0x18, 0 },
+        { FIELD_TEXT("gold"), 2, 0, 0x18, 0 },
         { FIELD_TEXT("level"), 2, 0, 0x1C, 0 },
         { FIELD_TEXT("namefirst"), 1, 32, 0xD3, 0 },
         { FIELD_TEXT("namelast"), 1, 32, 0xF3, 0 },
@@ -2614,12 +2622,12 @@ D2MonStats2Txt* __fastcall DATATBLS_LoadMonStats2Txt(void* hArchive)
 {
     D2BinFieldStrc pTbl[] =
     {
-        { gszTxtField_Id, TXTFIELD_NAMETOINDEX, 0, 0, &sgtDataTables.pMonStats2Linker },
-        { gszTxtField_Height, TXTFIELD_BYTE, 0, 11, 0 },
+        { "Id", TXTFIELD_NAMETOINDEX, 0, 0, &sgtDataTables.pMonStats2Linker },
+        { "Height", TXTFIELD_BYTE, 0, 11, 0 },
         { gszTxtField_overlayHeight, TXTFIELD_BYTE, 0, 12, 0 },
         { gszTxtField_pixHeight, TXTFIELD_BYTE, 0, 13, 0 },
-        { gszTxtField_SizeX, TXTFIELD_BYTE, 0, 8, 0 },
-        { gszTxtField_SizeY, TXTFIELD_BYTE, 0, 9, 0 },
+        { "SizeX", TXTFIELD_BYTE, 0, 8, 0 },
+        { "SizeY", TXTFIELD_BYTE, 0, 9, 0 },
         { gszTxtField_spawnCol, TXTFIELD_BYTE, 0, 10, 0 },
         { gszTxtField_MeleeRng, TXTFIELD_BYTE, 0, 14, 0 },
         { gszTxtField_BaseW, TXTFIELD_ASCIITOCODE, 0, 16, 0 },
@@ -2640,23 +2648,23 @@ D2MonStats2Txt* __fastcall DATATBLS_LoadMonStats2Txt(void* hArchive)
         { gszTxtField_S6v, TXTFIELD_CUSTOMLINK, 0, 13, (void*)DATATBLS_MonStats2CompositLinker },
         { gszTxtField_S7v, TXTFIELD_CUSTOMLINK, 0, 14, (void*)DATATBLS_MonStats2CompositLinker },
         { gszTxtField_S8v, TXTFIELD_CUSTOMLINK, 0, 15, (void*)DATATBLS_MonStats2CompositLinker },
-        { gszTxtField_HD, TXTFIELD_BIT, 0, 232, 0 },
-        { gszTxtField_TR, TXTFIELD_BIT, 1, 232, 0 },
-        { gszTxtField_LG, TXTFIELD_BIT, 2, 232, 0 },
-        { gszTxtField_RA, TXTFIELD_BIT, 3, 232, 0 },
-        { gszTxtField_LA, TXTFIELD_BIT, 4, 232, 0 },
-        { gszTxtField_RH, TXTFIELD_BIT, 5, 232, 0 },
-        { gszTxtField_LH, TXTFIELD_BIT, 6, 232, 0 },
-        { gszTxtField_SH, TXTFIELD_BIT, 7, 232, 0 },
-        { gszTxtField_S1, TXTFIELD_BIT, 8, 232, 0 },
-        { gszTxtField_S2, TXTFIELD_BIT, 9, 232, 0 },
-        { gszTxtField_S3, TXTFIELD_BIT, 10, 232, 0 },
-        { gszTxtField_S4, TXTFIELD_BIT, 11, 232, 0 },
-        { gszTxtField_S5, TXTFIELD_BIT, 12, 232, 0 },
-        { gszTxtField_S6, TXTFIELD_BIT, 13, 232, 0 },
-        { gszTxtField_S7, TXTFIELD_BIT, 14, 232, 0 },
-        { gszTxtField_S8, TXTFIELD_BIT, 15, 232, 0 },
-        { gszTxtField_TotalPieces, TXTFIELD_BYTE, 0, 236, 0 },
+        { "HD", TXTFIELD_BIT, 0, 232, 0 },
+        { "TR", TXTFIELD_BIT, 1, 232, 0 },
+        { "LG", TXTFIELD_BIT, 2, 232, 0 },
+        { "RA", TXTFIELD_BIT, 3, 232, 0 },
+        { "LA", TXTFIELD_BIT, 4, 232, 0 },
+        { "RH", TXTFIELD_BIT, 5, 232, 0 },
+        { "LH", TXTFIELD_BIT, 6, 232, 0 },
+        { "SH", TXTFIELD_BIT, 7, 232, 0 },
+        { "S1", TXTFIELD_BIT, 8, 232, 0 },
+        { "S2", TXTFIELD_BIT, 9, 232, 0 },
+        { "S3", TXTFIELD_BIT, 10, 232, 0 },
+        { "S4", TXTFIELD_BIT, 11, 232, 0 },
+        { "S5", TXTFIELD_BIT, 12, 232, 0 },
+        { "S6", TXTFIELD_BIT, 13, 232, 0 },
+        { "S7", TXTFIELD_BIT, 14, 232, 0 },
+        { "S8", TXTFIELD_BIT, 15, 232, 0 },
+        { "TotalPieces", TXTFIELD_BYTE, 0, 236, 0 },
         { gszTxtField_mDT, TXTFIELD_BIT, 0, 240, 0 },
         { gszTxtField_mNU, TXTFIELD_BIT, 1, 240, 0 },
         { gszTxtField_mWL, TXTFIELD_BIT, 2, 240, 0 },
@@ -2726,12 +2734,12 @@ D2MonStats2Txt* __fastcall DATATBLS_LoadMonStats2Txt(void* hArchive)
         { gszTxtField_localBlood, TXTFIELD_BYTE, 0, 284, 0 },
         { gszTxtField_bleed, TXTFIELD_BYTE, 0, 285, 0 },
         { gszTxtField_light, TXTFIELD_BYTE, 0, 286, 0 },
-        { gszTxtField_light_r, TXTFIELD_BYTE, 0, 287, 0 },
-        { gszTxtField_light_g, TXTFIELD_BYTE, 0, 288, 0 },
-        { gszTxtField_light_b, TXTFIELD_BYTE, 0, 289, 0 },
-        { gszTxtField_Utrans, TXTFIELD_BYTE, 0, 290, 0 },
-        { gszTxtField_Utrans_N_, TXTFIELD_BYTE, 0, 291, 0 },
-        { gszTxtField_Utrans_H_, TXTFIELD_BYTE, 0, 292, 0 },
+        { "light-r", TXTFIELD_BYTE, 0, 287, 0 },
+        { "light-g", TXTFIELD_BYTE, 0, 288, 0 },
+        { "light-b", TXTFIELD_BYTE, 0, 289, 0 },
+        { "Utrans", TXTFIELD_BYTE, 0, 290, 0 },
+        { "Utrans(N)", TXTFIELD_BYTE, 0, 291, 0 },
+        { "Utrans(H)", TXTFIELD_BYTE, 0, 292, 0 },
         { gszTxtField_Heart, TXTFIELD_ASCIITOCODE, 0, 296, 0 },
         { gszTxtField_BodyPart, TXTFIELD_ASCIITOCODE, 0, 300, 0 },
         { gszTxtField_InfernoLen, TXTFIELD_BYTE, 0, 264, 0 },
@@ -2847,8 +2855,8 @@ void __fastcall DATATBLS_LoadMonTypeTxt(void* hArchive)
     D2BinFieldStrc pTbl[] =
     {
         { "type", 17, 0, 0, &sgtDataTables.pMonTypeLinker },
-        { gszTxtField_equiv1, 20, 0, 2, &sgtDataTables.pMonTypeLinker },
-        { gszTxtField_equiv2, 20, 0, 4, &sgtDataTables.pMonTypeLinker },
+        { "equiv1", 20, 0, 2, &sgtDataTables.pMonTypeLinker },
+        { "equiv2", 20, 0, 4, &sgtDataTables.pMonTypeLinker },
         { "equiv3", 20, 0, 6, &sgtDataTables.pMonTypeLinker },
         { "strsing", 22, 0, 8, (void*)DATATBLS_GetStringIdFromReferenceString },
         { "strplur", 22, 0, 10, (void*)DATATBLS_GetStringIdFromReferenceString },
@@ -3270,15 +3278,15 @@ void __fastcall DATATBLS_LoadMonEquipTxt(void* archive)
 {
  D2BinFieldStrc fields[]={
  {gszField_monster,20,0,0,&sgtDataTables.pMonStatsLinker},
- {gszField_level,3,0,2,0},
+ {"level",3,0,2,0},
  {gszField_oninit,4,0,4,0},
- {gszField_item1,9,0,8,&sgtDataTables.pItemsLinker},
+ {"item1",9,0,8,&sgtDataTables.pItemsLinker},
  {gszField_loc1,13,0,20,&sgtDataTables.pBodyLocsLinker},
  {gszField_mod1,4,0,23,0},
- {gszField_item2,9,0,12,&sgtDataTables.pItemsLinker},
+ {"item2",9,0,12,&sgtDataTables.pItemsLinker},
  {gszField_loc2,13,0,21,&sgtDataTables.pBodyLocsLinker},
  {gszField_mod2,4,0,24,0},
- {gszField_item3,9,0,16,&sgtDataTables.pItemsLinker},
+ {"item3",9,0,16,&sgtDataTables.pItemsLinker},
  {gszField_loc3,13,0,22,&sgtDataTables.pBodyLocsLinker},
  {gszField_mod3,4,0,25,0},
  {gszTxtField_end,0,0,0,0}};

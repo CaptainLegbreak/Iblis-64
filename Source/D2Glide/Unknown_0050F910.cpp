@@ -8,6 +8,7 @@
 #include "D2DDrawApi.h"
 #include "D2DrlgMaps.h"
 #include "D2GdiApi.h"
+#include "D2GdiDecls.h"
 
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
 extern "C" __declspec(dllimport) long __stdcall DispatchMessageA(const tagMSG* pMsg); // 0x006CC478
@@ -19,7 +20,10 @@ extern "C" __declspec(dllimport) int __stdcall TranslateMessage(const tagMSG* pM
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern D2GrTexInfoStrc gtGlideTileTexInfo; // 0x0072F6A8
 
@@ -40,12 +44,10 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalS
 extern "C" __declspec(dllimport) void __stdcall BinkNextFrame(D2BinkStrc* pBink); // 0x006CC5BC
 extern "C" __declspec(dllimport) int __stdcall BinkCopyToBuffer(D2BinkStrc* pBink, void* pDest, int nDestPitch, unsigned int nDestHeight, unsigned int nDestX, unsigned int nDestY, unsigned int nFlags); // 0x006CC5C0
 extern "C" __declspec(dllimport) int __stdcall BinkDoFrame(D2BinkStrc* pBink); // 0x006CC5C4
-extern int gnRenderHeight; // 0x007C913C
-
 // Kept noinline: a static whose callers here pass its arguments in registers (the #368 case).
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 
 
 unsigned int gnGlideBinkX; // 0x00880C08

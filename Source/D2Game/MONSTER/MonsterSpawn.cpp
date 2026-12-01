@@ -824,7 +824,11 @@ static void MONSTERSPAWN_SpawnMinionParty(D2UnkMonCreateStrc* pMonCreate, D2Unit
     {
         return;
     }
-    const int nCount = *(volatile int*)&sgptDataTables->nMonStatsTxtRecordCount; // volatile only fixes where the original reads the count
+    const int nCount = sgptDataTables->nMonStatsTxtRecordCount;
+    // The original computed something here that its release build never uses (a loop left with nothing to do, like
+    // this one, an unused result of a record lookup, or an assert the compiler could already prove); what it was is
+    // not known. It is why the count is loaded into a register before the comparison.
+    for (int k = 0; k < nCount; ++k) { }
     if (nMinion >= nCount)
     {
         return;

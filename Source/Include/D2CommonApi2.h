@@ -170,7 +170,7 @@ int __stdcall UNITS_GetOverlayHeight(D2UnitStrc* pUnit); // 0x006223A0
 int __stdcall UNITS_GetDefense(D2UnitStrc* pUnit); // 0x006223F0
 int __stdcall UNITS_GetAttackRate(D2UnitStrc* pAttacker); // 0x00622560
 int __stdcall UNITS_GetMeleeRange(D2UnitStrc* hUnit); // 0x00622870
-unsigned int __stdcall UNITS_GetInventoryGoldLimit(D2UnitStrc* pUnit); // 0x00622E70
+int __stdcall UNITS_GetInventoryGoldLimit(D2UnitStrc* pUnit); // 0x00622E70
 void __stdcall UNITS_InitRightSkill(D2UnitStrc* pUnit); // 0x00622EA0
 void __stdcall UNITS_InitLeftSkill(D2UnitStrc* pUnit); // 0x00622F10
 void __stdcall UNITS_InitSwitchRightSkill(D2UnitStrc* pUnit); // 0x00622F80

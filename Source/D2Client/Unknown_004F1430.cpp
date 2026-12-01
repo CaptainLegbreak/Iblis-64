@@ -29,14 +29,17 @@ struct D2MissileStrc;
 
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 D2UnitStrc* __fastcall MISSILE_SubmitMissileRequest(D2UnitStrc* pUnit, int nRequest, int nX, int nY, int nA, int nB); // 0x004CDB40
 void __stdcall UNITFINDS_InitializeUnitFindData(D2PoolSystemStrc* pMemPool, D2UnitFindDataStrc* pUnitFindData, D2ActiveRoomStrc* pRoom, int nX, int nY, int nSize, void* pfnUnitTest, D2UnitFindArgStrc* pUnitFindArg); // 0x0065A950
 
 
 unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
 void __fastcall SOUNDINST_UpdateUnitHint(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
-int __fastcall sub_004B9A00(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
+int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
 enum D2C_SkillsTxtFlagIndices
 {
@@ -300,7 +303,7 @@ int __fastcall SKILLS_CltDoSpray(D2UnitStrc* pUnit, int nSkillId, int nSkillLeve
         }
         else if (!pUnitSfx)
         {
-            sub_004B9A00(pSkillsTxt->wPrgSound, pUnit, 0, 0, 0);
+            SOUNDINST_PlaySound(pSkillsTxt->wPrgSound, pUnit, 0, 0, 0);
         }
     }
 
@@ -519,7 +522,7 @@ int __fastcall SKILLS_CltMissileRing(D2UnitStrc* pUnit, int nSkillId, int nSkill
         return 0;
     }
 
-    int nCount = sub_004F2260_GetSkillCount(pUnit, nSkillId, nSkillLevel);
+    int nCount = SKILLS_CltEvaluateProgressiveSkillCalc(pUnit, nSkillId, nSkillLevel);
     if (nCount <= 0)
     {
         nCount = SKILLS_EvaluateSkillFormula(pUnit, pSkillsTxtRecord->dwAuraRangeCalc, nSkillId, nSkillLevel);
@@ -607,7 +610,7 @@ int __fastcall SKILLS_CltMissileRing2(D2UnitStrc* pUnit, int nSkillId, int nSkil
         return 0;
     }
 
-    int nCount = sub_004F2260_GetSkillCount(pUnit, nSkillId, nSkillLevel);
+    int nCount = SKILLS_CltEvaluateProgressiveSkillCalc(pUnit, nSkillId, nSkillLevel);
     if (nCount <= 0)
     {
         nCount = SKILLS_EvaluateSkillFormula(pUnit, pSkillsTxtRecord->dwAuraRangeCalc, nSkillId, nSkillLevel);
@@ -674,7 +677,7 @@ int __fastcall SKILLS_CltMissileBurst(D2UnitStrc* pUnit, int nSkillId, int nSkil
         return 0;
     }
 
-    const int nCount = sub_004F2260_GetSkillCount(pUnit, nSkillId, nSkillLevel);
+    const int nCount = SKILLS_CltEvaluateProgressiveSkillCalc(pUnit, nSkillId, nSkillLevel);
     if (!nCount)
     {
         return 0;

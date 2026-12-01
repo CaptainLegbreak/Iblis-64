@@ -227,7 +227,7 @@ static inline void LEVEL_DeleteMonsterEvents(D2GameStrc* pGame, D2ActiveRoomStrc
     }
 }
 
-inline int sub_0044BE50(D2UnitStrc* pUnit)
+inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     if (pUnit) return pUnit->dwUnitType;
     return 6;

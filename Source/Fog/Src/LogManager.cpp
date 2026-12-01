@@ -118,7 +118,10 @@ struct Message : TSLinkedNode<Message>
 };
 }
 
-inline void* operator new(unsigned int, void* pWhere) throw()
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+inline void* operator new(D2_SIZE_T, void* pWhere) throw()
 {
     return pWhere;
 }
@@ -159,7 +162,7 @@ template TSLink<LogManager::Message>::~TSLink();
 template TSLink<LogManager::Message>* TSList<LogManager::Message>::Link(const LogManager::Message*);
 template void TSList<LogManager::Message>::UnlinkNode(LogManager::Message*);
 
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned int nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, D2_SIZE_T nSize); // 0x006829C0
 
 void __fastcall LOGMANAGER_WriteLogV(const char* szPrefix, int nArg2, int nArg3, const char* szFormat, va_list args); // 0x00410340
 
@@ -178,7 +181,7 @@ struct D2LogDumpStrc
     char szLabel[1];
 };
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 extern "C" int __cdecl strcmp(const char* szA, const char* szB);
 
@@ -245,7 +248,7 @@ extern "C" const char gszLogDumpByte[]; // 0x006CE1AC
 
 extern "C" const char gszLogDumpByteSpaced[]; // 0x006CE1A4
 
-extern "C" const char gszLogLineFormat_006CD90C[]; // 0x006CD90C
+extern "C" const char gszLogLineFormat[]; // 0x006CD90C
 
 // 0x0040EBD0
 _iobuf* __fastcall LOGMANAGER_OpenDatedLogFile(const char* szName, D2SystemTimeStrc* pTime, const char* szMode, int* pbNew, char* szPathOut, unsigned int nPathOutSize)
@@ -925,7 +928,7 @@ void __fastcall LOGMANAGER_WriteDumpMessage(LogManager::Message* pMessage)
             }
         }
 
-        fprintf(pFile, gszLogLineFormat_006CD90C, szLine);
+        fprintf(pFile, gszLogLineFormat, szLine);
         pCur += nLine;
         nRemain -= nLine;
     }

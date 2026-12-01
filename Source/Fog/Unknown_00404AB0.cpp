@@ -1,57 +1,7 @@
 #include "Fog.h"
 #include "D2FogTypes.h"
 
-struct D2CrashGuidStrc
-{
-    unsigned long Data1;
-    unsigned short Data2;
-    unsigned short Data3;
-    unsigned char Data4[8];
-};
-
-struct D2CvRsdsStrc
-{
-    unsigned long dwCvSignature;
-    D2CrashGuidStrc tGuid;
-    unsigned long dwAge;
-    char szPdbName[4];
-};
-
-struct D2CrashModuleStrc
-{
-    void* pBase;
-    unsigned long nSize;
-    char szName[0x100];
-    char szPath[0x100];
-    unsigned long nTimeStamp;
-    D2CrashGuidStrc tGuid;
-    unsigned long nAge;
-    unsigned long nTimeDateStamp;
-    unsigned long nVersion;
-
-    D2CrashModuleStrc()
-    {
-        pBase = 0;
-        nSize = 0;
-        nTimeStamp = 0;
-        tGuid.Data1 = 0;
-        tGuid.Data2 = 0;
-        tGuid.Data3 = 0;
-        *(unsigned long*)&tGuid.Data4[0] = 0;
-        *(unsigned long*)&tGuid.Data4[4] = 0;
-        nAge = 0;
-        nTimeDateStamp = 0;
-        nVersion = 0;
-        szName[0] = 0;
-        szPath[0] = 0;
-    }
-};
-
-struct D2CrashModuleListStrc
-{
-    unsigned int nCount;
-    D2CrashModuleStrc aModules[0x100];
-};
+#include "D2CrashTypes.h"
 
 
 static bool __stdcall ERRORMANAGER_VisitModule(void* pContext, const D2ImageDosHeaderStrc* pImage, const wchar_t* wszName, int nNameLength); // 0x00404AB0
@@ -162,7 +112,7 @@ static inline void CrashModule_ToUtf8(D2CrashModuleStrc* pModule, const wchar_t*
 // 0x00404AB0
 static bool __stdcall ERRORMANAGER_VisitModule(void* pContext, const D2ImageDosHeaderStrc* pImage, const wchar_t* wszName, int nNameLength)
 {
-    __declspec(align(8)) D2CrashModuleStrc tModule;
+    __declspec(align(8)) D2CrashModuleInitStrc tModule;
     CrashModule_ToUtf8(&tModule, wszName, nNameLength);
     char* pName = 0;
     char* pSep = strrchr(tModule.szName, '/');

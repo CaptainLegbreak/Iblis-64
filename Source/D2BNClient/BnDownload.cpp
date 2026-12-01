@@ -47,7 +47,10 @@ struct D2BnDownloadReplyStrc;
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long* pDestination, long nExchange, long nComparand); // 0x006CC3A0
 
@@ -69,22 +72,12 @@ int __fastcall BNMESSQUEUE_SetState(int nState); // 0x00520520
 
 int __fastcall BNMESSQUEUE_GetState(D2BnStateStrc* pState); // 0x005205F0
 
-struct D2BnLogStrc
+#include "D2BnLog.h"
+
+inline D2BnLogStrc::~D2BnLogStrc()
 {
-    void* hLog;
-
-    D2BnLogStrc()
-    {
-        SLogCreate("BnetLog.txt", 0, &hLog);
-    }
-
-    ~D2BnLogStrc()
-    {
-        SLogClose(hLog);
-    }
-
-    void Write(const char* szText); // 0x00518BA0
-};
+    SLogClose(hLog);
+}
 
 extern int gbDnsPending; // 0x008818E0
 
@@ -139,9 +132,9 @@ extern "C" __declspec(dllimport) void* __stdcall GetModuleHandleA(const char* sz
 
 extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char* lpFileName); // 0x006CC1A0
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
@@ -239,7 +232,7 @@ extern "C" int __stdcall send(unsigned int nSocket, const char* pBuffer, int nLe
 
 
 
-void __fastcall CACHE_WriteCachedFile(const char* szFile, const void* pData, unsigned int nSize, const D2FileTimeStrc* pFileTime, int nArg5, int nArg6); // 0x00519DB0
+int __fastcall CACHE_WriteCachedFile(const char* szName, const void* pData, unsigned int nSize, const D2FileTimeStrc* pFileTime, unsigned int nSeconds1, unsigned int nSeconds2); // 0x00519DB0
 
 void __fastcall BNDOWNLOAD_ResolveHost(char* szResult, const char* szHost); // 0x0051C0E0
 
@@ -293,7 +286,7 @@ static void __fastcall BNDOWNLOAD_ExtractFile(const char* member, void* archive,
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szDest, const char* szFormat, ...); // 0x006CC468
 
-char* __stdcall SStrChr(const char* szString, char nChar); // 0x00413490
+const char* __stdcall SStrChr(const char* szString, char nChar); // 0x00413490
 
 int __stdcall SRegSaveString(const char* szKeyName, const char* szValueName, unsigned int nFlags, const char* szString); // 0x00415070
 
@@ -357,7 +350,10 @@ CCritSect gtBnLogLock;                                                          
 
 extern unsigned int gnVersion; // 0x0088252C
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 
 
 int __stdcall SRegSaveValue(const char* szKeyName, const char* szValueName, unsigned int nFlags, unsigned long dwValue); // 0x004150E0
@@ -1029,7 +1025,7 @@ int __fastcall BNDOWNLOAD_ApplyPatches(int* pResult)
     char* pSlash = szModuleDir;
     while (*pSlash && SStrChr(pSlash + 1, '\\'))
     {
-        pSlash = SStrChr(pSlash + 1, '\\');
+        pSlash = const_cast<char*>(SStrChr(pSlash + 1, '\\'));
     }
     *pSlash = 0;
 
@@ -1090,7 +1086,7 @@ int __fastcall BNDOWNLOAD_ApplyPatches(int* pResult)
                     char szDest[260] = { 0 };
                     if (SStrChr(szLine, ' '))
                     {
-                        pSlash = SStrChr(szLine, ' ') + 1;
+                        pSlash = const_cast<char*>(SStrChr(szLine, ' ')) + 1;
                         while (*pSlash == ' ')
                         {
                             ++pSlash;

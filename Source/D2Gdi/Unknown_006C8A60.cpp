@@ -11,9 +11,12 @@
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
-static inline int sub_006C8A60_Clip(int nValue, int nSize)
+static inline int D2GDI_Clip(int nValue, int nSize)
 {
     int nClipped = nValue > 0 ? nValue : 0;
     return nClipped < nSize - 1 ? nClipped : nSize - 1;
@@ -25,13 +28,13 @@ void __fastcall GDI_DrawBox(int nX1, int nY1, int nX2, int nY2, unsigned char nC
     int nMode;
     unsigned char* pTable = (unsigned char*)GDICORE_GetSetting(nLevel, &nMode);
 
-    nX1 = sub_006C8A60_Clip(nX1, gnRenderWidth);
-    nX2 = sub_006C8A60_Clip(nX2, gnRenderWidth);
+    nX1 = D2GDI_Clip(nX1, gnRenderWidth);
+    nX2 = D2GDI_Clip(nX2, gnRenderWidth);
     if (nX1 == nX2)
         return;
 
-    nY1 = sub_006C8A60_Clip(nY1, gnRenderHeight);
-    nY2 = sub_006C8A60_Clip(nY2, gnRenderHeight);
+    nY1 = D2GDI_Clip(nY1, gnRenderHeight);
+    nY2 = D2GDI_Clip(nY2, gnRenderHeight);
     if (nY2 == nY1)
         return;
 
@@ -109,7 +112,7 @@ void __fastcall GDI_SetPixel(int nX, int nY, unsigned char nValue)
 struct tagPOINT;
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 extern int gnRenderHeight; // 0x007C913C
 
 void __fastcall GDI_UtilFilledRect(tagRECT* pRect, unsigned char nColor); // 0x006C90E0
@@ -300,7 +303,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
-static void __stdcall sub_006C8DA0_DrawLine(const D2CoordPairStrc* pFrom, const D2CoordPairStrc* pTo, unsigned char nColor); // 0x006C8DA0
+static void __stdcall D2GDI_DrawClippedLine(const D2CoordPairStrc* pFrom, const D2CoordPairStrc* pTo, unsigned char nColor); // 0x006C8DA0
 
 // 0x006C8F70
 void __fastcall GDI_UtilDiamond(tagRECT* pRect, int nValue)
@@ -327,16 +330,16 @@ void __fastcall GDI_UtilDiamond(tagRECT* pRect, int nValue)
     ptLeft.nX = pRect->left;
     ptLeft.nY = pRect->top + (nHeight >> 1);
 
-    sub_006C8DA0_DrawLine(&ptTop, &ptRight, nValue);
-    sub_006C8DA0_DrawLine(&ptRight, &ptBottom, nValue);
-    sub_006C8DA0_DrawLine(&ptBottom, &ptLeft, nValue);
-    sub_006C8DA0_DrawLine(&ptLeft, &ptTop, nValue);
+    D2GDI_DrawClippedLine(&ptTop, &ptRight, nValue);
+    D2GDI_DrawClippedLine(&ptRight, &ptBottom, nValue);
+    D2GDI_DrawClippedLine(&ptBottom, &ptLeft, nValue);
+    D2GDI_DrawClippedLine(&ptLeft, &ptTop, nValue);
 }
 
 extern int gnRenderHeight;                                                                        // 0x007C913C
 extern unsigned char* gpSurfaceBits_007C9154;                                                               // 0x007C9154
 
-static void __stdcall sub_006C8DA0_DrawLine(const D2CoordPairStrc* pFrom, const D2CoordPairStrc* pTo, unsigned char nColor)
+static void __stdcall D2GDI_DrawClippedLine(const D2CoordPairStrc* pFrom, const D2CoordPairStrc* pTo, unsigned char nColor)
 {
     const int nDeltaX = pTo->nX - pFrom->nX;
     const int nDeltaY = pTo->nY - pFrom->nY;
@@ -450,10 +453,10 @@ void __fastcall GDI_UtilRect(tagRECT* pRect, int nColor)
     aCorners[2].nY = pRect->bottom;
     aCorners[0].nX = nLeft;
     aCorners[0].nY = pRect->bottom;
-    sub_006C8DA0_DrawLine(&aCorners[1], &aCorners[3], nColor);
-    sub_006C8DA0_DrawLine(&aCorners[3], &aCorners[2], nColor);
-    sub_006C8DA0_DrawLine(&aCorners[2], &aCorners[0], nColor);
-    sub_006C8DA0_DrawLine(&aCorners[0], &aCorners[1], nColor);
+    D2GDI_DrawClippedLine(&aCorners[1], &aCorners[3], nColor);
+    D2GDI_DrawClippedLine(&aCorners[3], &aCorners[2], nColor);
+    D2GDI_DrawClippedLine(&aCorners[2], &aCorners[0], nColor);
+    D2GDI_DrawClippedLine(&aCorners[0], &aCorners[1], nColor);
 }
 
 extern int gnRenderHeight;                                                                        // 0x007C913C

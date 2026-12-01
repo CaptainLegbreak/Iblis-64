@@ -34,7 +34,10 @@ int __cdecl MAINMENUS_FreeSlots(); // 0x00430A20
 // declared ahead of this one, and 43 are. Add or remove nothing above it.
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
 void __stdcall INVENTORY_OnBodyLocChanged(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
 
@@ -96,11 +99,7 @@ extern char gszCharName[]; // 0x00779B68
 
 #include "D2UnitDropPacket.h"
 
-struct D2GridCellStrc
-{
-    int nFlag;
-    unsigned char nValue[4];
-};
+#include "D2GridCell.h"
 
 typedef void (__stdcall* D2RecordHandlerFn)(int nArg1, int nArg2, int nArg3);
 
@@ -110,7 +109,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long nMillisecond
 extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, unsigned int dwFlags); // 0x00412650
 
 
-void __stdcall sub_00649190_SetPathMode(D2UnitStrc* pUnit, int nMode); // 0x00649190
+void __stdcall PATH_SetUnitCollisionPattern(D2UnitStrc* pUnit, int nMode); // 0x00649190
 
 int __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650BE0
 
@@ -120,11 +119,11 @@ extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
-extern int gnGlobal_007111CC; // 0x007111CC
+extern int gnProgressiveStatesBottomWide; // 0x007111CC
 
-extern int gnGlobal_007111D0; // 0x007111D0
+extern int gnProgressiveStatesRight; // 0x007111D0
 
-extern int gnGlobal_007111D4; // 0x007111D4
+extern int gnProgressiveStatesBottom; // 0x007111D4
 
 extern int gnScreenWidth; // 0x0071146C
 
@@ -148,9 +147,9 @@ void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone)
 
 int gnBusy; // 0x00779DAC
 
-extern "C" unsigned int __cdecl strlen(const char* sz);
+extern "C" D2_SIZE_T __cdecl strlen(const char* sz);
 
-int __stdcall sub_005041B0_Destroy(D2CelFileStrc* pCellFile, int nFlag); // 0x005041B0
+void __stdcall sub_005041B0_Destroy(D2CelFileStrc* pCellFile, int nFlag); // 0x005041B0
 
 extern D2LaunchCharEntryStrc* gpCharEntry_00779DC0; // 0x00779DC0
 
@@ -187,9 +186,9 @@ static D2WinControlStrc* gpControl_00779DD0;        // 0x00779DD0
 
 static int gnLastValue;        // 0x00779DCC
 
-int __stdcall CHARSEL_OnCreateAccountTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B8E0
+int __stdcall CHARSEL_OnCreateAccountTick(int nArg); // 0x0043B8E0
 
-int __stdcall CHARSEL_OnChangePasswordTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B940
+int __stdcall CHARSEL_OnChangePasswordTick(int nArg); // 0x0043B940
 
 D2RecordHandlerFn gpfnPrevHandler; // 0x007A2764
 
@@ -235,7 +234,7 @@ void __cdecl CHARSEL_UpdateButtons();                                           
 
 int __stdcall CONTROL_SetFocusedEditBox(D2WinEditBoxStrc* pEditBox); // 0x004F91C0
 
-void __stdcall sub_004FA590_RunLoop(D2LaunchCallback pfnCallback);                                          // 0x004FA590
+int __stdcall D2Win_RunMessageLoop(D2LaunchCallback pfnCallback);                                          // 0x004FA590
 
 void __fastcall sub_004FB740(D2WinControlStrc* pList, int nA, int nB);                                      // 0x004FB740
 
@@ -339,7 +338,7 @@ void __cdecl CHARSEL_UpdateStatus(); // 0x0043A270
 
 
 
-D2CompositeUnitStrc* __stdcall sub_005066C0_CreateComposite(int nSel, int nMode, unsigned char* pFlags, unsigned char* pColors);
+D2CompositeUnitStrc* __stdcall sub_005066C0_CreateComposite(int nSel, int nMode, unsigned char* pFlags, unsigned char* pColors); // 0x005066C0
 
 char* gpszName; // 0x00779DB0
 
@@ -400,7 +399,7 @@ void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pTextBox, const cha
 
 void __cdecl CHARSEL_ShowMessage(); // 0x0043A5D0
 
-void __cdecl sub_00438F70();
+int __cdecl CHARSEL_ScanCharFiles(); // 0x00438F70
 
 extern D2ComInterfaceStrc* gpFuncTable; // 0x0077ABF0
 
@@ -558,12 +557,12 @@ static Unicode* CHARSEL_GetClassName(Unicode* pBuffer, int nClass); // 0x00437F6
 static int CHARSEL_IsTestRealm(const Unicode* pName); // 0x00437D20
 
 
-extern int gnGlobal_00779DC4;                                                                               // 0x00779DC4
+extern int gnCharEntryCount;                                                                               // 0x00779DC4
 
 
 extern "C" const char gszCharSelFile[];                                                            // 0x006D4DBC
 
-extern int gdwGlobal_00779DA4;                                                                              // 0x00779DA4
+extern int gfHasCharEntries;                                                                              // 0x00779DA4
 
 D2CompositeUnitStrc* __stdcall D2COMP_CreateCompositeUnit(unsigned int nUnitIndex, unsigned int nMode, unsigned char* pComponents, const unsigned char* pComponentColors); // 0x005066C0
 
@@ -587,7 +586,7 @@ static int CHARSEL_IsNotListedCode(int nValue); // 0x00438030
 static int gnSelectionB = -999;                                                                             // 0x0070CC08
 #include "D2ClientDecls.h"
 
-extern int gnCount_00779DC4; // 0x00779DC4
+extern int gnCharEntryCount; // 0x00779DC4
 
 static D2LaunchCharEntryStrc* gpCurrentCharEntry; // 0x00779DC0
 
@@ -617,7 +616,7 @@ void __stdcall sub_00505360_SetAnimFlags(void*,unsigned int); // 0x00505360
 
 extern int gnLaunchMode;                                                                               // 0x007795EC
 
-extern int gnGlobal_0070CC04;                                                                               // 0x0070CC04
+extern int gnSelectionA;                                                                               // 0x0070CC04
 
 extern int gnGlobal_0070CC08;                                                                               // 0x0070CC08
 
@@ -922,7 +921,7 @@ void __cdecl CHARSEL_FreeCharEntry()
     {
         if (!gpCharEntry_00779DC0->nState)
             sub_005041B0_Destroy(gpCharEntry_00779DC0->pCellFile, 1);
-        sub_0040B3C0(gpCharEntry_00779DC0, ".\\Src\\CharSel.cpp", 0x2A1, 0);
+        FOG_Free(gpCharEntry_00779DC0, ".\\Src\\CharSel.cpp", 0x2A1, 0);
         gpCharEntry_00779DC0 = 0;
     }
 }
@@ -1374,9 +1373,9 @@ static int __stdcall CHARSEL_AddCharEntry(const char* szName, const char* szStat
         gpCharList = pEntry;
     }
 
-    gnGlobal_00779DC4 += 1;
+    gnCharEntryCount += 1;
     CHARSEL_RefreshCharList();
-    gdwGlobal_00779DA4 = 1;
+    gfHasCharEntries = 1;
     return 1;
 }
 
@@ -1388,7 +1387,7 @@ void __cdecl CHARSEL_FreeCharList()
     {
         D2LaunchCharEntryStrc* pNext = pEntry->pNext;
         sub_005041B0_Destroy(pEntry->pCellFile, 1);
-        sub_0040B3C0(pEntry, ".\\Src\\CharSel.cpp", 0x518, 0);
+        FOG_Free(pEntry, ".\\Src\\CharSel.cpp", 0x518, 0);
         pEntry = pNext;
     }
     gpCharList = 0;
@@ -1399,7 +1398,7 @@ void __cdecl CHARSEL_FreeCharList()
     {
         if (!gpCharEntry_00779DC0->nState)
             sub_005041B0_Destroy(gpCharEntry_00779DC0->pCellFile, 1);
-        sub_0040B3C0(gpCharEntry_00779DC0, ".\\Src\\CharSel.cpp", 0x2A1, 0);
+        FOG_Free(gpCharEntry_00779DC0, ".\\Src\\CharSel.cpp", 0x2A1, 0);
         gpCharEntry_00779DC0 = 0;
     }
 }
@@ -1506,9 +1505,9 @@ int __cdecl CHARSEL_UpdateSelection()
 int __cdecl CHARSEL_Redraw()
 {
     if(FOG_IsExpansion()) {CHARSEL_UpdateSelection();return 1;}
-    if(!gnCount_00779DC4) gnSelected=0;
+    if(!gnCharEntryCount) gnSelected=0;
     int row=gnSelected-gnTopRow;
-    CONTROL_SetEnabled(gpControl_007799F4,gnCount_00779DC4>0 && gnSelected>gnSelectionA && gnSelected!=gnSelectionB ? 1:0);
+    CONTROL_SetEnabled(gpControl_007799F4,gnCharEntryCount>0 && gnSelected>gnSelectionA && gnSelected!=gnSelectionB ? 1:0);
     CONTROL_SetEnabled(gpControl_00779C68,1);
     if(row>=0 && row<gnVisibleRows) {
         if(gnSelected==gnSelectionA && gbFlag_00779DD8) {
@@ -1526,7 +1525,7 @@ int __cdecl CHARSEL_Redraw()
     }
     if(gnTopRow>0) CONTROL_SetVisible(gpScrollUpButton,1);
     else CONTROL_SetVisible(gpScrollUpButton,0); // 0x004F9740
-    if(gnTopRow+gnVisibleRows<gnCount_00779DC4) CONTROL_SetVisible(gpScrollDownButton,1);
+    if(gnTopRow+gnVisibleRows<gnCharEntryCount) CONTROL_SetVisible(gpScrollDownButton,1);
     else CONTROL_SetVisible(gpScrollDownButton,0); // 0x004F9740
     int index=0;
     D2LaunchCharEntryStrc* entry=gpCharList;
@@ -2205,7 +2204,7 @@ void __cdecl CHARSEL_RefreshCharEntry()
     {
         if (!gpCharEntry_00779DC0->nState)
             sub_005041B0_Destroy(gpCharEntry_00779DC0->pCellFile, 1);
-        sub_0040B3C0(gpCharEntry_00779DC0, ".\\Src\\CharSel.cpp", 0x2A1, 0);
+        FOG_Free(gpCharEntry_00779DC0, ".\\Src\\CharSel.cpp", 0x2A1, 0);
         gpCharEntry_00779DC0 = 0;
     }
     sub_004FB6A0_ClearText(gpCharNameText);
@@ -2368,7 +2367,7 @@ void __stdcall CHARSEL_HandleCharList(const char* szName, unsigned char* pPacket
         if (gnLaunchMode != 1)
             nText = 0x141A;
         const Unicode* wszText = D2LANG_GetStringFromTblIndex(nText);
-        gnGlobal_0070CC04 = gnGlobal_00779DC4;
+        gnSelectionA = gnCharEntryCount;
         CHARSEL_CreateNotice(wszTitle, wszText, 1, 0xC);
     }
 
@@ -2413,7 +2412,7 @@ void __stdcall CHARSEL_HandleCharList(const char* szName, unsigned char* pPacket
         const Unicode* wszTitle = D2LANG_GetStringFromTblIndex(0x2B3B);
         Unicode wszEmpty;
         wszEmpty.wChar = 0;
-        gnGlobal_0070CC08 = gnGlobal_00779DC4;
+        gnGlobal_0070CC08 = gnCharEntryCount;
         CHARSEL_CreateNotice(wszTitle, &wszEmpty, 2, 0x12);
     }
 
@@ -2436,7 +2435,7 @@ int __stdcall CHARSEL_PollConnect(int nUnused)
 
     case 2:
         CHARSEL_UpdateStatus();
-        switch (sub_00432400_GetStatus())
+        switch (MAINMENUS_PollStatus())
         {
         case 0:
             MCPCONNECT_SetPacket(0, 0);
@@ -2517,7 +2516,7 @@ void __fastcall CHARSEL_UseName(char* szName)
         CHARSEL_FreeCharList();
         if (!FOG_IsExpansion())
             CHARSEL_ShowMessage();
-        sub_00438F70();
+        CHARSEL_ScanCharFiles();
     }
     CHARSEL_Redraw();
     CHARSEL_RefreshCharList();
@@ -2528,7 +2527,7 @@ void __cdecl CHARSEL_InitCharList()
 {
     MAINMENUS_Reset();
     MAINMENUS_ReadPaletteFiles(gapszSkyPalette[0], gapszSkyPalette[1]);
-    gdwGlobal_00779DA4 = 1;
+    gfHasCharEntries = 1;
     gnCharEntryCount = 0;
     gnTopRow = 0;
     gnSelected = 0;
@@ -2594,9 +2593,9 @@ int __stdcall CHARSEL_OnName(SMSGHANDLER_PARAMS* pMsg)
 int gfCharSelCancelled; // 0x0077AC04
 static int gbConnecting; // 0x0077AC0C
 
-int __stdcall CHARSEL_OnDownloadTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B850
+int __stdcall CHARSEL_OnDownloadTick(int nArg); // 0x0043B850
 
-int __stdcall CHARSEL_OnLogonTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B890
+int __stdcall CHARSEL_OnLogonTick(int nArg); // 0x0043B890
 
 void __cdecl MAINMENUS_DestroyStatusScreen(); // 0x0042F880
 
@@ -2606,11 +2605,11 @@ int __stdcall sub_00436E90_AlwaysOne(int nArg); // 0x00436E90
 
 int __cdecl MAINMENUS_IsConnectCancelled(); // 0x00436EA0
 
-int __stdcall CHARSEL_OnLogonTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B890
+int __stdcall CHARSEL_OnLogonTick(int nArg); // 0x0043B890
 
-int __stdcall CHARSEL_OnCreateAccountTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B8E0
+int __stdcall CHARSEL_OnCreateAccountTick(int nArg); // 0x0043B8E0
 
-int __stdcall CHARSEL_OnChangePasswordTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B940
+int __stdcall CHARSEL_OnChangePasswordTick(int nArg); // 0x0043B940
 
 int __fastcall CHARSEL_HandleStatus(D2StatusStrc* pStatus); // 0x0043B9F0
 
@@ -2625,7 +2624,7 @@ int __stdcall MAINMENUS_UpdateConnectStatus(int nArg); // 0x004374F0
 
 void __cdecl MAINMENUS_CreateStatusScreen(); // 0x00437550
 
-int __stdcall CHARSEL_OnDownloadTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B850
+int __stdcall CHARSEL_OnDownloadTick(int nArg); // 0x0043B850
 
 void __stdcall Unload(int nValue); // 0x00517ED0
 
@@ -2826,11 +2825,11 @@ extern "C" const struct d2data_006D3A00_t gData_006D3A00; // 0x006D3A00
 extern "C" const char* const gData_006D3A08[2]; // 0x006D3A08
 extern "C" struct d2data_0070CBC4_t gData_0070CBC4; // 0x0070CBC4
 
-extern int gnGlobal_007111CC = 64; // 0x007111CC
+extern int gnProgressiveStatesBottomWide = 64; // 0x007111CC
 
-extern int gnGlobal_007111D0 = 148; // 0x007111D0
+extern int gnProgressiveStatesRight = 148; // 0x007111D0
 
-extern int gnGlobal_007111D4 = 64; // 0x007111D4
+extern int gnProgressiveStatesBottom = 64; // 0x007111D4
 
 extern "C" struct d2data_007111D8_t gData_007111D8 = {
     (const void*)"English",

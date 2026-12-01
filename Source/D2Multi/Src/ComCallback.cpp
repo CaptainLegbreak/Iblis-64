@@ -33,6 +33,7 @@
 #include "D2WinApi2.h"
 #include "D2LaunchApi.h"
 #include "D2WinControls.h"
+#include "D2LangDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -82,11 +83,6 @@ int __stdcall IMAGE_GetFrameCount(D2WinControlStrc* pBar); // 0x004FD1B0
 const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinEditBoxStrc* pEditBox); // 0x004FDD90
 
 
-
-
-
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
 
@@ -178,7 +174,7 @@ D2MultiChannelUserStrc* gpSelectedChannelUser; // 0x00798F48
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
-char* __stdcall SStrChr(const char* szString, char nChar); // 0x00413490
+const char* __stdcall SStrChr(const char* szString, char nChar); // 0x00413490
 
 void __fastcall CHATDLG_ShowError(const Unicode* pText, D2LaunchCallback pfnDone); // 0x00440140
 
@@ -721,7 +717,7 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
     if (MCPCONNECT_QueryAddress())
     {
         gpMaxPlayerControl = CONTROL_Create(&gtMaxPlayersEditInit);
-        sub_004FFE10_SetTextA(gpMaxPlayerControl, gszMaxPlayersText);
+        EDITBOX_SetAnsiText(gpMaxPlayerControl, gszMaxPlayersText);
         sub_004FDD50_SetMaxLength(gpMaxPlayerControl, 3);
         EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpMaxPlayerControl), D2Win_10078_IsNumber);
         EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpMaxPlayerControl), CHATDLG_OnMaxPlayersEnter);
@@ -729,7 +725,7 @@ void __cdecl COMCALLBACK_BuildCreateScreen()
         BUTTON_SetIsPressed(static_cast<D2WinButtonStrc*>(gpLevelDiffCheck), 1);
         gpLevelDiffBoxImage = CONTROL_Create(&gtLevelDiffBoxImageInit);
         gpLevelDiffEdit = CONTROL_Create(&gtLevelDiffEditInit);
-        sub_004FFE10_SetTextA(gpLevelDiffEdit, gszLevelDiffText);
+        EDITBOX_SetAnsiText(gpLevelDiffEdit, gszLevelDiffText);
         sub_004FDD50_SetMaxLength(gpLevelDiffEdit, 3);
         EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpLevelDiffEdit), D2Win_10078_IsNumber);
         EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpLevelDiffEdit), CHATDLG_OnLevelDiffEnter);
@@ -1494,12 +1490,12 @@ void __fastcall COMCALLBACK_SplitName(const char* szName, char* szTitle, char* s
         SStrCopy(szOut, szName, 0x7FFFFFFF);
         return;
     }
-    char* pAt = SStrChr(szName, '@');
-    char* pStar = SStrChr(szName, '*');
+    char* pAt = const_cast<char*>(SStrChr(szName, '@'));
+    char* pStar = const_cast<char*>(SStrChr(szName, '*'));
     if (pAt && pStar && pAt < pStar)
     {
         SStrCopy(szOut, szName, 0x7FFFFFFF);
-        *SStrChr(szOut, '*') = 0;
+        *const_cast<char*>(SStrChr(szOut, '*')) = 0;
         return;
     }
     D2ChannelEntryStrc* pEntry = gpChannelEntries;
@@ -1530,7 +1526,7 @@ void __fastcall COMCALLBACK_SplitName(const char* szName, char* szTitle, char* s
     }
     if (*szName != '*')
     {
-        char* pEnd = SStrChr(szName, '*');
+        char* pEnd = const_cast<char*>(SStrChr(szName, '*'));
         if (pEnd)
         {
             memcpy(szOut, szName, pEnd - szName);
@@ -2318,7 +2314,7 @@ int __stdcall COMCALLBACK_SquelchSelectedUser(int nUnused)
     }
 
     gdwLastCommandTick = dwTick;
-    char* pName = SStrChr(szName, '*');
+    char* pName = const_cast<char*>(SStrChr(szName, '*'));
     if (!pName || !*++pName)
     {
         pName = szName;
@@ -2333,7 +2329,7 @@ int __stdcall COMCALLBACK_SquelchSelectedUser(int nUnused)
 
     gpLaunchFuncs->pfnChatCommand(szText);
     EDITBOX_SetText(gpChatEditBox_0077BD94, 0);
-    pName = SStrChr(szName, '*');
+    pName = const_cast<char*>(SStrChr(szName, '*'));
     if (!pName || !*++pName)
     {
         pName = szName;
@@ -2363,7 +2359,7 @@ int __stdcall COMCALLBACK_UnsquelchSelectedUser(int nUnused)
     }
 
     gdwLastCommandTick = dwTick;
-    char* pName = SStrChr(szName, '*');
+    char* pName = const_cast<char*>(SStrChr(szName, '*'));
     if (!pName || !*++pName)
     {
         pName = szName;
@@ -2436,8 +2432,8 @@ D2MultiChannelUserStrc* __stdcall COMCALLBACK_AddChannelUser(const char* szName,
     }
 
     D2_ASSERT(pUser->pComposite, 0x708);
-    sub_005052F0(pUser->pComposite, 0x23B);
-    sub_005051A0(pUser->pComposite, 0);
+    D2COMP_SetY(pUser->pComposite, 0x23B);
+    D2COMP_SetDirection(pUser->pComposite, 0);
 
     if (!gbRandSeeded)
     {
@@ -2446,7 +2442,7 @@ D2MultiChannelUserStrc* __stdcall COMCALLBACK_AddChannelUser(const char* szName,
     }
 
     const int nFrames = D2COMP_GetFrameCount(pUser->pComposite) << 8;
-    sub_00505260(pUser->pComposite, rand() % nFrames);
+    D2COMP_SetFrame(pUser->pComposite, rand() % nFrames);
     COMCALLBACK_UpdateUserText(pUser);
 
     if (gpChannelUsers)

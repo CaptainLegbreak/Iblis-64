@@ -4,6 +4,7 @@
 #include "FogApi.h"
 #include "StormApi.h"
 #include "StormApi2.h"
+#include "D2Direct3DDecls.h"
 
 #define gnHandle_00989760 (gatVideoVertices[0].dwColor)
 
@@ -13,7 +14,10 @@
 
 #define gnHandle_009897C0 (gatVideoVertices[3].dwColor)
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 D2TLVertexStrc gatVideoVertices[4]; // 0x00989750
 
@@ -35,20 +39,9 @@ D2DDSurfaceStrc* gapSmackDeviceSurfaces[2]; // 0x009897E4
 
 D2D3DTextureStrc* gapSmackTextures[2]; // 0x009897EC
 
-int __fastcall D3DCORE_CreateMemoryTexture(D2DDSurfaceStrc** ppSurface, D2D3DTextureStrc** ppTexture, unsigned int nWidth, unsigned int nHeight); // 0x006B3730
-
-int __fastcall D3DCORE_CreateDeviceTexture(D2DDSurfaceStrc** ppSurface, D2D3DTextureStrc** ppTexture, unsigned int nWidth, unsigned int nHeight); // 0x006B58A0
-
-void __fastcall D3DCORE_CopySurface(D2DDSurfaceStrc* pDst, D2DDSurfaceStrc* pSrc, unsigned int nRows); // 0x006B38A0
-
 void __fastcall D3DSMACK_CloseSmacker(D2SmackRecordStrc* video); // 0x006B9BB0
 
 void __cdecl D3DSMACK_UploadSmackTextures(); // 0x006B9BD0
-
-extern D2D3DDeviceStrc* gpDevice_00970E78; // 0x00970E78
-
-
-
 
 static void __stdcall D3DSMACK_CopySmackBlock(unsigned short* pSource, unsigned short* pDest, int nDestPitch); // 0x006B9EB0
 
@@ -180,8 +173,8 @@ static void __stdcall D3DSMACK_DrawSmackFrame(D2SmackRecordStrc* video, int widt
     gatVideoVertices[3].fRhw = 1.0f;
     gatVideoVertices[3].fU = 1.0f;
     gatVideoVertices[3].fV = 0.0f;
-    gpDevice_00970E78->lpVtbl->SetTexture(gpDevice_00970E78, 0, gapSmackTextures[0]);
-    gpDevice_00970E78->lpVtbl->DrawPrimitive(gpDevice_00970E78, 6, 0x1C4, gatVideoVertices, 4, 0x1C);
+    gpD3DDevice->lpVtbl->SetTexture(gpD3DDevice, 0, gapSmackTextures[0]);
+    gpD3DDevice->lpVtbl->DrawPrimitive(gpD3DDevice, 6, 0x1C4, gatVideoVertices, 4, 0x1C);
 
     x += 256;
     right = x + width - 256;
@@ -210,8 +203,8 @@ static void __stdcall D3DSMACK_DrawSmackFrame(D2SmackRecordStrc* video, int widt
     gatVideoVertices[3].fRhw = 1.0f;
     gatVideoVertices[3].fU = u;
     gatVideoVertices[3].fV = 0.0f;
-    gpDevice_00970E78->lpVtbl->SetTexture(gpDevice_00970E78, 0, gapSmackTextures[1]);
-    gpDevice_00970E78->lpVtbl->DrawPrimitive(gpDevice_00970E78, 6, 0x1C4, gatVideoVertices, 4, 0x1C);
+    gpD3DDevice->lpVtbl->SetTexture(gpD3DDevice, 0, gapSmackTextures[1]);
+    gpD3DDevice->lpVtbl->DrawPrimitive(gpD3DDevice, 6, 0x1C4, gatVideoVertices, 4, 0x1C);
 }
 
 // 0x006BA390

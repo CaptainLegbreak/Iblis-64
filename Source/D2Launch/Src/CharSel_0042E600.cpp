@@ -49,7 +49,6 @@ extern int gnSelectionB; // 0x0070CC08
 extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
 int __fastcall MAINMENUS_ShowOptionDescription(unsigned int nArg, int nMode, int nStringId1, int nStringId2); // 0x004307A0
 void __fastcall CHARSEL_JoinSelectedWithDifficulty(SMSGHANDLER_PARAMS* pMsg, int nMode); // 0x00439AF0
-void __fastcall TEXTBOX_SetScrollStep(D2WinControlStrc* pControl, int nValue); // 0x004FC660
 extern D2WinControlStrc* gpControl_007795E0; // 0x007795E0
 extern D2WinControlStrc* gpControl_007795E4; // 0x007795E4
 extern void** gppSlots; // 0x00779988
@@ -58,16 +57,15 @@ int __cdecl MAINMENUS_FreeSlots(); // 0x00430A20
 extern D2CharSelCacheStrc* gpCharSelCache; // 0x00779DE8
 static int gbFlag_00779C6C;             // 0x00779C6C
 extern char gszCharName[]; // 0x00779B68
-struct D2GridCellStrc
-{
-    int nFlag;
-    unsigned char nValue[4];
-};
+#include "D2GridCell.h"
 typedef void (__stdcall* D2RecordHandlerFn)(int nArg1, int nArg2, int nArg3);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long nMilliseconds); // 0x006CC258
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 void __stdcall INVENTORY_OnBodyLocChanged(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
-void __stdcall sub_00649190_SetPathMode(D2UnitStrc* pUnit, int nMode); // 0x00649190
+void __stdcall PATH_SetUnitCollisionPattern(D2UnitStrc* pUnit, int nMode); // 0x00649190
 int __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650BE0
 void __stdcall sub_006488A0_SetDirection(D2DynamicPathStrc* pPath, int nDirection); // 0x006488A0
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
@@ -85,9 +83,8 @@ int __stdcall CHARSEL_HandleListKey(SMSGHANDLER_PARAMS* pMsg); // 0x00439E90
 static int gnTopRow; // 0x00779DC8
 void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
 extern int gnBusy; // 0x00779DAC
-extern "C" unsigned int __cdecl strlen(const char* sz);
+extern "C" D2_SIZE_T __cdecl strlen(const char* sz);
 #include "D2LaunchCharEntry.h"
-int __stdcall D2Win_10142_CompUnitDestroy(D2CelFileStrc* pCellFile, int nFlag); // 0x005041B0
 extern D2LaunchCharEntryStrc* gpCurrentCharEntry; // 0x00779DC0
 struct D2WinTextBoxStrc;
 struct D2WinButtonStrc;
@@ -100,11 +97,10 @@ extern D2WinControlStrc* gpControl_007799F8;                                    
 extern D2WinControlStrc* gapRowControls[8];                                                                     // 0x00779A20
 extern void* gapRowControlsX[8];                                                                          // 0x00779B40
 static int gnSelected;         // 0x0070CC00
-extern D2WinControlStrc* gpCharSelectText; // 0x00779DD4
 static D2WinControlStrc* gpControl_00779DD0;        // 0x00779DD0
 static int gnLastValue;        // 0x00779DCC
-int __stdcall CHARSEL_OnCreateAccountTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B8E0
-int __stdcall CHARSEL_OnChangePasswordTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B940
+int __stdcall CHARSEL_OnCreateAccountTick(int nArg); // 0x0043B8E0
+int __stdcall CHARSEL_OnChangePasswordTick(int nArg); // 0x0043B940
 extern D2RecordHandlerFn gpfnPrevHandler; // 0x007A2764
 extern int gbOverlaysEnabled; // 0x007A289C
 extern int gnOverlayStep; // 0x007A3138

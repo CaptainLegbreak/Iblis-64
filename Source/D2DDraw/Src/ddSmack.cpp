@@ -22,7 +22,10 @@ extern unsigned char gabGamePalette_007C8CC8[];                                 
 
 static void __stdcall DDSMACK_RemapRows(int nWidth, D2SmackRecordStrc* pRect, unsigned int nRows); // 0x00513380
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
 
 extern "C" __declspec(dllimport) D2SmackStrc* __stdcall SmackOpen(const char* szName, unsigned int nFlags, unsigned int nExtraBuf); // 0x006CC604
 
@@ -38,7 +41,7 @@ extern int gbDDrawSmackRemapReady;                                              
 
 static void* gpDDrawSmackBuffer; // 0x008816B0
 
-static inline void sub_00513380_RemapSpan(unsigned char* pDst, const unsigned char* pSrc, int nCount)
+static inline void DDSMACK_RemapSpan(unsigned char* pDst, const unsigned char* pSrc, int nCount)
 {
     while (nCount)
     {
@@ -58,7 +61,7 @@ static void __stdcall DDSMACK_RemapRows(int nWidth, D2SmackRecordStrc* pRect, un
     while (nLeft)
     {
         --nLeft;
-        sub_00513380_RemapSpan(pDst, pSrc, nWidth);
+        DDSMACK_RemapSpan(pDst, pSrc, nWidth);
         pDst += gnRenderWidth;
         pSrc += nWidth;
     }

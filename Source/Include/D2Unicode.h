@@ -45,9 +45,12 @@ struct Unicode
 
     static int __fastcall compare(Unicode lhs, Unicode rhs);
     static int __fastcall strcmp(const Unicode* str1, const Unicode* str2);
-    static int __fastcall strncmp(const Unicode* str1, const Unicode* str2, unsigned int count);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+    static int __fastcall strncmp(const Unicode* str1, const Unicode* str2, D2_SIZE_T count);
     static int __fastcall stricmp(const Unicode* str1, const Unicode* str2);
-    static int __fastcall strnicmp(const Unicode* str1, const Unicode* str2, unsigned int count);
+    static int __fastcall strnicmp(const Unicode* str1, const Unicode* str2, D2_SIZE_T count);
     static Unicode* __fastcall strchr(const Unicode* str, Unicode ch);
     static Unicode* __fastcall strcat(Unicode* dest, const Unicode* src);
     static Unicode* __fastcall strncat(Unicode* dest, const Unicode* src, int count);

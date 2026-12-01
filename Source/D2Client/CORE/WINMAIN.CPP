@@ -1505,7 +1505,10 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" unsigned int __cdecl strlen(const char* pString);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* pString);
 
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
@@ -1641,7 +1644,7 @@ int __fastcall WINMAIN_DecodeCdKey(const char* szCdKey, unsigned int* pProduct, 
     return 1;
 }
 
-extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);
+extern "C" void* __cdecl memcpy(void*,const void*,D2_SIZE_T);
 
 typedef void (__fastcall* PacketCallback)(int,int,int,unsigned char,const unsigned char*);
 
@@ -1786,9 +1789,9 @@ typedef long (__stdcall* WNDPROC)(void* hWnd, unsigned int uMsg, unsigned int wP
 
 int __stdcall D2Win_10014_SetWndProc(WNDPROC wndProc); // 0x004F8FC0
 
-void* __stdcall D2Win_GetArchive(int nArg); // 0x004FAC80
+int __fastcall STRTABLE_LoadStringTables(void* pArg, const char* szName, int nArg); // 0x005259C0 (D2Client.h declares it with two arguments, which Item.cpp's count depends on)
 
-void __stdcall DataTablesInitAll(void* pArg, int bArg); // 0x00619300
+void __stdcall DataTablesInitAll(void* pArg, int nArg2, int bExpansion); // 0x00619300
 
 
 // 0x0044B4E0
@@ -1908,11 +1911,11 @@ int __stdcall WINMAIN_LauncherRun(void* hInstance, D2ConfigStrc* pRecord)
         return 0;
     D2WIN_Init();
     D2Win_10014_SetWndProc((WNDPROC)SCMD_WindowProc);
-    if (!STRTABLE_LoadStringTables(D2Win_GetArchive(FOG_IsExpansion()), 0))
+    if (!STRTABLE_LoadStringTables(D2Win_GetArchive(), 0, FOG_IsExpansion()))
         return 0;
     int nLanguage;
     STRTABLE_GetLanguageInfoField(&nLanguage, 0);
-    DataTablesInitAll(D2Win_GetArchive(0), pRecord->dwGameType == 6);
+    DataTablesInitAll(D2Win_GetArchive(), 0, pRecord->dwGameType == 6);
     gnClientLaunchState = 3;
     gbExitApplication = 1;
     while (gnClientLaunchState != 1)
@@ -1967,12 +1970,12 @@ int __stdcall WINMAIN_LauncherRun(void* hInstance, D2ConfigStrc* pRecord)
 
 
 
-extern "C" void __cdecl RECORD_RegisterLngArgument(); // 0x00451260
-extern "C" void __cdecl GAME_RunGameSession(); // 0x0044F360
-extern "C" void __cdecl GAME_PushState(); // 0x0044D080
-extern "C" void __cdecl GAME_ShutdownClient(); // 0x0044D550
-extern "C" void __cdecl WINMAIN_StartSession(); // 0x0044BC30
-extern "C" void __cdecl WINMAIN_StopSession(); // 0x0044BD90
+int __cdecl RECORD_RegisterLngArgument(void); // 0x00451260
+int __cdecl GAME_RunGameSession(void); // 0x0044F360
+int __cdecl GAME_PushState(void); // 0x0044D080
+int __cdecl GAME_ShutdownClient(void); // 0x0044D550
+int __cdecl WINMAIN_StartSession(void); // 0x0044BC30
+int __cdecl WINMAIN_StopSession(void); // 0x0044BD90
 
 #pragma pack(push, 1)
 struct d2data_006D5BE0_t

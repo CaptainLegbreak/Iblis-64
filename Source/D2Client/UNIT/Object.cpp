@@ -19,13 +19,12 @@
 #include "D2CommonApi.h"
 #include "D2CommonApi2.h"
 #include "D2Packets.h"
+#include "D2ClientDecls.h"
 
 struct D2AutomapCellStrc;
 
 
 extern int gbAutomapPartyNames; // 0x007113E8
-
-int gbAutomapLeftSaved; // 0x007A51E8
 
 int gaAutomapCellTable[0x800]; // 0x007A3150
 
@@ -52,7 +51,10 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                               // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                               // 0x00681EF0
 
 
 extern D2ShrineHandlerStrc gaShrineHandlers[];                                                      // 0x006DA8C0
@@ -62,15 +64,6 @@ extern int gnShrineHandlerCount;                                                
 
 
 
-
-
-
-
-D2R01LightStrc* __fastcall DLIGHTMAP_MakeLightEntry(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6); // 0x00474160
-
-void __fastcall DLIGHTMAP_SetLightSize(D2R01LightStrc* pLight, int nRadius);                           // 0x00474290
-
-int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 
 
 
@@ -120,7 +113,7 @@ extern "C" const char gszUnitSourceFile[];
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount); // 0x00687330
 
 extern "C" char* __cdecl _strrev(char* szString); // 0x00687860
 

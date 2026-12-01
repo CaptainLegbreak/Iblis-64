@@ -87,7 +87,10 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 int __fastcall D2COMP_SetMode(D2CompositeUnitStrc* pCompositeUnit, int nMode); // 0x005042F0
 
@@ -121,7 +124,7 @@ int gnSelectedCelFileFrame; // 0x0087E858
 
 extern "C" char* __cdecl strcat(char* szDest, const char* szSource);
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 int __fastcall FONT_GetPartialTextWidth(const Unicode* wszText, int nTextLength); // 0x005017D0
 
@@ -181,7 +184,7 @@ D2TxtLinkStrc* gpCompItemTypesLinker; // 0x0087D828
 
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 
 int __stdcall FOG_AddLinkCode(void* pLinker, unsigned nCode); // 0x006BD230
 
@@ -237,7 +240,10 @@ int __stdcall CONTROL_MouseInsideRect(const tagRECT* pRect); // 0x004F97B0
 
 void __stdcall D2COMP_AddHoverTextLine(const Unicode* wszText, D2HoverLineStrc* pLines, int* pCount, int* pMaxWidth, int* pTotalHeight); // 0x00503FA0
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 
 struct D2CompPairStrc
 {

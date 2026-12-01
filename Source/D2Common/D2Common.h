@@ -87,13 +87,16 @@ extern "C" int __stdcall sub_0064B1D0_GetMissileElementMax(Unit*, Unit*, int, in
 extern "C" unsigned char gVar_006CE268; // 0x006CE268
 extern "C" unsigned char gdwBitMask6; // 0x006CE280
 extern "C" unsigned char gdwBitMask7; // 0x006CE284
-extern "C" unsigned int __cdecl fwrite(const void* pBuffer, unsigned int nSize, unsigned int nCount, _iobuf* pFile); // 0x00684449
-extern "C" unsigned int __cdecl strcspn(const char* szString, const char* szSet); // 0x00688990
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl fwrite(const void* pBuffer, D2_SIZE_T nSize, D2_SIZE_T nCount, _iobuf* pFile); // 0x00684449
+extern "C" D2_SIZE_T __cdecl strcspn(const char* szString, const char* szSet); // 0x00688990
 extern "C" void __cdecl _chkstk(); // 0x006831B0
-extern "C" void __cdecl qsort(void* pBase, unsigned int nCount, unsigned int nSize, int (__cdecl* pfCompare)(const void*, const void*)); // 0x00685B50
+extern "C" void __cdecl qsort(void* pBase, D2_SIZE_T nCount, D2_SIZE_T nSize, int (__cdecl* pfCompare)(const void*, const void*)); // 0x00685B50
 extern "C" void __stdcall sub_00622E90_EndWeapon(Unit*, int); // 0x00622E90
 extern "C" void __stdcall sub_00623C80_BeginWeapon(Unit*, int); // 0x00623C80
-extern D2DataTablesStrc* sgptDataTable; // 0x00744304
+extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 extern D2TxtLinkStrc* gpSoundsLinker; // 0x0096BDC8
 extern D2TxtLinkStrc* gTxtLink_0096C7CC; // 0x0096C7CC
 extern D2TxtLinkStrc* gTxtLink_0096C800; // 0x0096C800
@@ -167,7 +170,7 @@ int __stdcall STATLIST_GetMinDamageFromUnit(D2UnitStrc* pItem, int b2Handed); //
 int __stdcall STATLIST_GetUnitAlignment(D2UnitStrc* pUnit); // 0x006259B0
 int __stdcall SStrCmpI(const char* szString1, const char* szString2, unsigned int nMaxChars); // 0x00413590
 int __stdcall TileGetStyle(D2TileLibraryEntryStrc* pTile); // 0x00604B90
-int __stdcall TileGetSequence(D2TileLibraryEntryStrc* pTile); // 0x00604C50
+int __stdcall TileGetSequence(D2TileLibraryEntryStrc* hTile); // 0x00604C50
 int __stdcall ITEMSIsA(D2UnitStrc* pItem, int nItemType); // 0x00629BB0
 int __stdcall ITEMS_CanBeEquipped(D2UnitStrc* pItem); // 0x0062A4E0
 int __stdcall sub_0062C0B0_GetItemTypeClass(D2UnitStrc* pItem); // 0x0062C0B0
@@ -203,7 +206,7 @@ void __stdcall COLLISION_ResetMaskWithSizeXY(D2ActiveRoomStrc* pRoom, int nX, in
 void __stdcall COLLISION_SetMaskWithSizeXY(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned int nSizeX, unsigned int nSizeY, int nMask); // 0x0064DE30
 void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
 void __stdcall DRLG_InitLevel(D2DrlgLevelStrc* pLevel); // 0x006424A0
-void __stdcall TileLibraryAddProject(D2TileLibraryHeaderStrc** ppList, const char* szFilePath); // 0x00604A40
+void __stdcall TileLibraryAddProject(D2TileLibraryHeaderStrc** ptTileLibrary, const char* szFilePath); // 0x00604A40
 void __stdcall DUNGEON_GameTileToSubtileCoords(int* pX, int* pY); // 0x00643560
 extern "C" void __stdcall FOG_FreeLinker(D2TxtLinkStrc* pLinker); // 0x006BD0B0
 void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, const char* szFile, int nLine); // 0x00648690

@@ -56,6 +56,9 @@ struct Unicode;
 
 #include "D2SCmdArgs.h"
 #include "D2GameApi.h"
+#include "D2MCPClientApi.h"
+#include "D2MCPClientApi2.h"
+#include "D2LangDecls.h"
 
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
@@ -90,15 +93,14 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" unsigned int __cdecl strlen(const char* pString);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* pString);
 
 unsigned short gwMcpRequestId; // 0x00798F8C
 
 
-
-
-
-void __stdcall CHATDLG_SetMcpServerAddressReceived(int nValue); // 0x00449DD0
 
 
 
@@ -131,16 +133,9 @@ typedef void (__fastcall* D2McpCallback)(int nId, unsigned int nSize, const unsi
 
 
 
-void __stdcall CHATDLG_SetMcpCharLevel(int nValue);                                                           // 0x00449E30
-
-
-void __stdcall MCPCONNECT_SetPacket(const char* pData, int nSize);                                     // 0x00449E70
-
-
-
 int __fastcall SCMD_RunMessageLoop(int (__stdcall* pfnIdle)(int));                                     // 0x00451BB0
 
-void (__fastcall* gpfnMcpMotdCallback)(void* pArg);                                                       // 0x00799308
+void (__fastcall* gpfnMcpMotdCallback)(int nPlayerId, int nDataLength, const char* szName);                                                       // 0x00799308
 
 extern D2McpPacketHandler gpfnConnectPacketHandlers[];                                                       // 0x0070ED68
 
@@ -182,7 +177,7 @@ int __fastcall WINMAIN_SendMcpPacket0C(const char* szText);
 int __fastcall WINMAIN_SendMcpCharRank(const char* szName, int nB, int nC); // 0x0044AAE0
 
 
-extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);
+extern "C" void* __cdecl memcpy(void*,const void*,D2_SIZE_T);
 
 typedef void (__fastcall* PacketCallback)(int,int,int,unsigned char,const unsigned char*);
 
@@ -302,22 +297,6 @@ int __fastcall WINMAIN_IgnoreMcpPacket(void* pPacket, int nSize)
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);                                      // 0x006CC130
 
 
-void __stdcall CHATDLG_SetCharDeleteReceived(int nValue);                                                           // 0x00449C60
-
-void __stdcall CHATDLG_SetCharUpgradeReceived(int nValue);                                                           // 0x00449C80
-
-void __stdcall CHATDLG_SetMcpPacket0BReceived(int nValue);                                                           // 0x00449C90
-
-void __stdcall CHATDLG_SetMcpPacket0CReceived(int nValue);                                                           // 0x00449CC0
-
-void __stdcall CHATDLG_SetMcpTexts(int nResult, const char* szText1, const char* szText2);                // 0x00449D10
-
-void __stdcall CHATDLG_SetMcpPacket0DReceived(int nValue);                                                           // 0x00449D90
-
-void __stdcall CHATDLG_SetMcpPacket0FReceived(int nValue);                                                           // 0x00449DB0
-
-extern void* ghConnectEvent;                                                                       // 0x007992EC
-
 extern D2McpCallbackFn gpfnMcpPacket08Callback; // 0x007992F8
 
 extern D2McpCallbackFn gpfnMcpPacket09Callback; // 0x007992FC
@@ -386,11 +365,7 @@ int __fastcall WINMAIN_HandleMcpJoinGame(D2McpIncoming04Strc* pPacket, int nSize
     return 1;
 }
 
-extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize); // 0x00683840
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-
+extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x00683840
 
 extern D2McpPacketHandler gpfnMcpPacketHandlers[]; // 0x0070ED00
 
@@ -839,7 +814,7 @@ extern "C" void __fastcall sub_0044B210_StoreSlots(unsigned int first, unsigned 
 }
 
 // 0x0044B220
-void __fastcall GAME_SetMcpChatCallback(void (__fastcall* pfnCallback)(void* pArg))
+void __fastcall GAME_SetMcpChatCallback(void (__fastcall* pfnCallback)(int nPlayerId, int nDataLength, const char* szName))
 {
     gpfnMcpMotdCallback = pfnCallback;
 }

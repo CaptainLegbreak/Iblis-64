@@ -29,9 +29,13 @@ extern "C" const char gszCourier[]; // 0x006DD52C
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" const char* __cdecl FOG_GetReturnAddress(); // 0x00408090
 extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine); // 0x00408A60
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 extern D2CriticalSectionStrc* gpRenderCriticalSection; // 0x007C9134
-extern D2DDrawSurfaceStrc* gpDDrawPrimarySurface; // 0x00881278
+struct D2DDrawSurfaceClass;
+extern D2DDrawSurfaceClass* gpDDrawPrimarySurface; // 0x00881278
 extern D2PaletteTableStrc* gpGfxPaletteView; // 0x007C9150
 extern D2TileDrawFunctionsStrc* gpTileDrawFunctions; // 0x007C914C
 extern const char gszEmptyString[]; // 0x006CC837

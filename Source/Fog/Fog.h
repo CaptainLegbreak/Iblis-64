@@ -53,11 +53,14 @@ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x00
 extern "C" int __stdcall connect(unsigned int nSocket, const D2SockAddrInStrc* pName, int nNameLength); // 0x006B014A
 extern "C" int __stdcall getsockname(unsigned int nSocket, D2SockAddrInStrc* pName, int* pnNameLength); // 0x006B0144
 extern "C" long __cdecl ftell(_iobuf* pFile); // 0x00684935
-extern "C" unsigned int __cdecl fwrite(const void* pBuffer, unsigned int nSize, unsigned int nCount, _iobuf* pFile); // 0x00684449
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl fwrite(const void* pBuffer, D2_SIZE_T nSize, D2_SIZE_T nCount, _iobuf* pFile); // 0x00684449
 extern "C" unsigned int __stdcall accept(unsigned int s, D2SockAddrInStrc* pAddr, int* pAddrLen); // 0x006C9B6A
 extern "C" unsigned long __stdcall inet_addr(const char* szAddress); // 0x006B0150
 extern "C" void __cdecl free(void* pMemory); // 0x00683FC0
-extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize); // 0x00683840
+extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x00683840
 extern "C" void* __stdcall CreateToolhelp32Snapshot(unsigned long dwFlags, unsigned long dwProcessId); // 0x006B1446
 extern _iobuf* gapLogFiles[20]; // 0x0075E790
 extern char gaszLogNames[20][0x10]; // 0x0075D148
@@ -72,7 +75,7 @@ extern const unsigned int gdwInvBitMasks[]; // 0x006CE2E8
 extern unsigned long gadwLogWriteTick[20]; // 0x0075D2F0
 extern void* ghDbgHelpDoneEvent; // 0x0098A6BC
 extern void* ghDbgHelpWorkEvent; // 0x0098A6C0
-int __fastcall FOG_SOCKET_WSACleanup(); // 0x0040D8D0
+int __cdecl FOG_SOCKET_WSACleanup(); // 0x0040D8D0
 int __stdcall SRegLoadString(const char* szKeyName, const char* szValueName, unsigned int nFlags, char* szBuffer, unsigned long nBufferSize); // 0x00414E50
 int __stdcall SRegLoadValue(const char* szKeyName, const char* szValueName, unsigned int nFlags, unsigned long* pValue); // 0x00414F10
 int __stdcall SRegSaveString(const char* szKeyName, const char* szValueName, unsigned int nFlags, const char* szString); // 0x00415070
@@ -105,7 +108,10 @@ void* __fastcall ERRORMANAGER_PoolReallocLarge(D2PoolSystemStrc* pSystem, void* 
 
 typedef char* va_list;
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 
 struct AsyncDataLoadFileCallback
 {
@@ -295,10 +301,7 @@ unsigned long __stdcall SFileSetFilePointer(void* hFile, long nDistance, long* p
 #define gwProcessorLevel_0074D8C0 (gtSystemInfo.wProcessorLevel)
 typedef int (__stdcall* SymCleanupFn)(void* hProcess);
 
-struct D2Storm408ElemStrc
-{
-    char unk0x00[0x408];
-};
+#include "D2Storm408Elem.h"
 
 extern "C" __declspec(dllimport) int __stdcall IsBadReadPtr(const void* lp, unsigned int ucb); // 0x006CC238
 extern "C" __declspec(dllimport) int __stdcall IsBadStringPtrA(const char* lpsz, unsigned int ucchMax); // 0x006CC2D0
@@ -476,25 +479,7 @@ typedef int (__stdcall* EnumProcessModulesFn)(void* hProcess, void** phModules, 
 typedef unsigned long (__stdcall* GetModuleBaseNameWFn)(void* hProcess, void* hModule, wchar_t* wszName, unsigned long nSize);
 typedef int (__stdcall* GetModuleInformationFn)(void* hProcess, void* hModule, D2PsapiModuleInfoStrc* pInfo, unsigned long nSize);
 
-struct D2StormArray408Strc
-{
-    unsigned int m_alloc;
-    unsigned int m_count;
-    D2Storm408ElemStrc* m_data;
-    unsigned int m_chunk;
-
-    D2StormArray408Strc* sub_0051D2C0_InitBase();
-    unsigned int CalcChunkSize(unsigned int nCount);
-    void sub_0051D570_FreeData();
-    void ReallocData(unsigned int nCount);
-    void sub_0051D670_FreeData();
-    D2StormArray408Strc* sub_0051D690_Init();
-    void sub_0051D6A0_Clear();
-    D2StormArray408Strc* sub_0051D720_Init();
-    void sub_0051D730_FreeData();
-    D2Storm408ElemStrc* sub_0051D7A0_New();
-    void ReserveInline(unsigned int nCount, int bRound);
-};
+#include "D2StormArray408.h"
 
 typedef unsigned char FOGASTType;
 

@@ -31,7 +31,10 @@ struct D2DataTablesStrc;
 #include "D2GameDecls.h"
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 
@@ -214,7 +217,7 @@ int __fastcall SKILLS_SrvSt07_Impale(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 
-static inline int sub_0044BE50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
@@ -281,7 +284,7 @@ int __fastcall SKILLS_SrvSt08_Strafe(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
 
     if (pTarget)
     {
-        SKILLS_SetParam2(pSkill, sub_0044BE50(pTarget));
+        SKILLS_SetParam2(pSkill, UNITS_GetUnitType(pTarget));
         SKILLS_SetParam3(pSkill, UNITS_GetUnitId(pTarget));
     }
     else

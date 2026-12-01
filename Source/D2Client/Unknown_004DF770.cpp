@@ -48,7 +48,10 @@ struct D2StringSoundStrc
 
 extern D2StringSoundStrc gaStringSounds[]; // 0x0072B0E0
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern D2NpcSoundStrc gaNpcSounds[];                                                               // 0x0072AE28
 
@@ -56,11 +59,7 @@ extern D2NpcSoundStrc gaNpcSounds[];                                            
 
 void __fastcall SOUNDINST_UpdateSoundSlot(D2SlotStrc* pSlot); // 0x004DFC20
 
-void __fastcall D2SOUND_SetSoundNoLoop(D2SoundStrc* pSound, int nValue); // 0x00515A30
-
-void __fastcall D2SOUND_SetSoundLoopStart(D2SoundStrc* pSound, int nValue); // 0x00515A60
-
-extern "C" int __cdecl memcmp(const void* pA, const void* pB, unsigned int nSize);
+extern "C" int __cdecl memcmp(const void* pA, const void* pB, D2_SIZE_T nSize);
 
 
 extern int gnSfxVolume; // 0x00727564

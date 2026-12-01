@@ -4,6 +4,7 @@
 #include "StormApi.h"
 #include "StormApi2.h"
 #include "D2GlideApi.h"
+#include "D2GdiApi.h"
 
 
 extern "C" __declspec(dllimport) void __stdcall SmackClose(D2SmackStrc* hSmack); // 0x006CC608
@@ -15,10 +16,12 @@ extern unsigned char* gpScreenBuffer_007C9154; // 0x007C9154
 extern unsigned char gabGdiSmackPaletteMap[256]; // 0x0098A178
 int gbRemapValid; // 0x0098A27C
 extern tagPALETTEENTRY gatGamePalette[256]; // 0x007C8CC8
-extern void* ghRenderWindow; // 0x007C9140
 static void __stdcall GDISMACK_RemapRows(int nWidth, D2SmackRecordStrc* pRect, unsigned int nRows); // 0x006C9690
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 extern "C" __declspec(dllimport) D2SmackStrc* __stdcall SmackOpen(const char* szName, unsigned int nFlags, unsigned int nExtraBuf); // 0x006CC604
 extern "C" __declspec(dllimport) void __stdcall SmackToBuffer(D2SmackStrc* hSmack, unsigned int nLeft, unsigned int nTop, unsigned int nPitch, unsigned int nHeight, void* pBuffer, unsigned int nFlags); // 0x006CC60C
 int __stdcall SBmpDecodeImage(int nMode, void* pData, int nSize, tagPALETTEENTRY* pPalette, unsigned char* pDest, int nDestSize, int* pWidth, int* pHeight, int* pDepth); // 0x006C6A80
@@ -41,7 +44,7 @@ void __fastcall GDISMACK_GdiCloseSmacker(D2SmackRecordStrc* pRecord)
     pRecord->nType = 0;
 }
 
-static inline void sub_006C9690_RemapSpan(unsigned char* pDst, const unsigned char* pSrc, int nCount)
+static inline void GDISMACK_RemapSpan(unsigned char* pDst, const unsigned char* pSrc, int nCount)
 {
     while (nCount)
     {
@@ -59,7 +62,7 @@ static void __stdcall GDISMACK_RemapRows(int nWidth, D2SmackRecordStrc* pRect, u
     while (nLeft)
     {
         --nLeft;
-        sub_006C9690_RemapSpan(pDst, pSrc, nWidth);
+        GDISMACK_RemapSpan(pDst, pSrc, nWidth);
         pDst += gnRenderWidth;
         pSrc += nWidth;
     }

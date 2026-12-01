@@ -32,6 +32,7 @@
 #include "D2LaunchApi.h"
 #include "D2GfxApi.h"
 #include "D2GlideApi.h"
+#include "D2LangDecls.h"
 
 typedef long (__stdcall* WNDPROC)(void* hWnd, unsigned int uMsg, unsigned int wParam, long lParam);
 
@@ -47,7 +48,10 @@ struct D2GfxDataStrc;
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hWnd, tagRECT* lpRect); // 0x006CC4BC
 
@@ -73,7 +77,7 @@ D2WinControlStrc* gpActiveControlList; // 0x007D55D4
 
 int gbSpriteCacheInitialized; // 0x007D55DC
 
-int (__cdecl* gpfnQuitCallback)(); // 0x007D55EC
+void (__cdecl* gpfnQuitCallback)(); // 0x007D55EC
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
@@ -173,7 +177,8 @@ D2WinControlStrc* __fastcall D2Win_10042_TEXTBOX_Create(int nX, int nY, int nWid
 
 D2WinControlStrc* __fastcall IMAGE2_Create(int nX, int nY, int nWidth, int nHeight, D2CelFileStrc* pCellFile, int pfnOnClick, int pClickRect, int pfHandleVirtualKeyInput); // 0x004FD6C0
 
-D2WinControlStrc* __fastcall IMAGE_Create(int nX, int nY, int nWidth, int nHeight, D2CelFileStrc* pCellFile, int nField4C, int nField50); // 0x004FD770
+struct D2WinImageStrc;
+D2WinImageStrc* __fastcall IMAGE_Create(int nX, int nY, int nWidth, int nHeight, D2CelFileStrc* pCellFile, int nField4C, int nField50); // 0x004FD770
 
 D2WinControlStrc* __fastcall TIMER_Create(int nTimeout, int pfCallback); // 0x004FD9D0
 
@@ -228,8 +233,6 @@ int __fastcall D2Win_10121_GetTextWidth(const Unicode* wszText); // 0x00501820
 
 void __fastcall D2Win_10131_GetTextDimensions(const Unicode* pText, int* pWidth, int* pHeight); // 0x00502520
 
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 int gnRenderMode; // 0x007D5590
 
@@ -350,9 +353,9 @@ void __fastcall TEXTBOX_AddText(D2WinControlStrc* pControl, const Unicode* pText
 
 int __fastcall TEXTBOX_AddLine(D2WinTextBoxStrc* ptTextData, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
 
-void __fastcall sub_004FDAD0_SetKeyCallback(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
+void __fastcall EDITBOX_SetKeyFilter(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
 
-void __fastcall sub_004FDB00_SetEnterCallback(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
+void __fastcall EDITBOX_SetChangeCallback(D2WinControlStrc* pControl, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
 
 void __fastcall sub_004FDD50_SetMaxLength(D2WinControlStrc* pControl, int nLength); // 0x004FDD50
 
@@ -399,7 +402,7 @@ extern "C" const char gszD2SfxMpq[]; // 0x006DC764
 
 extern "C" const char gszD2DataMpq[]; // 0x006DC770
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 
 void __stdcall D2GFX_SetPalette(tagPALETTEENTRY* pPalette); // 0x004F63D0
 
@@ -561,7 +564,7 @@ int __stdcall CURSOR_SetCellFile(D2CelFileStrc* pCellFile)
 }
 
 // 0x004F9180
-void __stdcall D2Win_SetQuitCallback(int (__cdecl* pfnQuitCallback)())
+void __stdcall D2Win_SetQuitCallback(void (__cdecl* pfnQuitCallback)())
 {
     gpfnQuitCallback = pfnQuitCallback;
 }

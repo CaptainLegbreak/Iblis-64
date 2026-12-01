@@ -89,7 +89,7 @@ extern "C" void __fastcall BUTTON_SetBaseFrame(D2WinButtonStrc* ptBtnData, int n
 void __fastcall BUTTON_SetStringId(D2WinButtonStrc* pButton, int nStringId); // 0x00500BF0
 void __stdcall FONT_UnloadFonts(); // 0x005015F0
 int __stdcall FONT_GetFontHeight(); // 0x00501A40
-unsigned int __fastcall FONT_IsCharValid(unsigned char nCharCode); // 0x00502550
+unsigned int __fastcall FONT_IsCharValid(char nCharCode); // 0x00502550
 void __fastcall D2Win_10134_DrawCellFile(D2CelFileStrc* pCell, int nX, int nY, int nAlign, int eDrawMode, int nShift); // 0x00502680
 int __fastcall D2Win_10127_SetFont(int nFontSize); // 0x00502EF0
 void __stdcall FONT_DrawQueuedFramedText(); // 0x00503000

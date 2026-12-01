@@ -100,7 +100,7 @@ struct BigStack
 };
 
 // 0x00420EB0
-static unsigned int __stdcall sub_00420EB0_AddWithCarry(unsigned __int64 nValue, unsigned __int64* pAccumulator)
+static unsigned int __stdcall SBIG_AddWithCarry(unsigned __int64 nValue, unsigned __int64* pAccumulator)
 {
     *pAccumulator += nValue;
     const unsigned __int64 nCarry = *pAccumulator < nValue ? 1ui64 : 0ui64;
@@ -137,7 +137,7 @@ void __stdcall Square(BigBuffer* pResult, BigBuffer* pA, BigStack* pStack)
             const unsigned __int64 nSum = pWork->AtInline(i + j) + nProduct;
             if (j < i)
                 nCarry += nProduct;
-            pWork->AtInline(k) = sub_00420EB0_AddWithCarry(nSum, &nCarry);
+            pWork->AtInline(k) = SBIG_AddWithCarry(nSum, &nCarry);
         }
         pWork->AtInline(j + i) = (unsigned int)nCarry;
     }

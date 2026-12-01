@@ -62,6 +62,7 @@ extern D2NpcButtonStrc gaNpcButtons[4]; // 0x007BC9E0
 #include "D2WinApi.h"
 #include "FogApi2.h"
 #include "D2WinApi2.h"
+#include "D2LangDecls.h"
 
 
 
@@ -140,8 +141,6 @@ void __stdcall TEXT_KeyUpMsg(SMSGHANDLER_PARAMS* pMsg); // 0x004A1770
 void __cdecl MONSTER_BeginTradeWait(); // 0x004B8CB0
 
 void __fastcall sub_004DC2B0(void* pResource); // 0x004DC2B0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource); // 0x005267E0
 
@@ -467,16 +466,15 @@ extern int gbStashGoldButtonDown; // 0x007BCE34
 
 static int __stdcall INV_IsMouseInBox(int nLeft, int nBottom, int nWidth, int nHeight); // 0x00486820
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern "C" size_t __cdecl strlen(const char* szString);
 
 
 void __fastcall PLAYER_SetPanelSlide(int nMode); // 0x0045AEA0
-
-Unicode* __fastcall UNICODE_FindSubstring(const Unicode* pString, const Unicode* pPattern); // 0x00526940
-
-
 
 void __fastcall TEXT_DrawCenteredText(int nLeft, int nY, int nRight, const Unicode* wszText, int nColor); // 0x004A7080
 
@@ -661,7 +659,7 @@ void __fastcall CURSOR_ResetCursorState(int nArg, int nArg2); // 0x00468040
 
 void __fastcall MSG_SendDwords3(unsigned char nHeader, unsigned int nArg1, unsigned int nArg2, unsigned int nArg3); // 0x004786D0
 
-void __fastcall sub_004B9070(int nArg); // 0x004B9070
+void __fastcall MONSTER_SendPosition(int nArg); // 0x004B9070
 
 int __fastcall ITEM_GetItemUseSound(D2UnitStrc* pItem); // 0x004C1E20
 
@@ -1295,7 +1293,10 @@ struct D2SendPacket6BStrc
     unsigned char nHeader;
 };
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 #include "D2PanelTab.h"
 D2CelFileStrc* __cdecl GAME_GetBuySellButtonCells(); // 0x00454600
 
@@ -1480,8 +1481,8 @@ void __cdecl sub_00477DD0()
 {
     int aPacket[4];
     unsigned int aName[3];
-    unsigned short wLow;
-    unsigned short wHigh;
+    unsigned char aLow[2];
+    unsigned char aHigh[2];
 
     aName[0] = gtPongData.dwEncodedName0 * 0x470E31C1;
     aName[1] = gtPongData.dwEncodedName1 * 0x470E31C1;
@@ -1496,24 +1497,17 @@ void __cdecl sub_00477DD0()
         if (hModule)
         {
             char* pAddress = hModule + nOffset;
-            if (ReadProcessMemory(GetCurrentProcess(), pAddress, &wLow, 2, 0))
+            if (ReadProcessMemory(GetCurrentProcess(), pAddress, aLow, 2, 0))
             {
-                if (ReadProcessMemory(GetCurrentProcess(), pAddress + 0x20, &wHigh, 2, 0))
+                if (ReadProcessMemory(GetCurrentProcess(), pAddress + 0x20, aHigh, 2, 0))
                 {
-                    // __assume: keeps the bytes collecting in nValue's own register, as the original does; no plain form found
-                    nValue = !hModule ? 0 : HIBYTE(wHigh);
-                    __assume(nValue != 0x80000000);
+                    nValue = aHigh[1];
                     nValue <<= 8;
-                    __assume(nValue != 0x80000000);
-                    nValue |= LOBYTE(wHigh);
-                    __assume(nValue != 0x80000000);
+                    nValue |= aHigh[0];
                     nValue <<= 8;
-                    __assume(nValue != 0x80000000);
-                    nValue |= HIBYTE(wLow);
-                    __assume(nValue != 0x80000000);
+                    nValue |= aLow[1];
                     nValue <<= 8;
-                    __assume(nValue != 0xFFFFFFFF);
-                    nValue |= LOBYTE(wLow);
+                    nValue |= aLow[0];
                 }
             }
         }
@@ -3483,7 +3477,7 @@ int __cdecl INV_CheckTradeClickDelay()
     {
         return 1;
     }
-    if (sub_004B9180())
+    if (MONSTER_PollWait())
     {
         sub_004B90B0();
         return 0;
@@ -5100,7 +5094,7 @@ void __stdcall INV_TradePanelMsg(SMSGHANDLER_PARAMS* pMsg)
         {
             if (gbTradeAccepted && gbTradeAcceptButtonDown)
             {
-                sub_004B9070(0);
+                MONSTER_SendPosition(0);
             }
             gbPanelButtonClicked = 0;
             gbTradeAcceptButtonDown = 0;
@@ -5447,7 +5441,7 @@ void __fastcall INV_RecordStashUnitId(D2UnitStrc* pUnit)
 
 void __cdecl sub_J08_Emit_0048B540(D2UnitStrc* pUnit)
 {
-    sub_0048B0A0(pUnit);
+    INV_DrawMercEmptyBodyLocs(pUnit);
     INV_DrawUnitEquippedItems(pUnit);
     INV_DrawMercEquipHighlights(pUnit);
 }
@@ -7302,7 +7296,7 @@ void __cdecl sub_19F4_Emit_0048A990(D2UnitStrc* pUnit)
     INV_DrawUnitName(pUnit);
     INV_DrawPanelLabels();
     INV_DrawMercStats(pUnit);
-    sub_0048B0A0(pUnit);
+    INV_DrawMercEmptyBodyLocs(pUnit);
 }
 
 // 0x0048D1D0

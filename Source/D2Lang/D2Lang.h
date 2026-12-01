@@ -26,10 +26,13 @@ struct D2LangCharMapEntryStrc
     unsigned short wChar;
 };
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 
 Unicode* __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
-extern "C" void* __cdecl bsearch(const void* pKey, const void* pBase, unsigned int nCount, unsigned int nSize, int (__cdecl* pfCompare)(const void*, const void*)); // 0x006881B1
+extern "C" void* __cdecl bsearch(const void* pKey, const void* pBase, D2_SIZE_T nCount, D2_SIZE_T nSize, int (__cdecl* pfCompare)(const void*, const void*)); // 0x006881B1
 extern D2LangByteRangeStrc* gpLeadByteRanges; // 0x00882B28
 extern unsigned short* gpCharMapIndex; // 0x00882B2C
 int __cdecl UNISYS_CompareKey(const void* pLeft, const void* pRight); // 0x00527AE0

@@ -68,7 +68,10 @@ unsigned int gnRecordCount; // 0x007768A4
 
 int gnTickAtReset; // 0x007768A0
 
-extern "C" void* __cdecl memset(void*, int, unsigned int);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void*, int, D2_SIZE_T);
 
 enum D2SMemBlockFlags
 {

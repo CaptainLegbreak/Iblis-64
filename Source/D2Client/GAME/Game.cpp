@@ -39,6 +39,8 @@
 #include "D2McpInfo.h"
 #include "D2GameDecls.h"
 #include "D2GameApi.h"
+#include "D2MCPClientApi.h"
+#include "D2LangDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -275,13 +277,7 @@ extern int gfCharSelCancelled; // 0x0077AC04
 
 extern int gdwGlobal_0077BBF8; // 0x0077BBF8
 
-extern char gszMcpGameServerIP[]; // 0x007992CC
-
-extern int gnMcpGameToken; // 0x00798FB0
-
 extern int gdwGlobal_0079929C; // 0x0079929C
-
-extern int gdwMcpGameHash; // 0x00798F88
 
 extern int gbConnectFailed; // 0x007A0460
 
@@ -343,7 +339,10 @@ struct PairStrc_0044DEE0
 
 extern "C" char* __cdecl strcpy(char* pDest, const char* pSource);
 
-extern "C" unsigned int __cdecl strlen(const char* pString);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* pString);
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC218
 
@@ -355,8 +354,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* lpOutputString); // 0x006CC200
 
 void __cdecl GAME_RegisterWindowHandlers(); // 0x00451F20
-
-extern unsigned short gwMcpRequestId; // 0x00798F8C
 
 D2ConfigStrc* gpClientConfig; // 0x007A0438
 
@@ -380,15 +377,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 extern "C" int __cdecl abs(int nValue);
 
-extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize); // 0x00683840
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-
-
-
-
-
+extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x00683840
 
 void __fastcall CUNIT_DispatchMouseWheel(int nSteps); // 0x004693B0
 
@@ -1023,14 +1012,7 @@ unsigned char gnClientDifficulty;                                               
 
 void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int nFlags); // 0x00413020
 
-struct D2Warden47F930Strc
-{
-    int n00;
-    int n04;
-    int n08;
-
-    D2Warden47F930Strc();
-};
+#include "D2Warden47F930.h"
 
 typedef void (__stdcall* AUTOMAPFN)(void* pRoom);
 
@@ -1102,7 +1084,7 @@ extern D2McpPacketHandler gpfnMcpPacketHandlers[]; // 0x0070ED00
 
 extern int gnSavedScreenWidth; // 0x00711474
 
-extern void (__fastcall* gpfnMcpMotdCallback)(void* pArg); // 0x00799308
+extern void (__fastcall* gpfnMcpMotdCallback)(int nPlayerId, int nDataLength, const char* szName); // 0x00799308
 
 int gaStateStack[4]; // 0x007A0424
 
@@ -1129,7 +1111,7 @@ extern "C" __declspec(dllimport) void* __stdcall LoadLibraryExA(const char* szFi
 
 extern "C" __declspec(dllimport) void* __stdcall LoadAcceleratorsA(void* hInstance, const char* szTableName); // 0x006CC4A0
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
 
 int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char* szName, int nSize, int nUnused); // 0x00409DD0
 
@@ -1225,7 +1207,7 @@ extern int gbRecordPlaying;                                                     
 
 extern int gaUIVarStates[];                                                                        // 0x007A27C0
 
-Unicode gwszPopUpText[80];                                                                              // 0x007A2C80
+extern Unicode gwszPopUpText[80];                                                                              // 0x007A2C80
 
 extern int gnPopUpTextX;                                                                              // 0x007A2D20
 
@@ -1270,7 +1252,7 @@ extern unsigned int gnTickCounter_007A0498; // 0x007A0498
 
 
 
-extern "C" Auxiliary* __cdecl sub_004646A0_GetAuxiliary();
+extern "C" Auxiliary* __cdecl sub_004646A0_GetAuxiliary(); // 0x004646A0
 
 extern "C" void __stdcall ENVIRONMENT_InitializeEnvironment(Context* context,Auxiliary* auxiliary,int mode,int angle,int flag); // 0x0061C240
 
@@ -1332,8 +1314,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void
 int __stdcall WINMAIN_ProcessCommandLine(void* pArg); // 0x0044B6B0
 
 int __stdcall SCMD_WindowProc(void* hWnd, unsigned int uMessage, unsigned int wParam, int lParam); // 0x00451B30
-
-void* __stdcall D2Win_GetArchive(int nArg); // 0x004FAC80
 
 extern "C" int __cdecl GAME_ShutdownIfActive(); // 0x0044BB80
 
@@ -1410,7 +1390,7 @@ extern "C" const char* __fastcall ROSTER_GetEntryName(D2StoredUnitRecordStrc* pE
 
 int __fastcall ROSTER_GetKillCount(D2StoredUnitRecordStrc* pEntry); // 0x00479B80
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
 
 void __cdecl GAME_DrawEndGameTitle(); // 0x0044D3E0
 
@@ -1533,7 +1513,7 @@ static D2CelFileStrc* s_pEndGameOkCell; // 0x007A06FC
 
 union D2SeedStrc;
 struct D2SaveHeaderStrc;
-extern "C" unsigned int __cdecl fwrite(const void* pBuffer, unsigned int nSize, unsigned int nCount, _iobuf* pFile); // 0x00684449
+extern "C" D2_SIZE_T __cdecl fwrite(const void* pBuffer, D2_SIZE_T nSize, D2_SIZE_T nCount, _iobuf* pFile); // 0x00684449
 
 struct D2SaveHeaderStrc
 {
@@ -1569,7 +1549,7 @@ void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsig
 void __cdecl RECORD_FreeMsgRecordChunks(); // 0x00451850
 void __cdecl ROSTER_FreeRosterLists(); // 0x004794B0
 void __cdecl ROSTERPETS_FreeRosterPets(); // 0x00478A50
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount); // 0x00687330
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds); // 0x006CC230
 void __cdecl WINMAIN_DrainPacketQueues(); // 0x0044C6E0
 
@@ -3695,7 +3675,7 @@ void __cdecl GAME_ExitForCinematic()
 {
     WINMAIN_SetExitApplication(0);
     gbCinematicExit = 1;
-    sub_00477EE0();
+    INV_SendLeaveGame();
     gbLeavingGame = 1;
 }
 
@@ -3865,7 +3845,7 @@ void __stdcall GAME_HandleCloseMessage(SMSGHANDLER_PARAMS* pMsg)
         pMsg->bReturn = 0;
         return;
     }
-    sub_00477EE0();
+    INV_SendLeaveGame();
     gbCinematicExit = 1;
     pMsg->bReturn = 1;
     pMsg->lResult = 0;
@@ -4290,7 +4270,7 @@ void __cdecl GAME_ResetBetaScreen()
 {
     gnBetaScreens = 1;
     gnBetaScreenIndex = 0;
-    sub_00477EE0();
+    INV_SendLeaveGame();
     gbLeavingGame = 1;
 }
 
@@ -4554,7 +4534,7 @@ D2StormListAStrc::D2StormListAStrc(const D2StormListAStrc& source)
     m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
 }
 
-inline void* __cdecl operator new(unsigned int nSize, void* pWhere) throw()
+inline void* __cdecl operator new(D2_SIZE_T nSize, void* pWhere) throw()
 {
     return pWhere;
 }
@@ -4862,7 +4842,7 @@ int __stdcall GAME_RunGameFrame(int nUnused)
         return 0;
     }
 
-    sub_00480340();
+    WARDENCLIENT_ResetWarden();
     sub_004FB480_SetActA(0);
     UI_CloseUIVars(1, 0);
     if (gnGameType == 0 || gnGameType == 1)
@@ -5211,7 +5191,7 @@ void __cdecl GAME_InitColors()
     INV_InitColorTable();
     PANEL_SetRedColour();
     PANEL_SetBlackColour();
-    sub_004AB2F0();
+    SKILLTREE_SetBlackColor();
     VIEW_InitTextColorRed();
     HIREABLES_InitTextColorA();
     VIEW_InitBeltColors();
