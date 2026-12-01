@@ -1,12 +1,11 @@
 #include "D2Glide.h"
 
 #include "D2DrlgMaps.h"
+#include "D2GlideDecls.h"
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
-
-extern int* gpnPerspectiveTable; // 0x00880B6C
 
 // 0x0050DC80
 void __cdecl GLPERSPECTIVE_AllocPerspectiveTable()

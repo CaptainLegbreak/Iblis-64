@@ -12,16 +12,13 @@ struct D2GameStrc;
 struct D2UnitStrc;
 
 
-struct D2ClientStrc
-{
-    void PARTYSCREEN_SendEventUpdateToClient(int nUnitGUID, unsigned char nType);                           // 0x005A5690
-};
+#include "D2GameClient.h"
 
 typedef void(__fastcall* PARTYCALLBACK)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
 
 #include "D2GameFuncs.h"
 #include "D2GameDecls.h"
-void __fastcall PARTY_IteratePartyMembers(D2GameStrc* pGame, short nPartyId, PARTYCALLBACK pfCallback, void* pArg); // 0x00540510
+void __fastcall PARTY_IteratePartyMembers(D2GameStrc* pGame, unsigned short nPartyId, void (__fastcall * pCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArgs), void* pArgs); // 0x00540510
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();                                    // 0x006CC260
 
 // 0x005A5DC0

@@ -15,11 +15,7 @@ struct D2NetLockStrc
     void Unlock(int nUnused);
 };
 
-struct D2Net52BE10Strc
-{
-    char unk0x00[0xD0];
-    char aData[4];
-};
+#include "D2Net52BE10.h"
 
 extern "C" const char* gData_00730F84[15] = { // 0x00730F84
     "English",

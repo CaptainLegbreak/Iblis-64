@@ -46,6 +46,7 @@
 #include "D2LangApi.h"
 #include "D2CommonApi2.h"
 #include "D2ClientApi.h"
+#include "D2LangDecls.h"
 
 
 
@@ -60,7 +61,10 @@ static inline D2CharStatsTxt* sub_GetCharStatsTxtRecord(int nClass)
     return 0;
 }
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 extern D2CombinedStatIdStrc gaCombinedStatIds[]; // 0x0072CDD0
@@ -85,12 +89,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
-
-
-
-
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 
 
@@ -933,7 +931,7 @@ static int SKILLDESC_GetSetBonusCount(unsigned int nSetItemMask)
     return gaSetMaskToBonusMappingTable[nSetItemMask];
 }
 
-void __fastcall sub_004E5A10_UseBonusCount(int nCount);
+void __fastcall sub_004E5A10_UseBonusCount(int nCount); // 0x004E5A10
 
 void __stdcall sub_004E5A10_Emit(int nUnused, unsigned int nSetItemMask)
 {

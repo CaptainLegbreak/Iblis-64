@@ -2,6 +2,7 @@
 #include "D2Primitives.h"
 #include "FogApi.h"
 #include "StormApi2.h"
+#include "D2BNClientDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -16,43 +17,17 @@ struct D2FileTimeStrc;
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-struct D2Storm408ElemStrc
-{
-    unsigned int nFlags;
-    unsigned int nStamp;
-    char szText[0x400];
-};
+#include "D2Storm408Elem.h"
 
 extern "C" const char gszTypeNewsTableItem_0072FF8C[]; // 0x0072FF8C
 
-struct D2StormArray408Strc
+#include "D2StormArray408.h"
+
+inline D2StormArray408Strc::~D2StormArray408Strc()
 {
-    unsigned int m_alloc;
-    unsigned int m_count;
-    D2Storm408ElemStrc* m_data;
-    unsigned int m_chunk;
-    D2Storm408ElemStrc* BNNEWS_At(unsigned int nIndex); // 0x0051D2A0
-    unsigned int CalcChunkSize(unsigned int nCount);                                           // 0x0051D2F0
-    void ReallocData(unsigned int nCount);                                                     // 0x0051D5D0
-    void BNNEWS_Reserve(unsigned int nCount, int bRound); // 0x0051D6D0
-    void BNNEWS_Grow(unsigned int nCount); // 0x0051D7F0
-    D2StormArray408Strc* sub_0051D2C0_InitBase();
-    void sub_0051D570_FreeData();
-    void sub_0051D670_FreeData();
-    D2StormArray408Strc* sub_0051D690_Init();
-    void sub_0051D6A0_Clear();
-    D2StormArray408Strc* sub_0051D720_Init();
-    void sub_0051D730_FreeData();
-    D2Storm408ElemStrc* sub_0051D7A0_New();
-    void ReserveInline(unsigned int nCount, int bRound);
-    ~D2StormArray408Strc()
-    {
-        if (m_data)
-            SMemFree(m_data, gszTypeNewsTableItem_0072FF8C, -2, 0);
-    }
-    static void operator delete(void* pMemory);
-    void BNNEWS_SetCount(unsigned int nCount); // 0x0051D810
-};
+    if (m_data)
+        SMemFree(m_data, gszTypeNewsTableItem_0072FF8C, -2, 0);
+}
 
 int gbNewsActive; // 0x00881C24
 
@@ -64,15 +39,16 @@ unsigned int gnNewsFirstIndex;        // 0x00881C40
 
 int (__fastcall* gpfnNewsMessage)(unsigned int nStamp, const char* szText); // 0x00881C28
 
-inline void* operator new(unsigned int, void* pPlace) throw();
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+inline void* operator new(D2_SIZE_T, void* pPlace) throw();
 
 extern "C" size_t __cdecl strlen(const char* szString);
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
 extern "C" __declspec(dllimport) int __stdcall SystemTimeToFileTime(const D2SystemTimeStrc* pSystemTime, D2FileTimeStrc* pFileTime); // 0x006CC26C
-
-int __fastcall CACHE_WriteCachedFile(const char* szName, const void* pData, unsigned int nSize, const D2FileTimeStrc* pFileTime, unsigned int nSeconds1, unsigned int nSeconds2); // 0x00519DB0
 
 extern "C" const char gszBNNewsFile[]; // 0x006DF228
 
@@ -260,7 +236,7 @@ inline void D2StormArray408Strc::operator delete(void* pMemory)
     SMemFree(pMemory, "delete", -1, 0);
 }
 
-inline void* operator new(unsigned int, void* pPlace) throw()
+inline void* operator new(D2_SIZE_T, void* pPlace) throw()
 {
     return pPlace;
 }

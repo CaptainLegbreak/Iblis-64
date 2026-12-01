@@ -272,7 +272,7 @@ D2ClientValues40Strc* __fastcall SHOWITEMS_ClearValues(D2ClientValues40Strc* pVa
 // 0x004C0D00
 void __cdecl USEITEM_LeaveGame()
 {
-    sub_00477EE0();
+    INV_SendLeaveGame();
     WINMAIN_SetExitApplication(0);
     GAME_SetCinematicExit(1);
     GAME_RequestExit();

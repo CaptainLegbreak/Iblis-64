@@ -5,6 +5,7 @@
 #include "D2GlideTypes.h"
 #include "D2CmpTiles.h"
 #include "FogApi.h"
+#include "D2CMPDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -23,7 +24,10 @@ struct D2TileLibraryEntryStrc;
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
 
@@ -45,7 +49,7 @@ struct D2TileRecordStrc
 };
 
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 
 struct D2TileListHeaderStrc;
 
@@ -57,7 +61,7 @@ struct D2CmpTileInfoStrc;
 
 D2TileListHeaderStrc* __cdecl TileAllocSubTile(); // 0x006094B0
 
-void __fastcall sub_005179B3_ConvertCelPixels(void* pDst, void* pSrc, int nRows, unsigned int nSrcSize, unsigned int nWidth, int nRows2);
+void __fastcall HELL_CopyRect(unsigned char* pDest, const unsigned char* pSource, int nDestPitch, int nSourcePitch, int nRows, int nWidth); // 0x005179B3
 
 extern D2CmpSubTilePosStrc gatSubTilePositions[25]; // 0x00743500
 
@@ -92,8 +96,6 @@ static int __stdcall TileHasNonKeyPixel(D2CmpColorStrc tColor, const unsigned ch
 typedef unsigned char (__stdcall* D2CmpMapColorFn)(unsigned char nRed, unsigned char nGreen, unsigned char nBlue);
 
 void __fastcall SubTileConvert24To8(D2GlideTileStrc* pDst, const D2GlideTileStrc* pSrc, D2CmpColorStrc tTransparent, D2CmpMapColorFn pfnMapColor); // 0x0060D5B0
-
-void __fastcall SubTileEncodeFloor(D2GlideTileStrc* pRecord); // 0x0060DB20
 
 void __stdcall TileProjectSerialize(D2TileLibraryHeaderStrc* pLibrary, unsigned char** ppData, int* pnSize);
 
@@ -301,7 +303,7 @@ void __stdcall TileAddAddSubTile(D2CmpTileStrc* pTile, unsigned char* pPixels, i
     pNode->nLength = 0xC00;
     pNode->pData = ptData;
     pNode->nFormat = 0x1001;
-    sub_005179B3_ConvertCelPixels(ptData, pPixels, 0x60, nPitch, 0x20, 0x60);
+    HELL_CopyRect(ptData, pPixels, 0x60, nPitch, 0x20, 0x60);
     if (nX < pTile->nMinX)
         pTile->nMinX = nX;
     if (nX + 0x20 > pTile->nMaxX)
@@ -543,7 +545,7 @@ static int TileProjectGetSerializedSize(D2TileLibraryHeaderStrc* pLibrary)
     return nSize;
 }
 
-static int sub_0060A050_PackBlockSubs(unsigned char* pDst, D2TileLibraryEntryStrc* pBlock)
+static int TILECMP_PackBlockSubs(unsigned char* pDst, D2TileLibraryEntryStrc* pBlock)
 {
     unsigned char* pWrite = pDst;
     int nSize = pBlock->nBlocks * sizeof(D2GlideTileStrc);
@@ -711,7 +713,7 @@ void __stdcall TileProjectNormalizeHeaders(D2TileLibraryHeaderStrc* pLibrary, D2
 // 0x0060A440
 D2TileLibraryHashStrc* __fastcall TileProjectBuildFindTable(D2TileLibraryHeaderStrc* pLibrary)
 {
-    D2TileLibraryHashStrc* pHash = sub_0060CDB0_AllocTileHash();
+    D2TileLibraryHashStrc* pHash = FindTileCreateTable();
     D2_ASSERT(pHash, 0x3B9);
     D2_ASSERT(pLibrary, 0x3BA);
 

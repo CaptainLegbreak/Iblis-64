@@ -15,8 +15,6 @@ extern int gnSoundEnvironId; // 0x0072ADE4
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
-void __fastcall D2SOUND_SetEaxEnvironment(D2EaxEnvironmentStrc* pEnviron); // 0x00513C50
-
 // 0x004DF630
 int __fastcall SOUNDINST_ReadWaveFormat(D2SoundsTxt* pEntry)
 {

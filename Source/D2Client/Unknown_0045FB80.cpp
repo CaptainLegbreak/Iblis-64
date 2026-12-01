@@ -16,7 +16,10 @@
 #include "D2ClientDecls.h"
 #include "D2ClientApi.h"
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const char* szFormat, ...);
 
 extern D2DataTablesStrc* sgptDataTables;
@@ -29,12 +32,11 @@ extern "C" int gbSkillPointsHighlight;
 extern int gaSkillButtonFrame[];
 extern int gaSkillButtonState[];
 
-void __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg);
+void __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
 D2UnitStrc* __cdecl CUNIT_GetPlayerUnit();
-void __stdcall CURSOR_HandleButtonUp(SMSGHANDLER_PARAMS* pMsg); // 0x00467FA0
 void __fastcall TEXT_DrawCenteredText(int nLeft, int nY, int nRight, const Unicode* wszText, int nColor); // 0x004A7080
 int __fastcall SOUNDINST_PlaySound(int nSoundId, int nArg1, int nArg2, int nArg3, int nArg4);
-void __fastcall sub_00502280_SetPopUpText(const Unicode* wszText, int nX, int nY, int nArg4, int nArg5);
+void __fastcall sub_00502280_SetPopUpText(const Unicode* wszText, int nX, int nY, int nArg4, int nArg5); // 0x00502280
 #define BITARRAY_CHECK(pBytes, nBit) ((pBytes)[(nBit) >> 3] & gdwBitMasks[(nBit) & 7])
 
 static inline D2SkillsTxt* SKILLTREE_GetSkillsTxtRecord(int nSkillId)

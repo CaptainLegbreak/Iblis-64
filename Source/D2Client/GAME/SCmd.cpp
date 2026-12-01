@@ -35,6 +35,7 @@
 #include "D2ClientUnitSpawn.h"
 #include "D2GameApi.h"
 #include "D2ClientApi.h"
+#include "D2LangDecls.h"
 
 struct D2ActiveRoomStrc;
 
@@ -138,7 +139,10 @@ extern "C" __declspec(dllimport) int __stdcall DispatchMessageA(const D2WinMsgSt
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned int nMilliseconds); // 0x006CC258
 
-extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize); // 0x00683840
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x00683840
 
 
 
@@ -146,8 +150,6 @@ extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSiz
 
 
 
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 
@@ -222,7 +224,7 @@ extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 extern void* gpBloodRemap; // 0x007BB384
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 
@@ -378,7 +380,7 @@ struct D2Packet96RecordStrc
 
 
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 
 
 int gnPacketBytes; // 0x007A6AF4
@@ -394,7 +396,7 @@ extern "C" const char gszSCmdSourceFile[];
 int gnPacketRecordSize; // 0x007A5230
 
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 
 #pragma pack(push, 1)
@@ -1819,7 +1821,7 @@ void __fastcall SCMD_DropUnitItems(D2GSPacketSrv74* pPacket)
             return;
         D2DynamicPathStrc* pPath = pOther->pDynamicPath;
         PATH_SetMoveTestCollisionMask(pPath, 0);
-        sub_00649190_SetPathMode(pOther, 5);
+        PATH_SetUnitCollisionPattern(pOther, 5);
         D2_ASSERT(PATH_PlaceUnitAtDestination(pPath, pOther, UNITS_GetRoom(pUnit), CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit)), 0xABA);
         PATH_SetDirection(pOther->pDynamicPath, PATH_GetDirection(pUnit->pDynamicPath));
     }

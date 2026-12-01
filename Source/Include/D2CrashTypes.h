@@ -47,6 +47,27 @@ struct D2CrashModuleListStrc
     D2CrashModuleStrc aModules[0x100]; // 0x04
 };
 
+// A module record cleared on construction (the crash report's per-module walk).
+struct D2CrashModuleInitStrc : D2CrashModuleStrc
+{
+    D2CrashModuleInitStrc()
+    {
+        pBase = 0;
+        nSize = 0;
+        nTimeStamp = 0;
+        tGuid.Data1 = 0;
+        tGuid.Data2 = 0;
+        tGuid.Data3 = 0;
+        *(unsigned long*)&tGuid.Data4[0] = 0;
+        *(unsigned long*)&tGuid.Data4[4] = 0;
+        nAge = 0;
+        nTimeDateStamp = 0;
+        nVersion = 0;
+        szName[0] = 0;
+        szPath[0] = 0;
+    }
+};
+
 struct D2CvRsdsStrc
 {
     unsigned long dwCvSignature; // 0x00

@@ -114,7 +114,10 @@ typedef void(__fastcall* PartyCommandFunc)(D2GameStrc* pGame, D2UnitStrc* pPlaye
 typedef int(__stdcall* FARPROC)();
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern const PartyCommandFunc gpfnPartyCommands[10]; // 0x006E2218
 
@@ -2530,7 +2533,7 @@ static inline D2MissilesTxt* DATATBLS_GetMissilesTxtRecord(int nMissileId)
     return 0;
 }
 
-static inline int sub_005A3610_IsWideMissile(int nMissileId)
+static inline int MONSTERUNIQUE_IsWideMissile(int nMissileId)
 {
     if (nMissileId < 0x3F)
     {
@@ -2640,7 +2643,7 @@ void __fastcall MONSTERUNIQUE_CreateMultishotMissiles(D2GameStrc* pGame, D2UnitS
         nDeltaY = 1;
     }
 
-    if (sub_005A3610_IsWideMissile(nMissileId))
+    if (MONSTERUNIQUE_IsWideMissile(nMissileId))
     {
         nDeltaY = 0;
         nDeltaX = 0;

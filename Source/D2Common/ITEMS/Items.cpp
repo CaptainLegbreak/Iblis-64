@@ -160,7 +160,10 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
@@ -293,14 +296,9 @@ typedef char check_int_width[(sizeof(int) == 4) ? 1 : -1];
 
 typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : -1];
 
-struct D2MonLvlTxt
-{
-    char unk0x00[0x78];
-};
+#include "D2MonLvlTxt.h"
 
 typedef char check_states_size[(sizeof(D2StatesTxt) == 0x3C) ? 1 : -1];
-
-typedef char check_monlvl_size[(sizeof(D2MonLvlTxt) == 0x78) ? 1 : -1];
 
 typedef char check_skills_size[(sizeof(D2SkillsTxt) == 0x23C) ? 1 : -1];
 
@@ -1224,7 +1222,7 @@ void __stdcall ITEMS_SetOrRemoveFlag(int* pFlags, int nFlag, int bSet)
 }
 
 // 0x0062A360
-int __stdcall D2COMMON_11079_Return0(int nUnused1, int nUnused2)
+int __stdcall D2COMMON_11079_Return0(D2UnitStrc* pUnit, D2UnitStrc* pItem)
 {
     return 0;
 }

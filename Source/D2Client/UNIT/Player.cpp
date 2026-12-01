@@ -460,7 +460,7 @@ void __fastcall PLAYER_InitClientPlayer(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRo
     if (pUnit->dwAnimMode == 0x11 || pUnit->dwAnimMode == 0)
     {
         PATH_RemoveCollisionFootprintForUnit(pUnit, 1);
-        sub_00649190_SetPathMode(pUnit, 5);
+        PATH_SetUnitCollisionPattern(pUnit, 5);
         PATH_SetFootprintCollisionMask(pUnit->pDynamicPath, 0x8000);
     }
 
@@ -2125,7 +2125,10 @@ int __fastcall PLAYER_PlayerCommand(int nCommand, int nX, int nY, int nKeyFlags)
     return 1;
 }
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 struct D2PlayerModeInfoStrc
 {
     int nType;

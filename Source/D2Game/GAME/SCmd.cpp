@@ -131,9 +131,12 @@ void __stdcall ITEMS_SetInvPage(D2UnitStrc* pItem, unsigned char nPage); // 0x00
 unsigned char __stdcall ITEMS_GetItemCell(D2UnitStrc* pItem); // 0x006282F0
 
 
-extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDest, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
@@ -153,7 +156,7 @@ extern const char text_006CC837[]; // 0x006CC837
 
 __declspec(noreturn) void __cdecl sub_00681E09(int); // 0x00681E09
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 #include "D2GSPacketSrv27.h"
 
@@ -2286,7 +2289,7 @@ static inline int Log2Ceil(int nValue)
     return nValue < 3 ? 1 : ERRORMANAGER_GetBitWidth(nValue - 1);
 }
 
-static inline int sub_0044BE50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     int nType = 6;
     if (pUnit)
@@ -2305,7 +2308,7 @@ static inline int UNITS_GetWeaponClass(D2UnitStrc* pUnit)
     return pUnit->dwClassId;
 }
 
-static inline int sub_00451F50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitId(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
@@ -2336,7 +2339,7 @@ static inline int UNITS_HasStoredOwnerInfo(D2UnitStrc* pUnit)
 
 static inline int CLIENTS_GetUnitXByType(D2UnitStrc* pUnit)
 {
-    switch (sub_0044BE50(pUnit))
+    switch (UNITS_GetUnitType(pUnit))
     {
     case UNIT_OBJECT:
     case UNIT_ITEM:
@@ -2348,7 +2351,7 @@ static inline int CLIENTS_GetUnitXByType(D2UnitStrc* pUnit)
 
 static inline int CLIENTS_GetUnitYByType(D2UnitStrc* pUnit)
 {
-    switch (sub_0044BE50(pUnit))
+    switch (UNITS_GetUnitType(pUnit))
     {
     case UNIT_OBJECT:
     case UNIT_ITEM:
@@ -2807,7 +2810,7 @@ void D2BitBufferStrc::SCMD_WriteBitBufferBool(int bValue)
 // 0x0053E2E0
 void __fastcall SCMD_SendMonsterAssign(D2ClientStrc* pClient, D2UnitStrc* pUnit)
 {
-    if (sub_0044BE50(pUnit) != UNIT_MONSTER)
+    if (UNITS_GetUnitType(pUnit) != UNIT_MONSTER)
     {
         return;
     }
@@ -2900,7 +2903,7 @@ void __fastcall SCMD_SendMonsterAssign(D2ClientStrc* pClient, D2UnitStrc* pUnit)
         if (pOwner && pOwner->dwUnitType == UNIT_PLAYER && PLAYERPETS_GetPetTypeFromPetGUID(pOwner, packetAC.dwUnitGUID) == PETTYPE_HIREABLE)
         {
             BITMANIP_Write(&bitBuffer, 1, 1);
-            BITMANIP_Write(&bitBuffer, sub_00451F50(pOwner), 32);
+            BITMANIP_Write(&bitBuffer, UNITS_GetUnitId(pOwner), 32);
         }
         else
         {

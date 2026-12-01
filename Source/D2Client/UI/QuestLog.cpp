@@ -21,6 +21,7 @@
 #include "D2CMPApi.h"
 #include "D2WinApi2.h"
 #include "D2Packets.h"
+#include "D2LangDecls.h"
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
@@ -31,8 +32,6 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);                                    // 0x006823FD
 D2BitBufferStrc* __cdecl MONSTER_GetQuestFlags();                                                           // 0x004B32D0
 Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource);            // 0x005267E0
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
 extern const char gszFormatD[];                                                                    // 0x006D57BC
 extern D2QuestTextsStrc gtQuestTextsSevenTombs;                                                              // 0x00723A64
 extern D2QuestTextsStrc gtQuestTextsFallenAngel;                                                              // 0x00723C64
@@ -47,11 +46,13 @@ static void TEXT_BuildQuestText(D2QuestTextMsgStrc* pMsg);                      
 
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
-void __fastcall D2Win_10129_DrawFramedText(const Unicode* wszText, int nX, int nY, int nTextColor, int nAlign); // 0x00502280
 extern D2QuestPosStrc gaQuestPos[];                                                                // 0x00723EA8
 
 
@@ -913,10 +914,6 @@ void __stdcall TEXT_QuestButtonDownMsg(SMSGHANDLER_PARAMS* pMsg)
         pMsg->bReturn = 0;
     }
 }
-
-
-D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pContext); // 0x00601840
-
 
 
 // 0x004A2A80

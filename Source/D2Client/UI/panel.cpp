@@ -38,6 +38,7 @@ struct D2TextPanelStrc;
 
 
 #include "D2TxtItems.h"
+#include "D2LangDecls.h"
 
 struct D2Block1;
 
@@ -59,7 +60,10 @@ struct D2OrbSmoothStrc
     int nPrevTick;
 };
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 
@@ -118,12 +122,12 @@ void* gpPanelQuadCel; // 0x007BF018
 
 extern "C" int gnScreenWidth; // 0x0071146C
 
-extern "C" int __cdecl sub_00468730_MouseX();
+extern "C" int __cdecl sub_00468730_MouseX(); // 0x00468730
 
-extern "C" int __cdecl sub_00468740_MouseY();
+extern "C" int __cdecl sub_00468740_MouseY(); // 0x00468740
 
 
-extern "C" const unsigned short* __fastcall sub_00524A30_LocalizedText(unsigned short index);
+extern "C" const unsigned short* __fastcall sub_00524A30_LocalizedText(unsigned short index); // 0x00524A30
 
 extern "C" void __fastcall D2Win_10129_DrawFramedText(const unsigned short* text, int x, int y, int color, int mode);
 
@@ -212,8 +216,6 @@ const Unicode* __fastcall CMDTBL_GetKeyName(int nA, int nB);                    
 
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);                                     // 0x005267E0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile);  // 0x006280A0
 

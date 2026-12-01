@@ -169,7 +169,10 @@ extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
@@ -1922,7 +1925,7 @@ inline int __stdcall PATH_GetFootprintCollisionMask(D2DynamicPathStrc* pDynamicP
     return pDynamicPath->nFootprintCollisionMask;
 }
 
-static __forceinline int sub_00649FF0_GetCollisionPattern(D2UnitStrc* pUnit)
+static __forceinline int PATH_GetCollisionPatternInline(D2UnitStrc* pUnit)
 {
     int nPattern = D2Common_11281_CollisionPatternFromSize(pUnit, UNITS_GetUnitSizeX(pUnit));
     const int nBaseId = CUNIT_GetMonsterBaseId(pUnit);
@@ -1955,7 +1958,7 @@ void __stdcall PATH_SetUnitAliveCollision(D2UnitStrc* pUnit, int bSkip)
     D2DynamicPathStrc* pDynamicPath = pUnit->pDynamicPath;
     if (PATH_GetFootprintCollisionMask(pDynamicPath) == 0x8000)
     {
-        nValue = sub_00649FF0_GetCollisionPattern(pUnit);
+        nValue = PATH_GetCollisionPatternInline(pUnit);
         if (UNITS_GetRoom(pUnit))
         {
             PATH_RemoveCollisionFootprintForUnit(pUnit, 1);

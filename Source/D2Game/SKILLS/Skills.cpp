@@ -109,7 +109,10 @@ union D2SeedStrc;
 int __fastcall SKILLS_ConsumeItemQuantity(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem); // 0x0056C310
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 D2UnitStrc* __fastcall SKILLS_CreateMissileFromOrigin(D2GameStrc* pGame, int nMissileId, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nX, int nY, int nTargetX, int nTargetY, int bSkipCheck); // 0x0056EE90
@@ -325,7 +328,7 @@ int __fastcall SKILLS_UnitFindTest_Corpse(D2UnitStrc* pUnit, D2UnitFindArgStrc* 
 
 
 
-int __stdcall D2GAME_Transmogrify(D2UnitStrc* pItem); // 0x00563FE0
+int __fastcall D2GAME_Transmogrify(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem); // 0x00563FE0
 
 void __fastcall SUNIT_AttachSound(D2UnitStrc* pUnit, int nUpdateType, D2UnitStrc* pUpdateUnit); // 0x00553380
 
@@ -1432,7 +1435,7 @@ void __fastcall SKILLS_HandleTransmogrify(D2GameStrc* pGame, D2UnitStrc* pUnit, 
         pUnit->dwFlagEx &= 0xFFFFFFBF;
     }
 
-    if (pItem && D2GAME_Transmogrify(pItem))
+    if (pItem && D2GAME_Transmogrify(pGame, pUnit, pItem))
     {
         SUNIT_AttachSound(pUnit, 4, pUnit);
     }
@@ -1598,7 +1601,7 @@ void __fastcall SKILLS_ResetSkillsAndRefundPoints(D2GameStrc* pGame, D2UnitStrc*
     D2GAME_UpdatePlayerItems(pGame, pUnit, 1);
 }
 
-static inline unsigned int sub_0056CBA0_GetUnitType(D2UnitStrc* pUnit)
+static inline unsigned int SKILLS_GetUnitTypeInline(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
@@ -1607,7 +1610,7 @@ static inline unsigned int sub_0056CBA0_GetUnitType(D2UnitStrc* pUnit)
     return pUnit->dwUnitType;
 }
 
-static inline int sub_0056CBA0_GetUnitId(D2UnitStrc* pUnit)
+static inline int SKILLS_GetUnitIdInline(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
@@ -1977,7 +1980,7 @@ int __fastcall SKILLS_SrvSt03_Unsummon(D2GameStrc* game, D2UnitStrc* unit, int s
     D2UnitStrc* target = SUNIT_GetTargetUnit(game, unit);
     if (!target)
         return 0;
-    if (sub_0056CBA0_GetUnitType(target) != 1)
+    if (SKILLS_GetUnitTypeInline(target) != 1)
         return 0;
     if (!unit)
         return 0;
@@ -1993,7 +1996,7 @@ int __fastcall SKILLS_SrvSt03_Unsummon(D2GameStrc* game, D2UnitStrc* unit, int s
     D2SkillStrc* skill = UNITS_GetUsedSkill(unit);
     if (!skill)
         return 0;
-    SKILLS_SetParam1(skill, sub_0056CBA0_GetUnitId(target));
+    SKILLS_SetParam1(skill, SKILLS_GetUnitIdInline(target));
     return 1;
 }
 
@@ -3295,7 +3298,7 @@ D2UnitStrc* __fastcall D2GAME_SummonPet(D2GameStrc* pGame, D2SummonArgStrc* pSum
 }
 
 // 0x0056DAB0
-D2UnitStrc* __fastcall OBJMODE_DropItemWithCodeAndQuality(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, int nItemQuality)
+D2UnitStrc* __fastcall SKILLS_DropItemWithCodeAndQuality(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, int nItemQuality)
 {
     const int nItemId = DATATBLS_GetItemIdFromItemCode(dwCode);
     if (nItemId != -1)
@@ -3785,7 +3788,7 @@ void __fastcall SKILLS_StunMonster(D2GameStrc* pGame, D2UnitStrc* pUnused, D2Uni
     }
 }
 
-static inline int sub_0056F1F0_DrainTargetItemDurability(D2GameStrc* pGame, D2UnitStrc* pUnit)
+static inline int SKILLS_DrainTargetItemDurability(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
     D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
@@ -3895,7 +3898,7 @@ int __fastcall SKILLS_SrvDo002_Kick_PowerStrike_MonIceSpear_Impale_Bash_Stun_Con
         pUnit->dwFlags |= 0x40;
     }
 
-    return sub_0056F1F0_DrainTargetItemDurability(pGame, pUnit);
+    return SKILLS_DrainTargetItemDurability(pGame, pUnit);
 }
 
 // 0x00570530

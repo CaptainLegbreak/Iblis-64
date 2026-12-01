@@ -36,6 +36,7 @@
 #include "D2ClientOverlay.h"
 #include "D2ClientPacketTable.h"
 #include "D2ClientWardenModule.h"
+#include "D2LangDecls.h"
 
 #define OFFSET(T, M) ((unsigned int)&(((T*)0)->M))
 
@@ -945,7 +946,10 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC214
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern "C" long __cdecl _time32(long* pTime); // 0x006850E6
 
@@ -1275,11 +1279,6 @@ extern "C" const char gszAutomapFile[]; // 0x006D66F0
 
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
-
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-
 
 
 int gnAutomapWidth = gnScreenWidth; // 0x007A5220

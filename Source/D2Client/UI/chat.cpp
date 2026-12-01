@@ -30,6 +30,7 @@
 #include "D2Packets.h"
 #include "D2LanguageNames.h"
 #include "D2ClientDecls.h"
+#include "D2LangDecls.h"
 
 struct D2MsgHandlerEntryStrc;
 
@@ -240,11 +241,12 @@ extern "C" __declspec(dllimport) HKL__* __stdcall GetKeyboardLayout(unsigned lon
 
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
 
 int gnLanguageId;        // 0x007BB5DC
 
@@ -809,9 +811,9 @@ extern D2CelFileStrc* gpSliderEnabledCell_007BC954; // 0x007BC954
 
 extern D2CelFileStrc* gpSliderKnob_007BC958; // 0x007BC958
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount);                  // 0x00687330
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount);                  // 0x00687330
 
 
 struct D2CandidateListStrc
@@ -1395,7 +1397,7 @@ static void CHAT_PushChatHistory(const Unicode* pText)
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
 
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount); // 0x00687330
 
 
 

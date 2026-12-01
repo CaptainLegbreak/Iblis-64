@@ -188,85 +188,15 @@ struct D2StormHashKeyStrIStrc
     }
 };
 
-struct D2ChatStormLinkAStrc
-{
-    D2ChatStormLinkAStrc* m_prevlink;
-    char* m_next;
+#include "D2ChatStorm.h"
 
-    D2ChatStormLinkAStrc();
-};
 
-struct D2ChatStormLinkBStrc
-{
-    D2ChatStormLinkBStrc* m_prevlink;
-    char* m_next;
 
-    D2ChatStormLinkBStrc();
-};
 
-struct D2ChatStormBaseArrayAStrc
-{
-    unsigned int m_alloc;
-    unsigned int m_count;
-    void* m_data;
 
-    D2ChatStormBaseArrayAStrc();
-    unsigned int IGNORELIST_GetStringSlotArrayCount();
-};
 
-struct D2ChatStormBaseArrayBStrc
-{
-    unsigned int m_alloc;
-    unsigned int m_count;
-    void* m_data;
 
-    D2ChatStormBaseArrayBStrc();
-    unsigned int IGNORELIST_GetMappingSlotArrayCount();
-};
 
-struct D2ChatStormCtorLinkStrc
-{
-    D2ChatStormCtorLinkStrc* m_prevlink;
-    char* m_next;
-
-    D2ChatStormCtorLinkStrc()
-    {
-        m_prevlink = 0;
-        m_next = 0;
-    }
-};
-
-struct D2ChatStormListCStrc
-{
-    int m_linkoffset;
-    D2ChatStormCtorLinkStrc m_terminator;
-
-    D2ChatStormListCStrc();
-};
-
-struct D2ChatStormListDStrc
-{
-    int m_linkoffset;
-    D2ChatStormCtorLinkStrc m_terminator;
-
-    D2ChatStormListDStrc();
-};
-
-struct D2ChatStormListEStrc
-{
-    int m_linkoffset;
-    D2ChatStormCtorLinkStrc m_terminator;
-
-    D2ChatStormListEStrc();
-};
-
-struct D2ChatStormListFStrc
-{
-    int m_linkoffset;
-    D2ChatStormCtorLinkStrc m_terminator;
-
-    D2ChatStormListFStrc();
-};
 
 struct D2CommonStormSlotListAStrc
 {
@@ -528,31 +458,9 @@ struct D2CommonStormSlotArrayAViewStrc : D2CommonStormSlotArrayAStrc
 
 extern "C" const char gszTypeNewsTableItem[];
 
-struct D2Storm408ElemStrc
-{
-    char unk0x00[0x408];
-};
+#include "D2Storm408Elem.h"
 
-struct D2StormArray408Strc
-{
-    unsigned int m_alloc;
-    unsigned int m_count;
-    D2Storm408ElemStrc* m_data;
-    unsigned int m_chunk;
-
-    D2StormArray408Strc* sub_0051D2C0_InitBase();
-    unsigned int CalcChunkSize(unsigned int nCount);
-    void sub_0051D570_FreeData();
-    void ReallocData(unsigned int nCount);
-    void sub_0051D670_FreeData();
-    D2StormArray408Strc* sub_0051D690_Init();
-    D2StormArray408Strc* sub_006100A0_Init();
-    void sub_0051D6A0_Clear();
-    D2StormArray408Strc* sub_0051D720_Init();
-    void sub_0051D730_FreeData();
-    D2Storm408ElemStrc* sub_0051D7A0_New();
-    void ReserveInline(unsigned int nCount, int bRound);
-};
+#include "D2StormArray408.h"
 
 struct D2CommonStormSlotArrayBStrc
 {
@@ -882,7 +790,10 @@ extern "C" const char gszTypeNameMappingEntryNode[]; // 0x0074362C
 
 extern "C" const char gszTypeNameStringEntryNode[]; // 0x0074364C
 
-inline void* __cdecl operator new(unsigned int nSize, void* pWhere) throw();
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+inline void* __cdecl operator new(D2_SIZE_T nSize, void* pWhere) throw();
 
 D2CommonIgnoreListStrc* gpIgnoreList; // 0x0096BC20
 
@@ -953,7 +864,7 @@ struct D2CommonStormZeroBStrc
     D2CommonStormZeroBStrc();
 };
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                               // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                               // 0x00681EF0
 
 extern "C" _iobuf* __cdecl fopen(const char* szFileName, const char* szMode);                              // 0x0068239A
 
@@ -1019,12 +930,7 @@ inline void D2CommonChatIgnoreListStrc::operator delete(void* pMemory)
     SMemFree(pMemory, "delete", -1, 0);
 }
 
-struct D2CmpStringStrc
-{
-    const char* szText;
-
-    int EqualsNoCase(const D2CmpStringStrc* pOther); // 0x0060DD20
-};
+#include "D2CmpString.h"
 
 // 0x0060DD20
 int D2CmpStringStrc::EqualsNoCase(const D2CmpStringStrc* pOther)
@@ -1227,7 +1133,7 @@ char* D2CommonStormSlotListAStrc::IGNORELIST_GetStringListHead()
     return m_terminator.MaskNext();
 }
 
-inline void* __cdecl operator new(unsigned int nSize, void* pWhere) throw()
+inline void* __cdecl operator new(D2_SIZE_T nSize, void* pWhere) throw()
 {
     return pWhere;
 }
@@ -1656,7 +1562,7 @@ D2CommonStormListFStrc::D2CommonStormListFStrc(const D2CommonStormListFStrc& sou
 // 0x0060F0A0
 int D2CommonIgnoreListStrc::IGNORELIST_SaveToFile()
 {
-    _iobuf* pFile = fopen(szFileName, gszFileModeW);
+    _iobuf* pFile = fopen(szFileName, "w");
     if (!pFile)
         return 0;
     for (char* pNode = m_table.m_fulllist.m_terminator.NextChecked(); (int)pNode > 0; pNode = ((D2CommonStormSlotLinkStrc*)(pNode + m_table.m_fulllist.m_linkoffset))->Next())

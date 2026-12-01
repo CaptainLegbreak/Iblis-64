@@ -163,7 +163,10 @@ struct D2LvlWarpTxt;
 int __fastcall SUNIT_TeleportUnit(D2GameStrc*,D2UnitStrc*,D2ActiveRoomStrc*,int,int,int,int); // 0x00554EA0
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 D2UnitStrc* __fastcall SUNIT_AllocUnitData(int nUnitType, int nClassId, int nX, int nY, D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, char nAllocFlags, int nMode, unsigned int nOverrideUnitGUID); // 0x00555230
@@ -220,7 +223,7 @@ void __fastcall EVENT_SetEventWithCallback(D2GameStrc* pGame, D2UnitStrc* pUnit,
 
 int __fastcall SUNIT_EventClearTeleportCoordinates(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nEventType, int nUnusedParam1, int nUnusedParam2); // 0x00554570
 
-int __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650BE0
+int __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pDestRoom, unsigned int nDestX, unsigned int nDestY); // 0x00650BE0
 
 enum D2C_M108SUnitConstants
 {
@@ -1370,7 +1373,7 @@ void __fastcall D2GAME_SetSparkChest(D2UnitStrc* pUnit, unsigned char nSparkChes
     pUnit->bSparkChest = nSparkChest;
 }
 
-inline int sub_0044BE50(D2UnitStrc* pUnit)
+inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     return pUnit ? pUnit->dwUnitType : UNIT_INVALID;
 }
@@ -1498,7 +1501,7 @@ int __fastcall SUNIT_AreUnitsHostile(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Uni
     }
 
     D2UnitStrc* i = pTarget;
-    while (sub_0044BE50(i) == 1)
+    while (UNITS_GetUnitType(i) == 1)
     {
         D2UnitStrc* pOwner = AIGENERAL_GetMinionOwner(i);
         if (!pOwner || pOwner == i)
@@ -1587,7 +1590,7 @@ static void __stdcall SUNIT_UpdateAlignmentRegion(D2UnitStrc* pUnit, int nAlignm
     }
 }
 
-static inline D2MonsterDataStrc* sub_00554670_GetMonsterData(D2UnitStrc* pUnit)
+static inline D2MonsterDataStrc* SUNIT_GetMonsterDataInline(D2UnitStrc* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == UNIT_MONSTER)
     {
@@ -1676,7 +1679,7 @@ void __fastcall SUNIT_SynchronizeRoomClients(D2GameStrc* pGame, D2UnitStrc* pUni
     const int nUnitType = pUnit ? pUnit->dwUnitType : UNIT_INVALID;
     if (nUnitType == UNIT_MONSTER)
     {
-        D2MonsterDataStrc* pMonsterData = sub_00554670_GetMonsterData(pUnit);
+        D2MonsterDataStrc* pMonsterData = SUNIT_GetMonsterDataInline(pUnit);
         if (pMonsterData)
         {
             pMonsterData->pVision = 0;

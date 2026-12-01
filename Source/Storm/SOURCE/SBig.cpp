@@ -8,7 +8,10 @@
 
 extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
 
-inline void* operator new(unsigned int, void* pPlace) throw()
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+inline void* operator new(D2_SIZE_T, void* pPlace) throw()
 {
     return pPlace;
 }
@@ -382,18 +385,26 @@ void __stdcall SBigXor(D2StormBigStrc* pResult, D2StormBigStrc* pA, D2StormBigSt
     BigXor(pResult->tPrimary, pA->tPrimary, pB->tPrimary);
 }
 
+inline BigBuffer& BigStack::Alloc()
+{
+    SASSERT(nUsed < 16);
+    return pRecords[nUsed++];
+}
+
+inline void BigStack::Free(unsigned int nCount)
+{
+    SASSERT(nCount <= nUsed);
+    nUsed -= nCount;
+}
+
+// A result that had to be computed in a work buffer is copied back and the buffer released.
 // 0x00423D80
-void BigStack::sub_00423D80_Release(BigBuffer* pResult, BigBuffer* pWork)
+inline void BigStack::sub_00423D80_Release(BigBuffer* pResult, BigBuffer* pWork)
 {
     if (pResult != pWork)
     {
-        D2StormArrayViewStrc tView;
-        tView.pData = pWork->m_array.m_data;
-        tView.nCount = pWork->m_array.m_count;
-        pResult->m_array.Set(tView.nCount, tView.pData);
-        pResult->m_array.m_chunk = pWork->m_array.m_chunk;
-        pResult->m_start = pWork->m_start;
-        nUsed--;
+        pResult->CopyFrom(*pWork);
+        Free(1);
     }
 }
 
@@ -888,16 +899,10 @@ static void __stdcall Pow(BigBuffer* pResult, BigBuffer* pBase, unsigned int nEx
 // 0x00424700
 static void __stdcall Rand(BigBuffer* pResult, BigBuffer* pModulus, BigBuffer* pSeed, BigStack* pStack)
 {
-    BigBuffer& tMul = pStack->pRecords[pStack->nUsed++];
-    BigBuffer& tTemp = pStack->pRecords[pStack->nUsed++];
-    BigBuffer* pR; if (pResult) pR = pResult; else pR = pResult;
-    BigBuffer* pS = pSeed;
-    if (pR == pModulus || pR == pS)
-        pR = &pStack->pRecords[pStack->nUsed++];
-    if (pS == pModulus)
-        pS = &pStack->pRecords[pStack->nUsed++];
-    BigBuffer& r = *pR;
-    BigBuffer& s = *pS;
+    BigBuffer& tMul = pStack->Alloc();
+    BigBuffer& tTemp = pStack->Alloc();
+    BigBuffer& r = (pResult == pModulus || pResult == pSeed) ? pStack->Alloc() : *pResult;
+    BigBuffer& s = (pSeed == pModulus) ? pStack->Alloc() : *pSeed;
 
     s.Trim();
     int bReseed = s.Count() < 2;
@@ -912,10 +917,9 @@ static void __stdcall Rand(BigBuffer* pResult, BigBuffer* pModulus, BigBuffer* p
     for (unsigned int i = 0; i < 8; i++)
         ((unsigned char*)&tMul.At(0))[i] = gabSBigRandMul[i];
 
-    if (pSeed) pModulus->Trim(); else pModulus->Trim();
+    pModulus->Trim();
     r.SetCountInline(0);
-    unsigned int nBits; if (pStack) nBits = pModulus->Count() * 32; else nBits = pModulus->Count() * 32;
-    for (unsigned int k = 0; k < (nBits + 31) / 32; k++, nBits = pStack ? pModulus->Count() * 32 : pModulus->Count() * 32)
+    for (unsigned int k = 0; k < (pModulus->Count() * 32 + 31) / 32; k++)
     {
         Mul(&s, &s, &tMul, pStack);
         Shr(tTemp, s, 16);
@@ -928,24 +932,9 @@ static void __stdcall Rand(BigBuffer* pResult, BigBuffer* pModulus, BigBuffer* p
     }
     Div(tTemp, r, r, *pModulus, *pStack);
 
-    if (pSeed != &s)
-    {
-        pSeed->m_array.Set(s.m_array.m_count, s.m_array.m_data);
-        pSeed->m_array.m_chunk = s.m_array.m_chunk;
-        pSeed->m_start = s.m_start;
-        pStack->nUsed--;
-    }
-    if (pResult != &r)
-    {
-        D2StormArrayViewStrc tView;
-        tView.pData = r.m_array.m_data;
-        tView.nCount = r.m_array.m_count;
-        pResult->m_array.Set(tView.nCount, tView.pData);
-        pResult->m_array.m_chunk = r.m_array.m_chunk;
-        pResult->m_start = r.m_start;
-        pStack->nUsed--;
-    }
-    pStack->nUsed -= 2;
+    pStack->sub_00423D80_Release(pSeed, &s);
+    pStack->sub_00423D80_Release(pResult, &r);
+    pStack->Free(2);
 }
 
 // 0x00424F50

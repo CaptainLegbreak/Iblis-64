@@ -1,9 +1,8 @@
 #include "D2Multi.h"
+#include "D2MultiDecls.h"
 
 struct D2ModuleInterfaceStrc;
 struct D2ConfigStrc;
-
-int __fastcall CHATDLG_StartChat(D2ConfigStrc* pInfo); // 0x00442150
 
 extern D2ModuleInterfaceStrc gtInterface; // 0x0070CD14
 void* gpInstance; // 0x0077AD68

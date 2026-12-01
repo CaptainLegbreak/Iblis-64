@@ -30,7 +30,10 @@ struct SlotArray {
     Entry* sub_00420E10(Entry* existing,int mode);
 };
 
-inline void* operator new(unsigned int, void* pWhere) throw()
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+inline void* operator new(D2_SIZE_T, void* pWhere) throw()
 {
     return pWhere;
 }

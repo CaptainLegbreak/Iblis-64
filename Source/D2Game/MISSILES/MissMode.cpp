@@ -108,7 +108,10 @@ void __fastcall MISSMODE_CreateCairnPortal(D2GameStrc* pGame, D2UnitStrc* pMissi
 
 typedef void(__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nUnused);
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 struct D2HitFunc22ParamStrc
 {
@@ -123,7 +126,7 @@ struct D2HitFunc22ParamStrc
 
 unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
 
-void __stdcall PATH_SetNewDistance(D2DynamicPathStrc* pDynamicPath, unsigned char nNewDistance); // 0x00648E70
+extern "C" void __stdcall PATH_SetNewDistance(D2DynamicPathStrc* pDynamicPath, unsigned char nNewDistance); // 0x00648E70
 
 
 
@@ -259,7 +262,7 @@ static int __stdcall MISSMODE_CheckDistanceAndLineOfSight(int nMaxDistanceSq, in
 void __fastcall SEED_InitSeed(D2SeedStrc*, int); // 0x00650E40
 
 
-int __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650BE0
+int __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pDestRoom, unsigned int nDestX, unsigned int nDestY); // 0x00650BE0
 
 void __fastcall MISSMODE_CreateImmolationArrowHitSubmissiles(D2GameStrc*, D2UnitStrc*, int, int, int); // 0x005A9530
 
@@ -4838,9 +4841,20 @@ int __fastcall MISSMODE_SrvDo16_FrozenOrbNova(D2GameStrc* pGame, D2UnitStrc* pMi
     {
         int nNewX = MISSILE_GetTargetX(pMissile);
         int nNewY = MISSILE_GetTargetY(pMissile);
+        // A branch whose arms all agree: shape from Diablo II Hausos 1.00, MIT (MissModeModeFrozenOrbNova). The
+        // compiler deletes the tests and keeps one negation, but only after they have shaped the code; a single
+        // `if (nNewY > 0)` with the same two arms gives the same bytes. See ARMS_ORIGINAL in tools/status.py.
+        int nNegY;
+        if (nNewX > 0)
+        {
+            if (nNewY > 0)
+                nNegY = -nNewY;
+            else
+                nNegY = -nNewY;
+        }
+        else
+            nNegY = -nNewY;
         const int nOldX = nNewX;
-        const int nNegY = -nNewY;
-        __assume(nNegY != (-2147483647 - 1)); // __assume only keeps the original neg+add for x - y (written plainly it compiles to mov/sub)
         nNewX = (nNegY + nNewX) / 2;
         nNewY = (nOldX + nNewY) / 2;
         PATH_SetTargetPos(pMissile->pDynamicPath, CLIENTS_GetUnitX(pMissile) + nNewX, CLIENTS_GetUnitY(pMissile) + nNewY);

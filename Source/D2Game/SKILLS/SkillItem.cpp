@@ -252,9 +252,7 @@ int __stdcall DUNGEON_GetTownLevelIdFromActNo(unsigned char act); // 0x0061AB70
 void __fastcall SUNIT_AttachSound(D2UnitStrc* pUnit, int nUpdateType, D2UnitStrc* pUpdateUnit); // 0x00553380
 
 
-D2ClientStrc* __fastcall UnitGetClient(D2UnitStrc* unit,const char* file,int line,int type,int id); // 0x005531C0
 
-void __fastcall D2GAME_PACKETS_SendPacketSize06(D2ClientStrc* client,unsigned char code); // 0x0053B3D0
 
 int __stdcall ITEMS_GetBonusLifeBasedOnClass(D2UnitStrc*, int); // 0x0062A5D0
 
@@ -1105,7 +1103,7 @@ inline unsigned __int64 SEED_RollRandomNumber(D2SeedStrc* pSeed)
     return lSeed;
 }
 
-static inline int sub_0044BE50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     if (!pUnit)
     {
@@ -1139,7 +1137,7 @@ int __stdcall SKILLITEM_EventFunc07_Knockback(D2UnitStrc* pUnit, D2UnitStrc* pDe
     }
 
     int nChance = 64;
-    if (sub_0044BE50(pDefender) == UNIT_MONSTER)
+    if (UNITS_GetUnitType(pDefender) == UNIT_MONSTER)
     {
         D2MonStats2Txt* pMonStats2TxtRecord = UNITS_GetMonStats2TxtRecordFromMonsterId(UNITS_GetWeaponClass(pDefender));
         if (pMonStats2TxtRecord)
@@ -1274,7 +1272,7 @@ int __fastcall SKILLITEM_EventFunc13_DamageToMana(D2GameStrc* pGame, int nEvent,
 // 0x005C09E0
 int __fastcall SKILLITEM_EventFunc31_Reanimate(D2GameStrc* pGame, int nEvent, D2UnitStrc* pAttacker, D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel)
 {
-    if (!pAttacker || !pUnit || sub_0044BE50(pUnit) != UNIT_MONSTER)
+    if (!pAttacker || !pUnit || UNITS_GetUnitType(pUnit) != UNIT_MONSTER)
     {
         return 0;
     }
@@ -1297,7 +1295,7 @@ int __fastcall SKILLITEM_EventFunc31_Reanimate(D2GameStrc* pGame, int nEvent, D2
 
     while (pAttacker)
     {
-        if (sub_0044BE50(pAttacker) == UNIT_PLAYER)
+        if (UNITS_GetUnitType(pAttacker) == UNIT_PLAYER)
         {
             const int nOwnerId = pAttacker->dwUnitId;
             // volatile only makes these reloads come from the stack copies of the register parameters, as the original does.
@@ -1763,8 +1761,7 @@ int __fastcall SKILLITEM_pSpell02_CastPortal(D2GameStrc* game,D2UnitStrc* unit,D
  if(item) {
   const int nItemId = item->dwUnitId;
   const int nItemType = GetItemType(item);
-  D2ClientStrc* client=UnitGetClient(unit,".\\SKILLS\\SkillItem.cpp",218,nItemType,nItemId);
-  D2GAME_PACKETS_SendPacketSize06(client,124);
+  D2GAME_PACKETS_SendPacketSize06(UnitGetClient(unit,".\\SKILLS\\SkillItem.cpp",218),124,nItemType,nItemId);
  }
  return result;
 }

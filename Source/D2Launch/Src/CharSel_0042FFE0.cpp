@@ -35,16 +35,19 @@ extern D2WinControlStrc* gpScrollUpButton; // 0x00779A1C
 extern char gszPreferredRealm[256]; // 0x00779A40
 extern D2WinControlStrc* gpScrollDownButton; // 0x00779B64
 extern char gszEnteredName[]; // 0x00779C88
-extern int gnCharEntryCount; // 0x00779DC4
+extern "C" int gnCharEntryCount; // 0x00779DC4
 void __cdecl MAINMENUS_DestroyControls(); // 0x0042F3F0
-extern int gbFlag_00779C6C; // 0x00779C6C
+extern "C" int gbFlag_00779C6C; // 0x00779C6C
 void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
-void __cdecl sub_00438F70();
+int __cdecl CHARSEL_ScanCharFiles();
 extern int gnBusy; // 0x00779DAC
 extern char* gpszName; // 0x00779DB0
-extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDest, int nValue, D2_SIZE_T nSize);
 void __fastcall CHARSEL_UseName(char* szName); // 0x0043ADB0
-extern int gnTopRow; // 0x00779DC8
+extern "C" int gnTopRow; // 0x00779DC8
 extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
 int __fastcall MAINMENUS_ShowOptionDescription(unsigned int nArg, int nMode, int nStringId1, int nStringId2); // 0x004307A0
 void __fastcall CHARSEL_JoinSelectedWithDifficulty(SMSGHANDLER_PARAMS* pMsg, int nMode); // 0x00439AF0
@@ -202,10 +205,10 @@ void __cdecl CHARSEL_InitCharSelectScreen()
         D2SOUND_SetStreamChannelValue(1);
     CONTROL_SetEnabled(gpControl_007799F8, 1);
 }
-int __stdcall CHARSEL_OnDownloadTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B850
-int __stdcall CHARSEL_OnLogonTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B890
-int __stdcall CHARSEL_OnCreateAccountTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B8E0
-int __stdcall CHARSEL_OnChangePasswordTick(SMSGHANDLER_PARAMS* pMsg); // 0x0043B940
+int __stdcall CHARSEL_OnDownloadTick(int nArg); // 0x0043B850
+int __stdcall CHARSEL_OnLogonTick(int nArg); // 0x0043B890
+int __stdcall CHARSEL_OnCreateAccountTick(int nArg); // 0x0043B8E0
+int __stdcall CHARSEL_OnChangePasswordTick(int nArg); // 0x0043B940
 // 0x0043C530
 static long BNDOWNLOAD_GetTime(long* pTime)
 {

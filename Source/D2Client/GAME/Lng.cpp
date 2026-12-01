@@ -32,6 +32,7 @@
 #include "D2GameApi.h"
 #include "D2ClientDecls.h"
 #include "D2ClientApi.h"
+#include "D2LangDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -45,7 +46,10 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" unsigned int __cdecl strlen(const char* pString);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* pString);
 
 
 
@@ -56,23 +60,7 @@ extern D2McpPacketHandler gpfnMcpPacketHandlers[]; // 0x0070ED00
 
 extern int gnSavedScreenWidth; // 0x00711474
 
-extern void (__fastcall* gpfnMcpMotdCallback)(void* pArg); // 0x00799308
-
-int gaStateStack[4]; // 0x007A0424
-
-int gnStateStackCount; // 0x007A044C
-
-
-
-
-
-
-
-D2ConfigStrc* gpClientConfig; // 0x007A0438
-
-int gbRunKeyHeld; // 0x007A065C
-
-int gbAlwaysRun; // 0x007A0660
+extern void (__fastcall* gpfnMcpMotdCallback)(int nPlayerId, int nDataLength, const char* szName); // 0x00799308
 
 struct D2AutomapRecordStrc;
 
@@ -86,7 +74,7 @@ extern "C" __declspec(dllimport) void* __stdcall LoadLibraryExA(const char* szFi
 
 extern "C" __declspec(dllimport) void* __stdcall LoadAcceleratorsA(void* hInstance, const char* szTableName); // 0x006CC4A0
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
 
 int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char* szName, int nSize, int nUnused); // 0x00409DD0
 
@@ -120,18 +108,10 @@ D2RecordHandlerFn __fastcall FAULT_ExchangeRecordHandler(D2RecordHandlerFn pfnHa
 
 Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource);                                 // 0x005267E0
 
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
 extern "C" const char gszLngFileName[];                                                            // 0x006D5EE0
 
 extern int gbInitHandlersResult;                                                                              // 0x0070F414
 
-
-int gdwFpsWindowStart;                                                                                     // 0x007A04B8
-
-int gbLadder;                                                                                     // 0x007A04F8
-
-unsigned char gnClientDifficulty;                                                                        // 0x007A060C
 
 extern D2LoadingTimerStrc gtLoadingTimer;                                                                                     // 0x007A0684
 
@@ -287,7 +267,7 @@ int __cdecl GAME_LoadLngModule()
     return 1;
 }
 
-inline void* __cdecl operator new(unsigned int nSize, void* pWhere) throw()
+inline void* __cdecl operator new(D2_SIZE_T nSize, void* pWhere) throw()
 {
     return pWhere;
 }

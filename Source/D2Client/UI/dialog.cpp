@@ -10,6 +10,7 @@
 #include "D2GfxApi.h"
 #include "D2CMPApi.h"
 #include "D2WinApi2.h"
+#include "D2LangDecls.h"
 
 #pragma function(memset)
 
@@ -58,7 +59,10 @@ int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, 
 
 static void __cdecl DIALOG_Select(D2ClientDialogStrc* pDialog, int step); // 0x004B7100
 
-extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDest, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 
@@ -116,9 +120,6 @@ extern const char* gaszDialogCels[]; // 0x007274AC
 
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 
-D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pContext); // 0x00601840
-
-
 static int DIALOG_FindDialogItem(D2ClientDialogStrc* pDialog, SMSGHANDLER_PARAMS* pMsg);
 
 static int __stdcall DIALOG_UpdateHoverItem(SMSGHANDLER_PARAMS* pMsg, D2ClientDialogStrc* pDialog);
@@ -133,10 +134,6 @@ void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, i
 void* __cdecl UI_GetFocusCel(); // 0x00453AB0
 
 int gnSelectionFrame; // 0x007C0E50
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-
 
 extern int gdwGlobal_007C0E54; // 0x007C0E54
 
@@ -801,26 +798,29 @@ void __fastcall DIALOG_DestroyDialog(void* pRes)
 void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog)
 {
     D2_ASSERT(pDialog, 0x48E);
+    // Shape from Diablo II Hausos 1.00, MIT (UIDialogDraw): the function works on a second pointer set after the
+    // assert. With it nLineX gets ebx and nLineY stays in its stack slot, as in the original.
+    D2ClientDialogStrc* pDlg = pDialog;
 
     D2GfxDataStrc tContext;
     memset(&tContext, 0, sizeof(tContext));
 
-    ++pDialog->nState;
+    ++pDlg->nState;
 
     tContext.nDirection = 0;
     D2RectStrc tRect;
-    tRect.nTop = pDialog->nY;
-    tRect.nLeft = pDialog->nX;
-    tRect.nRight = pDialog->nX + pDialog->nWidth - 1;
-    tRect.nBottom = pDialog->nY + pDialog->nHeight - 1;
+    tRect.nTop = pDlg->nY;
+    tRect.nLeft = pDlg->nX;
+    tRect.nRight = pDlg->nX + pDlg->nWidth - 1;
+    tRect.nBottom = pDlg->nY + pDlg->nHeight - 1;
 
-    if (pDialog->bDrawCel)
+    if (pDlg->bDrawCel)
     {
-        if (pDialog->pCelFile)
+        if (pDlg->pCelFile)
         {
-            tContext.pCelFile = pDialog->pCelFile;
+            tContext.pCelFile = pDlg->pCelFile;
             tContext.nFrame = 0;
-            TEXTURE_CelDraw(&tContext, pDialog->nX, pDialog->nY + pDialog->nHeight, -1, 5, 0);
+            TEXTURE_CelDraw(&tContext, pDlg->nX, pDlg->nY + pDlg->nHeight, -1, 5, 0);
         }
     }
     else
@@ -829,7 +829,7 @@ void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog)
         UI_DrawRectangleBorder(&tRect);
     }
 
-    for (D2DialogWidgetNodeStrc* pNode = pDialog->pWidgets; pNode; pNode = pNode->pNext)
+    for (D2DialogWidgetNodeStrc* pNode = pDlg->pWidgets; pNode; pNode = pNode->pNext)
     {
         if (pNode->pWidget)
         {
@@ -839,29 +839,21 @@ void __fastcall DIALOG_DrawDialog(D2ClientDialogStrc* pDialog)
 
     const int nOldFont = D2Win_10127_SetFont(1);
     int nOffsetY = 0;
-    for (int i = 0; i < pDialog->nLines; ++i)
+    for (int i = 0; i < pDlg->nLines; ++i)
     {
-        D2DialogLineStrc* pLine = &pDialog->pLines[i];
+        D2DialogLineStrc* pLine = &pDlg->pLines[i];
         int nColor = pLine->nType;
         D2Win_10127_SetFont(pLine->nFont);
-        int nLineY = pDialog->nY;
-        // volatile: what it changes is which of nLineY and nLineX gets ebx. Read through the cast,
-        // nOffsetY is not a register candidate, so this block references six candidates and not
-        // seven; a variable's priority here is its uses times that number, nLineY has more uses in
-        // this block and nLineX more after it, and with six nLineX comes out ahead by 4 and takes
-        // ebx with nLineY kept in its stack slot, as in the original (with seven it is the reverse).
-        // 18 plain forms of the two sums and their declarations leave the count at seven.
-        nLineY += *(volatile int*)&nOffsetY;
-        nLineY += pLine->nHeight;
-        const int nLineX = pLine->nX + pDialog->nX;
-        if (pDialog->nHover == i)
+        const int nLineX = pLine->nX + pDlg->nX;
+        const int nLineY = pLine->nHeight + nOffsetY + pDlg->nY;
+        if (pDlg->nHover == i)
         {
-            if (pDialog->nMode == 1)
+            if (pDlg->nMode == 1)
             {
                 nColor = 3;
             }
 
-            if (pDialog->nMode == 2)
+            if (pDlg->nMode == 2)
             {
                 tContext.pCelFile = UI_GetFocusCel();
                 tContext.nFrame = gnSelectionFrame % 7;

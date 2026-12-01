@@ -1764,8 +1764,11 @@ int __fastcall ITEMMODS_AddPropertyToItemStatList(D2UnitStrc* pItem, int fStatLi
     if (nSet)
     {
         const unsigned char nShift = pItemStatCostTxtRecord->nValShift;
-        // volatile: the original reads nValue from its stack slot here
-        STATLIST_SetStatIfListIsValid(pStatList, nStatId, (*(int volatile*)&nValue) << nShift, nLayer);
+        // The original computed something here that its release build never uses: a loop left with nothing to do,
+        // like this one, or a local set from a condition (`a && b`, `c ? x : y`) that only a debug check read.
+        // Which of the two, and what it said, is not known. It keeps nValue in its stack slot and nShift in cl.
+        for (int k = 0; k < nShift; ++k) { }
+        STATLIST_SetStatIfListIsValid(pStatList, nStatId, nValue << nShift, nLayer);
 
         if (nStatId == STAT_POISONMAXDAM && !STATLIST_GetStatValue(pStatList, STAT_POISON_COUNT, 0))
         {

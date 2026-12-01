@@ -15,12 +15,16 @@
 #include "StormApi.h"
 #include "D2CommonApi2.h"
 #include "D2WinApi2.h"
+#include "D2LangDecls.h"
 
 #define D2_FREE_PANEL_CEL(pCel) if (pCel) { ARCHIVE_FreeClientCellFile(pCel); pCel = 0; }
 
 struct D2PetTypeTxt;
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 
@@ -120,7 +124,7 @@ D2CelFileStrc* __fastcall HIREABLES_GetPetIcon(D2UnitStrc* pOwner, int nPetType,
 
 const Unicode* __fastcall CMDTBL_GetKeyName(int nA, int nB);                                         // 0x0046A530
 
-int __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
+void __stdcall sub_004F6480(D2GfxDataStrc* pContext, int nX, int nY, int nGamma, int nDrawMode, int nPalette); // 0x004F6480
 
 void __stdcall D2GFX_DrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned char nColor, int eDrawMode); // 0x004F6300
 
@@ -302,9 +306,6 @@ static void __stdcall HIREABLES_DrawRosterName(const char* szName, int nX, int n
 struct D2UnitStrc;
 
 
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-
 // 0x00493100
 void __stdcall INV_DrawIconNumber(int nValue, int nX)
 {
@@ -321,7 +322,7 @@ void __stdcall INV_DrawIconNumber(int nValue, int nX)
         wszText[i].wChar = 0;
     }
     char szNumber[0x20];
-    sprintf(szNumber, szIntFormat_006D57BC, nValue);
+    sprintf(szNumber, gszFormatD, nValue);
     memset(wszText, 0, sizeof(wszTextBuf));
     UNICODE_ToUnicode(wszConverted, szNumber, 32);
     Unicode::strncpy(wszText, wszConverted, 32);

@@ -26,11 +26,14 @@ extern "C" const char* gData_00730A28[15] = { // 0x00730A28
 struct D2LangByteRangeStrc;
 struct D2UtfConvertSpecStrc;
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-extern "C" unsigned int __cdecl strlen(const char* szString);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 extern "C" char* __cdecl _itoa(int nValue, char* szOut, int nRadix); // 0x00687605
 
 
-extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize);
+extern "C" void* __cdecl memset(void* pDest, int nValue, D2_SIZE_T nSize);
 
 
 // 0x00526740

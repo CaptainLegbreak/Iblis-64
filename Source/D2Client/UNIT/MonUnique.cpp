@@ -30,6 +30,7 @@
 #include "D2ClientTypes.h"
 #include "D2ClientGame.h"
 #include "D2WinApi2.h"
+#include "D2LangDecls.h"
 
 #define UNIT_MONSTER 1
 
@@ -544,8 +545,6 @@ extern unsigned short gwUniqueModNameIds[];                                     
 
 extern "C" unsigned short* __fastcall sub_005267E0(unsigned short* pDst, const unsigned short* pSrc);     // 0x005267E0
 
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
 struct D2UModCallbacksStrc
 {
     UMODCALLBACK pCallbacks[5];
@@ -592,7 +591,10 @@ static inline unsigned __int64 SEED_RollRandomNumberForceInline(D2SeedStrc* pSee
     return lSeed;
 }
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 static inline int GetUnitPathX(D2UnitStrc* pUnit)
 {

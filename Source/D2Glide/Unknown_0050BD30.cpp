@@ -5,6 +5,9 @@
 #include "D2GlideTypes.h"
 #include "D2Win32Types.h"
 #include "FogApi.h"
+#include "D2GdiDecls.h"
+#include "D2GlideApi.h"
+#include "D2GlideDecls.h"
 
 struct D2GlideDebugCellStrc;
 
@@ -18,8 +21,6 @@ extern D2GlideDebugCellStrc** gppGlideDebugBuffer; // 0x00880454
 
 
 
-
-extern int gnRenderWidth; // 0x007C9138
 
 extern void (__stdcall* gpfnGrDrawLine)(const D2GlideSpriteVertexStrc* pStart, const D2GlideSpriteVertexStrc* pEnd); // 0x0087E978
 
@@ -46,8 +47,6 @@ D2GlideSpriteVertexStrc gatGlideTileVertices[36]; // 0x00880678
 // Vertex pointers for grDrawVertexArray: each strip runs down two rows of gatGlideTileVertices.
 void* gapGlideTileStrips[5][12]; // 0x00880A68
 
-extern int gaGlideDebugFontTexAddr[96]; // 0x008800D8
-
 extern D2GrTexInfoStrc gtGlideDebugFontTexInfo; // 0x0072F2B4
 
 
@@ -55,10 +54,6 @@ extern D2GrTexInfoStrc gtGlideDebugFontTexInfo; // 0x0072F2B4
 extern void (__stdcall* gpfnGrDrawVertexArray)(int nMode, int nCount, void** ppVertices); // 0x0087EB18
 
 
-
-void __fastcall GLPERSPECTIVE_PerspectiveTransform(int nX, int nY, int nZ, int* pScreenX, int* pScreenY); // 0x0050DD60
-
-extern int gaGlideDebugFontCharWidths[96]; // 0x008802C8
 
 int gnGlideDebugFontTmu; // 0x00880450
 
@@ -73,8 +68,6 @@ extern "C" const char gszEmptyAssertText;                                       
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 #define GLIDE_VERTEX_IN_RECT(v, r) ((v).x >= (r).left && (v).x < (r).right && (v).y >= (r).top && (v).y < (r).bottom)
-
-extern int gnRenderHeight;                                                                         // 0x007C913C
 
 extern int gaGlideWallCorner[10][6][3];                                                          // 0x0072F3A0
 
@@ -764,8 +757,6 @@ void __cdecl GLIDE_InitTileVertices()
     }
 }
 
-extern D2GfxSettingsStrc* gpGfxSettings; // 0x007C9148
-
 // The original calls this getter from 0x50CD40 instead of inlining it.
 // 0x0050BF40
 int __cdecl GLIDE_GetBlendedShadows()
@@ -789,22 +780,13 @@ void __fastcall DDRAW_DrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, un
 extern "C" const char gszDisplay[];                                                                // 0x006DE1E8
 extern "C" const char gszDdDebugFontSourceFile[];                                                  // 0x006DE1D0
 extern unsigned long gdwDDrawDebugFontTextColor;                                                    // 0x0072F7F0
-extern int gnRenderWidth;                                                                          // 0x007C9138
-extern int gbRenderPaused;                                                                         // 0x007C9144
 extern unsigned char* gpScreenBuffer_007C9154;                                                              // 0x007C9154
 extern void (__stdcall* gpfnGrBufferClear)(unsigned int dwColor, unsigned int nAlpha, unsigned int nDepth); // 0x0087EB88
 extern void (__stdcall* gpfnGrConstantColorValue)(unsigned int dwColor);                              // 0x0087EFA0
-extern int gnGlideColorCombineState;                                                                           // 0x0087EFD8
-extern int gnGlideAlphaCombineMode;                                                                           // 0x0087EFDC
-extern int gnGlideTexFilterMode;                                                                           // 0x0087EFE0
-extern int gbGlideDrawing;                                                                         // 0x0087EFE4
 extern int gnGlideDebugX;                                                                          // 0x008800D0
 extern int gnGlideDebugY;                                                                          // 0x008800D4
 extern unsigned int gnGlideBinkY;                                                                  // 0x00880C04
-extern unsigned int gnGlideBinkX;                                                                  // 0x00880C08
-extern D2BinkStrc* gpGlideBink;                                                                    // 0x00880C0C
 extern unsigned int gnGlideBinkFlags;                                                              // 0x00880C14
-extern int gbGlideBinkDone;                                                                        // 0x00880C18
 extern D2DDrawObjectStrc* gpDDrawPalette;                                                           // 0x00881290
 extern int gaDDrawDebugFontGlyphOffsets[96];                                                       // 0x008812A8
 extern int gaDDrawDebugFontCharWidths[96];                                                         // 0x00881428
@@ -914,7 +896,6 @@ void __fastcall GLIDE_DrawBoxAlpha(int nXStart, int nYStart, int nXEnd, int nYEn
     gpfnGrChromakeyMode(1);
 }
 
-extern int gnRenderWidth; // 0x007C9138
 extern D2GlideSpriteVertexStrc gaGlideTileQuad[4]; // 0x00880600
 
 typedef void (__stdcall* GLIDEDRAWVERTEXARRAYCONTIGUOUS)(int nMode, int nCount, void* pVertices, int nStride);
@@ -934,8 +915,6 @@ typedef void (__stdcall* GlideDrawVertexArrayFn)(int nMode, int nCount, void** p
 
 extern GlideConstantColorFn gpfnGrConstantColorValue; // 0x0087EFA0
 extern GlideDrawVertexArrayFn gpfnGrDrawVertexArray; // 0x0087EB18
-extern unsigned char* gpBlendTable; // 0x00880B5C
-extern D2GfxSettingsStrc* gpGfxSettings; // 0x007C9148
 extern void* gapGlideTileFan[4]; // 0x0072F670
 
 // 0x0050C890

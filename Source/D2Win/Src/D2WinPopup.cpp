@@ -50,7 +50,10 @@ int __stdcall CONTROL_RemoveFromList(D2WinControlStrc* pControl); // 0x004F9310
 int __stdcall CONTROL_AppendToList(D2WinControlStrc* pControl); // 0x004F9210
 
 
-extern "C" void* __cdecl memset(void* destination, int value, unsigned int size); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* destination, int value, D2_SIZE_T size); // 0x00681EF0
 
 int __fastcall D2Win_10121_GetTextWidth(const Unicode* wszText); // 0x00501820
 

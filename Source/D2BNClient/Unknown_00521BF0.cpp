@@ -25,7 +25,10 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void); // 
 
 extern "C" __declspec(dllimport) int __stdcall SystemTimeToFileTime(const D2SystemTimeStrc* pSystemTime, D2FileTimeStrc* pFileTime); // 0x006CC26C
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 
 extern "C" long __cdecl _time32(long* pTime); // 0x006850E6
 
@@ -38,19 +41,16 @@ static inline long time(long* pTime)
 
 int __fastcall BNMESSQUEUE_SetError(int nError); // 0x005204A0
 
-struct D2Storm408ElemStrc
-{
-    char unk0x00[0x408];
-};
+#include "D2Storm408Elem.h"
 
-extern "C" int __cdecl memcmp(const void* pBuffer1, const void* pBuffer2, unsigned int nSize);
+extern "C" int __cdecl memcmp(const void* pBuffer1, const void* pBuffer2, D2_SIZE_T nSize);
 
 unsigned char gabNewVerifier[0x40];                                                                // 0x00882640
 
-D2BigLoginRecordStrc gtLoginRecord;                                                                // 0x00882680
+extern D2BigLoginRecordStrc gtLoginRecord;                                                                // 0x00882680
 
 int __fastcall BNDOWNLOAD_RunCheckRevision(unsigned int* pExeVersion, unsigned int* pExeHash, char* szText); // 0x0051E6D0
-unsigned int __fastcall BNDOWNLOAD_GetAlignedData(unsigned int nSize); // 0x00523020
+char* __fastcall BNDOWNLOAD_GetAlignedData(char* pBuffer); // 0x00523020
 extern unsigned int gdwBnClientToken; // 0x00882530
 
 D2BigPairStrc gtBigPair;                                                                           // 0x0088273C
@@ -373,7 +373,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 #define CHECK(p,line) if(!(p)){FOG_DisplayHalt("",FOG_GetReturnAddress(),line);exit(-1);}
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 
 extern "C" void __cdecl srand(unsigned int nSeed); // 0x00687454
 
@@ -752,11 +752,14 @@ int __fastcall BNDOWNLOAD_HandleLogonChallenge(const int*, unsigned int); // 0x0
 int __fastcall BNDOWNLOAD_HandleStartAdvex(const int*, unsigned int); // 0x00520D60
 int __fastcall BNDOWNLOAD_HandleLogonChallengeEx(const int*, unsigned int); // 0x00520D70
 int __fastcall BNDOWNLOAD_HandleLogonResponse(const int*, unsigned int); // 0x00520DA0
-extern "C" void __cdecl BNDOWNLOAD_HandleStatus(); // 0x00520DC0
-extern "C" void __cdecl BNDOWNLOAD_HandleReportVersion(); // 0x00520E50
+struct D2BnReply00520DC0Strc;
+int __fastcall BNDOWNLOAD_HandleStatus(D2BnReply00520DC0Strc* pReply); // 0x00520DC0
+struct D2VersionReplyStrc;
+int __fastcall BNDOWNLOAD_HandleReportVersion(D2VersionReplyStrc* pReply, int nSize); // 0x00520E50
 int __fastcall BNDOWNLOAD_HandleStartVersioning(const D2BnStartVersioningStrc*, unsigned int); // 0x00520F60
 int __fastcall BNDOWNLOAD_HandlePing(const void*, unsigned int); // 0x00520FC0
-extern "C" void __cdecl BNDOWNLOAD_HandleCdKeyReply(); // 0x00520FE0
+struct D2BnReplyStrc;
+int __fastcall BNDOWNLOAD_HandleCdKeyReply(D2BnReplyStrc* pReply); // 0x00520FE0
 int __fastcall BNDOWNLOAD_HandleServerList(const void*, unsigned int); // 0x005210A0
 int __fastcall BNDOWNLOAD_HandleGetChannelList(const void*, unsigned int); // 0x005210C0
 int __fastcall BNDOWNLOAD_HandleGetAdvListEx(const void*, unsigned int); // 0x005210D0

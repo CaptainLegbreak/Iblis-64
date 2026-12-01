@@ -25,6 +25,7 @@
 #include "FogApi.h"
 #include "D2LangApi.h"
 #include "D2ClientApi.h"
+#include "D2LangDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -98,7 +99,10 @@ struct D2WinListInitStrc
     D2WinMsgHandler f_C;
 };
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 int __stdcall CONTROL_AppendToList(D2WinControlStrc* pControl); // 0x004F9210
 
@@ -115,8 +119,6 @@ int __stdcall LIST_HandleCharInput(SMSGHANDLER_PARAMS* pMsg); // 0x005073B0
 int __stdcall LIST_HandleVirtualKeyInput(SMSGHANDLER_PARAMS* pMsg); // 0x00507420
 
 
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 extern const int ganListFontHeight[]; // 0x006DD024
 

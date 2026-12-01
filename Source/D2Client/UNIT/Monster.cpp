@@ -81,7 +81,10 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 int __cdecl GAME_GetLadderFlag(); // 0x0044DCA0
 
@@ -179,6 +182,7 @@ int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nL
 
 #include "D2ClientNpcMenu.h"
 #include "D2Packets.h"
+#include "D2LangDecls.h"
 
 
 
@@ -259,9 +263,6 @@ extern Unicode gwszNameSeparator[2];                                            
 
 
 extern "C" unsigned short* __fastcall sub_005267E0(unsigned short* pDst, const unsigned short* pSrc);     // 0x005267E0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
 
 void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2MonCommandStrc* pCommand); // 0x004AFF60
 
@@ -681,7 +682,7 @@ static void MONSTER_HandleMonsterEvent(D2UnitStrc* pUnit, int nEvent)
     case 0x9D:
     case 0x9E:
     case 0x13F:
-        sub_00649190_SetPathMode(pUnit, 5);
+        PATH_SetUnitCollisionPattern(pUnit, 5);
         PATH_SetMoveTestCollisionMask(pUnit->pDynamicPath, 0);
         break;
     case 0x96:
@@ -855,7 +856,7 @@ void __fastcall MONSTER_InitMonster(D2UnitStrc* pUnit, D2RoomStrc* pRoom, int nX
     if (MONSTERS_IsDead(pUnit) && !(pMonStats2->nFlags[2]&gdwBitMasks[3]))
     {
         PATH_RemoveCollisionFootprintForUnit(pUnit,1);
-        sub_00649190_SetPathMode(pUnit,5);
+        PATH_SetUnitCollisionPattern(pUnit,5);
         PATH_SetFootprintCollisionMask(pUnit->pDynamicPath,0x8000);
     }
     pUnit->nSeqCurrentFramePrecise=ITEMS_RollLimitedRandomNumber(&pUnit->pSeed,pUnit->dwFrameCountPrecise);
@@ -1805,7 +1806,7 @@ static void MONSTER_UpdateCollisionForMode(D2UnitStrc* pUnit, int nMode)
         }
         COLLISION_ResetMask(UNITS_GetRoom(pUnit), sub_J10_UnitX(pUnit), sub_J10_UnitY(pUnit), 0x1000);
         COLLISION_ResetMask(UNITS_GetRoom(pUnit), sub_J10_UnitX(pUnit), sub_J10_UnitY(pUnit), 0x100);
-        sub_00649190_SetPathMode(pUnit, 5);
+        PATH_SetUnitCollisionPattern(pUnit, 5);
         PATH_SetMoveTestCollisionMask(pUnit->pDynamicPath, 0);
         if (PARTICLE_GetGfxClientZ(pUnit))
         {
@@ -1825,7 +1826,7 @@ static void MONSTER_UpdateCollisionForMode(D2UnitStrc* pUnit, int nMode)
         }
         COLLISION_SetMask(UNITS_GetRoom(pUnit), sub_J10_UnitX(pUnit), sub_J10_UnitY(pUnit), 0x1000);
         COLLISION_SetMask(UNITS_GetRoom(pUnit), sub_J10_UnitX(pUnit), sub_J10_UnitY(pUnit), 0x100);
-        sub_00649190_SetPathMode(pUnit, 1);
+        PATH_SetUnitCollisionPattern(pUnit, 1);
         PATH_SetMoveTestCollisionMask(pUnit->pDynamicPath, 0x3C01);
         if (!PARTICLE_GetGfxClientZ(pUnit))
         {
@@ -2066,7 +2067,7 @@ void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2
         D2COMMON_10212_PATH_SetMoveFlags(pUnit, 0);
         PATH_RecacheRoomIfNeeded(pPath);
         PATH_SetType(pPath, 0xB);
-        D2COMMON_10190_PATH_SetDistance(pPath, (unsigned char)pCommand->nZero);
+        PATH_SetDist(pPath, (unsigned char)pCommand->nZero);
         PATH_SetTargetPos(pPath, (unsigned short)pCommand->nX, (unsigned short)pCommand->nY);
         PATH_CalculatePath(pPath, pUnit, 0);
         UNITMODE_SetUnitMode(pUnit, 0xD);

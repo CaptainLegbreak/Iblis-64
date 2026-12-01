@@ -11,7 +11,10 @@ struct D2UnitStrc;
 
 typedef int (__stdcall* SMSGHANDLER)(void* pParams);
 
-inline void* operator new(unsigned int, void* pWhere) throw()
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+inline void* operator new(D2_SIZE_T, void* pWhere) throw()
 {
     return pWhere;
 }

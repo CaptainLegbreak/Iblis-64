@@ -37,7 +37,10 @@ void __cdecl ROSTER_RebuildRosterOrder(); // 0x00479AB0
 
 struct D2PlayerDataStrc;
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 void __cdecl ROSTER_FreeRosterGroups(); // 0x004797C0

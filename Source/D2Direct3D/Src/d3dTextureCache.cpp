@@ -2,6 +2,7 @@
 #include "D2D3DTypes.h"
 #include "D2DDrawTypes.h"
 #include "FogApi.h"
+#include "D2Direct3DDecls.h"
 
 struct D2TextureEntryStrc;
 
@@ -11,14 +12,15 @@ struct D2TextureSetStrc;
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 struct D2TextureEntryStrc { char unknown[16]; D2DDSurfaceStrc* surface; char tail[12]; };
 
 struct D2TextureSetStrc { int count; char unknown[20]; D2TextureEntryStrc* entries; };
-
-void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0
 
 static void D3DTEXTURECACHE_Append(D2TexPoolStrc* pList, D2TexPoolEntryStrc* pNode); // 0x006BA5C0
 

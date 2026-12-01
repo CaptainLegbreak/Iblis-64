@@ -30,6 +30,7 @@
 #include "D2HellApi.h"
 #include "D2GlideApi.h"
 #include "D2ClientDecls.h"
+#include "D2LangDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -49,14 +50,17 @@ void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int bSet); // 0x0
 
 void __fastcall SCROLLBAR_Destroy(D2WinScrollBarStrc* pScrollBar); // 0x00507EE0
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern tagPOINT gtMousePosition; // 0x007D55A4
 
 int __fastcall D2Win_10127_SetFont(int nArg); // 0x00502EF0
 
 
-int __stdcall CONTROL_AppendToList(D2WinTextBoxStrc* pControl); // 0x004F9210
+int __stdcall CONTROL_AppendToList(D2WinControlStrc* pControl); // 0x004F9210
 
 D2WinScrollBarStrc* __fastcall SCROLLBAR_Create(int nX, int nY, int nWidth, int nHeight, D2CelFileStrc* pCellFile, D2WinMsgHandler pfnHandler); // 0x005084F0
 
@@ -134,8 +138,6 @@ enum DrawMode
 int __fastcall D2Win_10058_0(D2WinControlStrc* pControl, const Unicode* pText, int nLineNum, int nColumn); // 0x004FB790
 
 
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 extern D2FontCacheStrc gatFontCache[]; // 0x00841DA8
 
@@ -215,7 +217,7 @@ extern D2ArchiveHandleStrc* gpD2MusicMPQ; // 0x007D5628
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 
 extern int gbPaletteFlash; // 0x0072DE50
 

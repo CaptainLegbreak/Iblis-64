@@ -6,6 +6,9 @@
 #include "FogApi.h"
 #include "StormApi.h"
 #include "StormApi2.h"
+#include "D2SoundApi2.h"
+#include "D2SoundDecls.h"
+#include "D2MultiApi.h"
 
 
 #define DSBSTATUS_BUFFERLOST 0x00000002
@@ -51,16 +54,12 @@ struct D2DSBufferDescStrc;
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 int __cdecl SFileDdaDestroy(); // 0x00419F30
-
-D2DirectSoundStrc* __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
-
-
-
-
-
 
 void* __fastcall D2SOUNDSMP_ReadWaveHeader(const void* pFile, unsigned int* pnSize, D2WaveFormatStrc* pFormat); // 0x00516760
 
@@ -75,12 +74,6 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 
 extern D2KsPropertySetStrc* gpEaxListenerPropertySet; // 0x008816D8
 
-extern D2DSound3DBufferStrc* gp3DBuffer; // 0x00881740
-
-extern D2DSoundBufferStrc* gpEaxBuffer; // 0x00881744
-
-extern D2SoundStrc* gpSoundChannel; // 0x00881794
-
 int gnSoundMode; // 0x008817AC
 
 int gnMusicVolume; // 0x008817B4
@@ -88,10 +81,6 @@ int gnMusicVolume; // 0x008817B4
 int gnOptionsMusic; // 0x008817C0
 
 extern D2CriticalSectionStrc gtWaveLock; // 0x008817C4
-
-extern D2SoundStrc* gapWaveSlots[8]; // 0x008817DC
-
-extern int gbWaveSlotsInit; // 0x008817FC
 
 D2SoundNodeStrc* gpSoundList; // 0x00881808
 
@@ -151,9 +140,6 @@ void* ghSoundEvent; // 0x0088180C
 void* ghSoundThread; // 0x00881810
 
 
-int __cdecl D2SOUND_IsEaxRoomOff(); // 0x00513BA0
-
-
 extern const D2GuidStrc gtEaxListener20PropertySet; // 0x006DE460
 
 extern const D2GuidStrc gtEaxBuffer20PropertySet; // 0x006DE470
@@ -161,17 +147,6 @@ extern const D2GuidStrc gtEaxBuffer20PropertySet; // 0x006DE470
 extern const D2GuidStrc gtEaxListener10PropertySet; // 0x006DE480
 
 extern const D2GuidStrc gtEaxBuffer10PropertySet; // 0x006DE490
-
-extern int gbEaxEnabled; // 0x00881770
-
-extern int gnEaxVersion; // 0x00881774
-
-extern int gbEaxRoomOff; // 0x00881778
-
-
-
-
-
 
 extern const D2GuidStrc gtIidDirectSound3DBuffer; // 0x006DE3D0
 
@@ -199,7 +174,7 @@ extern "C" { int gnStreamChannelArg; } // 0x008817A0
 
 extern const char gszEmptyAssert[]; // 0x006CC837
 
-extern "C" void* __cdecl memcpy(void*,const void*,unsigned int); // 0x006829C0
+extern "C" void* __cdecl memcpy(void*,const void*,D2_SIZE_T); // 0x006829C0
 
 extern "C" const char gszD2SoundSmpFile[];                                                          // 0x006DEAEC
 
@@ -293,8 +268,6 @@ static int __stdcall D2SOUNDSMP_CreateSoundBuffer(unsigned int nFlags, D2SoundSt
 static const unsigned char* __stdcall D2SOUNDSMP_FindRiffChunk(const unsigned char* pData, unsigned int* pnSize, unsigned int nChunkId, unsigned int* pnChunkSize); // 0x005166D0
 
 void __cdecl sub_0042B9D0_Nop(); // 0x0042B9D0
-
-void __cdecl sub_0043CBF0_Nop(); // 0x0043CBF0
 
 extern "C" const char* __fastcall ROSTER_GetEntryName(D2StoredUnitRecordStrc* pEntry); // 0x004795C0
 

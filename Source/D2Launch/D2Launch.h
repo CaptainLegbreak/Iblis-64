@@ -46,7 +46,8 @@ int __cdecl STRTABLE_GetLanguage(); // 0x00525150
 int __cdecl MAINMENUS_HasSaveFiles(); // 0x00430BC0
 int __cdecl D2WIN_PlayCutscene(); // 0x004F9050
 int __fastcall ARCHIVE_LoadExpansionArchives(int (__cdecl* pfnPlayDisc)(), int (__cdecl* pfnExpansionDisc)(), void* pFile, D2ConfigStrc* pCfg); // 0x004FAEC0
-int __fastcall STRTABLE_LoadStringTables(void* pArg, int nArg); // 0x005259C0
+struct D2PoolSystemStrc;
+int __fastcall STRTABLE_LoadStringTables(D2PoolSystemStrc* pMemPool, const char* szLanguage, int bExpansion); // 0x005259C0
 int __stdcall SStrCmp(const char* szString1, const char* szString2, int nMaxChars); // 0x00413550
 int __stdcall MAINMENUS_OnCloseBox(int nArg); // 0x004334D0
 void __cdecl MAINMENUS_Reset(); // 0x0042F480
@@ -58,7 +59,7 @@ void __cdecl CHARSEL_InitCharSelectScreen(); // 0x0043B080
 void __cdecl CHARSEL_ClearCancelled(); // 0x0043B820
 void __cdecl CHARSEL_DisconnectBattleNet(); // 0x0043B9A0
 void __cdecl CHARSEL_CreateBaseScreen(); // 0x0043C4F0
-void __cdecl sub_004FA550(); // 0x004FA550
+void __fastcall sub_004FA550(); // 0x004FA550
 void __cdecl ARCHIVE_UnloadExpansionArchives(); // 0x004FAD70
 void __cdecl STRTABLE_UnloadStringTables(); // 0x00524E40
 void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
@@ -79,8 +80,8 @@ struct D2StatusStrc
 D2CelFileStrc* __fastcall ARCHIVE_LoadCellFile(const char* szFile, int nType); // 0x004FA9B0
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
 char* __fastcall UNICODE_ToAscii(char* szDest, const Unicode* pSource, int nCount); // 0x00526F70
-const Unicode* __fastcall sub_004FBB30_GetText(D2WinTextBoxStrc* pTextBox); // 0x004FBB30
-const Unicode* __fastcall sub_004FDD90_GetEditText(D2WinEditBoxStrc* pEditBox); // 0x004FDD90
+const Unicode* __fastcall TEXTBOX_GetSelectedText(D2WinTextBoxStrc* pTextBox); // 0x004FBB30
+const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinEditBoxStrc* pEditBox); // 0x004FDD90
 const char* __fastcall FOG_ResolveHostIPAddress(const char* szHostName); // 0x0040E0D0
 const char* __stdcall Realm(D2FuncRecordStrc* pRecord, int nIndex); // 0x005180E0
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468
@@ -91,7 +92,10 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC214
 extern "C" __declspec(dllimport) void* __stdcall FindFirstFileA(const char* szFileName, D2FindDataStrc* pFindData); // 0x006CC1CC
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount); // 0x00687330
 extern "C" const char gszDataLocal[]; // 0x006D41A8
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" const char gszFormatD[]; // 0x006D57BC
@@ -105,7 +109,7 @@ extern "C" const unsigned char gabDefault[]; // 0x006D4D88
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 extern "C" int __cdecl sscanf(const char* szSource, const char* szFormat, ...); // 0x00684BD5
 extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine); // 0x00408A60
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 extern D2ComInterfaceStrc* gpFuncTable; // 0x0077ABF0
 extern D2ConfigStrc* gpCharInfo; // 0x0077BBD8
 extern D2LaunchFuncsStrc* gpLaunchFuncs; // 0x0077B09C
@@ -140,7 +144,7 @@ extern unsigned short gawToUpperTable[0x100]; // 0x00730578
 int __cdecl FOG_IsExpansion(); // 0x00408F20
 int __cdecl sub_0040EB10(); // 0x0040EB10
 int __cdecl GAME_GetSlotNameCount(); // 0x00430B40
-int __cdecl sub_00432400_GetStatus(); // 0x00432400
+int __cdecl MAINMENUS_PollStatus(); // 0x00432400
 int __cdecl MCPCONNECT_QueryAddress(); // 0x00449B30
 int __cdecl sub_00449B70_Receive(); // 0x00449B70
 int __cdecl GAME_GetConnectError(); // 0x00449C00
@@ -155,7 +159,7 @@ int __fastcall CONTROL_IsEnabled(D2WinControlStrc* pControl); // 0x004F9710
 int __fastcall CONTROL_IsEnabled(D2WinControlStrc* pControl); // 0x004F9710
 int __fastcall sub_004FB950_GetFirstVisible(D2WinControlStrc* pControl); // 0x004FB950
 int __fastcall sub_004FC620_GetValue(D2WinControlStrc* pControl); // 0x004FC620
-int __stdcall CONTROL_SetActiveList(D2WinControlStrc* pControl, int nArg); // 0x004FA470
+int __stdcall CONTROL_SetActiveList(D2WinControlStrc* pControlList, int bDimBehind); // 0x004FA470
 int __stdcall SFileOpenFileEx(void* hMpq, const char* szFileName, unsigned int dwFlags, void** phFile); // 0x004192F0
 int __stdcall SRegLoadString(const char* szKeyName, const char* szValueName, unsigned int nFlags, char* szBuffer, unsigned long nBufferSize); // 0x00414E50
 int __stdcall SStrCmpI(const char* szString1, const char* szString2, unsigned int nMaxChars); // 0x00413590
@@ -166,9 +170,9 @@ void __cdecl CHARSEL_CreateTcpIpScreen(); // 0x0042FFE0
 int __stdcall MAINMENUS_PollSystemPacket(int nArg); // 0x00431C90
 int __stdcall MAINMENUS_StopLoop(int nArg); // 0x00431D10
 int __stdcall MAINMENUS_PollConnection(int nArg); // 0x00431E30
-int __stdcall CHARSEL_HandleCharList(const char* szName, int pPacket, int bFlag); // 0x0043AAB0
+void __stdcall CHARSEL_HandleCharList(const char* szName, int pPacket, int bFlag); // 0x0043AAB0
 int __stdcall CONTROL_Destroy(D2WinControlStrc** ppControl); // 0x004F95C0
-int __stdcall sub_004FB500(const char* szPath1, const char* szPath2); // 0x004FB500
+int __stdcall PALETTE_LoadPalettes(const char* szPath1, const char* szPath2); // 0x004FB500
 void __cdecl D2MCPClientCloseMCP(); // 0x00449AD0
 void __cdecl MAINMENUS_ShowMainMenu(); // 0x004336C0
 void __cdecl MAINMENUS_BuildRealmList(); // 0x00434060
@@ -182,32 +186,32 @@ void __cdecl CHATDLG_DestroyProfileControls(); // 0x00443E10
 void __cdecl D2SOUND_StopChannel(); // 0x00514930
 void __cdecl D2SOUNDFAST_FadeOutWaves(); // 0x00515020
 void __cdecl CLIENT_Release(); // 0x0052A7E0
-void __fastcall D2SOUND_SetStreamChannelValue(int nArg); // 0x005148F0
+void __fastcall D2SOUND_SetStreamChannelValue(int nValue); // 0x005148F0
 int __fastcall FOG_GetSavePath(char* szPath, int nSize); // 0x00407050
-void __fastcall sub_0040B3C0(void* pMemory, const char* szFile, int nLine, int n0); // 0x0040B3C0
+int __fastcall FOG_Free(void* pFree, const char* szFile, int nLine, int n0); // 0x0040B3C0
 void __fastcall MAINMENUS_ShowTextBox(const Unicode* pText, void (__cdecl* pfnDone)()); // 0x00433460
 void __fastcall AUTOMAP_InitCharSaveHeader(const char* szName, unsigned char nClass, unsigned char* pStream, unsigned short wFlags); // 0x0043C540
 int __fastcall CHATDLG_WriteSaveHeader(const char* szName); // 0x0043C6B0
 void __fastcall CONTROL_SetEnabled(D2WinControlStrc* pControl, int nFlags); // 0x004F96F0
-void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int nFlags); // 0x004F9740
+void __fastcall CONTROL_SetVisible(D2WinControlStrc* pControl, int bSet); // 0x004F9740
 void __fastcall sub_004FB6A0_ClearText(D2WinControlStrc* pControl); // 0x004FB6A0
 void __fastcall sub_004FC9B0_SetText(D2WinControlStrc* pControl, const Unicode* pText, int nA, int nB, int nC); // 0x004FC9B0
-void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pControl, const char* szText, int nArg); // 0x004FCFF0
+void __fastcall TEXTBOX_AddUtf8TextColored(D2WinControlStrc* pTextBox, const char* szText, int nColor); // 0x004FCFF0
 void __fastcall TEXTBOX_AddText(D2WinControlStrc* pControl, const Unicode* pText); // 0x004FD060
 void __fastcall sub_004FD830(D2WinControlStrc* pControl); // 0x004FD830
 void __fastcall sub_004FDA50(D2WinControlStrc* pControl); // 0x004FDA50
-void __fastcall sub_004FDAD0_SetKeyCallback(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
-void __fastcall sub_004FDB00_SetEnterCallback(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
+void __fastcall EDITBOX_SetKeyFilter(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(D2WinControlStrc*, int, const char*)); // 0x004FDAD0
+void __fastcall EDITBOX_SetChangeCallback(D2WinEditBoxStrc* pEditBox, int (__stdcall* pfnCallback)(int)); // 0x004FDB00
 void __fastcall sub_004FDD50_SetMaxLength(D2WinControlStrc* pControl, int nLength); // 0x004FDD50
 void __fastcall sub_004FDDD0_LinkTab(D2WinControlStrc* pControl, D2WinControlStrc* pNext); // 0x004FDDD0
-void __fastcall sub_004FFE10_SetTextA(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
+int __fastcall EDITBOX_SetAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FFE10
 void __fastcall D2SOUNDSMP_SetMasterVolume(int nVolume); // 0x00515CE0
-void __fastcall D2SOUNDSMP_FadeOutMasterVolume(int nArg); // 0x00515F50
+void __fastcall D2SOUNDSMP_FadeOutMasterVolume(int nTime); // 0x00515F50
 char* __fastcall UNICODE_ToUtf8(char* szDest, const Unicode* pSource, int nMaxLength); // 0x005263E0
 void __stdcall D2Win_10030_CONTROL_ToggleFourthFlag(D2WinControlStrc* pControl, int bSet); // 0x004FA420
 void __stdcall MCPCONNECT_SetPacket(const char* pData, int nSize); // 0x00449E70
 void __stdcall WINDOW_OpenSmackCutscene(const char* szFile, int nResolution, void* pfFrame); // 0x004F5D90
-void __stdcall sub_004FA450_SetActive(D2WinControlStrc* pControl); // 0x004FA450
+void __stdcall CONTROL_SetEscapeButton(void* pControl); // 0x004FA450
 void __stdcall CLIENT_Initialize(int nArg, const char* szAddress); // 0x0052A750
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -253,7 +257,10 @@ struct D2LaunchSlotStrc
     void* pData;
 };
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 int __fastcall MAINMENUS_ReadPaletteFiles(const char* szFile1, const char* szFile2); // 0x0042F2E0
 extern "C" void __cdecl MAINMENUS_ConfigureLanguageLayout(); // 0x00432EF0
 void __cdecl MAINMENUS_DestroyStatusScreen(); // 0x0042F880

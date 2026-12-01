@@ -13,6 +13,7 @@
 #include "StormApi.h"
 #include "StormApi.h"
 #include "D2HellApi.h"
+#include "D2CMPDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -46,7 +47,10 @@ struct D2CmpCellListStrc;
 
 
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 
 
 void __stdcall PaletteBuildAdditiveTable(unsigned char* pData); // 0x006059B0
@@ -65,17 +69,10 @@ extern int gbTableSet; // 0x008E9D40
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
-D2CmpTileStrc* __cdecl TileAlloc(); // 0x00609550
-
-struct D2CmpStringStrc
-{
-    const char* szText;
-
-    int EqualsNoCase(const D2CmpStringStrc* pOther); // 0x0060DD20
-};
+#include "D2CmpString.h"
 
 
 extern "C" void __cdecl _chkstk(); // 0x006831B0
@@ -119,8 +116,6 @@ struct D2CmpCellListStrc
     char unk0x2C[0x08];
     D2CmpCellNodeStrc* pHead;
 };
-
-int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections); // 0x00600C90
 
 #define BLEND_PIXEL(i) pDst[i] = pBlend[(pDst[i] << 8) + pTrans[pSrc[i]]]
 
@@ -172,26 +167,19 @@ struct D2PalRgbaStrc;
 
 struct D2ColorBlockStrc;
 
-extern unsigned char gaPcxPalette[256 * 4]; // 0x008E9938
-
 typedef unsigned char (__stdcall* MapFn)(unsigned char nRed, unsigned char nGreen, unsigned char nBlue);
 
 unsigned char __stdcall Palette24BitTo8BitPixel(unsigned char nRed, unsigned char nGreen, unsigned char nBlue); // 0x006056D0
-
-extern int gbPaletteLoaded; // 0x008E9934
-
 
 extern const D2ColorBlockStrc gtColorBlock; // 0x007434D8
 
 double __stdcall PaletteHueToRgb(double n1, double n2, double hue); // 0x00604FE0
 
-void __stdcall PaletteBuildTintTables(unsigned char* pData); // 0x00605D20
-
 void __stdcall FASTCMP_BuildDarkenTables(unsigned char* pData); // 0x00605DE0
 
 void __stdcall FASTCMP_BuildLightenTables(unsigned char* pData); // 0x00605E60
 
-void* __fastcall sub_00517993_VirtualAlloc(unsigned int nSize);
+void* __fastcall HELL_AllocExecutableMemory(unsigned int nSize); // 0x00517993
 
 void __stdcall PaletteBuildAlphaTables(unsigned char* pTables); // 0x00605880
 
@@ -917,7 +905,7 @@ void* __stdcall CreateD2Palette(void* pSource)
     D2HslStrc tHsl[256];
 
     D2_ASSERT(pSource, 683);
-    unsigned char* pTables = (unsigned char*)sub_00517993_VirtualAlloc(0x6C327);
+    unsigned char* pTables = (unsigned char*)HELL_AllocExecutableMemory(0x6C327);
     memcpy(pTables, pSource, 0x400);
     sub_00604DF0_RgbToHsl(pTables, tHsl);
     PaletteBuildAlphaTables(pTables);

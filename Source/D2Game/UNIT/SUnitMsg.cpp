@@ -26,7 +26,10 @@ extern const unsigned int gdwBitMasks[32]; // 0x006CE268
 
 extern const unsigned int gdwInvBitMasks[32]; // 0x006CE2E8
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 
 #include "D2GameFuncs.h"
 #include "D2ClientApi.h"
@@ -118,7 +121,7 @@ struct D2UnitPacketPrecacheStrc
     char unk0x0A[0x02];
 };
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
@@ -267,7 +270,7 @@ static inline D2StatesTxt* SKILLS_GetStatesTxtRecord(int id) { if (id < 0 || id 
 
 static inline D2ItemStatCostTxt* SKILLS_GetItemStatCostTxtRecord(int id) { if (id < 0 || id >= sgptDataTables->nItemStatCostTxtRecordCount) return 0; return &sgptDataTables->pItemStatCostTxt[id]; }
 
-static inline int sub_GetUnitTypeOrInvalid(D2UnitStrc* pUnit) { if (!pUnit) return UNIT_INVALID; return pUnit->dwUnitType; }
+static inline int UNITS_GetUnitType(D2UnitStrc* pUnit) { if (!pUnit) return UNIT_INVALID; return pUnit->dwUnitType; }
 
 // 0x00570E30
 void __fastcall D2GAME_STATES_SendUnitStates(D2UnitStrc* pUnit, D2ClientStrc* pClient)
@@ -281,7 +284,7 @@ void __fastcall D2GAME_STATES_SendUnitStates(D2UnitStrc* pUnit, D2ClientStrc* pC
     memcpy(nFlags, pFlags, sizeof(unsigned int) * nTotalStatFlagCount);
     D2GSPacketSrvAA packetAA;
     packetAA.nHeader = 0xAA;
-    packetAA.nUnitType = sub_GetUnitTypeOrInvalid(pUnit);
+    packetAA.nUnitType = UNITS_GetUnitType(pUnit);
     packetAA.nUnitId = pUnit->dwUnitId;
     BITMANIP_Initialize(&bitBuffer, packetAA.pStream, 244);
     int i = 0;

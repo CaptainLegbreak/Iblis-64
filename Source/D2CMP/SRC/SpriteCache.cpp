@@ -24,6 +24,10 @@
 #include "FogApi2.h"
 #include "D2HellApi.h"
 #include "D2BNClientApi.h"
+#include "D2CMPDecls.h"
+#include "D2CMPApi.h"
+#include "D2CMPApi2.h"
+#include "D2BNClientDecls.h"
 
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -105,21 +109,15 @@ D2CmpGfxHashStrc gCmpBlockTableB; // 0x0088DB58
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, size_t nSize); // 0x00681EF0
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 
-
-int __fastcall CodecDecodeDccData(unsigned char* pData, D2PoolSystemStrc* pMemPool, int nSize, unsigned int dwFile, D2CmpDC6HeaderStrc* pTable, int nFirstDir, int nDirs, int* pnOutSize, const char* szFile); // 0x0060BFF0
-
-void __fastcall D2CMPSpriteCacheResize(D2SpriteCacheStrc* pCache, D2SpriteCacheNodeStrc* pNode, int nDelta, int nArg); // 0x005FF630
 
 D2LRUCacheStrc gCmpTilePool; // 0x0088DB20
 
 extern int gnCmpTilePoolBlocks; // 0x00741EF8
-
-void __cdecl CodecInitLock(); // 0x0060CD30
-
-
-void __fastcall GfxHashInit(D2CmpGfxHashStrc* pHash); // 0x0060AAF0
 
 void __fastcall D2CMPTileFreePoolEntry(D2LRUNodeStrc* pNode); // 0x005FE1D0
 
@@ -201,19 +199,11 @@ AsyncData* __fastcall FOG_AsyncDataLoadFileEx(D2PoolSystemStrc* pMemPool, const 
 
 int __stdcall D2CMPSpriteAsyncLoadCallback(unsigned char* hArg, int nArg, D2CmpLoadDescStrc* pRequest);    // 0x005FF6E0
 
-int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections);                   // 0x00600C90
-
-D2CmpGfxHashEntryStrc* __fastcall GfxHashAdd(D2PoolSystemStrc* pMemPool, D2CmpGfxHashStrc* pHash, D2CmpSpriteEntryStrc* pEntry, D2GfxDataStrc* pContext, D2CmpSpriteFileStrc* pFile); // 0x0060ADC0
-
 static D2CelStrc* SPRITECACHE_GetCachedDC6Frame(D2GfxDataStrc* pContext, D2CmpSpriteEntryStrc* pEntry); // 0x005FEC50
 
 static int __stdcall D2CMPSpriteReadFrames(D2GfxDataStrc* pContext, int nDirection, int nFrames, const char* szName, D2CmpSpriteFileStrc* pFile, D2CmpSpriteEntryStrc* pEntry);
 
 struct D2CmpGfxHashStrc;
-
-int __stdcall D2CMPSpriteCanConvertDirections(int nDirections, int nNewDirections); // 0x00600D30
-
-D2CmpGfxHashEntryStrc* __fastcall GfxHashFind(D2CmpGfxHashStrc* pHash, D2GfxDataStrc* pContext, int* pDirection, unsigned int* pFrames, D2CmpSpriteFileStrc* pFile); // 0x0060ACE0
 
 extern int gbCmpSmallCelCache;                                                                    // 0x0089DB58
 
@@ -221,17 +211,11 @@ static int __stdcall D2CMPSpriteReadFramesAsync(D2CmpSpriteFileStrc* pFile, int 
 
 int gnWarn; // 0x008ADBB0
 
-D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pCelContext); // 0x00601840
-
 void __fastcall D2CMPSpriteCacheTouch(D2SpriteCacheStrc* pCache, D2SpriteCacheNodeStrc* pNode); // 0x005FF5B0
-
-int __stdcall CelConvertDir(unsigned int nDirection, unsigned int nDirections, int nNewDirections, int bAlt); // 0x00600CB0
 
 #define SPRITE_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
 unsigned int gaFileOffsets[0x4000]; // 0x0089DBB0
-
-int __fastcall CodecLoadTileHeader(const char*, D2CmpSpriteFileStrc*); // 0x0060BF20
 
 int __fastcall FOG_FOpenFile(const char*, char**); // 0x004068E0
 
@@ -273,13 +257,9 @@ extern "C" long gnPendingCount;
 
 extern "C" int gnFlag_00882528;
 
-extern "C" int ganSlotArrayA[94]; // 0x00882128
-
 extern "C" int ganSlotArrayB[94];
 
 extern "C" int gpGidFileData;
-
-extern "C" int gpKeyFile3Data; // 0x0088274C
 
 extern "C" { int gnValue_0088CB0C; } // 0x0088CB0C
 
@@ -362,8 +342,6 @@ struct D2SpriteFreeNodeStrc
     D2SpriteKeyStrc* pKey;
 };
 void (__fastcall* gpfnCmpFreeCallback)(int nKeyA, int nKeyC, int nKeyB);                           // 0x0089DB5C
-void __fastcall GfxHashRemove(D2PoolSystemStrc* pMemPool, D2CmpGfxHashStrc* pHash, D2CmpGfxHashEntryStrc* pEntry); // 0x0060AB10
-
 // 0x005FE170
 void __fastcall SPRITECACHE_SpriteCacheFreeCallback(void* pNode)
 {
@@ -1826,7 +1804,7 @@ D2CmpTileStrc* __cdecl TileAlloc()
 
 D2TileLibraryHashStrc* __fastcall TileProjectBuildFindTable(D2TileLibraryHeaderStrc* pLibrary)
 {
-    D2TileLibraryHashStrc* pHash = sub_0060CDB0_AllocTileHash();
+    D2TileLibraryHashStrc* pHash = FindTileCreateTable();
     D2_ASSERT(pHash, 0x3B9);
     D2_ASSERT(pLibrary, 0x3BA);
 
@@ -1837,8 +1815,6 @@ D2TileLibraryHashStrc* __fastcall TileProjectBuildFindTable(D2TileLibraryHeaderS
 
     return pHash;
 }
-
-void __fastcall CelRemapRlePixels(D2CelStrc*, const unsigned char*); // 0x00606B00
 
 extern const CELFILECELLOPFN gpfnCelFileCellOp[226] = { // 0x006E3698
     (CELFILECELLOPFN)&CelRemapRlePixels, 0, 0, 0,

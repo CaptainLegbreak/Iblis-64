@@ -71,7 +71,10 @@ static int PLAYERPETS_GetFirstPetGUID(D2UnitStrc* pPlayer, int nPetType);
 
 typedef void (__fastcall* SUNIT_IterateFn)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
 
-extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDest, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
@@ -91,7 +94,7 @@ void __fastcall PLAYERPETS_SetPetLimit(D2GameStrc* pGame, D2UnitStrc* pPlayer, i
 
 void __fastcall PLAYERPETS_UpdatePetLimits(D2GameStrc* pGame, D2UnitStrc* pPlayer); // 0x00575900
 
-int __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650BE0
+int __stdcall PATH_PlaceUnitAtDestination(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pDestRoom, unsigned int nDestX, unsigned int nDestY); // 0x00650BE0
 
 D2UnitStrc* __fastcall PLAYERPETS_GetFirstPetByType(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nPetType, int bIncludeDead);
 
@@ -748,7 +751,7 @@ static inline D2UnitStrc* sub_F05_GetFirstPetInl(D2GameStrc* pGame, D2UnitStrc* 
     return 0;
 }
 
-static inline D2PetListStrc* sub_00574EC0_GetPetList(D2PlayerDataStrc* pPlayerData, int nPetType)
+static inline D2PetListStrc* PLAYERPETS_GetPetList(D2PlayerDataStrc* pPlayerData, int nPetType)
 {
     if (nPetType >= 0 && nPetType < sgptDataTables->nPetTypeTxtRecordCount)
     {
@@ -949,7 +952,7 @@ void __fastcall PLAYERPETS_UpdatePetsForOwnerMove(D2GameStrc* pGame, D2UnitStrc*
     }
 }
 
-static inline D2PetListStrc* sub_005752B0_GetPetList(D2PlayerPetStrc* pPlayerPets, int nPetType)
+static inline D2PetListStrc* PLAYERPETS_GetPetListFromPets(D2PlayerPetStrc* pPlayerPets, int nPetType)
 {
     if (nPetType >= 0 && nPetType < sgptDataTables->nPetTypeTxtRecordCount)
     {
@@ -978,7 +981,7 @@ int __fastcall PLAYERPETS_HandlePetDeactivation(D2GameStrc* pGame, D2UnitStrc* p
         PLAYERPETS_RemovePet(pGame, pPlayer, nPetGUID, 0);
     }
 
-    D2PetListStrc* pPetList = sub_005752B0_GetPetList(pPlayerPets, nPetType);
+    D2PetListStrc* pPetList = PLAYERPETS_GetPetListFromPets(pPlayerPets, nPetType);
     if (!pPetList)
     {
         return 0;
@@ -1257,7 +1260,7 @@ D2UnitStrc* __fastcall PLAYERPETS_GetFirstPetByType(D2GameStrc* pGame, D2UnitStr
     D2PlayerDataStrc* pPlayerData = UNITS_GetPlayerData(pPlayer);
     if (pPlayerData)
     {
-        D2PetListStrc* pPetList = sub_00574EC0_GetPetList(pPlayerData, nPetType);
+        D2PetListStrc* pPetList = PLAYERPETS_GetPetList(pPlayerData, nPetType);
         if (pPetList)
         {
             D2PetDataStrc* pPetData;

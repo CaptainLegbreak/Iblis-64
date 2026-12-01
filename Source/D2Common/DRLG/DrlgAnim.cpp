@@ -29,7 +29,10 @@ extern "C" const char gszEmptyAssertText;                                       
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
 
 #define D2_ASSERTM(expr, msg, line) D2_ASSERT(expr, line)
 
@@ -40,34 +43,6 @@ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char
 static void __fastcall DRLGANIM_AllocAnimationTileGrid(D2DrlgRoomStrc* pDrlgRoom, int nAnimationSpeed, D2DrlgTileDataStrc* pTiles, int nTiles, D2DrlgGridStrc* pDrlgGrid, int nUnused);
 
 static inline int GetMapTileLayer(unsigned int nMapTileFlags) { return int((nMapTileFlags & 0x1C000) >> 14) - 1; }
-
-struct D2CommonStormSlotListBStrc;
-
-struct D2CommonStormSlotArrayBStrc
-{
-    unsigned int m_alloc;
-    unsigned int m_count;
-    D2CommonStormSlotListBStrc* m_data;
-    unsigned int m_chunk;
-
-    ~D2CommonStormSlotArrayBStrc();                                                                         // 0x0060F950
-};
-
-struct D2CommonStormSlotGrowArrayBStrc : D2CommonStormSlotArrayBStrc
-{
-    ~D2CommonStormSlotGrowArrayBStrc();
-};
-
-struct D2CommonStormZero6105F0Strc
-{
-    int unk0x00;
-    int n0x04;
-    int n0x08;
-    int n0x0C;
-    int n0x10;
-    int n0x14;
-    D2CommonStormZero6105F0Strc();
-};
 
 extern const int gnTileTypeTable[];                                                                // 0x006EEF88
 

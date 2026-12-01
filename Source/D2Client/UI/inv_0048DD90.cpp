@@ -6,7 +6,10 @@
 // 0x004873A0 do, but the image has it inline in 0x00483BF0 and 0x00489580, so a noinline cannot keep both.
 struct D2SkillStrc;
 struct D2UnitStrc;
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 struct D2InventoryStrc;
 extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine); // 0x00408A60
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -111,6 +114,7 @@ extern int gnDummyK_57;
 #include "D2WinApi.h"
 #include "FogApi.h"
 #include "StormApi.h"
+#include "D2WinApi2.h"
 
 
 #pragma intrinsic(memset)
@@ -173,12 +177,6 @@ int __fastcall NPCMENU_GetTradeCostText(D2UnitStrc* pItem, int nArg, int* pOut, 
 void __fastcall SKILLDESC_BuildPropText(D2UnitStrc* pItem, Unicode* wszText, int nUnused, int bFlag, const Unicode* wszExtra); // 0x004E6410
 
 void __fastcall SKILLDESC_BuildSocketFillerText(D2UnitStrc* pItem, Unicode* pText, int nMaxLength);                            // 0x004E6850
-
-void __fastcall D2Win_10129_DrawFramedText(const Unicode* wszText, int nX, int nY, int nArg4, int nArg5);    // 0x00502280
-
-void __fastcall D2Win_10131_GetTextDimensions(const Unicode* pText, int* pWidth, int* pHeight);             // 0x00502520
-
-
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);                                     // 0x005267E0
 
@@ -334,10 +332,6 @@ int __cdecl MONSTER_GetSecondaryTradeGold();                                    
 
 int __cdecl MONSTER_GetPrimaryTradeGold();                                                                                 // 0x004B9100
 
-int __fastcall D2Win_10121_GetTextWidth(const Unicode* wszText);                                             // 0x00501820
-
-void __fastcall D2Win_10117_DrawText(const Unicode* wszText, int nX, int nY, int nColor, int bCentered);          // 0x00502320
-
 int __stdcall UNITS_GetStashGoldLimit(D2UnitStrc* pUnit);                                                            // 0x00623460
 
 
@@ -358,7 +352,7 @@ extern D2CoordStrc gtOffsetLArmTab; // 0x00722108
 
 extern D2CelFileStrc* gpTradePanelCel; // 0x007BCB04
 
-extern "C" unsigned char gnSelectedTab; // 0x007BCC04
+extern unsigned char gnSelectedTab; // 0x007BCC04
 
 extern int gdwNpcPanelDelayTick; // 0x007BCC08
 
@@ -506,7 +500,7 @@ static int gnInvMouseY; // 0x007BCBD8
 
 extern int gnInvPanelMode; // 0x007BCBF0
 
-extern "C" int gbTradeAcceptButtonDown; // 0x007BCE20
+extern int gbTradeAcceptButtonDown; // 0x007BCE20
 
 extern int gbTradeCancelButtonDown; // 0x007BCE24
 
@@ -514,7 +508,7 @@ extern int gbInvGoldButtonDown; // 0x007BCE30
 
 extern int gbPanelButtonDown; // 0x007BCE90
 
-extern "C" int gbPanelButtonClicked; // 0x007BCE9C
+extern int gbPanelButtonClicked; // 0x007BCE9C
 
 unsigned char __cdecl GAME_GetDifficulty(); // 0x0044DCD0
 
@@ -2466,7 +2460,7 @@ void __cdecl INV_DrawMercPanel()
     INV_DrawUnitName(pMerc);
     INV_DrawPanelLabels();
     INV_DrawMercStats(pMerc);
-    sub_0048B0A0(pMerc);
+    INV_DrawMercEmptyBodyLocs(pMerc);
     INV_DrawUnitEquippedItems(pMerc);
     INV_DrawMercEquipHighlights(pMerc);
     INV_DrawItemTooltip(pMerc, 0);

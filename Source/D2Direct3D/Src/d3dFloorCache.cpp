@@ -10,7 +10,10 @@
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0
@@ -61,7 +64,7 @@ extern "C" const char gszFailedToLockMemorySurface[]; // 0x006FC2A4
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
-extern D2D3DDeviceStrc* gpD3DDevice_00970E78; // 0x00970E78
+extern D2D3DDeviceStrc* gpD3DDevice; // 0x00970E78
 
 extern D2D3DTextureStrc* gpMemoryTexture_00989C04; // 0x00989C04
 
@@ -543,13 +546,13 @@ int __fastcall D3DFLOORCACHE_BindFloorTileTexture(D2TileLibraryEntryStrc* pTile)
                 D3DCORE_CopySurface(pNode->pSurface, (D2DDSurfaceStrc*)gpMemorySurface, gnFloorTextureHeight);
             else
                 pNode->pTexture->lpVtbl->Load(pNode->pTexture, (D2D3DTextureStrc*)gpMemoryTexture);
-            gpD3DDevice_00970E78->lpVtbl->SetTexture(gpD3DDevice_00970E78, 0, pNode->pTexture);
+            gpD3DDevice->lpVtbl->SetTexture(gpD3DDevice, 0, pNode->pTexture);
         }
         else
         {
             D2FloorPoolEntryStrc* pNode = &gTileCache_0096FC9C.pEntries[pTile->nCacheIndex - 1];
             D3DFLOORCACHE_FloorCacheTouch(&gTileCache_0096FC9C, pTile->nCacheIndex);
-            gpD3DDevice_00970E78->lpVtbl->SetTexture(gpD3DDevice_00970E78, 0, pNode->pTexture);
+            gpD3DDevice->lpVtbl->SetTexture(gpD3DDevice, 0, pNode->pTexture);
         }
         nResult = 1;
     }
@@ -598,13 +601,13 @@ void __fastcall D3DFLOORCACHE_BindTileTexture(D2GlideTileStrc* pTile)
             pNode->pTexture->lpVtbl->Load(pNode->pTexture, gpMemoryTexture_00989C04);
         }
 
-        gpD3DDevice_00970E78->lpVtbl->SetTexture(gpD3DDevice_00970E78, 0, pNode->pTexture);
+        gpD3DDevice->lpVtbl->SetTexture(gpD3DDevice, 0, pNode->pTexture);
     }
     else
     {
         D2SubtilePoolEntryStrc* pNode = &gtSubtileCache.pEntries[pTile->nCacheIndex - 1];
         D3DSUBTILECACHE_SubtileCacheTouch(&gtSubtileCache, pTile->nCacheIndex);
-        gpD3DDevice_00970E78->lpVtbl->SetTexture(gpD3DDevice_00970E78, 0, pNode->pTexture);
+        gpD3DDevice->lpVtbl->SetTexture(gpD3DDevice, 0, pNode->pTexture);
     }
 }
 

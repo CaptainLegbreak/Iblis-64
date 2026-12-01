@@ -29,6 +29,7 @@
 #include "D2ClientApi.h"
 #include "D2LanguageNames.h"
 #include "D2GameApi.h"
+#include "D2LangDecls.h"
 
 #define CHECK(p,line) if (!(p)) { FOG_DisplayHalt("",FOG_GetReturnAddress(),line); sub_00681E09(-1); }
 
@@ -42,8 +43,6 @@ struct D2LevelsTxt;
 
 struct Coord;
 
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 

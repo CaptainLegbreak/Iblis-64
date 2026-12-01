@@ -7,6 +7,8 @@
 #include "D2WinControls.h"
 #include "D2WinApi.h"
 #include "D2WinApi2.h"
+#include "D2MultiDecls.h"
+#include "D2MultiApi.h"
 
 struct D2LaunchResultStrc
 {
@@ -16,22 +18,10 @@ struct D2LaunchResultStrc
 extern "C" int __cdecl atoi(const char* szString);
 extern "C" size_t __cdecl strlen(const char* szString);
 
-int __fastcall CHATDLG_SetupLogin(D2LaunchLoginStrc* pLogin, const char* szText0x37); // 0x0043FE40
 void __fastcall CHATDLG_ShowTimedMessage(const Unicode* pText, D2LaunchCallback pfnDone); // 0x004401C0
-int __stdcall CHATDLG_CheckStartAdvResult(int nUnused); // 0x00443840
 extern "C" const char gszMaxPlayer[]; // 0x006D57C0
 extern "C" const char gszLvlRest[]; // 0x006D57CC
 extern "C" const char gszDiffLevel[]; // 0x006D57DC
-extern D2LaunchFuncsStrc* gpLaunchFuncs; // 0x0077B09C
-extern D2ConfigStrc* gpCharInfo; // 0x0077BBD8
-extern D2WinControlStrc* gpCreateName; // 0x00798C2C
-extern D2WinControlStrc* gpCreatePassword; // 0x00798C30
-extern D2WinControlStrc* gpCreateDesc; // 0x00798C34
-extern D2WinControlStrc* gpLevelDiffEdit; // 0x00798C3C
-extern D2WinControlStrc* gpLevelDiffCheck; // 0x00798C40
-extern int gfCreateGameCancelled; // 0x00798CC4
-extern int gnDiffSelect; // 0x00798CD0
-
 // 0x004456D0
 int __stdcall CHATDLG_SubmitCreateGame(int nArg)
 {

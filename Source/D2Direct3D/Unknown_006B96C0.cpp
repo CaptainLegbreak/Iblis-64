@@ -1,5 +1,6 @@
 #include "D2Direct3D.h"
 #include "D2GlideApi.h"
+#include "D2Direct3DDecls.h"
 
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -17,7 +18,6 @@ extern unsigned char gbD3DColorGreen; // 0x00971738
 extern unsigned char gbD3DColorBlue; // 0x00971739
 extern unsigned char gabMultiplyTable[][256]; // 0x00971740
 extern int ganPerspectiveTable[0x2000]; // 0x00981748
-extern int gnPerspectiveScale; // 0x00989748
 extern int gnD3DOriginX; // 0x00981740
 extern int gnOriginY; // 0x00981744
 extern int ganPerspectiveTable[]; // 0x00981748

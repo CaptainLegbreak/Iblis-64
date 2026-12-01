@@ -10,7 +10,10 @@
 #include "StormApi2.h"
 #include "D2ClientApi.h"
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
 
 extern const char* gpReference; // 0x0072F9F0
 
@@ -62,61 +65,9 @@ extern "C" int gB27_007BCBF0;
 extern "C" { B27RecordHandler gpfnRecordHandler; } // 0x00881834
 extern "C" unsigned int gnVirtualPlayerCount;
 
-extern "C" int __cdecl INV_IsInvPanelTradeMode()
-{
-    int mode = gB27_007BCBF0;
-    if (mode == 1 || mode == 2 || mode == 3)
-        return 1;
-    return 0;
-}
+extern "C" int __cdecl INV_IsInvPanelTradeMode();
 
-extern "C" void __cdecl NPCMENU_ResetHandlers()
-{
-    bool oldAction = (gpfnResurrectMenuHandler == NPCMENU_ResurrectMercWait);
-    gnHireMenuState = 2;
-    gB27_00726E01 = 0;
-    gB27_00726E0F = 0;
-    gnTravelLutGholeinState = 2;
-    gB27_00726E4F = 0;
-    gB27_00726E5D = 0;
-    gnTravelKurastDocksState = 2;
-    gB27_00726E9D = 0;
-    gB27_00726EAB = 0;
-    gnImbueMenuState = 3;
-    gB27_00726CCB = 0;
-    gB27_00726CDB = 0;
-    gnResurrectMenuState = 2;
-    gB27_007272E1 = 0;
-    gB27_007272EF = 0;
-    if (oldAction)
-        gnResurrectMenuState = 3;
-    gB27_00727247 = 0;
-    gB27_00727257 = 0;
-    gB27_00727297 = 0;
-    gB27_007272A9 = 0;
-    gnTravelHarrogathState = 2;
-    gB27_00726F87 = 0;
-    gB27_00726F95 = 0;
-    gwTravelHarrogathStringId = 0;
-    gpfnTravelHarrogathHandler = 0;
-    gnSocketMenuState = 3;
-    gnPersonalizeMenuState = 4;
-    gwIdentifyMenu1StringId = 0xfb4;
-    gpfnIdentifyMenu1Handler = NPCMENU_IdentifyItemsWait;
-    gnIdentifyMenu1State = 3;
-    gwIdentifyMenu2StringId = 0xfb4;
-    gpfnIdentifyMenu2Handler = NPCMENU_IdentifyItemsWait;
-    gnIdentifyMenu2State = 3;
-    gwIdentifyMenu3StringId = 0xfb4;
-    gpfnIdentifyMenu3Handler = NPCMENU_IdentifyItemsWait;
-    gnIdentifyMenu3State = 3;
-    gwIdentifyMenu4StringId = 0xfb4;
-    gpfnIdentifyMenu4Handler = NPCMENU_IdentifyItemsWait;
-    gnIdentifyMenu4State = 3;
-    gwIdentifyMenu5StringId = 0xfb4;
-    gpfnIdentifyMenu5Handler = NPCMENU_IdentifyItemsWait;
-    gnIdentifyMenu5State = 3;
-}
+extern "C" void __cdecl NPCMENU_ResetHandlers();
 
 // 0x005173D3
 extern "C" B27RecordHandler __fastcall FAULT_ExchangeRecordHandler(B27RecordHandler handler)
@@ -126,11 +77,7 @@ extern "C" B27RecordHandler __fastcall FAULT_ExchangeRecordHandler(B27RecordHand
     return previous;
 }
 
-extern "C" void __fastcall PLAYER_SetVirtualPlayerCount(unsigned int count)
-{
-    if (count <= 8)
-        gnVirtualPlayerCount = count;
-}
+extern "C" void __fastcall PLAYER_SetVirtualPlayerCount(unsigned int count);
 
 extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess(); // 0x006CC13C
 extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void* process, unsigned int exitCode); // 0x006CC274
@@ -208,7 +155,7 @@ extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int 
 
 extern "C" __declspec(dllimport) DWORD __stdcall GetLastError(void); // 0x006CC1B4
 
-void* __cdecl operator new(unsigned int nSize); // 0x00405410
+void* __cdecl operator new(D2_SIZE_T nSize); // 0x00405410
 
 void __cdecl operator delete(void* pMemory); // 0x004053F0
 
@@ -653,7 +600,7 @@ struct D2StormListStrc {
  D2StormLinkStrc m_terminator;
  D2StormLinkStrc* sub_0051752F_GetLink(char* node);
  void sub_00517546_Initialize(int offset);
- void sub_0051755C_LinkNode(char* node,unsigned int linkType,char* existing);
+ void sub_0051755C_LinkNode(char* node,unsigned int linkType,char* existing); // 0x0051755C
  char* sub_005175CB_Next(char* node);
  char* sub_00517607_RawNext(char* node);
  char* sub_00517669_NewNode(unsigned int linkType,unsigned int extraBytes,unsigned int flags);
@@ -696,9 +643,9 @@ struct D2StormRecordStrc {
  int unk0x08;
 // 0x00517520
  D2StormRecordStrc() {tLink.m_prevlink=0;tLink.m_next=0;}
- void sub_005176B4_Release(unsigned int flags);
+ void sub_005176B4_Release(unsigned int flags); // 0x005176B4
 };
-inline void* operator new(unsigned int,void* p) throw() {return p;}
+inline void* operator new(D2_SIZE_T,void* p) throw() {return p;}
 
 // 0x0051752A
 void D2StormLinkStrc::sub_0051752A_ForwardUnlink()
@@ -736,7 +683,7 @@ struct D2List0051755CStrc
     D2Link0051755CStrc m_terminator;
 
     D2Link0051755CStrc* sub_0051752F_Link(D2Node0051755CStrc* pNode); // 0x0051752F
-    void sub_0051755C_LinkNode(D2Node0051755CStrc* pNode, int nLinkType, D2Node0051755CStrc* pExisting);
+    void sub_0051755C_LinkNode(D2Node0051755CStrc* pNode, int nLinkType, D2Node0051755CStrc* pExisting); // 0x0051755C
 };
 
 // 0x0051755C

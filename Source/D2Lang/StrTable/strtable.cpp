@@ -36,7 +36,10 @@ extern "C" __declspec(dllimport) long __stdcall RegOpenKeyExA(void* hKey, const 
 
 extern "C" __declspec(dllimport) long __stdcall RegCloseKey(void* hKey); // 0x006CC030
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
@@ -85,7 +88,7 @@ unsigned int __stdcall STRTABLE_HashKey(const char* szKey, unsigned int nTableSi
 
 wchar_t* __fastcall STRTABLE_GetUntranslatedString(const char* szKey); // 0x00524AC0
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 
 void __stdcall CRC16_CalculateChecksum(unsigned short* crc16_checksum_out, const unsigned char* data, unsigned int start_index, unsigned int end_index); // 0x00525020
 
@@ -112,7 +115,7 @@ void* ghExpansionMpq; // 0x008829E4
 
 extern unsigned short gwCrc16Table_007301D8[0x100];                                                         // 0x007301D8
 
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount);                  // 0x00687330
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount);                  // 0x00687330
 
 void __cdecl STRTABLE_InitUnitSuffixes();                                                               // 0x00525770
 

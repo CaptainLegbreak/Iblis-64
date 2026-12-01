@@ -20,6 +20,8 @@
 #include "D2DDrawApi.h"
 #include "D2GameApi.h"
 #include "D2GdiApi.h"
+#include "D2GlideDecls.h"
+#include "D2GlideApi.h"
 
 extern int gbGlideDrawing; // 0x0087EFE4
 
@@ -216,8 +218,6 @@ void (__stdcall* gpfnGrDrawVertexArrayContiguous)(int nMode, int nCount, void* p
 extern void (__stdcall* gpfnGrTexDownloadTable)(int nType, void* pData);                         // 0x0087EB40
 
 void (__stdcall* gpfnGrChromakeyMode)(int bEnable);                                                       // 0x0087EB8C
-
-int __fastcall GLSMACK_SetSmackTexAddresses(int nBase, int nAlign); // 0x0050DFE0
 
 // The three texture caches, by cache id - 1 (cache ids run from 1).
 D2GlideTexCacheStrc gaGlideTexCaches[3]; // 0x0087F068
@@ -1182,24 +1182,7 @@ int __fastcall GLCORE_Init(D2GfxSettingsStrc* pSettings, D2TileDrawFunctionsStrc
 // The entry points of the Glide renderer, which D2Gfx selects by video mode (gapGraphicsInterfaces).
 extern D2GraphicsInterfaceStrc gtGlideGraphicsInterface; // 0x0072F178
 
-void __fastcall GLIDE_DebugDraw(const unsigned int*, const unsigned int*, int, int); // 0x0050BEF0
-void __fastcall GLIDE_UtilDiamond(tagRECT*, int); // 0x0050C3A0
-void __fastcall GLIDE_UtilPoint(tagPOINT*, unsigned char, int); // 0x0050C630
-void __fastcall GLIDE_UtilRect(tagRECT*, int); // 0x0050C490
-void __fastcall GLSMACK_CloseSmacker(D2SmackRecordStrc* pRecord); // 0x0050E040
-void __fastcall GLSMACK_DecodeSmacker(const char*, D2SmackRecordStrc*, unsigned char); // 0x0050E5D0
-void __fastcall GLSMACK_PlaySmacker(D2SmackRecordStrc* pRecord); // 0x0050E7F0
-int __fastcall GLSPRITE_CelDraw(D2GfxDataStrc*, int, int, unsigned int, int, int); // 0x0050B0D0
-void __fastcall GLSPRITE_CelDrawClipped(D2GfxDataStrc*, int, int, const D2BoundsStrc*, int); // 0x0050B500
-int __fastcall GLSPRITE_CelDrawColor(D2GfxDataStrc*, int, int, unsigned int, int, int); // 0x0050B190
-void __fastcall GLSPRITE_CelDrawEx(D2GfxDataStrc*, int, int, unsigned int, unsigned int, int); // 0x0050B230
-void __fastcall GLSPRITE_CelDrawHilight(D2GfxDataStrc*, int, int, int); // 0x0050B720
-int __fastcall GLSPRITE_CelFlatSpriteDraw(D2GfxDataStrc*, int, int, unsigned int, int, int, unsigned char*); // 0x0050ACC0
-void __fastcall GLIDE_DrawBoxAlpha(int, int, int, int, unsigned int, unsigned char); // 0x0050C0F0
-void __fastcall GLIDE_UtilFilledRect(tagRECT*, int); // 0x0050C5E0
-int __fastcall GLIDE_TileDrawTrans(D2TileLibraryEntryStrc*, int, int, D2GfxLightStrc*, int, unsigned char); // 0x0050D490
-extern "C" void __cdecl GLIDE_FloorTileDraw(); // 0x0050D6A0
-
+struct D2TileVertexStrc;
 extern const char gszInsufficientTextureMemory[76] = "\t\tDoesn't have enough video memory (3.5 MB) to adequately run Diablo II!\n"; // 0x006DD480
 
 extern "C" const char* gData_0072F13C[15] = { // 0x0072F13C
@@ -1249,7 +1232,6 @@ void __cdecl GLIDE_ClearScreen(); // 0x0050C680
 int __fastcall GLIDE_ShadowTileDraw(D2TileLibraryEntryStrc*, int, int, int, int); // 0x0050CD40
 int __fastcall GLIDE_TileDrawTrans(D2TileLibraryEntryStrc*, int, int, D2GfxLightStrc*, int, unsigned char); // 0x0050D490
 int __fastcall GLIDE_TileDrawLit(D2TileLibraryEntryStrc*, int, int, D2GfxLightStrc*, int); // 0x0050D4C0
-extern "C" void __cdecl GLIDE_FloorTileDraw(); // 0x0050D6A0
 void __cdecl GLVERTEX_PerspectiveClearScale(); // 0x0050DF00
 
 extern D2GraphicsInterfaceStrc gtGlideGraphicsInterface = { (int (__fastcall*)(void* hInstance))&GLCORE_Detect, (int (__fastcall*)(D2GfxSettingsStrc* pSettings, const void* pHelpers))&GLCORE_Init, (int (__fastcall*)())&GLCORE_Close, (int (__fastcall*)(void* hWnd, int nResolutionMode))&GLCORE_CreateSurface, (int (__fastcall*)())&GLCORE_CloseSurface, (void (__fastcall*)(void* hWnd, int nResolutionMode, int nWindowState))&GLCORE_PauseSurface, (int (__fastcall*)(int bClear, unsigned char nRed, unsigned char nGreen, unsigned char nBlue))&GLCORE_StartDraw, (int (__fastcall*)())&GLCORE_EndDraw, (int (__fastcall*)())&GLCORE_Blit, (int (__fastcall*)(void* hWnd, int nResolutionMode))&GLCORE_ChangeRes, (int (__fastcall*)(unsigned char* pBuffer))&GLIDE_GetBackBuffer, (int (__fastcall*)(int bActive, int bWindowed))&GLCORE_ActivateWindow, (int (__fastcall*)(int nOption, int nValue))&GLCORE_SetOption, (int (__fastcall*)())&GLCORE_PlayCutscene, (void (__fastcall*)(const char* szFile, int nResolutionMode, void* pfFrame))&GLIDE_OpenSmackCutscene, (int (__fastcall*)())&GLCORE_CheckCutScene, (void (__fastcall*)(const char* szSmacker, unsigned char* pBuffer, int nVersion))&GLSMACK_DecodeSmacker, (void (__fastcall*)(void* pContext))&GLSMACK_PlaySmacker, (void (__fastcall*)(void* pContext))&GLSMACK_CloseSmacker, (D2CacheStatsStrc* (__fastcall*)())&GLCORE_GetCacheResults, (int (__fastcall*)(int* pWidth, int* pHeight))&GLCORE_GetDimensions, (void (__fastcall*)(int nScaleFactor))&GLCORE_SetGlobalScale, (int (__fastcall*)(int nGamma))&GLCORE_SetGamma, (int (__fastcall*)())&GLCORE_GammaCanBeControlled, (void (__fastcall*)(int nScaleX, int nScaleY))&GLPERSPECTIVE_SetProjectOrigin, (void (__fastcall*)(int nPosX, int nPosY, int nBias, int* pXAdjust, int* pYAdjust))&GLPERSPECTIVE_PerspectiveTransform, (void (__fastcall*)(int nPosX, int nPosY, int nAngle, int* pXAdjust, int* pYAdjust, int bOrder))&GLPERSPECTIVE_ProjectToScreenScaled, (void (__fastcall*)())&GLVERTEX_PerspectiveClearScale, (void (__fastcall*)(tagPALETTEENTRY* pPalette))&GLCORE_SetPalette, (void (__fastcall*)(D2PaletteTableStrc* pPaletteTables))&GLCORE_SetPaletteTables, (void (__fastcall*)(int nRed, int nGreen, int nBlue))&GLVERTEX_SetAmbientColor, (int (__fastcall*)(D2TileLibraryEntryStrc* pTile, D2GfxLightExStrc* pLight, int nPosX, int nPosY, int nWorldXpos, int nWorldYpos, unsigned char nAlpha, int nScreenPanels, void* pTileData))&GLIDE_FloorTileDraw, (void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, unsigned int dwGamma, int eDrawMode, int nScreenMode, unsigned char* pPalette))&GLSPRITE_CelFlatSpriteDraw, (void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette))&GLSPRITE_CelDraw, (void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, unsigned int dwGamma, int eDrawMode, int nGlobalPaletteShift))&GLSPRITE_CelDrawColor, (void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, int nSkipLines, int nDrawLines, int eDrawMode))&GLSPRITE_CelDrawEx, (void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY))&GLSPRITE_CelDrawShadow, (void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, unsigned char nPaletteIndex))&GLSPRITE_CelDrawHilight, (void (__fastcall*)(D2GfxDataStrc* pData, int nPosX, int nPosY, const D2BoundsStrc* pCropRect, int eDrawMode))&GLSPRITE_CelDrawClipped, (int (__fastcall*)(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels))&GLIDE_TileDrawLit, (int (__fastcall*)(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels, unsigned char nAlpha))&GLIDE_TileDrawTrans, (int (__fastcall*)(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, int eDrawMode, int nScreenPanels))&GLIDE_ShadowTileDraw, (void (__fastcall*)(tagRECT* pRect, unsigned char nPaletteIndex))&GLIDE_UtilDiamond, (void (__fastcall*)(tagRECT* pRect, unsigned char nPaletteIndex))&GLIDE_UtilRect, (void (__fastcall*)(tagRECT* pRect, unsigned char nPaletteIndex))&GLIDE_UtilFilledRect, (void (__fastcall*)(tagPOINT* pPoint, unsigned char nSize, unsigned char nPaletteIndex))&GLIDE_UtilPoint, (void (__fastcall*)(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, int eDrawMode))&GLIDE_DrawBox, (void (__fastcall*)(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, unsigned char nAlpha))&GLIDE_DrawBoxAlpha, (void (__fastcall*)(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, unsigned char nAlpha))&GLIDE_DrawLine, (void (__fastcall*)(int bPartial))&GLIDE_ClearScreen, (void (__fastcall*)(int nPosX, int nPosY, const char* szFormat, char* va))&GLDEBUGFONT_DebugPrintf, (void (__fastcall*)(unsigned int* pLight, unsigned int* pPlayerLight, int nPosX, int nPosY))&GLIDE_DebugDraw, (void (__fastcall*)(int nPosX, int nPosY))&GLSPRITE_DebugFillBackBuffer, (void (__fastcall*)())&GLCORE_ClearCaches }; // 0x0072F178

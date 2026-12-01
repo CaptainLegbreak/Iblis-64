@@ -29,7 +29,10 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
 
 extern const unsigned int gdwBitMasks[];                                                                          // 0x006CE268
 
@@ -49,7 +52,7 @@ static int BUTTON_IsPointInside(D2WinButtonStrc* pButton, int nX, int nY); // 0x
 
 static void __stdcall BUTTON_DrawText(int nOffsetY, D2WinButtonStrc* pButton); // 0x00500C50
 
-int __stdcall CONTROL_AppendToList(D2WinButtonStrc* pControl);                                              // 0x004F9210
+int __stdcall CONTROL_AppendToList(D2WinControlStrc* pControl); // 0x004F9210
 
 Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc);                                     // 0x005267E0
 

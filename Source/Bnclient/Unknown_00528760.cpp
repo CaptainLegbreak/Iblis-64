@@ -1,7 +1,10 @@
 #include "Bnclient.h"
 #include "D2BnCryptTypes.h"
 
-extern "C" int __cdecl memcmp(const void* pBuffer1, const void* pBuffer2, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" int __cdecl memcmp(const void* pBuffer1, const void* pBuffer2, D2_SIZE_T nSize);
 unsigned char* __fastcall SHA_Interleave(unsigned char* pDest, const unsigned char* pData, unsigned int nSize); // 0x0052A120
 
 // 0x00528760

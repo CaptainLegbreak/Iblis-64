@@ -46,10 +46,7 @@ typedef char check_int_width[(sizeof(int) == 4) ? 1 : -1];
 typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : -1];
 
 
-struct D2MonLvlTxt
-{
-    char unk0x00[0x78];
-};
+#include "D2MonLvlTxt.h"
 
 
 
@@ -57,7 +54,6 @@ struct D2MonLvlTxt
 
 typedef char check_states_size[(sizeof(D2StatesTxt) == 0x3C) ? 1 : -1];
 
-typedef char check_monlvl_size[(sizeof(D2MonLvlTxt) == 0x78) ? 1 : -1];
 
 typedef char check_skills_size[(sizeof(D2SkillsTxt) == 0x23C) ? 1 : -1];
 

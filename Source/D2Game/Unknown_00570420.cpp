@@ -44,7 +44,7 @@ void __fastcall SUNIT_IterateLivingPlayers(D2GameStrc* pGame, SUNIT_IterateFn pf
 extern D2ServerCallbackFunctions* gpD2EventCallbackTable; // 0x00883D50
 void __fastcall SUNITPROXY_InitializeNpcEventChain(D2GameStrc*,D2UnitStrc*,int); // 0x00536850
 void __fastcall SUNIT_AttachSound(D2UnitStrc*,int,D2UnitStrc*); // 0x00553380
-int __stdcall UNITS_GetPlayerName(D2UnitStrc*,int,int); // 0x00622150
+char* __stdcall UNITS_GetPlayerName(D2UnitStrc* pUnit); // 0x00622150
 static void PLAYERSTATS_SpendStatPointsOnStrength(D2UnitStrc* pUnit, int nValue); // 0x00570A50
 static void PLAYERSTATS_SpendStatPointsOnDexterity(D2UnitStrc* pUnit, int nValue); // 0x00570B30
 
@@ -201,7 +201,7 @@ void __fastcall PLAYERSTATS_LevelUp(D2GameStrc* game,D2UnitStrc* unit)
    PLAYERSTATS_ForwardToLivingPlayers(game,unit);
   D2GAME_UpdatePlayerVitals(game,unit);
   D2GAME_UpdatePlayerItems(game,unit,1);
-  if(gpD2EventCallbackTable && gpD2EventCallbackTable->pfUpdateGameInformation) ((LevelCallback)gpD2EventCallbackTable->pfUpdateGameInformation)(game->nGameId,UNITS_GetPlayerName(unit,classId,level));
+  if(gpD2EventCallbackTable && gpD2EventCallbackTable->pfUpdateGameInformation) ((LevelCallback)gpD2EventCallbackTable->pfUpdateGameInformation)(game->nGameId,UNITS_GetPlayerName(unit),classId,level);
  }
 }
 
@@ -343,4 +343,4 @@ static inline D2StatesTxt* SKILLS_GetStatesTxtRecord(int id) { if (id < 0 || id 
 
 static inline D2ItemStatCostTxt* SKILLS_GetItemStatCostTxtRecord(int id) { if (id < 0 || id >= sgptDataTables->nItemStatCostTxtRecordCount) return 0; return &sgptDataTables->pItemStatCostTxt[id]; }
 
-static inline int sub_GetUnitTypeOrInvalid(D2UnitStrc* pUnit) { if (!pUnit) return UNIT_INVALID; return pUnit->dwUnitType; }
+static inline int UNITS_GetUnitType(D2UnitStrc* pUnit) { if (!pUnit) return UNIT_INVALID; return pUnit->dwUnitType; }

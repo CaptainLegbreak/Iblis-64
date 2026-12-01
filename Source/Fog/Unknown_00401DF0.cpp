@@ -9,7 +9,10 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalS
 
 extern "C" __declspec(dllimport) void* __stdcall GetModuleHandleA(const char* szModuleName);                // 0x006CC198
 
-extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize);                               // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDest, int nValue, D2_SIZE_T nSize);                               // 0x00681EF0
 
 extern "C" int __cdecl strncpy_s(char* szDest, unsigned int nDestSize, const char* szSource, unsigned int nCount); // 0x006859D2
 
@@ -96,11 +99,11 @@ bool __stdcall ERRORMANAGER_DescribeAddress(unsigned long dwAddress, D2SymbolInf
 
 extern "C" int __cdecl _snprintf_s(char* szBuffer, unsigned int nSizeOfBuffer, unsigned int nCount, const char* szFormat, ...); // 0x006824CB
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 typedef void (__fastcall* D2CrashPrintFn)(void* pContext, const char* szText);
 
-extern unsigned long gdwMainThreadId;                                                              // 0x00992B1C
+extern int gdwMainThreadId;                                                              // 0x00992B1C
 
 extern "C" const char gszNewline[];                                                                // 0x006FFCB0
 

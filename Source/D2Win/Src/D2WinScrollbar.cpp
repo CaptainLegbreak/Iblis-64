@@ -48,7 +48,10 @@ extern const unsigned int gdwBitMasks[]; // 0x006CE268
 extern tagPOINT gtMousePosition; // 0x007D55A4
 
 
-extern "C" void* __cdecl memset(void* destination, int value, unsigned int size); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* destination, int value, D2_SIZE_T size); // 0x00681EF0
 
 int __stdcall SCROLLBAR_HandleMouseDown(SMSGHANDLER_PARAMS* pMsg); // 0x00508120
 

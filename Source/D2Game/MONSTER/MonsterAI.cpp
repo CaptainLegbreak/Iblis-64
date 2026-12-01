@@ -105,7 +105,10 @@ int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char*
 
 #include "D2GSPacketSrv27.h"
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x00681CE0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x00681CE0
 
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
@@ -716,7 +719,7 @@ int __fastcall MONSTERAI_IsInteractionReady(D2UnitStrc* pNpc, D2UnitStrc* pPlaye
     return 1;
 }
 
-static inline int sub_0044BE50(D2UnitStrc* pUnit)
+static inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
     return !pUnit ? 6 : pUnit->dwUnitType;
 }
@@ -728,7 +731,7 @@ static inline int UNITS_GetUnitId(D2UnitStrc* pUnit)
 
 static inline void MONSTER_SetComponent(D2UnitStrc* pUnit, int nComponent, unsigned char nValue)
 {
-    if (sub_0044BE50(pUnit) == 1)
+    if (UNITS_GetUnitType(pUnit) == 1)
     {
         D2MonsterDataStrc* pMonsterData = pUnit->pMonsterData;
         if (pMonsterData)
@@ -781,7 +784,7 @@ void __fastcall MONSTERAI_AssignHireling(D2GameStrc* pGame, D2UnitStrc* pPlayer,
     PLAYERPETS_AddPetWithInfo(pGame, pPlayer, pUnit, 7, &petInfo);
 
     pUnit->dwFlags |= 0x80000000;
-    AIGENERAL_SetOwnerData(pGame, pUnit, pPlayer->dwUnitId, sub_0044BE50(pPlayer), 0, 0);
+    AIGENERAL_SetOwnerData(pGame, pUnit, pPlayer->dwUnitId, UNITS_GetUnitType(pPlayer), 0, 0);
 
     if (nSaveVersion == 0xFFFF)
     {

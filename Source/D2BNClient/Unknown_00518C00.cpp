@@ -80,9 +80,11 @@ int __cdecl BNCLIENT_IsExpansion()
     return FOG_IsExpansion();
 }
 
-extern "C" void __cdecl BNDOWNLOAD_ConfigureLog(); // 0x00518C70
-extern "C" void __cdecl CACHE_WriteCachedFile(); // 0x00519DB0
-extern "C" void __cdecl BNSEND_GetGatewayAccess(); // 0x0051C180
+struct BNGatewayAccess;
+struct D2FileTimeStrc;
+int __cdecl BNDOWNLOAD_ConfigureLog(int, int); // 0x00518C70
+int __fastcall CACHE_WriteCachedFile(const char*, const void*, unsigned int, const D2FileTimeStrc*, unsigned int, unsigned int); // 0x00519DB0
+BNGatewayAccess* __cdecl BNSEND_GetGatewayAccess(void); // 0x0051C180
 int __cdecl BNDOWNLOAD_IsReady(); // 0x0051CA30
 extern "C" int __fastcall BNSEND_LoadBNetNews(int (__fastcall* pfnMessage)(unsigned int nStamp, const char* szText), int (__cdecl* pfnRefresh)()); // 0x0051DBF0
 
@@ -123,11 +125,11 @@ struct d2data_0072FAA0_t
     int (__fastcall* p31)(unsigned int nKeys, unsigned int nCookie, char** ppValues, const unsigned int* pSizes);
     void (__fastcall* p32)(int* pState);
     void (__cdecl* p33)(const char* szFormat, ...);
-    void (__cdecl* p34)(void);
+    int (__cdecl* p34)(int nArg1, int nArg2);
     int (__fastcall* p35)(int* pValue);
     int (__cdecl* p36)(void);
     int (__stdcall* p37)(void);
-    void (__cdecl* p38)(void);
+    BNGatewayAccess* (__cdecl* p38)(void);
     int (__fastcall* p39)(const char* szAccountName, const char* szOldPassword, const char* szNewPassword);
     int (__fastcall* p40)(int* pResult);
     char* (__fastcall* p41)(int nAdId);
@@ -141,7 +143,7 @@ struct d2data_0072FAA0_t
     int (__cdecl* p49)(void);
     int (__fastcall* p50)(void* pData, unsigned int nSize);
     int (__fastcall* p51)(const char* szName,D2FileTimeStrc* time,void** data,unsigned int* size);
-    void (__cdecl* p52)(void);
+    int (__fastcall* p52)(const char* szName, const void* pData, unsigned int nSize, const D2FileTimeStrc* pTime, unsigned int nArg5, unsigned int nArg6);
     unsigned char b53[4];
 };
 #pragma pack(pop)

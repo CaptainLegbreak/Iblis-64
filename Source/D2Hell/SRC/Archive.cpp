@@ -160,7 +160,7 @@ static void ARCHIVE_GetModuleDirectory(char* szPath)
     char* pEnd = szPath;
     while (*pEnd && SStrChr(pEnd + 1, '\\'))
     {
-        pEnd = (char*)SStrChr(pEnd + 1, '\\');
+        pEnd = const_cast<char*>(SStrChr(pEnd + 1, '\\'));
     }
     *pEnd = 0;
 }
@@ -172,7 +172,7 @@ static int __stdcall ARCHIVE_FindArchive(const char* filename,int priority,void*
  GetModuleFileNameA(0,path,260);
  path[259]=0;
  char* end=path;
- while(*end && SStrChr(end+1,'\\')) end=SStrChr(end+1,'\\');
+ while(*end && SStrChr(end+1,'\\')) end=const_cast<char*>(SStrChr(end+1,'\\'));
  *end=0;
  SStrPack(path,"\\",0x7FFFFFFF);
  SStrPack(path,filename,0x7FFFFFFF);

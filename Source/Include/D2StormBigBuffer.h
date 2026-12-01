@@ -91,5 +91,8 @@ struct BigStack
     {
     }
 
+    // The 16 buffers are handed out in order and taken back the same way.
+    BigBuffer& Alloc();
+    void Free(unsigned int nCount);
     void sub_00423D80_Release(BigBuffer* pResult, BigBuffer* pWork);                                        // 0x00423D80
 };

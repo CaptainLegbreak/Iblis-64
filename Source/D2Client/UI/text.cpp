@@ -83,6 +83,8 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 #include "D2PanelTab.h"
 #include "D2ClientApi.h"
+#include "D2HellApi.h"
+#include "D2LangDecls.h"
 extern D2PanelTabStrc gaNpcTabs[]; // 0x00722110
 
 
@@ -101,18 +103,17 @@ extern int gnPetIconPopupState; // 0x007BEECC
 
 
 
-void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
-
-void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
-
-extern "C" int gbTextHandlersRegistered; // 0x007BF27C
+extern int gbTextHandlersRegistered; // 0x007BF27C
 
 extern D2MsgHandlerEntryStrc gaTextMsgHandlers[]; // 0x00722600
 
 
 extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int nCodePage, unsigned long dwFlags, const char* szSource, int nSource, Unicode* wszDest, int nDest); // 0x006CC29C
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 
 void __fastcall TEXT_PrintChatLine(const Unicode* wszText, char nColor); // 0x0049E3A0
@@ -139,8 +140,6 @@ D2SplittedTextStrc* __stdcall TEXT_BuildTextLines(const Unicode* wszText, int* p
 
 
 void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsigned int nCount); // 0x004B9EF0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 D2TextBoxStrc* __stdcall CHAT_GetUsedFromHoverMsg(D2HoverTextStrc* pHoverMsg); // 0x00661200
 
@@ -229,7 +228,7 @@ D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int nAr
 void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pDialog, const Unicode* wszText, int nArg8, int nArgC,
     int nArg10, int nArg14, int (__cdecl* pfnCallback)(), int nArg1C); // 0x004B85F0
 
-extern "C" unsigned char gnSelectedTab; // 0x007BCC04
+extern unsigned char gnSelectedTab; // 0x007BCC04
 
 unsigned char gbOpenMercInvPending; // 0x007BEEE4
 
@@ -407,9 +406,6 @@ extern int gbRedraw; // 0x007C0280
 
 int __stdcall sub_B05_Sink(int nA, int nB);
 
-
-
-extern "C" void __cdecl HELL_FindLowestSetBit(void* pMemory); // 0x00517ABB
 
 
 int __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
@@ -620,7 +616,7 @@ static int __stdcall TEXT_AdvanceTextBox(int bIgnore, D2TextBoxStrc* pTextBox); 
 
 int gnTradePartnerUnitId; // 0x007C0E60
 
-inline void* operator new(unsigned int, void* pWhere) { return pWhere; }
+inline void* operator new(D2_SIZE_T, void* pWhere) { return pWhere; }
 
 int gbTextBoxDone; // 0x007BF1BC
 
@@ -1089,8 +1085,6 @@ inline void __stdcall TEXT_FreeTextBox(D2TextBoxStrc* pTextBox)
         FOG_Free(pTextBox, ".\\UI\\text.cpp", 0x68E, 0);
     }
 }
-
-void __fastcall sub_00467430(D2RectStrc* pRect); // 0x00467430
 
 extern char gData_007BF1B0[]; // 0x007BF1B0
 
@@ -2072,7 +2066,7 @@ void __cdecl TEXT_SetPanelRect()
     tRect.nBottom = (gnTextTop + 182 < gnScreenHeight - 53) ? gnTextTop + 182 : gnScreenHeight - 53;
     tRect.nLeft = gnTextLeft - 10;
     tRect.nRight = gnTextLeft + 335;
-    sub_00467430(&tRect);
+    SELECT_SetSelectionRect(&tRect);
     SELECT_ClearSelection();
 }
 

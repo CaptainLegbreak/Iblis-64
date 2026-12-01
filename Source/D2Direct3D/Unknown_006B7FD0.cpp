@@ -284,7 +284,7 @@ Draw:
                 nStartX+=0x8000;
                 nStartY+=0x8000;
             } while ((int)pVertex < (int)(gaPerspectiveVertices + 15));
-            gpD3DDevice_00970E78->lpVtbl->DrawIndexedPrimitive(gpD3DDevice_00970E78,5,0x1c4,gaPerspectiveVertices,15,gaPerspectiveIndices,22,0x1c);
+            gpD3DDevice->lpVtbl->DrawIndexedPrimitive(gpD3DDevice,5,0x1c4,gaPerspectiveVertices,15,gaPerspectiveIndices,22,0x1c);
             nResult=1;
         }
         else if(IsVisible(rect,gaPerspectiveVertices[12])) goto Draw;
@@ -332,8 +332,7 @@ int __fastcall D3D_ShadowTileDraw(void* sprite, int x, int y, int mode, int extr
 extern "C" const char gData_006FC310[32] = "Vertex buffer unlock failed!"; // 0x006FC310
 #pragma comment(linker, "/alternatename:?gUnlockFailure@@3QBDB=_gData_006FC310")
 
-extern "C" const char gData_006FC330[28] = "Vertex buffer lock failed!"; // 0x006FC330
-#pragma comment(linker, "/alternatename:?gLockFailure@@3QBDB=_gData_006FC330")
+extern const char gLockFailure[28] = "Vertex buffer lock failed!"; // 0x006FC330
 
 unsigned short gaPerspectiveIndices[22] = { 0, 1, 3, 4, 6, 7, 9, 10, 12, 13, 13, 1, 1, 2, 4, 5, 7, 8, 10, 11, 13, 14 }; // 0x0074C0D0
 
@@ -684,7 +683,7 @@ void __fastcall D3D_FloorTileDraw(D2TileLibraryEntryStrc* pTexture,D2GridPointSt
         WRITE_CORNER(30)
         nResult=gpGridBuffer->lpVtbl->Unlock(gpGridBuffer);
         if(nResult) { D3DCORE_LogDDrawError(gUnlockFailure,nResult);return; }
-        gpD3DDevice_00970E78->lpVtbl->DrawIndexedPrimitiveVB(gpD3DDevice_00970E78,6,gpGridBuffer,gaFlatIndices,4,0x1c);
+        gpD3DDevice->lpVtbl->DrawIndexedPrimitiveVB(gpD3DDevice,6,gpGridBuffer,gaFlatIndices,4,0x1c);
     }
     else
     {
@@ -701,7 +700,7 @@ void __fastcall D3D_FloorTileDraw(D2TileLibraryEntryStrc* pTexture,D2GridPointSt
         }
         nResult=gpGridBuffer->lpVtbl->Unlock(gpGridBuffer);
         if(nResult) { D3DCORE_LogDDrawError(gUnlockFailure,nResult);return; }
-        gpD3DDevice_00970E78->lpVtbl->DrawIndexedPrimitiveVB(gpD3DDevice_00970E78,5,gpGridBuffer,gaGridIndices,65,0x1c);
+        gpD3DDevice->lpVtbl->DrawIndexedPrimitiveVB(gpD3DDevice,5,gpGridBuffer,gaGridIndices,65,0x1c);
     }
     }
     }

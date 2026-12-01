@@ -46,7 +46,10 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int); // 0x00681E09
 
-extern "C" void* __cdecl memset(void*,int,unsigned int); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void*,int,D2_SIZE_T); // 0x00681EF0
 
 void* __fastcall FOG_AllocPool(void*,int,const char*,int,int); // 0x0040B430
 
@@ -301,7 +304,7 @@ struct D2CoordStrc;
 
 
 
-extern "C" void* __cdecl memmove(void*,const void*,unsigned int); // 0x00683840
+extern "C" void* __cdecl memmove(void*,const void*,D2_SIZE_T); // 0x00683840
 
 static inline unsigned __int64 Roll(D2SeedStrc* pSeed)
 {

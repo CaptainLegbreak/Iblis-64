@@ -38,6 +38,9 @@
 #include "D2ClientUnitSpawn.h"
 #include "D2LanguageNames.h"
 #include "D2GameDecls.h"
+#include "D2CMPDecls.h"
+#include "D2DDrawDecls.h"
+#include "D2LangDecls.h"
 
 struct D2PoolSystemStrc;
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837
@@ -94,11 +97,12 @@ void __stdcall DUNGEON_GameSubtileToClientCoords(int* pX, int* pY);             
 
 #define UNIT_TILE 5
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 
 
-
-int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* pContext, int nArg2, int nArg3);                // 0x006001F0
 
 int __stdcall UNITS_GetClientCoordX(D2UnitStrc* pUnit);                                                     // 0x00620650
 
@@ -326,7 +330,7 @@ extern int gbHoverInBodyLoc; // 0x007BCBE8
 
 extern D2UnitStrc* gpHoverItem; // 0x007BCBF4
 
-extern int gpLastHoverItem; // 0x007BCBF8
+extern D2UnitStrc* gpLastHoverItem; // 0x007BCBF8
 
 extern D2TextHeaderStrc* gpTextHeader; // 0x007BF250
 
@@ -335,8 +339,6 @@ extern "C" void* gpGidFileData; // 0x00882744
 extern "C" void* gpClhFileData; // 0x00882750
 
 const Unicode* __fastcall CUNIT_GetMonsterName(D2UnitStrc* pUnit); // 0x00463810
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00451F80
 
@@ -473,7 +475,7 @@ int __fastcall CUNIT_IsPetSkillTarget(D2UnitStrc* pUnit, D2UnitStrc* pTarget); /
 
 
 
-extern "C" void* __cdecl memmove(void*, const void*, unsigned int); // 0x00683840
+extern "C" void* __cdecl memmove(void*, const void*, D2_SIZE_T); // 0x00683840
 
 static int __stdcall CUNIT_IsInObjectSelectBox(int nY, D2ObjectsTxt* pObjectsTxtRecord, D2UnitStrc* pUnit, int nX);
 
@@ -2108,7 +2110,7 @@ void __fastcall CUNIT_SetUnitPosition(D2UnitStrc* pUnit, int nX, int nY, int bFl
     {
         SELECT_ClearSelection();
     }
-    D2ActiveRoomStrc* pRoom = sub_00465420_FindRoomAt(nX, nY);
+    D2ActiveRoomStrc* pRoom = CUNIT_FindRoomBySubtile(nX, nY);
     D2DynamicPathStrc* pDynamicPath = pUnit->pDynamicPath;
     D2_ASSERT(pDynamicPath, 0x166);
     if (nX && nY)
@@ -3280,8 +3282,6 @@ void __fastcall CUNIT_SetDialogState(int nState)
     }
 }
 
-
-void __cdecl DDDEBUGFONT_FreeDebugFont(); // 0x005125B0
 
 void __cdecl BNSEND_FreeGamesList(); // 0x0051B210
 

@@ -154,12 +154,12 @@ void __fastcall SUNITNPC_RefreshHirelingRoster(D2GameStrc* pGame, int nVendorId,
 #include "D2NpcVendorChain.h"
 #include "D2ClientApi.h"
 
-D2NpcVendorChainStrc* __fastcall SUNITPROXY_GetVendorChain(D2GameStrc* pGame, D2NpcRecordStrc* pNpcRecord, D2UnitStrc* pPlayer); // 0x00536CB0
-
-
 #define SEND_GOLD(code,line,guid,kind) D2GAME_SendPacket0x2A(UnitGetClient(pPlayer,".\\UNIT\\SUNITNPC.CPP",line),0x2A,code,STATLIST_UnitGetStatValue(pPlayer,STAT_GOLD,0),guid,kind)
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
@@ -526,7 +526,7 @@ void __fastcall SUNITNPC_RepairItemCallback(D2GameStrc* pGame, D2UnitStrc* pItem
     D2GAME_NPC_RepairItem(pGame, pItem, pPlayer);
 }
 
-static inline D2BitBufferStrc* sub_00578460_GetQuestRecord(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+static inline D2BitBufferStrc* SUNITNPC_GetQuestRecord(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
     return UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty];
 }
@@ -1349,12 +1349,12 @@ D2UnitStrc* __fastcall SUNITNPC_FindInventoryItemByClassId(D2UnitStrc* pUnit, in
     return 0;
 }
 
-void __stdcall sub_0055A2A0(D2UnitStrc* pUnit, int nArg); // 0x0055A2A0
+void __stdcall ITEMS_Duplicate(D2UnitStrc* pUnit, int nArg); // 0x0055A2A0
 
 // 0x005776E0
 void __stdcall sub_005776E0(D2UnitStrc* pUnit)
 {
-    sub_0055A2A0(pUnit, 1);
+    ITEMS_Duplicate(pUnit, 1);
 }
 
 // 0x00577700
@@ -1779,8 +1779,8 @@ void __fastcall D2GAME_NPC_IdentifyAllItems(D2GameStrc* pGame, D2UnitStrc* pPlay
             return;
         }
 
-        if (QUESTRECORD_GetQuestState(sub_00578460_GetQuestRecord(pGame, pPlayer), 4, 0) != 1
-            && QUESTRECORD_GetQuestState(sub_00578460_GetQuestRecord(pGame, pPlayer), 4, 1) != 1)
+        if (QUESTRECORD_GetQuestState(SUNITNPC_GetQuestRecord(pGame, pPlayer), 4, 0) != 1
+            && QUESTRECORD_GetQuestState(SUNITNPC_GetQuestRecord(pGame, pPlayer), 4, 1) != 1)
         {
             if (!SUNITNPC_SpendGold(pGame, pPlayer, 100 * nUnidentifiedItems))
             {

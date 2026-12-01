@@ -139,7 +139,10 @@ extern const char gszAct1Q4SourceFile[]; // 0x006E1C48
 void __fastcall ACT1Q4_SetMonolithOrder(D2QuestDataStrc* pQuestData); // 0x00592E90
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
@@ -1520,7 +1523,7 @@ int __fastcall OBJECTS_OperateFunction09_Monolith(D2ObjOperateFnStrc* pOp,int nO
  return 0;
 }
 
-static inline D2BitBufferStrc* sub_00593AF0_GetPlayerQuestFlags(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+static inline D2BitBufferStrc* ACT1Q4_GetPlayerQuestFlags(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
     return UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty];
 }
@@ -1544,7 +1547,7 @@ int __fastcall OBJECTS_OperateFunction12_InifussTree(D2ObjOperateFnStrc* pOp, in
 
     D2BitBufferStrc* pQuestFlags;
     if (pOp->hObject && pOp->hObject->dwAnimMode != OBJMODE_NEUTRAL
-        || QUESTRECORD_GetQuestState(pQuestFlags = sub_00593AF0_GetPlayerQuestFlags(pOp->pGame, pOp->hPlayer), 4, 0) == 1
+        || QUESTRECORD_GetQuestState(pQuestFlags = ACT1Q4_GetPlayerQuestFlags(pOp->pGame, pOp->hPlayer), 4, 0) == 1
         || QUESTRECORD_GetQuestState(pQuestFlags, 4, 1) == 1)
     {
         return 0;

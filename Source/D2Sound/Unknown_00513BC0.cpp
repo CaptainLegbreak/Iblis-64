@@ -16,6 +16,8 @@
 #include "FogApi.h"
 #include "StormApi.h"
 #include "D2GlideApi.h"
+#include "D2SoundApi2.h"
+#include "D2SoundDecls.h"
 
 
 
@@ -43,24 +45,9 @@ extern D2CriticalSectionStrc gtSoundLock;                                       
 
 static D2SoundStrc* gpSoundChannel;                                                                // 0x00881794
 
-extern int gnChannelValue;                                                                         // 0x00881798
-
-extern int gbChannelFlag;                                                                          // 0x0088179C
-
-extern int gnChannelTableSel;                                                                      // 0x008817A4
-
-extern int gbChannelTableInit;                                                                     // 0x008817A8
-
 int __cdecl SFileDdaDestroy(); // 0x00419F30
 
-D2DirectSoundStrc* __cdecl D2SOUND_GetDirectSound(); // 0x00513B50
-
-
-extern int gnChannelTableSel; // 0x008817A4
-
-extern int gbChannelTableInit; // 0x008817A8
-
-extern "C" { int gnStreamChannelArg; } // 0x008817A0
+extern "C" int gnStreamChannelArg; // 0x008817A0
 
 
 
@@ -72,11 +59,7 @@ extern "C" char* __cdecl strcat(char* szDest, const char* szSource);
 
 extern "C" int __stdcall DirectSoundEnumerateA(void* pfCallback, void* pContext);                           // 0x006B134A
 
-int __stdcall D2SOUND_EnumCallback(void* pGuid, const char* szDescription, const char* szModule, void* pContext); // 0x00513A20
-
 void __cdecl D2SOUND_InitDirectSound(); // 0x005140D0
-
-int __fastcall D2SOUNDUTIL_GetVxdFileVersion(const char* szPath, unsigned int* pMajor, unsigned int* pMinor, unsigned int* pBuild); // 0x00516CA0
 
 extern int gnChannelArg;                                                                             // 0x008816DC
 
@@ -86,15 +69,9 @@ extern int gb3DSound;                                                           
 
 int gbEaxEnabled;                                                                                  // 0x00881770
 
-extern int gbSoundEnumDone;                                                                        // 0x00881780
-
 int gbOldSoundDriver;                                                                              // 0x00881784
 
 int gbCheckEmu10k1;                                                                                // 0x00881788
-
-extern int gbCheckCrlds3d;                                                                         // 0x0088178C
-
-extern D2KsPropertySetStrc* gpEaxListenerPropertySet;                                              // 0x008816D8
 
 extern const D2GuidStrc gtEaxListener10PropertySet;                                                         // 0x006DE480
 
@@ -139,7 +116,10 @@ struct D2DSBufferCaps { unsigned long dwSize; unsigned long dwFlags; unsigned lo
 
 struct D2DSCaps { unsigned long dwSize; unsigned long a[10]; unsigned long dwMaxHw3DAllBuffers; unsigned long b[12]; };
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC210
 
@@ -152,16 +132,6 @@ const char* __fastcall D2SOUND_GetDirectSoundErrorString(long hResult); // 0x005
 
 void __cdecl D2SOUND_CloseSoundSystem(); // 0x00514060
 
-void __cdecl D2SOUND_LoadRegistrySettings(); // 0x00514B60
-
-int __fastcall D2SOUNDSMP_ClearSoundBuffer(D2DSoundBufferStrc* pBuffer, unsigned long nOffset, unsigned long nBytes); // 0x00515300
-
-
-void __cdecl D2SOUNDSMP_StartSoundThread(); // 0x00516510
-
-
-extern D2KsPropertySetStrc* gpEaxListenerPropertySet; // 0x008816D8
-
 D2DSCaps gtDSCaps; // 0x008816E0
 
 extern int gbEaxEnabled; // 0x00881770
@@ -172,9 +142,9 @@ extern const D2GuidStrc gtIidDirectSound3DBuffer; // 0x006DE3D0
 
 extern const D2GuidStrc gtIidKsPropertySet; // 0x006DE410
 
-extern const D2GuidStrc gDSPROPSETID_EAX20_ListenerProperties_006DE460; // 0x006DE460
+extern const D2GuidStrc gtEaxListener20PropertySet; // 0x006DE460
 
-extern const D2GuidStrc gDSPROPSETID_EAX_ReverbProperties_006DE480; // 0x006DE480
+extern const D2GuidStrc gtEaxListener10PropertySet; // 0x006DE480
 
 int gnChannelArg; // 0x008816DC
 
@@ -269,8 +239,6 @@ extern "C" void __fastcall D2SOUND_CreateStreamChannel(int nArg); // 0x00514780
 
 #include "D2SoundEax.h"
 
-
-extern D2KsPropertySetStrc* gpEaxListenerPropertySet; // 0x008816D8
 
 // 0x00513C50
 void __fastcall D2SOUND_SetEaxEnvironment(D2EaxEnvironmentStrc* pEnvironment)
@@ -482,7 +450,7 @@ void __cdecl D2SOUND_InitDirectSound()
             if (gpDirectSound->CreateSoundBuffer(&tEaxDesc, &gpEaxBuffer, 0) >= 0
                 && gpEaxBuffer->QueryInterface(gtIidDirectSound3DBuffer, (void**)&gp3DBuffer) >= 0
                 && gp3DBuffer->QueryInterface(gtIidKsPropertySet, (void**)&gpEaxListenerPropertySet) >= 0
-                && gpEaxListenerPropertySet->QuerySupport(gDSPROPSETID_EAX20_ListenerProperties_006DE460, 1, &nSupport) >= 0
+                && gpEaxListenerPropertySet->QuerySupport(gtEaxListener20PropertySet, 1, &nSupport) >= 0
                 && (nSupport & 3) == 3
                 && D2SOUND_SetEaxRoomOff(2))
             {
@@ -498,7 +466,7 @@ void __cdecl D2SOUND_InitDirectSound()
             if (gpDirectSound->CreateSoundBuffer(&tEaxDesc, &gpEaxBuffer, 0) >= 0
                 && gpEaxBuffer->QueryInterface(gtIidDirectSound3DBuffer, (void**)&gp3DBuffer) >= 0
                 && gp3DBuffer->QueryInterface(gtIidKsPropertySet, (void**)&gpEaxListenerPropertySet) >= 0
-                && gpEaxListenerPropertySet->QuerySupport(gDSPROPSETID_EAX_ReverbProperties_006DE480, 0, &nSupport) >= 0
+                && gpEaxListenerPropertySet->QuerySupport(gtEaxListener10PropertySet, 0, &nSupport) >= 0
                 && (nSupport & 3) == 3
                 && D2SOUND_SetEaxRoomOff(1))
             {
@@ -650,12 +618,6 @@ void __cdecl D2SOUND_DestroyStreamChannel()
 }
 
 
-
-extern int gnChannelValue; // 0x00881798
-
-extern int gbChannelFlag; // 0x0088179C
-
-extern int gnChannelValue; // 0x00881798
 
 // 0x005147D0
 inline int __fastcall D2SOUND_PlayStreamChannel(const char* szFile, int bLoop)

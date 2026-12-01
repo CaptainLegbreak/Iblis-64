@@ -39,6 +39,8 @@
 #include "D2WinApi2.h"
 #include "D2ClientDecls.h"
 #include "D2ClientApi.h"
+#include "D2HellApi.h"
+#include "D2LangDecls.h"
 
 #define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
 
@@ -99,7 +101,10 @@ extern D2MsgHandlerEntryStrc gaTextMsgHandlers[]; // 0x00722600
 
 extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int nCodePage, unsigned long dwFlags, const char* szSource, int nSource, Unicode* wszDest, int nDest); // 0x006CC29C
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 
 Unicode* __fastcall sub_005267E0(Unicode* pDest, const Unicode* pSource); // 0x005267E0
@@ -116,20 +121,6 @@ static bool TEXT_IsLanguageCompatible(int nLangId);
 
 
 void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsigned int nCount); // 0x004B9EF0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
-
-
-
-
-
-
-
-
-
-
-
 
 extern "C" int gRecordCount_007BC9A4;
 
@@ -217,7 +208,7 @@ extern D2ScrollPosStrc gaScrollFadePos[5]; // 0x00722EE0
 
 extern unsigned int gaScrollThresholds[5]; // 0x00722F08
 
-extern "C" { unsigned short gawScrollSlots[6]; } // 0x007BF098
+extern "C" unsigned short gawScrollSlots[6]; // 0x007BF098
 
 extern unsigned int gdwScrollTick; // 0x007BF243
 
@@ -293,7 +284,7 @@ int gnKeyConfigThumbY = (gnAutomapHeight - 420) / 2 + 47; // 0x007C02CC
 
 
 
-extern "C" int gbRedraw; // 0x007C0280
+extern int gbRedraw; // 0x007C0280
 
 int gnKeyConfigSelected; // 0x007C02B0
 
@@ -304,9 +295,6 @@ int gbKeyConfigPressRepeat; // 0x007C0284
 
 int __stdcall sub_B05_Sink(int nA, int nB);
 
-
-
-extern "C" void __cdecl HELL_FindLowestSetBit(void* pMemory); // 0x00517ABB
 
 
 extern D2MsgHandlerEntryStrc gaKeyCaptureMButtonHandlers[]; // 0x0072472C
@@ -449,7 +437,7 @@ extern D2RectStrc gtTextRect_007BF1D0; // 0x007BF1D0
 static int __stdcall TEXT_AdvanceTextBox(int bIgnore, D2TextBoxStrc* pTextBox); // 0x004A0770
 
 
-inline void* operator new(unsigned int, void* pWhere) { return pWhere; }
+inline void* operator new(D2_SIZE_T, void* pWhere) { return pWhere; }
 
 
 
@@ -1843,9 +1831,9 @@ extern "C" void __cdecl TEXT_EatMsg(); // 0x0049DA10
 extern "C" void __cdecl TEXT_KeyUpMsg(); // 0x004A1770
 extern "C" void __cdecl TEXT_HotkeyMsg(); // 0x004A1870
 extern "C" void __cdecl TEXT_KeyDownMsg(); // 0x004A18C0
-extern "C" void __cdecl TEXT_WheelCaptureMsg(); // 0x004A6310
-extern "C" void __cdecl TEXT_ButtonCaptureMsg(); // 0x004A6350
-extern "C" void __cdecl TEXT_WheelMsgHandler(); // 0x004A63B0
+void __stdcall TEXT_WheelCaptureMsg(SMSGHANDLER_PARAMS*); // 0x004A6310
+void __stdcall TEXT_ButtonCaptureMsg(SMSGHANDLER_PARAMS*); // 0x004A6350
+void __stdcall TEXT_WheelMsgHandler(SMSGHANDLER_PARAMS*); // 0x004A63B0
 
 #pragma pack(push, 1)
 struct d2data_007246D8_t

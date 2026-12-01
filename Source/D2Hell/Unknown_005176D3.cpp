@@ -13,7 +13,10 @@ struct D2StormListStrc
 };
 
 
-extern "C" void* __cdecl memset(void*, int, unsigned int);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void*, int, D2_SIZE_T);
 
 struct D2LinkStrc {
     D2LinkStrc* previous;

@@ -1,16 +1,12 @@
 #include "D2CMP.h"
 #include "FogApi.h"
 #include "StormApi.h"
+#include "D2CMPDecls.h"
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 extern "C" __declspec(dllimport) unsigned long __stdcall GetFileSize(void* hFile, unsigned long* pFileSizeHigh);
 
-int __fastcall FASTCMP_LoadPcxPalette(const char* szFileName);                                         // 0x00605340
-extern unsigned int gnPaletteEnd;                                                                  // 0x008E902C
-extern unsigned int gnPaletteStart;                                                                // 0x008E9930
-extern int ganSquareTable[511];                                                                     // 0x008E9034
-extern unsigned int gdwSwappedColor;                                                               // 0x008E9D38
 int gbPaletteLoaded;                                                                               // 0x008E9934
 unsigned char gaPaletteRaw[0x300];                                                                 // 0x008E8D28
 unsigned char gaPcxPalette[256 * 4];                                                               // 0x008E9938

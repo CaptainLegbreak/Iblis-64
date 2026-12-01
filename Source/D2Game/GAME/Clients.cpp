@@ -103,14 +103,17 @@ D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, in
 typedef int (__stdcall* FARPROC)();
 
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(FARPROC lpfn); // 0x006CC34C
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 typedef D2UnitStrc* (__fastcall* OBJECTPOPULATEFN)(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, unsigned char nDensity, unsigned int nObjectId, unsigned short nProbability);
 
 extern OBJECTPOPULATEFN sgPopulateTable[10]; // 0x00731D00
 void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, unsigned int* pnNumRooms); // 0x00619790
-int __stdcall INVENTORY_GetItemSaveGfxInfo(D2UnitStrc* pUnit, unsigned char* pFirst, unsigned char* pSecond); // 0x0063E510
+void __stdcall INVENTORY_GetItemSaveGfxInfo(D2UnitStrc* pUnit, unsigned char* pFirst, unsigned char* pSecond); // 0x0063E510
 #include "D2GameFuncs.h"
 #include "FogApi2.h"
 #include "D2CommonApi2.h"
@@ -150,7 +153,7 @@ struct D2CharacterPreviewRecordStrc
 
 #pragma pack(pop)
 
-void __stdcall sub_0063E510_FillInventoryTables(D2UnitStrc* pUnit, unsigned char* pTableA, unsigned char* pTableB);
+void __stdcall INVENTORY_GetItemSaveGfxInfo(D2UnitStrc* pUnit, unsigned char* pTableA, unsigned char* pTableB); // 0x0063E510
 extern "C" char* __cdecl strcpy(char*, const char*);
 
 
@@ -358,21 +361,21 @@ void __fastcall CLIENTS_SetGameData(D2ClientStrc* pClient)
 }
 
 // 0x005379D0
-int __fastcall CLIENTS_GetPlayerGfxComponents(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pGrid, unsigned int nSize)
+void __fastcall CLIENTS_GetPlayerGfxComponents(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pGrid, unsigned int nSize)
 {
     unsigned char abOther[16];
     D2_ASSERT(nSize >= 16 && pUnit, 0x3D4);
     memset(pGrid, 0xFF, 16);
-    return INVENTORY_GetItemSaveGfxInfo(pUnit, pGrid, abOther);
+    INVENTORY_GetItemSaveGfxInfo(pUnit, pGrid, abOther);
 }
 
 // 0x00537A40
-int __fastcall CLIENTS_GetPlayerGfxColors(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pGrid, unsigned int nSize)
+void __fastcall CLIENTS_GetPlayerGfxColors(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pGrid, unsigned int nSize)
 {
     unsigned char abOther[16];
     D2_ASSERT(nSize >= 16 && pUnit, 0x3DF);
     memset(pGrid, 0xFF, 16);
-    return INVENTORY_GetItemSaveGfxInfo(pUnit, abOther, pGrid);
+    INVENTORY_GetItemSaveGfxInfo(pUnit, abOther, pGrid);
 }
 
 // 0x00537AB0
@@ -408,7 +411,7 @@ extern D2UnitProxyStrc gaUnitProxyItemCache[17]; // 0x00883D78
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
 
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
@@ -1582,41 +1585,8 @@ extern UnitDescriptionFunction gpfnGetDescription[5]; // 0x0073107C
 extern unsigned short gwValue_0077905C; // 0x0077905C
 
 
-struct D2GameHashLinkStrc
-{
-    D2GameHashLinkStrc* m_prevlink;
-    D2GameStrc* m_next;
+#include "D2GameHashList.h"
 
-    D2GameHashLinkStrc* NextLink(int nLinkOffset)
-    {
-        if ((int)m_next < 0)
-        {
-            return (D2GameHashLinkStrc*)~(int)m_next;
-        }
-        if (nLinkOffset < 0)
-        {
-            nLinkOffset = (char*)this - (char*)m_prevlink->m_next;
-        }
-        return (D2GameHashLinkStrc*)((char*)m_next + nLinkOffset);
-    }
-
-    void Unlink()
-    {
-        if (m_prevlink)
-        {
-            NextLink(-1)->m_prevlink = m_prevlink;
-            m_prevlink->m_next = m_next;
-            m_prevlink = 0;
-            m_next = 0;
-        }
-    }
-};
-
-struct D2GameHashListStrc
-{
-    int m_linkoffset;
-    D2GameHashLinkStrc m_terminator;
-};
 
 struct D2GameDataTableStrc
 {
@@ -2310,12 +2280,12 @@ void __fastcall CLIENTS_FillCharacterPreviewInfo(D2ClientStrc* pClient, char* sz
         const unsigned int nClassId = pPlayer->dwClassId;
 
         memset(aComponents, 0xFF, sizeof(aComponents));
-        sub_0063E510_FillInventoryTables(pPlayer, aComponents, aGfx);
+        INVENTORY_GetItemSaveGfxInfo(pPlayer, aComponents, aGfx);
         SMemCopy(pPreview->pComponents, aComponents, PREVIEW_COPY_SIZE);
         pPreview->nClass = (unsigned char)nClassId < NUMBER_OF_PLAYERCLASSES ? (unsigned char)nClassId + 1 : 1;
 
         memset(aColors, 0xFF, sizeof(aColors));
-        sub_0063E510_FillInventoryTables(pPlayer, aGfx, aColors);
+        INVENTORY_GetItemSaveGfxInfo(pPlayer, aGfx, aColors);
         for (int i = 0; i < 16; ++i)
         {
             if (!aColors[i])

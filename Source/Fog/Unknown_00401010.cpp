@@ -1,6 +1,29 @@
 #include "Fog.h"
 #include "D2GameTypes.h"
 
+struct D2ImagehlpModule64Strc;
+struct D2ImagehlpSymbol64Strc;
+struct D2ImagehlpLine64Strc;
+struct D2MiniDumpExceptionInfoStrc;
+struct D2MiniDumpUserStreamInfoStrc;
+typedef int (__stdcall* FindFileInPathCallbackFn)(int nUnused1, int nUnused2);
+typedef int (__stdcall* SymGetModuleInfo64Fn)(void* hProcess, unsigned __int64 qwAddr, D2ImagehlpModule64Strc* pModuleInfo);
+typedef int (__stdcall* SymGetSymFromAddr64Fn)(void* hProcess, unsigned __int64 qwAddr, unsigned __int64* pqwDisplacement, D2ImagehlpSymbol64Strc* pSymbol);
+typedef int (__stdcall* SymGetLineFromAddr64Fn)(void* hProcess, unsigned __int64 qwAddr, unsigned long* pdwDisplacement, D2ImagehlpLine64Strc* pLine);
+typedef int (__stdcall* EnumerateLoadedModules64Fn)(void* hProcess, void* pfnCallback, void* pContext);
+typedef int (__stdcall* SymSetSearchPathFn)(void* hProcess, const char* szSearchPath);
+typedef int (__stdcall* SymFindFileInPathFn)(void* hProcess, const char* szSearchPath, const char* szFileName,
+    void* pId, unsigned int nTwo, unsigned int nThree, unsigned int nFlags, char* szFoundFile,
+    FindFileInPathCallbackFn pfnCallback, void* pContext);
+typedef unsigned __int64 (__stdcall* SymLoadModule64Fn)(void* hProcess, void* hFile, const char* szImageName,
+    const char* szModuleName, unsigned __int64 qwBaseOfDll, unsigned long dwSizeOfDll);
+typedef int (__stdcall* SymUnloadModule64Fn)(void* hProcess, unsigned __int64 qwBaseOfDll);
+typedef int (__stdcall* StackWalk64Fn)(unsigned long dwMachineType, void* hProcess, void* hThread, void* pStackFrame,
+    void* pContextRecord, void* pfnReadMemory, void* pfnFunctionTableAccess, void* pfnGetModuleBase,
+    void* pfnTranslateAddress);
+typedef int (__stdcall* D2MiniDumpWriteDumpFn)(void* hProcess, unsigned long dwProcessId, void* hFile, int nDumpType, D2MiniDumpExceptionInfoStrc* pExceptionParam, D2MiniDumpUserStreamInfoStrc* pUserStreamParam, void* pCallbackParam);
+
+
 extern "C" __int64 __cdecl _time64(__int64* pTime);                                                        // 0x0068568B
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pLock);         // 0x006CC214
@@ -33,31 +56,31 @@ typedef unsigned long (__stdcall* SymSetOptionsFn)(unsigned long dwOptions);
 
 typedef int (__stdcall* SymInitializeFn)(void* hProcess, const char* szUserSearchPath, int bInvadeProcess);
 
-void* gpfnEnumerateLoadedModules64; // 0x0098A6A4
+EnumerateLoadedModules64Fn gpfnEnumerateLoadedModules64; // 0x0098A6A4
 
-void* gpfnStackWalk64; // 0x0098A6A0
+StackWalk64Fn gpfnStackWalk64; // 0x0098A6A0
 
 void* gpfnSymFunctionTableAccess64; // 0x0098A698
 
-void* gpfnSymGetLineFromAddr64; // 0x0098A6E8
+SymGetLineFromAddr64Fn gpfnSymGetLineFromAddr64; // 0x0098A6E8
 
 void* gpfnSymGetModuleBase64; // 0x0098A69C
 
-void* gpfnSymGetModuleInfo64; // 0x0098A684
+SymGetModuleInfo64Fn gpfnSymGetModuleInfo64; // 0x0098A684
 
-void* gpfnSymGetSymFromAddr64; // 0x0098A68C
+SymGetSymFromAddr64Fn gpfnSymGetSymFromAddr64; // 0x0098A68C
 
 void* gpfnSymEnumerateModules64; // 0x0098A688
 
-void* gpfnSymSetSearchPath; // 0x0098A690
+SymSetSearchPathFn gpfnSymSetSearchPath; // 0x0098A690
 
-void* gpfnSymFindFileInPath; // 0x0098A6EC
+SymFindFileInPathFn gpfnSymFindFileInPath; // 0x0098A6EC
 
-void* gpfnSymLoadModule64; // 0x0098A6DC
+SymLoadModule64Fn gpfnSymLoadModule64; // 0x0098A6DC
 
-void* gpfnSymUnloadModule64; // 0x0098A694
+SymUnloadModule64Fn gpfnSymUnloadModule64; // 0x0098A694
 
-void* gpfnMiniDumpWriteDump; // 0x0098A6E0
+D2MiniDumpWriteDumpFn gpfnMiniDumpWriteDump; // 0x0098A6E0
 
 bool gbSymInitialized; // 0x0098A6B0
 
@@ -133,12 +156,12 @@ bool __cdecl ERRORMANAGER_LoadDbgHelp()
     {
         return false;
     }
-    if (!(gpfnEnumerateLoadedModules64 = GetProcAddress(hModule, "EnumerateLoadedModules64")))
+    if (!(gpfnEnumerateLoadedModules64 = (EnumerateLoadedModules64Fn)GetProcAddress(hModule, "EnumerateLoadedModules64")))
     {
         CloseHandle(hModule);
         return false;
     }
-    if (!(gpfnStackWalk64 = GetProcAddress(hModule, "StackWalk64")))
+    if (!(gpfnStackWalk64 = (StackWalk64Fn)GetProcAddress(hModule, "StackWalk64")))
     {
         CloseHandle(hModule);
         return false;
@@ -148,7 +171,7 @@ bool __cdecl ERRORMANAGER_LoadDbgHelp()
         CloseHandle(hModule);
         return false;
     }
-    if (!(gpfnSymGetLineFromAddr64 = GetProcAddress(hModule, "SymGetLineFromAddr64")))
+    if (!(gpfnSymGetLineFromAddr64 = (SymGetLineFromAddr64Fn)GetProcAddress(hModule, "SymGetLineFromAddr64")))
     {
         CloseHandle(hModule);
         return false;
@@ -158,7 +181,7 @@ bool __cdecl ERRORMANAGER_LoadDbgHelp()
         CloseHandle(hModule);
         return false;
     }
-    if (!(gpfnSymGetModuleInfo64 = GetProcAddress(hModule, "SymGetModuleInfo64")))
+    if (!(gpfnSymGetModuleInfo64 = (SymGetModuleInfo64Fn)GetProcAddress(hModule, "SymGetModuleInfo64")))
     {
         CloseHandle(hModule);
         return false;
@@ -168,7 +191,7 @@ bool __cdecl ERRORMANAGER_LoadDbgHelp()
         CloseHandle(hModule);
         return false;
     }
-    if (!(gpfnSymGetSymFromAddr64 = GetProcAddress(hModule, "SymGetSymFromAddr64")))
+    if (!(gpfnSymGetSymFromAddr64 = (SymGetSymFromAddr64Fn)GetProcAddress(hModule, "SymGetSymFromAddr64")))
     {
         CloseHandle(hModule);
         return false;
@@ -193,27 +216,27 @@ bool __cdecl ERRORMANAGER_LoadDbgHelp()
         CloseHandle(hModule);
         return false;
     }
-    if (!(gpfnSymSetSearchPath = GetProcAddress(hModule, "SymSetSearchPath")))
+    if (!(gpfnSymSetSearchPath = (SymSetSearchPathFn)GetProcAddress(hModule, "SymSetSearchPath")))
     {
         CloseHandle(hModule);
         return false;
     }
-    if (!(gpfnSymFindFileInPath = GetProcAddress(hModule, "SymFindFileInPath")))
+    if (!(gpfnSymFindFileInPath = (SymFindFileInPathFn)GetProcAddress(hModule, "SymFindFileInPath")))
     {
         CloseHandle(hModule);
         return false;
     }
-    if (!(gpfnSymLoadModule64 = GetProcAddress(hModule, "SymLoadModule64")))
+    if (!(gpfnSymLoadModule64 = (SymLoadModule64Fn)GetProcAddress(hModule, "SymLoadModule64")))
     {
         CloseHandle(hModule);
         return false;
     }
-    if (!(gpfnSymUnloadModule64 = GetProcAddress(hModule, "SymUnloadModule64")))
+    if (!(gpfnSymUnloadModule64 = (SymUnloadModule64Fn)GetProcAddress(hModule, "SymUnloadModule64")))
     {
         CloseHandle(hModule);
         return false;
     }
-    gpfnMiniDumpWriteDump = GetProcAddress(hModule, gszMiniDumpWriteDump);
+    gpfnMiniDumpWriteDump = (D2MiniDumpWriteDumpFn)GetProcAddress(hModule, gszMiniDumpWriteDump);
     ghDbgHelp = hModule;
     return true;
 }

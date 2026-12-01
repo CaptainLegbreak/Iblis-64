@@ -181,7 +181,10 @@ D2UnitStrc* __fastcall AITHINK_TargetCallback_BaalToStairs(D2GameStrc* pGame, D2
 
 int __fastcall AIUTIL_GetDistanceToCoordinates_HalfUnitSize(D2UnitStrc* pUnit, int nX, int nY);             // 0x005DC480
 
-extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memcpy(void*,const void*,D2_SIZE_T);
 
 
 struct D2SkillStrc;
@@ -859,7 +862,7 @@ D2CoordListStrc* __stdcall sub_0061AD30_GetCoordList(D2ActiveRoomStrc*,int,int);
 
 D2CoordListStrc* __stdcall sub_0061B130_GetCoordList(D2ActiveRoomStrc*,int,int); // 0x0061B130
 
-int __stdcall PATH_GetX(D2DynamicPathStrc*); // 0x00648A20
+unsigned int __stdcall PATH_GetFinalTargetX(D2DynamicPathStrc* pDynamicPath); // 0x00648A20
 
 #define SKILLSFLAGINDEX_AURA 5
 
@@ -2789,7 +2792,7 @@ int __fastcall AITHINK_PetMove(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStr
     D2DynamicPathStrc* pPath = pPlayer->pDynamicPath;
     const int nPlayerMode = pPlayer->dwAnimMode;
     D2PlayerDataStrc* pPlayerData = UNITS_GetPlayerData(pPlayer);
-    const int nOwnerX = PATH_GetX(pPath);
+    const int nOwnerX = PATH_GetFinalTargetX(pPath);
     const int nOwnerY = PATH_GetFinalTargetY(pPath);
     switch (nMode)
     {
@@ -9521,7 +9524,7 @@ struct D2SuperUniquesTxt;
 
 extern const int gnBaalThroneSuperUniqueIds[]; // 0x006E3528
 
-void __fastcall SUNIT_AttachSound(D2UnitStrc* pUnit, int nFlag, int bSet); // 0x00553380
+void __fastcall SUNIT_AttachSound(D2UnitStrc* pUnit, int nUpdateType, D2UnitStrc* pUpdateUnit); // 0x00553380
 
 void __fastcall SUNITMSG_QueueMonsterPrecache(D2UnitStrc* pUnit, int nClass); // 0x00571C00
 

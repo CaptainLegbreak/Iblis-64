@@ -11,7 +11,10 @@
 #include "D2Drlg.h"
 #include "D2GameServer.h"
 
-inline void* __cdecl operator new(unsigned int nSize, void* pWhere) throw()
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+inline void* __cdecl operator new(D2_SIZE_T nSize, void* pWhere) throw()
 {
     return pWhere;
 }
@@ -128,7 +131,7 @@ struct D2StormHashTable00530600Strc;
 
 extern int gpClhFileData; // 0x00882750
 
-int __stdcall SBigDel(void* pArg); // 0x00424E40
+void __stdcall SBigDel(void* pArg); // 0x00424E40
 
 
 #include "D2GameFuncs.h"
@@ -195,11 +198,7 @@ int __stdcall SERVER_SetRemoveClientCallback(D2NET_Unk_Callback pfCallback); // 
 
 
 
-struct D2Net52BE10Strc
-{
-    char unk0x00[0xD0];
-    char aData[4];
-};
+#include "D2Net52BE10.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
@@ -213,7 +212,7 @@ int gbD2ServerCallbackFunctionsInitialized;                                     
 
 typedef void(__fastcall* UnitDescriptionFunction)(char* szDescription, int nClassId);
 
-extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDest, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern UnitDescriptionFunction gpfnGetDescription[5]; // 0x0073107C
 
@@ -343,41 +342,8 @@ struct D2Storm4168F0Strc
 
 struct D2GameListStrc;
 
-struct D2GameHashLinkStrc
-{
-    D2GameHashLinkStrc* m_prevlink;
-    D2GameStrc* m_next;
+#include "D2GameHashList.h"
 
-    D2GameHashLinkStrc* NextLink(int nLinkOffset)
-    {
-        if ((int)m_next < 0)
-        {
-            return (D2GameHashLinkStrc*)~(int)m_next;
-        }
-        if (nLinkOffset < 0)
-        {
-            nLinkOffset = (char*)this - (char*)m_prevlink->m_next;
-        }
-        return (D2GameHashLinkStrc*)((char*)m_next + nLinkOffset);
-    }
-
-    void Unlink()
-    {
-        if (m_prevlink)
-        {
-            NextLink(-1)->m_prevlink = m_prevlink;
-            m_prevlink->m_next = m_next;
-            m_prevlink = 0;
-            m_next = 0;
-        }
-    }
-};
-
-struct D2GameHashListStrc
-{
-    int m_linkoffset;
-    D2GameHashLinkStrc m_terminator;
-};
 
 struct D2GameDataTableStrc
 {
@@ -680,7 +646,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 int __stdcall SERVER_SendPacketToClient(unsigned char,int,void*,int);  // 0x0052B330
 
 
-extern "C" int __cdecl strncmp(const char*,const char*,unsigned int);
+extern "C" int __cdecl strncmp(const char*,const char*,D2_SIZE_T);
 
 
 enum { MODE_MASK = 15 };
@@ -829,7 +795,7 @@ extern "C" const char gszSGameDataTypeName[];                                   
 int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char* szName, int nSize, int nUnused); // 0x00409DD0
 
 
-unsigned short __cdecl sub_0052C170_AllocGameId();
+unsigned short __fastcall GAME_ReserveGameId(); // 0x0052C170
 
 
 
@@ -887,9 +853,9 @@ int __cdecl GAME_GetChangePasswordResult()
 }
 
 // 0x0052A600
-int __fastcall GAME_DeleteBigNum(void* pArg)
+void __fastcall GAME_DeleteBigNum(void* pArg)
 {
-    return SBigDel(pArg);
+    SBigDel(pArg);
 }
 
 // 0x0052BE20
@@ -2933,7 +2899,7 @@ D2GameStrc* D2GameListStrc::DeleteNode(D2GameStrc* pGame)
 {
     D2GameStrc* pNext = InlineNext(pGame);
     ((D2GameNodeStrc*)pGame)->~D2GameNodeStrc();
-    SMemFree(pGame, gszSGameDataTypeName, -2, 0);
+    SMemFree(pGame, ".?AUSGAMEDATA@@", -2, 0);
     return pNext;
 }
 
@@ -3364,7 +3330,7 @@ int __stdcall SrvCreateNewEmptyGame(char* szGameName, const char* szPassword, co
         return 0;
     }
 
-    const unsigned short nGameId = sub_0052C170_AllocGameId();
+    const unsigned short nGameId = GAME_ReserveGameId();
     if (!nGameId)
     {
         return 0;
@@ -3487,7 +3453,7 @@ void __fastcall sSrvSendGameInit(int nClientId, char* szGameName, unsigned char 
 
     pGame->unused0x24 = 1;
 
-    pGame->nGameId = sub_0052C170_AllocGameId();
+    pGame->nGameId = GAME_ReserveGameId();
     GAME_ResolveGameNameConflict(pGame, szGameName, nClientId);
     pGame->nGameType = nGameType;
     pGame->dwLastUsedUnitGUID[0] = 0;

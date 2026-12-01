@@ -74,7 +74,10 @@ struct D2InvRectStrc;
 
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
 
@@ -154,14 +157,7 @@ extern int gnGlobal_007BEEE8; // 0x007BEEE8
 typedef int (__fastcall* D2WardenSendResultFn)(const void* pData, unsigned int nLength);
 
 
-struct D2Warden47F930Strc
-{
-    int n00;
-    int n04;
-    int n08;
-
-    D2Warden47F930Strc();
-};
+#include "D2Warden47F930.h"
 
 struct D2WardenModuleHolderAStrc
 {
@@ -211,6 +207,7 @@ struct D2WardenFindArgStrc;
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 
 #include "D2StormSha1.h"
+#include "D2LangDecls.h"
 
 struct D2WardenFindArgStrc
 {
@@ -265,7 +262,7 @@ WardenClient gtWardenIface; // 0x00721C98
 
 
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);                         // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);                         // 0x006829C0
 
 extern "C" size_t __cdecl strlen(const char* sz);
 
@@ -276,8 +273,6 @@ extern "C" int __cdecl atoi(const char* szString);                              
 
 
 
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
 
 extern Unicode gawszChatHistory_007BB840[8][257];                                                           // 0x007BB840
 

@@ -33,9 +33,12 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                   
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();                                    // 0x006CC260
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
@@ -115,7 +118,10 @@ int gnFramedTextY;                                                              
 int __fastcall FONT_GetPartialTextWidth(const Unicode* wszText, int nTextLength);                                        // 0x005017D0
 
 
-typedef unsigned int size_t;
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+typedef D2_SIZE_T size_t;
 
 static int FONT_GetMaxLineWidth(const Unicode* pText); // 0x00501840
 
@@ -857,7 +863,7 @@ void __fastcall FONT_DrawTextFromCache(const Unicode* pText, int nX, int nY)
     D2Win_10126_DrawTextFromCache(pText, nX, nY);
 }
 
-static inline void sub_005023B0_GetTextDimensions(const Unicode* pText, int* pWidth, int* pHeight)
+static inline void FONT_GetTextDimensionsInline(const Unicode* pText, int* pWidth, int* pHeight)
 {
     *pWidth = FONT_GetMaxLineWidth(pText) + 8;
     *pHeight = FONT_GetTextHeight(pText);
@@ -868,7 +874,7 @@ void __fastcall FONT_DrawTextWithBox(const Unicode* wszText, int nX, int nY, uns
 {
     int nTextWidth = 0;
     int nTextHeight = 0;
-    sub_005023B0_GetTextDimensions(wszText, &nTextWidth, &nTextHeight);
+    FONT_GetTextDimensionsInline(wszText, &nTextWidth, &nTextHeight);
 
     nY += 2;
 
@@ -925,30 +931,20 @@ void __fastcall D2Win_10131_GetTextDimensions(const Unicode* pText, int* pWidth,
 // Returns whether the font can draw a character: 0 for the colour-code prefix 0xFF, else the character's bit in its
 // row of gaFontCharValidBits.
 // 0x00502550
-unsigned int __fastcall FONT_IsCharValid(unsigned char nCharCode)
+unsigned int __fastcall FONT_IsCharValid(char nCharCode)
 {
-    if (Unicode(nCharCode).isPipe())
+    if (Unicode((unsigned char)nCharCode).isPipe())
     {
         return 0;
     }
 
-    // stands for the original not knowing the character's range: it masks the row with 7 and checks it against 8 (the identical arms, the identical-arm if and the __assume keep that shape)
-    const unsigned int nRowChar = nCharCode ? nCharCode : nCharCode;
-    const unsigned int dwOffset = (nRowChar >> 5) & 7;
+    // Shape from Diablo II Hausos 1.00, MIT (D2WinFontIsValidChar): the character is a signed char, and the row is
+    // found by division and remainder, which is why the original still checks the row against 8.
+    const unsigned int dwOffset = (unsigned int)nCharCode / 32 % 8;
     D2_ASSERT(dwOffset < 8, 0x4D8);
-    const int nShift = nCharCode % 32;
-    unsigned int dwWord = gaFontCharValidBits[dwOffset];
-    if (dwOffset)
-    {
-        dwWord >>= nShift;
-    }
-    else
-    {
-        dwWord >>= nShift;
-    }
-    const int nBits = (unsigned char)dwWord;
-    __assume(nBits != 0x80000000);
-    return nBits & 1;
+    if ((gaFontCharValidBits[dwOffset] >> ((unsigned char)nCharCode % 32)) & 1)
+        return 1;
+    return 0;
 }
 
 // 0x005025C0

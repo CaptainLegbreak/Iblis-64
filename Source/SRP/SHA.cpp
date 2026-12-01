@@ -21,12 +21,12 @@ extern "C" unsigned int __cdecl _rotl(unsigned int nValue, int nShift);
 
 #include "D2Sha1Context.h"
 
-void __fastcall SHA_Update(D2SrpSha1ContextStrc* context, unsigned char* data, unsigned int len); // 0x00529F80
+void __fastcall SHA_Update(D2SrpSha1ContextStrc* context, const unsigned char* data, unsigned int len); // 0x00529F80
 
 void __fastcall SHA_Final(unsigned char* pDigest, D2SrpSha1ContextStrc* pContext);            // 0x0052A040
 
 // 0x00528C90
-static void SHA_Transform(unsigned int state[5], unsigned char buffer[64])
+static void SHA_Transform(unsigned int state[5], const unsigned char buffer[64])
 {
     unsigned long a, b, c, d, e;
     typedef union {
@@ -69,7 +69,7 @@ static void SHA_Transform(unsigned int state[5], unsigned char buffer[64])
 }
 
 // 0x00529F80
-void __fastcall SHA_Update(D2SrpSha1ContextStrc* context, unsigned char* data, unsigned int len)
+void __fastcall SHA_Update(D2SrpSha1ContextStrc* context, const unsigned char* data, unsigned int len)
 {
     unsigned int i, j;
     j = (context->aCount[0] >> 3) & 63;

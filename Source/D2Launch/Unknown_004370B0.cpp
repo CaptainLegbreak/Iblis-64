@@ -10,6 +10,8 @@
 #include "D2LangApi.h"
 #include "D2WinApi.h"
 #include "D2WinControls.h"
+#include "D2WinApi2.h"
+#include "D2LangDecls.h"
 
 struct D2ComInterfaceStrc;
 
@@ -36,14 +38,8 @@ void __cdecl MAINMENUS_DestroyControls(); // 0x0042F3F0
 
 
 
-int __stdcall CONTROL_SetFocusedEditBox(D2WinEditBoxStrc* pEditBox); // 0x004F91C0
-
-int __fastcall UNICODE_StrLen(const Unicode* pString); // 0x00526800
-
 extern D2ConfigStrc* gpLaunchRecord; // 0x007795D4
 
-
-int __fastcall TEXTBOX_AddLine(D2WinTextBoxStrc* ptTextData, const Unicode* wszText, int nColor, char bIsWrapped, int nIndent); // 0x004FC9B0
 
 void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
 
@@ -119,10 +115,6 @@ extern int gnStatusDots; // 0x007799B4
 extern D2WinControlStrc* gpControl_007799D4; // 0x007799D4
 
 void __cdecl MAINMENUS_UpdateTwoEditOk(); // 0x00436CF0
-
-
-const Unicode* __fastcall D2Win_10077_EDITBOX_GetText(D2WinEditBoxStrc* pEditBox); // 0x004FDD90
-
 
 
 extern int gfConnectCancelled; // 0x007799D8
@@ -249,12 +241,12 @@ void __cdecl CHARSEL_CreateConnectScreen()
     pControl = MAINMENUS_CreateControl(0x124);
     TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B57));
     gpEdit_007799CC = MAINMENUS_CreateControl(0x126);
-    sub_004FDB00_SetEnterCallback(static_cast<D2WinEditBoxStrc*>(gpEdit_007799CC), MAINMENUS_OnTwoEditChange);
+    EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpEdit_007799CC), MAINMENUS_OnTwoEditChange);
     MAINMENUS_CreateControl(0x121);
     pControl = MAINMENUS_CreateControl(0x125);
     TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B58));
     gpEdit_007799D0 = MAINMENUS_CreateControl(0x127);
-    sub_004FDB00_SetEnterCallback(static_cast<D2WinEditBoxStrc*>(gpEdit_007799D0), MAINMENUS_OnTwoEditChange);
+    EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpEdit_007799D0), MAINMENUS_OnTwoEditChange);
     gpControl_007799D4 = MAINMENUS_CreateControl(0x128);
     MAINMENUS_CreateControl(0x129);
     MAINMENUS_CreateControl(0x12A);
@@ -280,10 +272,10 @@ int __cdecl MAINMENUS_IsConnectCancelled()
 void __cdecl MAINMENUS_UpdateEmailOk()
 {
     char szText[0x100];
-    int bOk = UNICODE_StrLen(sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC))) > 0;
+    int bOk = UNICODE_StrLen(D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC))) > 0;
     if (bOk)
     {
-        const Unicode* pText = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799E0));
+        const Unicode* pText = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799E0));
         UNICODE_ToUtf8(szText, pText, 0x100);
         bOk = MAINMENUS_CheckAtAndDot(szText);
     }
@@ -315,13 +307,13 @@ void __cdecl MAINMENUS_CreateEmailScreen()
     TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x1468));
     gpEdit_007799DC = MAINMENUS_CreateControl(0x131);
     sub_004FDD50_SetMaxLength(gpEdit_007799DC, 0x10);
-    sub_004FDAD0_SetKeyCallback(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC), MAINMENUS_FilterRestrictedChar);
-    sub_004FDB00_SetEnterCallback(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC), MAINMENUS_OnEditChange);
+    EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC), MAINMENUS_FilterRestrictedChar);
+    EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC), MAINMENUS_OnEditChange);
     MAINMENUS_CreateControl(0x132);
     pControl = MAINMENUS_CreateControl(0x133);
     TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B57));
     gpEdit_007799E0 = MAINMENUS_CreateControl(0x134);
-    sub_004FDB00_SetEnterCallback(static_cast<D2WinEditBoxStrc*>(gpEdit_007799E0), MAINMENUS_OnEditChange);
+    EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpEdit_007799E0), MAINMENUS_OnEditChange);
     EDITBOX_SetAnsiText(gpEdit_007799DC, gpLaunchRecord->szAccount);
     CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC));
     sub_004FDDD0_LinkTab(gpEdit_007799DC, gpEdit_007799E0);
@@ -388,20 +380,20 @@ void __cdecl MAINMENUS_UpdatePasswordOk()
     char szText3[0x100];
     char szText1[0x100];
     char szText2[0x100];
-    int bOk = UNICODE_StrLen(sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit))) > 2;
+    int bOk = UNICODE_StrLen(D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit))) > 2;
     if (bOk)
     {
-        const Unicode* pText1 = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpOldPasswordEdit));
+        const Unicode* pText1 = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpOldPasswordEdit));
             UNICODE_ToUtf8(szText1, pText1, 0x100);
         bOk = MAINMENUS_CheckAtAndDot(szText1);
         if (bOk)
         {
-            const Unicode* pText2 = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpNewPasswordEdit));
+            const Unicode* pText2 = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpNewPasswordEdit));
             UNICODE_ToUtf8(szText2, pText2, 0x100);
             bOk = MAINMENUS_CheckAtAndDot(szText2);
             if (bOk)
             {
-                const Unicode* pText3 = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpNewPasswordConfirmEdit));
+                const Unicode* pText3 = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpNewPasswordConfirmEdit));
             UNICODE_ToUtf8(szText3, pText3, 0x100);
                 bOk = MAINMENUS_CheckAtAndDot(szText3);
             }
@@ -436,23 +428,23 @@ void __cdecl MAINMENUS_CreatePasswordScreen()
     gpChangePwAccountEdit = MAINMENUS_CreateControl(0x141);
     EDITBOX_SetAnsiText(gpChangePwAccountEdit, gpLaunchRecord->szAccount);
     sub_004FDD50_SetMaxLength(gpChangePwAccountEdit, 0x10);
-    sub_004FDAD0_SetKeyCallback(static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit), MAINMENUS_FilterRestrictedChar);
-    sub_004FDB00_SetEnterCallback(static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit), MAINMENUS_OnChangePasswordEnter);
+    EDITBOX_SetKeyFilter(static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit), MAINMENUS_FilterRestrictedChar);
+    EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit), MAINMENUS_OnChangePasswordEnter);
     MAINMENUS_CreateControl(0x142);
     pControl = MAINMENUS_CreateControl(0x143);
     TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B6D));
     gpOldPasswordEdit = MAINMENUS_CreateControl(0x144);
-    sub_004FDB00_SetEnterCallback(static_cast<D2WinEditBoxStrc*>(gpOldPasswordEdit), MAINMENUS_OnChangePasswordEnter);
+    EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpOldPasswordEdit), MAINMENUS_OnChangePasswordEnter);
     MAINMENUS_CreateControl(0x145);
     pControl = MAINMENUS_CreateControl(0x146);
     TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B6E));
     gpNewPasswordEdit = MAINMENUS_CreateControl(0x147);
-    sub_004FDB00_SetEnterCallback(static_cast<D2WinEditBoxStrc*>(gpNewPasswordEdit), MAINMENUS_OnChangePasswordEnter);
+    EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpNewPasswordEdit), MAINMENUS_OnChangePasswordEnter);
     MAINMENUS_CreateControl(0x148);
     pControl = MAINMENUS_CreateControl(0x149);
     TEXTBOX_AddText(pControl, D2LANG_GetStringFromTblIndex(0x2B6F));
     gpNewPasswordConfirmEdit = MAINMENUS_CreateControl(0x14A);
-    sub_004FDB00_SetEnterCallback(static_cast<D2WinEditBoxStrc*>(gpNewPasswordConfirmEdit), MAINMENUS_OnChangePasswordEnter);
+    EDITBOX_SetChangeCallback(static_cast<D2WinEditBoxStrc*>(gpNewPasswordConfirmEdit), MAINMENUS_OnChangePasswordEnter);
     gpPasswordOk = MAINMENUS_CreateControl(0x14B);
     MAINMENUS_CreateControl(0x14C);
     CONTROL_SetFocusedEditBox(static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit));
@@ -528,8 +520,8 @@ void __cdecl MAINMENUS_CreateStatusScreen()
 int __stdcall MAINMENUS_ConfirmText(int nArg)
 {
     char szText[0x100];
-    const Unicode* pText1 = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799CC));
-    const Unicode* pText2 = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799D0));
+    const Unicode* pText1 = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799CC));
+    const Unicode* pText2 = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799D0));
     if (!Unicode::strcmp(pText1, pText2))
     {
         UNICODE_ToUtf8(szText, pText1, 0x100);
@@ -579,10 +571,10 @@ int __stdcall MAINMENUS_ChangePassword(int bOk)
     }
     if (!CONTROL_IsEnabled(gpPasswordOk))
         return 1;
-    const Unicode* pName = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit));
-    const Unicode* pOld = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpOldPasswordEdit));
-    const Unicode* pNew = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpNewPasswordEdit));
-    if (!Unicode::strcmp(pNew, sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpNewPasswordConfirmEdit))))
+    const Unicode* pName = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpChangePwAccountEdit));
+    const Unicode* pOld = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpOldPasswordEdit));
+    const Unicode* pNew = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpNewPasswordEdit));
+    if (!Unicode::strcmp(pNew, D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpNewPasswordConfirmEdit))))
     {
         if (Unicode::strcmp(pOld, pNew))
         {
@@ -630,8 +622,8 @@ int __stdcall CHARSEL_SubmitPasswordReset(int nArg)
     if (!CONTROL_IsEnabled(gpButton))
         return 1;
 
-    const Unicode* pTextA = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC));
-    const Unicode* pTextB = sub_004FDD90_GetEditText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799E0));
+    const Unicode* pTextA = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799DC));
+    const Unicode* pTextB = D2Win_10077_EDITBOX_GetText(static_cast<D2WinEditBoxStrc*>(gpEdit_007799E0));
     UNICODE_ToUtf8(szA, pTextA, 0x100);
     UNICODE_ToUtf8(szB, pTextB, 0x100);
 

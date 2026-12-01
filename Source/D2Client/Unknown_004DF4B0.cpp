@@ -64,7 +64,10 @@ D2UnitStrc* __fastcall CUNIT_GetPathTargetUnit(D2UnitStrc* pUnit); // 0x004648F0
 
 enum { SUCCESS_VALUE = 1 };
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 
 D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
@@ -181,7 +184,7 @@ void __fastcall WALL2_UpdateFadingTileLights(D2ViewStrc* pCtx)
         if (pEntry->pWallList)
         {
             const int nScreenPanels = UI_GetPanelSlideMode();
-            const int bPerspective = sub_004F51D0_IsPerspective();
+            const int bPerspective = D2GFX_CheckPerspective();
             const int nLightDetail = DLIGHTMAP_GetRenderMode();
             const unsigned int nTick = GetTickCount();
             const int bFade = nLightDetail >= 4;
@@ -287,7 +290,7 @@ void __fastcall WALL2_UpdateFadingTileLights(D2ViewStrc* pCtx)
 // 0x004DF4B0
 static inline void SKILLS_DrawCellNode(D2ViewStrc* pView, D2ViewNodeStrc* pNode, int nArg)
 {
-    const int bMode = sub_004F51D0_IsPerspective();
+    const int bMode = D2GFX_CheckPerspective();
     if (pNode->nType & 1)
     {
         if (bMode)

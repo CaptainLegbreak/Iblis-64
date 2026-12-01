@@ -12,6 +12,7 @@
 #include "D2HellApi.h"
 #include "D2MCPClientApi.h"
 #include "D2LaunchApi.h"
+#include "D2ClientDecls.h"
 
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -106,11 +107,10 @@ void __stdcall MAIN_WriteSurveyLocale()
 
 void* __fastcall sub_0042E590_SetOwner(void* pOwner); // 0x0042E590
 void __cdecl sub_0042E5A0_Nop(void); // 0x0042E5A0
-extern "C" void __cdecl CHATDLG_GetModuleInterface(); // 0x0043CBE0
+struct D2ModuleInterfaceStrc;
+D2ModuleInterfaceStrc* __fastcall CHATDLG_GetModuleInterface(void* pArg); // 0x0043CBE0
 void __cdecl sub_0043CBF0_Nop(void); // 0x0043CBF0
-extern "C" void __cdecl WINMAIN_InitInterface(); // 0x0044B400
-void __cdecl WINMAIN_ShutdownInterface(void); // 0x0044B420
-
+struct D2ClientInterfaceStrc;
 extern "C" const char* gData_00706518[15] = { // 0x00706518
     "English",
     "Spanish",
@@ -131,9 +131,7 @@ extern "C" const char* gData_00706518[15] = { // 0x00706518
 
 void* __fastcall sub_0042E590_SetOwner(void* pOwner); // 0x0042E590
 void __cdecl sub_0042E5A0_Nop(void); // 0x0042E5A0
-extern "C" void __cdecl CHATDLG_GetModuleInterface(); // 0x0043CBE0
 void __cdecl sub_0043CBF0_Nop(void); // 0x0043CBF0
-extern "C" void __cdecl WINMAIN_InitInterface(); // 0x0044B400
 void __cdecl WINMAIN_ShutdownInterface(void); // 0x0044B420
 
 extern D2ModeEntryStrc gaModeTable[6] = {

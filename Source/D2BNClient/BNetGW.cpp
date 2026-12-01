@@ -4,6 +4,7 @@
 #include "StormApi.h"
 #include "StormApi.h"
 #include "StormApi2.h"
+#include "D2BNClientDecls.h"
 
 #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 
@@ -18,9 +19,12 @@ struct Table;
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
 
-extern "C" unsigned int __cdecl strlen(const char* szString);
+extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
 
 
 char* __stdcall BNETGW_LoadGatewayFile(unsigned int* pSize); // 0x00518300
@@ -42,8 +46,6 @@ extern "C" const char gszFindClosestGateway[]; // 0x006DED78
 extern "C" const char gszAutoPickGateway[]; // 0x006DED9C
 
 extern "C" const char gszObsoleteGatewayList[]; // 0x006DEDC0
-
-int __cdecl BNDOWNLOAD_ConfigureLog(int nChannel, int nIndent); // 0x00518C70
 
 extern "C" const char gszBNetGWFile[];                                                              // 0x006DEC6C
 

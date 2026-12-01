@@ -61,7 +61,7 @@ static int __stdcall SKILLSBAR_CanTargetRoom(int nSkillId, D2UnitStrc* pUnit, in
 
 static int __stdcall SKILLS_AdjustTargetPosition(int nSkillId, D2UnitStrc* pUnit, int nSkillLevel, int* pX, int* pY); // 0x004C80D0
 
-void __stdcall D2COMMON_10170_PathSetTargetPos(D2DynamicPathStrc* pPath, int nX, int nY); // 0x00648AD0
+void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pDynamicPath, unsigned short nX, unsigned short nY); // 0x00648AD0
 
 
 void __stdcall PATH_SetVelocity(D2DynamicPathStrc* pDynamicPath, int nVelocity, const char* szFile, int nLine); // 0x00648690
@@ -309,7 +309,7 @@ int __fastcall SKILLSBAR_SetRunPath(D2UnitStrc* pUnit, D2SkillStrc* pSkill)
     SKILLS_SetFlags(pSkill, 0x1101);
     PATH_SetMoveTestCollisionMask(pDynamicPath, 0);
     PATH_SetFootprintCollisionMask(pDynamicPath, 0);
-    D2COMMON_10170_PathSetTargetPos(pDynamicPath, nX, nY);
+    PATH_SetTargetPos(pDynamicPath, nX, nY);
     PATH_SetType(pDynamicPath, 9);
 
     const int nType = pUnit ? pUnit->dwUnitType : UNIT_INVALID;
@@ -439,9 +439,9 @@ static void __stdcall SKILLSBAR_LeapBounceFromTarget(D2UnitStrc* pUnit, D2SkillS
     D2ActiveRoomStrc* pRoom = COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom(pUnit), nX, nY);
     if (!pRoom || !DUNGEON_IsRoomInTown(pRoom))
     {
-        D2COMMON_10170_PathSetTargetPos(pPath, nX, nY);
+        PATH_SetTargetPos(pPath, nX, nY);
         PATH_SetType(pPath, 11);
-        D2COMMON_10190_PATH_SetDistance(pPath, 5);
+        PATH_SetDist(pPath, 5);
         PATH_CalculatePath(pPath, pUnit, 0);
     }
 }
@@ -743,7 +743,7 @@ void __fastcall SKILLSBAR_RotateUnitDirection(D2UnitStrc* pUnit, int nArg, int b
 
     int nX;
     int nY;
-    if (sub_004F51D0_IsPerspective())
+    if (D2GFX_CheckPerspective())
     {
         SCALE_ScalePerspectivePosition(UNITS_GetPrecisionX(pUnit), UNITS_GetPrecisionY(pUnit), 0x60, &nX, &nY, 0);
         nX += PLAYER_GetScreenOffsetX();

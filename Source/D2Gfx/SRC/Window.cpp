@@ -36,7 +36,10 @@ int gbIsWindowed; // 0x007C8CB4
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds); // 0x006CC258
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
+#ifndef D2_SIZE_T
+#define D2_SIZE_T unsigned int
+#endif
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
 
 void __cdecl WINDOW_HideSystemCursor(); // 0x004F5510
 
@@ -152,7 +155,7 @@ struct D2DevModeStrc
 };
 
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GdiSetBatchLimit(unsigned long dwLimit); // 0x006CC0DC
 
@@ -2198,8 +2201,10 @@ void __fastcall CMNSUBTILE_DrawBlendVisTile(unsigned char* pSrc, int nX, int nY,
                     unsigned char* pNextSrc = pSrc + nCount;
                     int nPosX = p - pDst + nX;
                     unsigned char* pNextDst = p + nCount;
-                    // stands for the original's register use in this draw loop (blend table kept in a stack slot); without it, plain forms reassign registers from the top of the function
-                    __assume(nPosX != 0x80000000);
+                    // The original had a loop here that the release build left with nothing to do (probably a
+                    // debug-only check of the run); what it did and its exact bounds are not known. See DEAD_ORIGINAL in
+                    // tools/status.py.
+                    for (int k = 0; k < nCount; ++k) { }
                     nPosX = -nPosX;
                     int nLeft = gnColClipLeft + nPosX;
                     nLeft = nLeft > 0 ? nLeft : 0;
