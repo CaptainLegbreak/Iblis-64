@@ -21,6 +21,7 @@ build needs changed in the game source lives here, as ordered patches over the s
 | 0012-last-pointers | Storm's hash list (`stplhash.h`) and D2Game's hash list at pointer width; D2Client's unit-event argument array and its argument structs as `D2_INTPTR`; the skill function that returned a pointer as its flag returns `!= 0` under `_WIN64`; the logical room's index grid keeps a creation number per cell under `_WIN64` instead of a pointer. 11 files. |
 | 0013-layout-classes | The layout checks in three classes (below): 464 checks on structures that only live in memory move to `D2_CHECK_MEM_*` / `D2_MEM_LAYOUT_CHECK_FAIL`; the file images the x64 loaders don't convert yet move to `D2_CHECK_IMAGE_*` / `D2_IMAGE_LAYOUT_CHECK_FAIL` (and the DC6 frame and file headers get the image checks they lacked). Every other check stays hard on x64. 101 files. |
 | 0014-bin-tables | `DATATBLS_CompileTxt` under `_WIN64`: LvlSub and Sets are compiled, written and read in their 1.14d image (0x15C, 0x128), then widened run by run into x64 records; the .bin buffer keeps its 4-byte count prefix so `DATATBLS_UnloadBin` is unchanged. Their size checks become memory checks; the image field offsets get hard checks. |
+| 0015-dc6 | DC6 cel files under `_WIN64`: `CelFileNormalize` rebuilds the file with an 8-byte frame-pointer table and the frames after it byte for byte; `D2CelStrc` keeps the frame header's layout, with the block pointer's 4 bytes at 0x18 holding a handle (`CelBlockGet`/`CelBlockRegister`/`CelBlockRelease`, a table in CelCmp.cpp), so the sprite cache's in-place DC6 frames work unchanged; `CelFileSerialize` writes the 1.14d image (4-byte offsets). All block-pointer uses go through `D2_CEL_BLOCK`, `D2_CEL_SET_BLOCK`, `D2_CEL_CLEAR_BLOCK`. The DC6 frame and header checks are hard. |
 
 Every macro defaults to the 2005 type (`int`, `unsigned int`, `long`, `unsigned long`), so the patched tree still
 means the same on 32 bits; the x64 build defines them 64 bits wide:
@@ -45,7 +46,7 @@ The file images x64 must convert on load (each read raw from the file and given 
 |---|---|---|
 | `.bin` tables (done, 0014) | `D2LvlSubTxt` (0x15C; a file pointer and 10 grids from 0x50), `D2SetsTxt` (0x128; 6 set-item pointers at 0x110) | `DATATBLS_CompileTxt` |
 | DT1 tile libraries | `D2TileLibraryHeaderStrc`, `D2TileLibraryEntryStrc` (0x60), `D2GlideTileStrc` | `TileProjectNormalize`, `TileProjectNormalizeHeaders` |
-| DC6 cel files | `D2CelFileStrc` (frame offsets at 0x18), `D2CelStrc` (block pointer kept at 0x18) | `CelCmp.cpp` cel-file normalize |
+| DC6 cel files (done, 0015) | `D2CelFileStrc` (frame offsets at 0x18), `D2CelStrc` (block pointer kept at 0x18) | `CelFileNormalize`; the sprite cache's DC6 frames |
 | COF pack | `D2HashedFileEntryStrc` (0x18-byte entry headers with a next pointer and a data pointer) | `GFX_LoadHashedFile` |
 
 Found by compiling every unit with each failing check turned into a warning (so no unit stops at 100 errors):
