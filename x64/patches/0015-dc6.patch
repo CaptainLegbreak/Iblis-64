@@ -1,0 +1,366 @@
+diff -ruN a/Source/D2CMP/D2CmpCelFile.h b/Source/D2CMP/D2CmpCelFile.h
+--- a/Source/D2CMP/D2CmpCelFile.h	2026-12-01 15:15:50.329818034 -0800
++++ b/Source/D2CMP/D2CmpCelFile.h	2026-12-01 15:15:18.288680725 -0800
+@@ -21,5 +21,7 @@
+     };
+     D2CelStrc* pCels[1];                                    // 0x18
+ };
+-// DC6 file header and its first frame offset as the file holds them (the loader turns the offsets into pointers).
+-D2_CHECK_IMAGE_SIZE(D2CelFileStrc, 0x1C);
++// DC6 file header as the file holds it; the frame offsets after it become pointers on load (on x64, a rebuilt table
++// of 8-byte pointers: CelFileNormalize).
++D2_CHECK_OFFSET(D2CelFileStrc, pCels, 0x18);
++D2_CHECK_MEM_SIZE(D2CelFileStrc, 0x1C);
+diff -ruN a/Source/D2CMP/SRC/CelCmp.cpp b/Source/D2CMP/SRC/CelCmp.cpp
+--- a/Source/D2CMP/SRC/CelCmp.cpp	2026-12-01 15:15:50.286638412 -0800
++++ b/Source/D2CMP/SRC/CelCmp.cpp	2026-12-01 15:15:49.961504386 -0800
+@@ -1270,9 +1270,121 @@
+     }
+ }
+ 
++#ifdef _WIN64
++// x64: the blocks D2CelStrc's 4-byte slot at 0x18 refers to (D2CmpTypes.h). A handle is the slot's index + 1; a free
++// slot holds the next free handle. Slots are never moved, so CelBlockGet reads without the lock.
++extern "C" long __cdecl _InterlockedExchange(long volatile* pTarget, long nValue);
++#pragma intrinsic(_InterlockedExchange)
++extern "C" void __cdecl _mm_pause();
++#pragma intrinsic(_mm_pause)
++
++static D2CelBlockStrc** gapCelBlockChunks[4096]; // 4096 chunks of 4096 slots
++static unsigned int gnCelBlockCount;
++static unsigned int gnCelBlockFree;
++static volatile long gnCelBlockLock;
++
++static inline D2CelBlockStrc** CelBlockSlot(unsigned int nHandle)
++{
++    return &gapCelBlockChunks[(nHandle - 1) >> 12][(nHandle - 1) & 0xFFF];
++}
++
++static inline void CelBlockLock()
++{
++    while (_InterlockedExchange(&gnCelBlockLock, 1))
++        _mm_pause();
++}
++
++static inline void CelBlockUnlock()
++{
++    _InterlockedExchange(&gnCelBlockLock, 0);
++}
++
++D2CelBlockStrc* __fastcall CelBlockGet(unsigned int nHandle)
++{
++    return nHandle ? *CelBlockSlot(nHandle) : 0;
++}
++
++unsigned int __fastcall CelBlockRegister(D2CelBlockStrc* pBlock)
++{
++    if (!pBlock)
++        return 0;
++    CelBlockLock();
++    unsigned int nHandle = gnCelBlockFree;
++    if (nHandle)
++    {
++        gnCelBlockFree = (unsigned int)(D2_UINTPTR)*CelBlockSlot(nHandle);
++    }
++    else
++    {
++        nHandle = ++gnCelBlockCount;
++        D2_ASSERT(nHandle <= 4096 * 4096, __LINE__);
++        if (!gapCelBlockChunks[(nHandle - 1) >> 12])
++        {
++            D2CelBlockStrc** pChunk = (D2CelBlockStrc**)FOG_Alloc(4096 * sizeof(D2CelBlockStrc*), ".\\SRC\\CelCmp.cpp", __LINE__, 0);
++            memset(pChunk, 0, 4096 * sizeof(D2CelBlockStrc*));
++            gapCelBlockChunks[(nHandle - 1) >> 12] = pChunk;
++        }
++    }
++    *CelBlockSlot(nHandle) = pBlock;
++    CelBlockUnlock();
++    return nHandle;
++}
++
++void __fastcall CelBlockRelease(unsigned int nHandle)
++{
++    if (!nHandle)
++        return;
++    CelBlockLock();
++    *CelBlockSlot(nHandle) = (D2CelBlockStrc*)(D2_UINTPTR)gnCelBlockFree;
++    gnCelBlockFree = nHandle;
++    CelBlockUnlock();
++}
++#endif
++
+ // 0x006011F0
+ int __stdcall CelFileSerialize(D2CelFileStrc* pCelFile, D2CelFileStrc** ppNewCelFile, unsigned int* pnSize)
+ {
++#ifdef _WIN64
++    // x64: the serialized file is a DC6 image as 1.14d writes it, with 4-byte frame offsets and each frame's pixel
++    // data offset in the frame header's 4 bytes at 0x18.
++    const unsigned int nCels = pCelFile->nCelsPerDirection * pCelFile->nDirections;
++    unsigned int nSize = nCels * 4 + 0x18;
++    for (unsigned int i = 0; i < nCels; i++)
++    {
++        nSize += pCelFile->pCels[i]->nLength + pCelFile->pCels[i]->nDataSize + 0x23;
++    }
++    D2CelFileStrc* pNewCelFile = (D2CelFileStrc*)FOG_Alloc(nSize, ".\\SRC\\CelCmp.cpp", 0x345, 0);
++    memcpy(pNewCelFile, pCelFile, 0x18);
++    pNewCelFile->dwFlags = pNewCelFile->dwFlags & ~2 | 1;
++    unsigned int* aOffsets = (unsigned int*)((char*)pNewCelFile + 0x18);
++    char* pData = (char*)&aOffsets[nCels];
++    D2CelBlockStrc* pBlockToFree = 0;
++    for (unsigned int i = 0; i < nCels; i++)
++    {
++        D2CelStrc* pNewCel = (D2CelStrc*)pData;
++        const unsigned int nCelSize = pCelFile->pCels[i]->nLength + 0x23;
++        aOffsets[i] = (unsigned int)(pData - (char*)pNewCelFile);
++        memcpy(pData, pCelFile->pCels[i], nCelSize);
++        pData += nCelSize;
++        if (D2_CEL_BLOCK(pCelFile->pCels[i]) && D2_CEL_BLOCK(pCelFile->pCels[i])->pPixels)
++        {
++            memcpy(pData, D2_CEL_BLOCK(pCelFile->pCels[i])->pPixels, pCelFile->pCels[i]->nDataSize);
++            if (!i)
++            {
++                pBlockToFree = D2_CEL_BLOCK(pCelFile->pCels[0]);
++            }
++        }
++        pNewCel->nBlockPixelData = (unsigned int)(pData - (char*)pNewCelFile);
++        pData += pCelFile->pCels[i]->nDataSize;
++    }
++    if (pBlockToFree)
++    {
++        FOG_Free(pBlockToFree, ".\\SRC\\CelCmp.cpp", 0x375, 0);
++    }
++    *ppNewCelFile = pNewCelFile;
++    *pnSize = nSize;
++    return 1;
++#else
+     const unsigned int nCels = pCelFile->nCelsPerDirection * pCelFile->nDirections;
+     unsigned int nSize = nCels * sizeof(D2CelStrc*) + 0x18;
+     for (unsigned int i = 0; i < nCels; i++)
+@@ -1291,12 +1403,12 @@
+         pNewCelFile->pCels[i] = (D2CelStrc*)(pData - (char*)pNewCelFile);
+         memcpy(pData, pCelFile->pCels[i], nCelSize);
+         pData += nCelSize;
+-        if (pCelFile->pCels[i]->pBlockPixelData && pCelFile->pCels[i]->pBlockPixelData->pPixels)
++        if (D2_CEL_BLOCK(pCelFile->pCels[i]) && D2_CEL_BLOCK(pCelFile->pCels[i])->pPixels)
+         {
+-            memcpy(pData, pCelFile->pCels[i]->pBlockPixelData->pPixels, pCelFile->pCels[i]->nDataSize);
++            memcpy(pData, D2_CEL_BLOCK(pCelFile->pCels[i])->pPixels, pCelFile->pCels[i]->nDataSize);
+             if (!i)
+             {
+-                pBlockToFree = pCelFile->pCels[0]->pBlockPixelData;
++                pBlockToFree = D2_CEL_BLOCK(pCelFile->pCels[0]);
+             }
+         }
+         pNewCel->pBlockPixelData = (D2CelBlockStrc*)(pData - (char*)pNewCelFile);
+@@ -1309,6 +1421,7 @@
+     *ppNewCelFile = pNewCelFile;
+     *pnSize = nSize;
+     return 1;
++#endif
+ }
+ 
+ // 0x00601340
+@@ -1335,6 +1448,31 @@
+         return;
+     }
+ 
++#ifdef _WIN64
++    {
++        // x64: the file's frame offsets are 4 bytes and D2CelFileStrc's frame pointers 8. Rebuild the file with a
++        // pointer table and the frames after it, byte for byte (D2CelStrc keeps the file's frame header).
++        const unsigned int nCels = pFile->nDirections * pFile->nCelsPerDirection;
++        const unsigned int* aOffsets = (const unsigned int*)((char*)pFile + 0x18);
++        const unsigned int nFramesFrom = 0x18 + nCels * 4;
++        unsigned int nEnd = nFramesFrom;
++        for (unsigned int n = 0; n < nCels; ++n)
++        {
++            const D2CelStrc* pCel = (const D2CelStrc*)((char*)pFile + aOffsets[n]);
++            const unsigned int nCelEnd = aOffsets[n] + pCel->nLength + pCel->nDataSize + 0x23;
++            if (nCelEnd > nEnd)
++                nEnd = nCelEnd;
++        }
++        D2CelFileStrc* pWide = (D2CelFileStrc*)FOG_Alloc(0x18 + nCels * sizeof(D2CelStrc*) + (nEnd - nFramesFrom), szFile, nLine, 0);
++        memcpy(pWide, pFile, 0x18);
++        char* pFrames = (char*)&pWide->pCels[nCels];
++        memcpy(pFrames, (char*)pFile + nFramesFrom, nEnd - nFramesFrom);
++        for (unsigned int n = 0; n < nCels; ++n)
++            pWide->pCels[n] = (D2CelStrc*)(pFrames + (aOffsets[n] - nFramesFrom));
++        FOG_Free(pFile, szFile, nLine, 0);
++        pFile = pWide;
++    }
++#endif
+     const unsigned int nSize = pFile->nDirections * pFile->nCelsPerDirection * sizeof(D2CelBlockStrc);
+     pFile->dwFlags = dwFlags | 2;
+     D2CelBlockStrc* pBlocks = (D2CelBlockStrc*)FOG_Alloc(nSize, ".\\SRC\\CelCmp.cpp", 0x3A6, 0);
+@@ -1346,8 +1484,10 @@
+         D2CelStrc** ppCels = pFile->pCels;
+         do
+         {
++#ifndef _WIN64
+             *ppCels = (D2CelStrc*)((char*)*ppCels + (D2_UINTPTR)pFile);
+-            (*ppCels)->pBlockPixelData = pBlock;
++#endif
++            D2_CEL_SET_BLOCK(*ppCels, pBlock);
+             ++i;
+             ++pBlock;
+             ++ppCels;
+@@ -1660,17 +1800,17 @@
+         return 0;
+     }
+     D2_ASSERT(ptFile->dwVersion == 6, 0x5F1);
+-    D2CelBlockStrc* pBlocks = ptFile->pCels[0]->pBlockPixelData;
++    D2CelBlockStrc* pBlocks = D2_CEL_BLOCK(ptFile->pCels[0]);
+     D2_ASSERT(pBlocks, 0x5F5);
+     for (unsigned int i = 0; i < ptFile->nCelsPerDirection * ptFile->nDirections; i++)
+     {
+-        if (ptFile->pCels[i] && ptFile->pCels[i]->pBlockPixelData)
++        if (ptFile->pCels[i] && D2_CEL_BLOCK(ptFile->pCels[i]))
+         {
+             if (gpfnPixelDataFree)
+             {
+-                gpfnPixelDataFree(ptFile->pCels[i]->pBlockPixelData);
++                gpfnPixelDataFree(D2_CEL_BLOCK(ptFile->pCels[i]));
+             }
+-            ptFile->pCels[i]->pBlockPixelData = 0;
++            D2_CEL_CLEAR_BLOCK(ptFile->pCels[i]);
+         }
+     }
+     FOG_Free(pBlocks, ".\\SRC\\CelCmp.cpp", 0x61D, 0);
+@@ -1760,7 +1900,7 @@
+ {
+     D2_ASSERT(pCel, 1578);
+ 
+-    return pCel->pBlockPixelData;
++    return D2_CEL_BLOCK(pCel);
+ }
+ 
+ // 0x006045B0
+diff -ruN a/Source/D2CMP/SRC/Codec.cpp b/Source/D2CMP/SRC/Codec.cpp
+--- a/Source/D2CMP/SRC/Codec.cpp	2026-12-01 15:15:50.287162713 -0800
++++ b/Source/D2CMP/SRC/Codec.cpp	2026-12-01 15:15:18.289929638 -0800
+@@ -846,7 +846,7 @@
+                         pHeader->nYOffset = pDone->nYOffset;
+                         pHeader->nLength = pDone->nCodedBytes;
+                         pHeader->nDataSize = 0;
+-                        pHeader->pBlockPixelData = 0;
++                        D2_CEL_SET_BLOCK(pHeader, 0);
+                         if (!CodecEncodeSprite(pDone, pHeader, pHeader->data))
+                         {
+                             char szError[0x200];
+diff -ruN a/Source/D2CMP/SRC/FastCmp.cpp b/Source/D2CMP/SRC/FastCmp.cpp
+--- a/Source/D2CMP/SRC/FastCmp.cpp	2026-12-01 15:15:50.268409336 -0800
++++ b/Source/D2CMP/SRC/FastCmp.cpp	2026-12-01 15:15:18.290400627 -0800
+@@ -1056,7 +1056,7 @@
+         pNew->nXOffset = pSrcFile->pCels[i]->nXOffset;
+         pNew->nYOffset = pSrcFile->pCels[i]->nYOffset;
+         pNew->nDataSize = 0;
+-        pNew->pBlockPixelData = 0;
++        D2_CEL_SET_BLOCK(pNew, 0);
+         pNew->nLength = nRleSize;
+         memcpy(pNew->data, pRle, nRleSize);
+         FOG_Free(pRle, ".\\SRC\\FastCmp.cpp", 253, 0);
+@@ -2351,7 +2351,7 @@
+         pNew->nXOffset = pNode->nXOffset;
+         pNew->nYOffset = pNode->nYOffset;
+         pNew->nDataSize = 0;
+-        pNew->pBlockPixelData = 0;
++        D2_CEL_SET_BLOCK(pNew, 0);
+         pNew->nLength = nRleSize;
+         memcpy(pNew->data, pRle, nRleSize);
+         FOG_Free(pRle, ".\\SRC\\FastCmp.cpp", 0x8D, 0);
+diff -ruN a/Source/D2CMP/SRC/GfxHash.cpp b/Source/D2CMP/SRC/GfxHash.cpp
+--- a/Source/D2CMP/SRC/GfxHash.cpp	2026-12-01 15:15:50.120756854 -0800
++++ b/Source/D2CMP/SRC/GfxHash.cpp	2026-12-01 15:15:18.291208047 -0800
+@@ -233,18 +233,18 @@
+             char* pData = (char*)FOG_AsyncDataGetBuffer(pAsync);
+             D2_ASSERT(pData, 0x5F);
+             unsigned int nOffset = 0;
+-            pBlocks = ((D2CelStrc*)pData)->pBlockPixelData;
++            pBlocks = D2_CEL_BLOCK((D2CelStrc*)pData);
+             for (unsigned int i = 0; i < pInfo->tHeader.nFramesPerDirection * (int)pInfo->tHeader.nFrames;)
+             {
+                 D2CelStrc* pFrame = (D2CelStrc*)(nOffset + pData);
+-                void* const tPPixelData = pFrame->pBlockPixelData;
++                void* const tPPixelData = D2_CEL_BLOCK(pFrame);
+                 if (tPPixelData)
+                 {
+                     if (pfnFree)
+                     {
+                         pfnFree(tPPixelData);
+                     }
+-                    pFrame->pBlockPixelData = 0;
++                    D2_CEL_CLEAR_BLOCK(pFrame);
+                 }
+                 nOffset = nOffset + (pFrame->nLength + pFrame->nDataSize + 0x23);
+                 ++i;
+diff -ruN a/Source/D2CMP/SRC/Raw.cpp b/Source/D2CMP/SRC/Raw.cpp
+--- a/Source/D2CMP/SRC/Raw.cpp	2026-12-01 15:15:50.228374949 -0800
++++ b/Source/D2CMP/SRC/Raw.cpp	2026-12-01 15:15:18.288921853 -0800
+@@ -29,7 +29,7 @@
+         pFrame->nXOffset = pEntry->nArg6;
+         pFrame->nYOffset = pEntry->nArg7;
+         pFrame->nDataSize = 0;
+-        pFrame->pBlockPixelData = 0;
++        D2_CEL_SET_BLOCK(pFrame, 0);
+         pFrame->nLength = nLength;
+         memcpy(pFrame->data, pEntry->pData, nLength);
+ 
+diff -ruN a/Source/D2CMP/SRC/SpriteCache.cpp b/Source/D2CMP/SRC/SpriteCache.cpp
+--- a/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-01 15:15:50.287506907 -0800
++++ b/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-01 15:15:18.289423804 -0800
+@@ -640,7 +640,7 @@
+             D2_ASSERT(0, 0x58C);
+         }
+ 
+-        pFrame->pBlockPixelData = &pCels[i];
++        D2_CEL_SET_BLOCK(pFrame, &pCels[i]);
+     }
+ 
+     pEntry->tHeader.bFramesInitialized = 1;
+diff -ruN a/Source/Include/D2CmpTypes.h b/Source/Include/D2CmpTypes.h
+--- a/Source/Include/D2CmpTypes.h	2026-12-01 15:15:50.346514743 -0800
++++ b/Source/Include/D2CmpTypes.h	2026-12-01 15:15:18.288170799 -0800
+@@ -58,11 +58,30 @@
+     int nXOffset; // 0x0C
+     int nYOffset; // 0x10
+     unsigned int nDataSize; // 0x14
++#ifdef _WIN64
++    unsigned int nBlockPixelData; // 0x18: x64 keeps the file's 4 bytes here, a handle on the block (CelBlockGet)
++#else
+     D2CelBlockStrc* pBlockPixelData; // 0x18
++#endif
+     unsigned int nLength; // 0x1C
+     unsigned char data[1]; // 0x20
+ };
+ 
++// The block a cel's pixels are cached in. On x64 the frame header keeps the file's layout, so the block pointer is
++// kept in a table (CelCmp.cpp) and the frame holds its handle; D2_CEL_CLEAR_BLOCK gives the handle back.
++#ifdef _WIN64
++D2CelBlockStrc* __fastcall CelBlockGet(unsigned int nHandle);
++unsigned int __fastcall CelBlockRegister(D2CelBlockStrc* pBlock);
++void __fastcall CelBlockRelease(unsigned int nHandle);
++#define D2_CEL_BLOCK(pCel) CelBlockGet((pCel)->nBlockPixelData)
++#define D2_CEL_SET_BLOCK(pCel, pBlock) ((pCel)->nBlockPixelData = CelBlockRegister(pBlock))
++#define D2_CEL_CLEAR_BLOCK(pCel) (CelBlockRelease((pCel)->nBlockPixelData), (pCel)->nBlockPixelData = 0)
++#else
++#define D2_CEL_BLOCK(pCel) ((pCel)->pBlockPixelData)
++#define D2_CEL_SET_BLOCK(pCel, pBlock) ((pCel)->pBlockPixelData = (pBlock))
++#define D2_CEL_CLEAR_BLOCK(pCel) ((pCel)->pBlockPixelData = 0)
++#endif
++
+ // A sprite entry's frames (at 0x20 of D2CmpSpriteEntryStrc): the frames it loaded, their offsets in the file, the
+ // asynchronous read that holds them and the cache node that owns the entry. The DCC loader's callback gets this part.
+ struct D2CmpDC6HeaderStrc
+@@ -227,9 +246,9 @@
+ D2_CHECK_MEM_SIZE(D2CmpSpriteEntryStrc, 0xB8);
+ D2_CHECK_MEM_SIZE(D2CmpLoadDescStrc, 0x1C);
+ D2_CHECK_MEM_SIZE(D2CmpDC6HeaderStrc, 0x98);
+-// DC6 frame header as the file holds it (the loader keeps the block pointer in the 4 bytes at 0x18).
+-D2_CHECK_IMAGE_OFFSET(D2CelStrc, nLength, 0x1C);
+-D2_CHECK_IMAGE_OFFSET(D2CelStrc, data, 0x20);
++// DC6 frame header as the file holds it (the block pointer, or on x64 its handle, in the 4 bytes at 0x18).
++D2_CHECK_OFFSET(D2CelStrc, nLength, 0x1C);
++D2_CHECK_OFFSET(D2CelStrc, data, 0x20);
+ D2_CHECK_MEM_SIZE(D2CmpTileStrc, 0x60);
+ D2_CHECK_MEM_SIZE(D2CmpBitCursorStrc, 0x10);
+ D2_CHECK_MEM_SIZE(D2CofNodeStrc, 0x20);
