@@ -9,7 +9,7 @@ is the order of work for this repository.
 | # | Step | Done when |
 |---|---|---|
 | 0 | **The source sync** (Codex's Source/ copied in by a sync tool, as Iblis-Engine does). | Source/ synced; the commit recorded. |
-| 1 | **First x64 compile, measured.** Compile every file for x64 and count the errors by kind (inline assembly, pointer/int casts, calling conventions, structure sizes). | A table of counts per module, posted for the Codex lanes. |
+| 1 | **First x64 compile, measured.** Compile every file for x64 and count the errors by kind (inline assembly, pointer/int casts, calling conventions, structure sizes). | A table of counts per module, posted for the Codex lanes: docs/X64_MEASURE.md. |
 | 2 | **Pointers kept in integers.** The audit over the synced source (casts between pointers and 32-bit ints, 32-bit fields assigned from pointers). Fixes go to Codex as `intptr_t`/pointer types, byte-exact for the 2005 build. | 0 left in the audit. |
 | 3 | **Fixed-width wire and file structures.** Packets and save layouts use `uint32_t` and friends, with size checks, so a 64-bit client talks to a 32-bit server and reads its saves. | Every packet and save structure has its size checked on both builds. |
 | 4 | **Inline assembly** (15 lines in 7 files, none of it gameplay) as intrinsics or C++. | x64 compiles with no assembly. |
