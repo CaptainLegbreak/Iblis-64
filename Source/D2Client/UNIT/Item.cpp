@@ -115,10 +115,7 @@ int __stdcall sub_006287A0_TestFlags(unsigned int dwFlags, unsigned int dwMask);
 #include "D2ClientTimedHint.h"
 #include "D2CMPDecls.h"
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 extern "C" const char gszGfxUtilSourceFile[]; // 0x006DB974
 

@@ -37,10 +37,7 @@ struct D2SpritePixelsStrc;
 struct D2CmpTileFileHeaderStrc;
 
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 struct D2SpritePixelsStrc { int unknown00,width,height; char unknown0C[0x14]; unsigned char* pixels; int pitch; int topDown; };
 
@@ -69,7 +66,7 @@ static int CodecDccNextCell(D2DccDirStrc* pDir, D2DccIterStrc* pIt); // 0x0060B2
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);                         // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);                         // 0x006829C0
 
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);                                    // 0x006823FD
 

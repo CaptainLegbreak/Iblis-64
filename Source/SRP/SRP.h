@@ -3,10 +3,7 @@
 struct D2StormBigStrc;
 
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, D2_SIZE_T nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned int nSize); // 0x006829C0
 int __fastcall BIGNUM_Compare(D2StormBigStrc* hLeft, D2StormBigStrc* hRight); // 0x0052A2E0
 int __fastcall BIGNUM_CompareUnsigned(D2StormBigStrc* hBig, unsigned int nValue); // 0x0052A2F0
 void __fastcall GAME_DeleteBigNum(void* pArg); // 0x0052A600

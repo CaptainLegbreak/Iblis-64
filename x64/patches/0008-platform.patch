@@ -1,0 +1,1771 @@
+diff -ruN a/Source/D2BNClient/BnDownload.cpp b/Source/D2BNClient/BnDownload.cpp
+--- a/Source/D2BNClient/BnDownload.cpp	2026-12-01 13:41:25.894978233 -0800
++++ b/Source/D2BNClient/BnDownload.cpp	2026-12-01 13:41:25.931885768 -0800
+@@ -1,3 +1,15 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifdef _WIN64
++#include <intrin.h>
++#endif
++#ifndef D2_LONGPTR
++#define D2_LONGPTR long
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2BNClient.h"
+ #include "BNGatewayAccess.h"
+ #include "CCritSect.h"
+@@ -53,6 +65,13 @@
+ extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
+ 
+ extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long* pDestination, long nExchange, long nComparand); // 0x006CC3A0
++#ifdef _WIN64
++// gnConnected holds a socket pointer: 64 bits wide in a 64-bit build
++static inline __int64 InterlockedCompareExchange(__int64* pDestination, __int64 nExchange, __int64 nComparand)
++{
++    return _InterlockedCompareExchange64(pDestination, nExchange, nComparand);
++}
++#endif
+ 
+ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds); // 0x006CC230
+ 
+@@ -81,7 +100,7 @@
+ 
+ extern int gbDnsPending; // 0x008818E0
+ 
+-extern long gnConnected; // 0x00881BF0
++extern D2_LONGPTR gnConnected; // 0x00881BF0
+ 
+ extern long gnDnsDone; // 0x00881BFC
+ 
+@@ -264,7 +283,7 @@
+ 
+ 
+ 
+-extern "C" unsigned int __cdecl _beginthreadex(void* pSecurity, unsigned int nStackSize, unsigned int (__stdcall* pfnStart)(void*), void* pArg, unsigned int nFlags, unsigned int* pThreadId); // 0x00688103
++extern "C" D2_UINTPTR __cdecl _beginthreadex(void* pSecurity, unsigned int nStackSize, unsigned int (__stdcall* pfnStart)(void*), void* pArg, unsigned int nFlags, unsigned int* pThreadId); // 0x00688103
+ 
+ int __fastcall CACHE_WriteCachedFile(const char* szName, const void* pData, unsigned int nSize, const D2FileTimeStrc* pFileTime, unsigned int nSeconds1, unsigned int nSeconds2); // 0x00519DB0
+ 
+@@ -494,7 +513,7 @@
+ extern D2BigPairStrc gtBigPair; // 0x0088273C
+ 
+ 
+-extern "C" void __fastcall __security_check_cookie(unsigned int); // 0x00681A48
++extern "C" void __fastcall __security_check_cookie(D2_SIZE_T); // 0x00681A48
+ 
+ int gdwGlobal_00882528; // 0x00882528
+ 
+@@ -894,7 +913,7 @@
+         if (!FAULT_CanRunSurvey(szList))
+             return 0;
+ 
+-        if ((int)ShellExecuteA(0, 0, szList, 0, szDirectory, 1) <= 0x20)
++        if ((D2_INTPTR)ShellExecuteA(0, 0, szList, 0, szDirectory, 1) <= 0x20)
+             return 0;
+ 
+         szList += SStrLen(szList) + 1;
+diff -ruN a/Source/D2BNClient/BnSend.cpp b/Source/D2BNClient/BnSend.cpp
+--- a/Source/D2BNClient/BnSend.cpp	2026-12-01 13:41:25.895084631 -0800
++++ b/Source/D2BNClient/BnSend.cpp	2026-12-01 13:41:25.932084727 -0800
+@@ -1,3 +1,12 @@
++#ifdef _WIN64
++#include <intrin.h>
++#endif
++#ifndef D2_LONGPTR
++#define D2_LONGPTR long
++#endif
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2BNClient.h"
+ #include "BNGatewayAccess.h"
+ 
+@@ -164,6 +173,13 @@
+ extern "C" __declspec(dllimport) unsigned long __stdcall GetSystemDefaultLCID(void); // 0x006CC39C
+ 
+ extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* pDestination, long nExchange, long nComparand); // 0x006CC3A0
++#ifdef _WIN64
++// gnConnected holds a socket pointer: 64 bits wide in a 64-bit build
++static inline __int64 InterlockedCompareExchange(__int64* pDestination, __int64 nExchange, __int64 nComparand)
++{
++    return _InterlockedCompareExchange64(pDestination, nExchange, nComparand);
++}
++#endif
+ 
+ #ifndef D2_SIZE_T
+ #define D2_SIZE_T unsigned int
+@@ -192,7 +208,7 @@
+ 
+ extern "C" const char gabSha1Pad00[]; // 0x006DEF80
+ 
+-extern long gnConnected; // 0x00881BF0
++extern D2_LONGPTR gnConnected; // 0x00881BF0
+ 
+ extern long gnReceiveThreads; // 0x00881BF4
+ 
+@@ -453,7 +469,7 @@
+     char aData[4];
+ };
+ 
+-extern "C" void __fastcall __security_check_cookie(unsigned int); // 0x00681A48
++extern "C" void __fastcall __security_check_cookie(D2_SIZE_T); // 0x00681A48
+ 
+ extern "C" unsigned short __stdcall ntohs(unsigned short nValue);                                           // 0x006B019E
+ 
+@@ -480,7 +496,7 @@
+ 
+ struct D2BnPacketHeaderStrc;
+ 
+-static long BNSEND_ExchangeConnected(long nComparand, long nExchange); // 0x0051BEB0
++static D2_LONGPTR BNSEND_ExchangeConnected(D2_LONGPTR nComparand, D2_LONGPTR nExchange); // 0x0051BEB0
+ 
+ extern "C" int __cdecl isdigit(int c); // 0x00686F0F
+ 
+@@ -781,7 +797,7 @@
+ }
+ 
+ // 0x0051AC50
+-int __fastcall BNSEND_GetChannelList(int bNoExpansion)
++D2_INTPTR __fastcall BNSEND_GetChannelList(int bNoExpansion)
+ {
+     unsigned int nFlags = 0;
+     if (BNCLIENT_IsExpansion() && !bNoExpansion)
+@@ -792,7 +808,7 @@
+     BNDOWNLOAD_ClearReply(0x0B);
+     BNSEND_SendPacket(0x0B, &nFlags, 4);
+     BNDOWNLOAD_WaitForReply(0x0B);
+-    return (int)gpChannelList;
++    return (D2_INTPTR)gpChannelList;
+ }
+ 
+ // 0x0051ACA0
+@@ -1305,13 +1321,13 @@
+ }
+ 
+ // 0x0051BEA0
+-long __cdecl BNSEND_IsConnected()
++D2_LONGPTR __cdecl BNSEND_IsConnected()
+ {
+     return InterlockedCompareExchange(&gnConnected, 0, 0);
+ }
+ 
+ // 0x0051BEB0
+-static long BNSEND_ExchangeConnected(long nComparand, long nExchange)
++static D2_LONGPTR BNSEND_ExchangeConnected(D2_LONGPTR nComparand, D2_LONGPTR nExchange)
+ {
+     return InterlockedCompareExchange(&gnConnected, nExchange, nComparand);
+ }
+@@ -1519,7 +1535,7 @@
+     return 0;
+ }
+ 
+-extern long gnConnected; // 0x00881BF0
++extern D2_LONGPTR gnConnected; // 0x00881BF0
+ 
+ extern "C" const char gszNewline[]; // 0x006FFCB0
+ 
+@@ -1542,7 +1558,7 @@
+     InterlockedExchange(&gnDnsDone, 1);
+     while (InterlockedCompareExchange(&gnReceiveThreads, 0, 0))
+         Sleep(10);
+-    const long hSocket = InterlockedCompareExchange(&gnConnected, 0, 0);
++    const D2_LONGPTR hSocket = InterlockedCompareExchange(&gnConnected, 0, 0);
+     if (hSocket)
+     {
+         BNDOWNLOAD_SetDisconnected();
+@@ -1628,7 +1644,7 @@
+ 
+ long gnReceiveThreads; // 0x00881BF4
+ long gnDnsDone; // 0x00881BFC
+-long gnConnected; // 0x00881BF0
++D2_LONGPTR gnConnected; // 0x00881BF0
+ int gbReady; // 0x00881BF8
+ 
+ // 0x0051C760
+@@ -1829,7 +1845,7 @@
+             {
+                 if (aServers[i].pSafeSock && __WSAFDIsSet(aServers[i].pSafeSock->nSocket, &tWrite))
+                 {
+-                    if (!InterlockedCompareExchange(&gnConnected, (long)aServers[i].pSafeSock, 0))
++                    if (!InterlockedCompareExchange(&gnConnected, (D2_LONGPTR)aServers[i].pSafeSock, 0))
+                     {
+                         pConnected = aServers[i].pSafeSock;
+                         pConnected->bConnected = 1;
+@@ -1889,7 +1905,7 @@
+     if (!BNDOWNLOAD_WaitForReply(0x50) && !BNDOWNLOAD_IsReady())
+     {
+         FOG_SOCKET_Destroy(pConnected);
+-        InterlockedCompareExchange(&gnConnected, 0, (long)pConnected);
++        InterlockedCompareExchange(&gnConnected, 0, (D2_LONGPTR)pConnected);
+         return 0;
+     }
+ 
+diff -ruN a/Source/D2BNClient/D2BNClient.h b/Source/D2BNClient/D2BNClient.h
+--- a/Source/D2BNClient/D2BNClient.h	2026-12-01 13:41:25.894957508 -0800
++++ b/Source/D2BNClient/D2BNClient.h	2026-12-01 13:41:25.932207160 -0800
+@@ -1,5 +1,11 @@
+ #pragma once
+ 
++#ifndef D2_LONGPTR
++#define D2_LONGPTR long
++#endif
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2SysTypes.h"
+ 
+ struct D2BnMessageStrc;
+@@ -155,7 +161,7 @@
+ char* __fastcall BNSEND_QueryAdUrl(int nAdId); // 0x0051ABB0
+ void* __cdecl BNSEND_QueryRealms(); // 0x0051ABF0
+ void __cdecl BNSEND_FreeChannelList(); // 0x0051AC20
+-int __fastcall BNSEND_GetChannelList(int bNoExpansion); // 0x0051AC50
++D2_INTPTR __fastcall BNSEND_GetChannelList(int bNoExpansion); // 0x0051AC50
+ int __fastcall BNSEND_JoinChannel(const char* szChannel, int bFlag, int bNoExpansion); // 0x0051ACA0
+ int __fastcall BNSEND_ChatCommand(const char* szText); // 0x0051AF40
+ int __cdecl BNSEND_CheckAd(); // 0x0051B010
+@@ -230,7 +236,7 @@
+ int __cdecl GAME_GetExeHash(); // 0x00523A00
+ extern int gdwServerToken; // 0x008818BC
+ extern int gnLogonType; // 0x008818C0
+-extern long gnConnected; // 0x00881BF0
++extern D2_LONGPTR gnConnected; // 0x00881BF0
+ extern long gnReceiveThreads; // 0x00881BF4
+ extern long gnDnsDone; // 0x00881BFC
+ extern long gnSendBusy; // 0x00881C00
+diff -ruN a/Source/D2BNClient/Unknown_00518C00.cpp b/Source/D2BNClient/Unknown_00518C00.cpp
+--- a/Source/D2BNClient/Unknown_00518C00.cpp	2026-12-01 13:41:25.894930830 -0800
++++ b/Source/D2BNClient/Unknown_00518C00.cpp	2026-12-01 13:41:25.932246806 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2BNClient.h"
+ #include "D2BnCache.h"
+ #include "FogApi.h"
+@@ -99,7 +102,7 @@
+     int (__fastcall* p5)(const char* szText);
+     void* (__cdecl* p6)(void);
+     int (__fastcall* p7)(const char* szChannel, int bFlag, int bNoExpansion);
+-    int (__fastcall* p8)(int bNoExpansion);
++    D2_INTPTR (__fastcall* p8)(int bNoExpansion);
+     unsigned int (__fastcall* p9)(int* pId, void* pBuffer);
+     int (__fastcall* p10)(D2BnStateStrc* pState);
+     int (__fastcall* p11)(const char* szText, int nValue);
+diff -ruN a/Source/D2BNClient/Unknown_00521BF0.cpp b/Source/D2BNClient/Unknown_00521BF0.cpp
+--- a/Source/D2BNClient/Unknown_00521BF0.cpp	2026-12-01 13:41:25.895142980 -0800
++++ b/Source/D2BNClient/Unknown_00521BF0.cpp	2026-12-01 13:41:25.932299390 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2BNClient.h"
+ 
+ #include "D2BnCryptTypes.h"
+@@ -613,12 +616,12 @@
+ }
+ 
+ // 0x00522E10
+-unsigned int __fastcall BNDOWNLOAD_DecryptData(unsigned char* data,unsigned int size,unsigned int key)
++unsigned int __fastcall BNDOWNLOAD_DecryptData(unsigned char* data,unsigned int size,D2_UINTPTR key)
+ {
+  struct { unsigned char input[64],output[64]; } buffers;
+  unsigned char digest[20];
+  CHECK(data,0x91);
+- const unsigned int& keyValue=key;
++ const D2_UINTPTR& keyValue=key;
+  const char* checkedKey=(const char*)keyValue;
+  CHECK(checkedKey,0x92);
+  ((D2CipherKeyView*)checkedKey)->Init(0);
+@@ -656,21 +659,21 @@
+ char* __fastcall BNDOWNLOAD_GetAlignedData(char* pBuffer)
+ {
+     D2_ASSERT(pBuffer, 0xF2);
+-    const unsigned int nMisalign = (unsigned int)pBuffer & 0x3F;
++    const unsigned int nMisalign = (D2_UINTPTR)pBuffer & 0x3F;
+     if (nMisalign)
+         pBuffer += 0x40 - nMisalign;
+     return pBuffer + 8;
+ }
+ 
+ // 0x00523060
+-void __fastcall BNDOWNLOAD_EncodeData(unsigned char* pData, unsigned int nSize, unsigned int nBufferSize, unsigned int nKey)
++void __fastcall BNDOWNLOAD_EncodeData(unsigned char* pData, unsigned int nSize, unsigned int nBufferSize, D2_UINTPTR nKey)
+ {
+     unsigned char abDigest[20];
+     unsigned char aaBlocks[2][64];
+     unsigned char abFinalDigest[20];
+ 
+     D2_ASSERT(pData, 0x105);
+-    const unsigned int& nKeyValue = nKey;
++    const D2_UINTPTR& nKeyValue = nKey;
+     const char* szKey = (const char*)nKeyValue;
+     D2_ASSERT(szKey, 0x106);
+     D2_ASSERT(nBufferSize == BNDOWNLOAD_GetAlignedData(nSize), 0x108);
+diff -ruN a/Source/D2BNClient/grid.cpp b/Source/D2BNClient/grid.cpp
+--- a/Source/D2BNClient/grid.cpp	2026-12-01 13:41:25.895167708 -0800
++++ b/Source/D2BNClient/grid.cpp	2026-12-01 13:41:25.932370183 -0800
+@@ -42,7 +42,7 @@
+ 
+ static void* GRID_LoadKeyFile(const char* szFileName, unsigned int* pSize); // 0x00523480
+ 
+-extern "C" void __fastcall __security_check_cookie(unsigned int cookie); // 0x00681A48
++extern "C" void __fastcall __security_check_cookie(D2_SIZE_T cookie); // 0x00681A48
+ 
+ unsigned int gnGidFileSize; // 0x00882740
+ 
+diff -ruN a/Source/D2CMP/SRC/CelCmp.cpp b/Source/D2CMP/SRC/CelCmp.cpp
+--- a/Source/D2CMP/SRC/CelCmp.cpp	2026-12-01 13:41:25.895277100 -0800
++++ b/Source/D2CMP/SRC/CelCmp.cpp	2026-12-01 13:41:25.932486811 -0800
+@@ -1376,7 +1376,7 @@
+ }
+ 
+ // 0x006014C0
+-void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nArg11)
++void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, int nArg10, D2_INTPTR nArg11)
+ {
+     D2CelFileStrc* pCelFile = (D2CelFileStrc*)pContext->pCelFile;
+     if (pCelFile)
+diff -ruN a/Source/D2CMP/SRC/Codec.cpp b/Source/D2CMP/SRC/Codec.cpp
+--- a/Source/D2CMP/SRC/Codec.cpp	2026-12-01 13:41:25.895391090 -0800
++++ b/Source/D2CMP/SRC/Codec.cpp	2026-12-01 13:41:25.932580613 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2CMP.h"
+ 
+ #include "D2CmpTypes.h"
+@@ -805,7 +808,7 @@
+         {
+             const int nX = pPosFrame->nXOffset - tDir.nMinX;
+             const int nY = pPosFrame->nYOffset - (pPosFrame->bBottomUp ? 0 : pPosFrame->nHeight) - tDir.nMinY;
+-            pPosFrame->nCellsX = (int)&gabDccPixels[nY * tDir.nBoxWidth + nX];
++            pPosFrame->nCellsX = (D2_INTPTR)&gabDccPixels[nY * tDir.nBoxWidth + nX];
+             pPosFrame->nCellsY = tDir.nBoxWidth;
+         }
+ 
+@@ -861,7 +864,7 @@
+     }
+ 
+     LeaveCriticalSection(&gtCodecLock);
+-    return (int)pResult;
++    return (D2_INTPTR)pResult;
+ }
+ 
+ extern const int ganDccFieldWidths[16] = { 0, 1, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 26, 28, 30, 32 }; // 0x006E5F70
+diff -ruN a/Source/D2CMP/SRC/FastCmp.cpp b/Source/D2CMP/SRC/FastCmp.cpp
+--- a/Source/D2CMP/SRC/FastCmp.cpp	2026-12-01 13:41:25.895416700 -0800
++++ b/Source/D2CMP/SRC/FastCmp.cpp	2026-12-01 13:41:25.932706750 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2CMP.h"
+ 
+ #include "D2CmpTypes.h"
+@@ -2335,7 +2338,7 @@
+     D2_ASSERT(!(pList->dwFlags & 4), 0x72);
+     const unsigned int nFrames = pList->nCells / pList->nDirections;
+     unsigned int i = 0;
+-    for (D2CmpCellNodeStrc* pNode = (D2CmpCellNodeStrc*)((((int)pList->pHead <= 0) - 1) & (int)pList->pHead); (int)pNode > 0; pNode = pNode->pNext)
++    for (D2CmpCellNodeStrc* pNode = (D2CmpCellNodeStrc*)((((D2_INTPTR)pList->pHead <= 0) - 1) & (D2_INTPTR)pList->pHead); (D2_INTPTR)pNode > 0; pNode = pNode->pNext)
+     {
+         unsigned char* pRle;
+         unsigned int nRleSize;
+diff -ruN a/Source/D2CMP/SRC/SpriteCache.cpp b/Source/D2CMP/SRC/SpriteCache.cpp
+--- a/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-01 13:41:25.895326701 -0800
++++ b/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-01 13:41:25.932881725 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2CMP.h"
+ 
+ #include "D2CmpTiles.h"
+@@ -1246,7 +1252,7 @@
+     D2CmpDC6HeaderStrc* pEntry = pRequest->pEntry;
+     D2SpriteCacheNodeStrc* pNode = pEntry->pHolder;
+     pNode->dwFlags |= 2;
+-    pRequest->nResult = CodecDecodeDccData(hArg, gCmpTileCache.pMemPool, nArg, (unsigned int)pFile, pEntry, pRequest->nFirstFrame, pRequest->nFrames, &pRequest->nSize, pFile->szName);
++    pRequest->nResult = CodecDecodeDccData(hArg, gCmpTileCache.pMemPool, nArg, (D2_UINTPTR)pFile, pEntry, pRequest->nFirstFrame, pRequest->nFrames, &pRequest->nSize, pFile->szName);
+     pNode->dwFlags &= ~2;
+     pEntry->nFlags &= ~4;
+     D2CMPSpriteCacheResize(&gCmpTileCache, pNode, pRequest->nSize, 0);
+@@ -1403,7 +1409,7 @@
+         tDesc.nFirstFrame = nDirection * nFrames;
+         tDesc.nFrames = nFrames;
+         pEntry->tHeader.nFlags |= 4;
+-        pEntry->tHeader.pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 1, pFile->aOffsets[nStart], nSize, 0, (int)&tDesc, -2, ".\\SRC\\SpriteCache.cpp", 0x3DA);
++        pEntry->tHeader.pAsync = FOG_AsyncDataLoadFileEx(gCmpTileCache.pMemPool, szName, 1, pFile->aOffsets[nStart], nSize, 0, (D2_INTPTR)&tDesc, -2, ".\\SRC\\SpriteCache.cpp", 0x3DA);
+     }
+     else
+     {
+diff -ruN a/Source/D2CMP/SRC/Tilecmp.cpp b/Source/D2CMP/SRC/Tilecmp.cpp
+--- a/Source/D2CMP/SRC/Tilecmp.cpp	2026-12-01 13:41:25.895529282 -0800
++++ b/Source/D2CMP/SRC/Tilecmp.cpp	2026-12-01 13:41:25.932995659 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2CMP.h"
+ #include "D2DrlgMaps.h"
+ #include "D2CmpTileLib.h"
+@@ -662,7 +665,7 @@
+     for (int j = 0; j < pBlock->nBlocks; j++)
+     {
+         D2GlideTileStrc* pSub = &pBlock->pBlocks[j];
+-        pSub->pData += (int)pData;
++        pSub->pData += (D2_INTPTR)pData;
+         nSize += pSub->nLength;
+     }
+     return nSize;
+@@ -674,7 +677,7 @@
+     D2_ASSERT(pLibrary->dwVersion == 7, 0x348);
+     if (pLibrary->dwFlags & 3)
+     {
+-        pLibrary->pFirst = (D2TileLibraryEntryStrc*)((char*)pLibrary + (int)pLibrary->pFirst);
++        pLibrary->pFirst = (D2TileLibraryEntryStrc*)((char*)pLibrary + (D2_INTPTR)pLibrary->pFirst);
+         if (szName)
+             strcpy(pLibrary->szLibraryName, szName);
+         char* pData = (char*)pLibrary + sizeof(D2TileLibraryHeaderStrc) + pLibrary->nTiles * sizeof(D2TileLibraryEntryStrc);
+@@ -696,7 +699,7 @@
+     D2_ASSERT(pLibrary->dwVersion == 7, 0x37F);
+     if (pLibrary->dwFlags & 2)
+     {
+-        pLibrary->pFirst = (D2TileLibraryEntryStrc*)((char*)pLibrary + (int)pLibrary->pFirst);
++        pLibrary->pFirst = (D2TileLibraryEntryStrc*)((char*)pLibrary + (D2_INTPTR)pLibrary->pFirst);
+         strcpy(pLibrary->szLibraryName, szName);
+         for (int i = 0; i < pLibrary->nTiles; i++)
+         {
+@@ -733,7 +736,7 @@
+     for (int i = 0; i < pBlock->nBlocks; i++)
+     {
+         D2GlideTileStrc* pSub = &pBlock->pBlocks[i];
+-        pSub->pData += (int)pBase;
++        pSub->pData += (D2_INTPTR)pBase;
+     }
+ }
+ 
+diff -ruN a/Source/D2Common/DATATBLS/ItemTbls.cpp b/Source/D2Common/DATATBLS/ItemTbls.cpp
+--- a/Source/D2Common/DATATBLS/ItemTbls.cpp	2026-12-01 13:41:25.900104255 -0800
++++ b/Source/D2Common/DATATBLS/ItemTbls.cpp	2026-12-01 13:41:25.933120659 -0800
+@@ -228,7 +228,7 @@
+ 
+ extern "C" D2_SIZE_T __security_cookie; // 0x00749DE0
+ 
+-extern "C" void __fastcall __security_check_cookie(unsigned int nCookie); // 0x00681A48
++extern "C" void __fastcall __security_check_cookie(D2_SIZE_T nCookie); // 0x00681A48
+ 
+ extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const char* szFormat, ...); // 0x006CC468
+ 
+diff -ruN a/Source/D2DDraw/D2DDraw.h b/Source/D2DDraw/D2DDraw.h
+--- a/Source/D2DDraw/D2DDraw.h	2026-12-01 13:41:25.902332438 -0800
++++ b/Source/D2DDraw/D2DDraw.h	2026-12-01 13:41:25.933255593 -0800
+@@ -1,5 +1,8 @@
+ #pragma once
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2GfxTypes.h"
+ #include "D2SysTypes.h"
+ 
+@@ -24,7 +27,7 @@
+ int __fastcall FOG_Free(void* pFree, const char* szFile, int nLine, int n0); // 0x0040B3C0
+ unsigned char __stdcall GetClosestColor(const unsigned char* pPalette, unsigned int nCount, int nC0, int nC1, int nC2); // 0x00605210
+ void __fastcall DDCORE_DDrawLogError(const char* szWhere, int hResult); // 0x005103B0
+-void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nArg11); // 0x006014C0
++void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, int nArg10, D2_INTPTR nArg11); // 0x006014C0
+ void* __fastcall FOG_Alloc(int nSize, const char* szFile, int nLine, int n0); // 0x0040B380
+ 
+ #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
+@@ -41,7 +44,7 @@
+ 
+ int __cdecl DDCORE_GetBlendedShadows(); // 0x00512700
+ void __fastcall DDSMACK_CloseSmacker(D2SmackRecordStrc* pRecord); // 0x00513330
+-int __fastcall DDCORE_GetDrawModePalette(int nIndex, int* pType); // 0x00511D70
++D2_INTPTR __fastcall DDCORE_GetDrawModePalette(int nIndex, int* pType); // 0x00511D70
+ void __fastcall DDRAW_SetResolutionMode(int nResolutionMode); // 0x00511DF0
+ void __cdecl DDDEBUGFONT_CreateDebugFont(); // 0x00512430
+ void __cdecl DDDEBUGFONT_FreeDebugFont(); // 0x005125B0
+diff -ruN a/Source/D2DDraw/Src/ddCore.cpp b/Source/D2DDraw/Src/ddCore.cpp
+--- a/Source/D2DDraw/Src/ddCore.cpp	2026-12-01 13:41:25.902388517 -0800
++++ b/Source/D2DDraw/Src/ddCore.cpp	2026-12-01 13:41:25.933337485 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2DDraw.h"
+ #include "D2GameTypes.h"
+ #include "D2GfxTypes.h"
+@@ -760,23 +763,23 @@
+ }
+ 
+ // 0x00511D70
+-int __fastcall DDCORE_GetDrawModePalette(int nIndex, int* pType)
++D2_INTPTR __fastcall DDCORE_GetDrawModePalette(int nIndex, int* pType)
+ {
+     *pType = gaDDrawCapsTypes[nIndex];
+     switch (nIndex)
+     {
+     case 0:
+-        return (int)gpGfxPaletteView->pTransPalettes[2];
++        return (D2_INTPTR)gpGfxPaletteView->pTransPalettes[2];
+     case 1:
+-        return (int)gpGfxPaletteView->pTransPalettes[1];
++        return (D2_INTPTR)gpGfxPaletteView->pTransPalettes[1];
+     case 2:
+-        return (int)gpGfxPaletteView->pTransPalettes[0];
++        return (D2_INTPTR)gpGfxPaletteView->pTransPalettes[0];
+     case 3:
+-        return (int)gpGfxPaletteView->pScreenPalette;
++        return (D2_INTPTR)gpGfxPaletteView->pScreenPalette;
+     case 4:
+-        return (int)gpGfxPaletteView->pLuminancePalette;
++        return (D2_INTPTR)gpGfxPaletteView->pLuminancePalette;
+     case 6:
+-        return (int)gpGfxPaletteView->pDarkBlendPalette;
++        return (D2_INTPTR)gpGfxPaletteView->pDarkBlendPalette;
+     }
+     return 0;
+ }
+diff -ruN a/Source/D2DDraw/Unknown_00511DF0.cpp b/Source/D2DDraw/Unknown_00511DF0.cpp
+--- a/Source/D2DDraw/Unknown_00511DF0.cpp	2026-12-01 13:41:25.902436985 -0800
++++ b/Source/D2DDraw/Unknown_00511DF0.cpp	2026-12-01 13:41:25.933425594 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2DDraw.h"
+ #include "D2CelContext.h"
+ #include "D2CmpTypes.h"
+@@ -134,7 +137,7 @@
+         pGammaTable = gpGfxPaletteView->pRemap;
+ 
+     CelDraw(pContext, nX, nY, gnDDrawClipLeft, gnDDrawClipRight,
+-        gpSurfaceBits, gnRenderHeight, gnRenderWidth, (int)pGammaTable, nCaps, (int)pPalette);
++        gpSurfaceBits, gnRenderHeight, gnRenderWidth, (D2_INTPTR)pGammaTable, nCaps, (D2_INTPTR)pPalette);
+     return 1;
+ }
+ 
+@@ -179,7 +182,7 @@
+             pPaletteTable = gpGfxPaletteView->pStandardShiftPalettes[nPalette];
+ 
+         CelDraw(pContext, nX, nY, gnDDrawClipLeft, gnDDrawClipRight,
+-            gpSurfaceBits, gnRenderHeight, gnRenderWidth, (int)pGammaTable, nCaps, (int)pPaletteTable);
++            gpSurfaceBits, gnRenderHeight, gnRenderWidth, (D2_INTPTR)pGammaTable, nCaps, (D2_INTPTR)pPaletteTable);
+     }
+     return 1;
+ }
+diff -ruN a/Source/D2Direct3D/Src/d3dCore.cpp b/Source/D2Direct3D/Src/d3dCore.cpp
+--- a/Source/D2Direct3D/Src/d3dCore.cpp	2026-12-01 13:41:25.902600055 -0800
++++ b/Source/D2Direct3D/Src/d3dCore.cpp	2026-12-01 13:41:25.933597864 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Direct3D.h"
+ #include "D2GfxInterface.h"
+ 
+@@ -1500,7 +1503,7 @@
+             {
+                 memcpy(pDstBits, pSrcBits, nWidth);
+ 
+-                if (nLeft && (int)pDst < 0 && (int)pSrc < 0 && nWidth) pDstBits += nDstPitch; else pDstBits += nDstPitch;
++                if (nLeft && (D2_INTPTR)pDst < 0 && (D2_INTPTR)pSrc < 0 && nWidth) pDstBits += nDstPitch; else pDstBits += nDstPitch;
+                 pSrcBits += tSrcDesc.lPitch;
+             }
+         }
+@@ -2471,7 +2474,7 @@
+     sprintf((char*)aGuid, "GUID");
+ 
+     ATL::CRegKey tKey;
+-    if (tKey.Create((void*)0x80000001, "SOFTWARE\\Blizzard Entertainment\\Diablo II\\VideoConfig") == 0)
++    if (tKey.Create((void*)(D2_INTPTR)(int)0x80000001, "SOFTWARE\\Blizzard Entertainment\\Diablo II\\VideoConfig") == 0)
+     {
+         tKey.SetDWORDValue("Render", nRender);
+         tKey.SetStringValue((const char*)aDeviceName, gaRendererSelections[nDevice].description);
+diff -ruN a/Source/D2Direct3D/Src/d3dSprite.cpp b/Source/D2Direct3D/Src/d3dSprite.cpp
+--- a/Source/D2Direct3D/Src/d3dSprite.cpp	2026-12-01 13:41:25.902665504 -0800
++++ b/Source/D2Direct3D/Src/d3dSprite.cpp	2026-12-01 13:41:25.933766366 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Direct3D.h"
+ 
+ #include "D2CelContext.h"
+@@ -155,7 +158,7 @@
+ void __fastcall D3D_SetColorPacked(D2TLVertexStrc* pVertex, unsigned int nPacked, unsigned char nAlpha); // 0x006B9780
+ 
+ 
+-static int __stdcall D3DSPRITE_UploadTexture(D2SpriteInfoStrc* pInfo, int nMode, int nArg3, unsigned char nColor); // 0x006B5D40
++static int __stdcall D3DSPRITE_UploadTexture(D2SpriteInfoStrc* pInfo, int nMode, D2_INTPTR nArg3, unsigned char nColor); // 0x006B5D40
+ 
+ static int __stdcall D3DSPRITE_DrawSpriteQuad(D2SpriteInfoStrc* pSprite, int nX, int nY, unsigned int nColor, int nPaletteIndex, unsigned char nAlpha, int bPalette); // 0x006B63F0
+ 
+@@ -305,7 +308,7 @@
+ }
+ 
+ // 0x006B5D40
+-static int __stdcall D3DSPRITE_UploadTexture(D2SpriteInfoStrc* ptInfo, int nMode, int nArg3, unsigned char nColor)
++static int __stdcall D3DSPRITE_UploadTexture(D2SpriteInfoStrc* ptInfo, int nMode, D2_INTPTR nArg3, unsigned char nColor)
+ {
+     D2_ASSERT(ptInfo->pContext->pCel, 0x11E);
+     int* pSlots = sub_00601B10_GetCelTextureSlots(ptInfo->pContext->pCel);
+@@ -749,7 +752,7 @@
+ 		|| (pVertices[3].fX >= 0.0f && pVertices[3].fX < nScreenWidth && pVertices[3].fY >= 0.0f && pVertices[3].fY < nScreenHeight))
+ 	{
+ 		const unsigned char nAlpha = D3DSPRITE_SetBlendAndAlpha(eDrawMode);
+-		if (!D3DSPRITE_UploadTexture(&tInfo, 1, (int)pPalette, 0))
++		if (!D3DSPRITE_UploadTexture(&tInfo, 1, (D2_INTPTR)pPalette, 0))
+ 		{
+ 			return 1;
+ 		}
+diff -ruN a/Source/D2Direct3D/Unknown_006B7250.cpp b/Source/D2Direct3D/Unknown_006B7250.cpp
+--- a/Source/D2Direct3D/Unknown_006B7250.cpp	2026-12-01 13:41:25.902513225 -0800
++++ b/Source/D2Direct3D/Unknown_006B7250.cpp	2026-12-01 13:41:25.933837416 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Direct3D.h"
+ #include "D2DDrawTypes.h"
+ #include "FogApi.h"
+@@ -191,7 +194,7 @@
+    if (result) { D3DCORE_LogDDrawError("SetPalette (debug font surface)", result); return; }
+   }
+   ++p;
+- } while ((int)p < (int)(gaSurfaces_00971150 + 96));
++ } while ((D2_INTPTR)p < (D2_INTPTR)(gaSurfaces_00971150 + 96));
+ }
+ // 0x006B7530
+ static int __stdcall D3D_DrawGlyph(int nX, int nY, char nChar)
+diff -ruN a/Source/D2Direct3D/Unknown_006B7FD0.cpp b/Source/D2Direct3D/Unknown_006B7FD0.cpp
+--- a/Source/D2Direct3D/Unknown_006B7FD0.cpp	2026-12-01 13:41:25.902537582 -0800
++++ b/Source/D2Direct3D/Unknown_006B7FD0.cpp	2026-12-01 13:41:25.933922974 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Direct3D.h"
+ #include "D2GlideTile.h"
+ #include "D2TileLibraryEntry.h"
+@@ -283,7 +286,7 @@
+                 }
+                 nStartX+=0x8000;
+                 nStartY+=0x8000;
+-            } while ((int)pVertex < (int)(gaPerspectiveVertices + 15));
++            } while ((D2_INTPTR)pVertex < (D2_INTPTR)(gaPerspectiveVertices + 15));
+             gpD3DDevice->lpVtbl->DrawIndexedPrimitive(gpD3DDevice,5,0x1c4,gaPerspectiveVertices,15,gaPerspectiveIndices,22,0x1c);
+             nResult=1;
+         }
+diff -ruN a/Source/D2Game/OBJECTS/objrgn.cpp b/Source/D2Game/OBJECTS/objrgn.cpp
+--- a/Source/D2Game/OBJECTS/objrgn.cpp	2026-12-01 13:41:25.904545685 -0800
++++ b/Source/D2Game/OBJECTS/objrgn.cpp	2026-12-01 13:41:25.934009489 -0800
+@@ -739,7 +739,7 @@
+ 
+ #define QUESTS_SEED_STEP_HIGH_FIRST(pSeed, nOut) { const unsigned __int64 lSeed_ = (unsigned __int64)(pSeed)->nHighSeed + (unsigned __int64)(pSeed)->nLowSeed * 0x6AC690C5; (pSeed)->nHighSeed = (unsigned int)(lSeed_ >> 32); (pSeed)->nLowSeed = (unsigned int)lSeed_; nOut = (unsigned int)lSeed_; }
+ 
+-extern "C" void __fastcall __security_check_cookie(unsigned int); // 0x00681A48
++extern "C" void __fastcall __security_check_cookie(D2_SIZE_T); // 0x00681A48
+ 
+ static void QUESTS_ClearQuestIntroState(D2GameStrc* pGame, int nChainNo);
+ 
+diff -ruN a/Source/D2Game/Quests/QUESTS.CPP b/Source/D2Game/Quests/QUESTS.CPP
+--- a/Source/D2Game/Quests/QUESTS.CPP	2026-12-01 13:41:25.905125118 -0800
++++ b/Source/D2Game/Quests/QUESTS.CPP	2026-12-01 13:41:25.934142453 -0800
+@@ -286,7 +286,7 @@
+ 
+ #define QUESTS_SEED_STEP_HIGH_FIRST(pSeed, nOut) { const unsigned __int64 lSeed_ = (unsigned __int64)(pSeed)->nHighSeed + (unsigned __int64)(pSeed)->nLowSeed * 0x6AC690C5; (pSeed)->nHighSeed = (unsigned int)(lSeed_ >> 32); (pSeed)->nLowSeed = (unsigned int)lSeed_; nOut = (unsigned int)lSeed_; }
+ 
+-extern "C" void __fastcall __security_check_cookie(unsigned int); // 0x00681A48
++extern "C" void __fastcall __security_check_cookie(D2_SIZE_T); // 0x00681A48
+ 
+ static void QUESTS_ClearQuestIntroState(D2GameStrc* pGame, int nChainNo);
+ 
+diff -ruN a/Source/D2Gdi/D2Gdi.h b/Source/D2Gdi/D2Gdi.h
+--- a/Source/D2Gdi/D2Gdi.h	2026-12-01 13:41:25.907587957 -0800
++++ b/Source/D2Gdi/D2Gdi.h	2026-12-01 13:41:25.934257426 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ 
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ extern int gnRenderWidth; // 0x007C9138
+ int __fastcall FOG_Free(void* pFree, const char* szFile, int nLine, int n0); // 0x0040B3C0
+ unsigned char __stdcall GetClosestColor(const unsigned char* pPalette, unsigned int nCount, int nC0, int nC1, int nC2); // 0x00605210
+@@ -36,7 +39,7 @@
+ int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* context, int async, int flags); // 0x006001F0
+ void __cdecl GDICORE_CreateGraphicFont(); // 0x006C8930
+ void __fastcall GDICORE_SetResolution(int nArg); // 0x006C82D0
+-void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nArg11); // 0x006014C0
++void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, int nArg10, D2_INTPTR nArg11); // 0x006014C0
+ #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
+ #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
+ struct D2BitmapInfoStrc
+@@ -66,7 +69,7 @@
+     tagPALETTEENTRY palPalEntry[256];
+ };
+ 
+-int __fastcall GDICORE_GetSetting(unsigned int nSelector, int* pValue); // 0x006C8250
++D2_INTPTR __fastcall GDICORE_GetSetting(unsigned int nSelector, int* pValue); // 0x006C8250
+ int __cdecl GDI_GetBlendedShadows(); // 0x006C8A50
+ void __fastcall GDI_DrawBox(int nX1, int nY1, int nX2, int nY2, unsigned char nColor, int nLevel); // 0x006C8A60
+ void __fastcall GDI_ApplyClearBuffer(int enabled, unsigned char unusedRegister, int unusedA, int unusedB); // 0x006C9280
+diff -ruN a/Source/D2Gdi/Src/gdiCore.cpp b/Source/D2Gdi/Src/gdiCore.cpp
+--- a/Source/D2Gdi/Src/gdiCore.cpp	2026-12-01 13:41:25.907665241 -0800
++++ b/Source/D2Gdi/Src/gdiCore.cpp	2026-12-01 13:41:25.959635652 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Gdi.h"
+ 
+ #include "D2SysTypes.h"
+@@ -608,23 +611,23 @@
+ }
+ 
+ // 0x006C8250
+-int __fastcall GDICORE_GetSetting(unsigned int nSelector, int* pValue)
++D2_INTPTR __fastcall GDICORE_GetSetting(unsigned int nSelector, int* pValue)
+ {
+     *pValue = gaSelectorValues[nSelector];
+     switch (nSelector)
+     {
+     case 0:
+-        return (int)gpGfxPaletteView->pTransPalettes[2];
++        return (D2_INTPTR)gpGfxPaletteView->pTransPalettes[2];
+     case 1:
+-        return (int)gpGfxPaletteView->pTransPalettes[1];
++        return (D2_INTPTR)gpGfxPaletteView->pTransPalettes[1];
+     case 2:
+-        return (int)gpGfxPaletteView->pTransPalettes[0];
++        return (D2_INTPTR)gpGfxPaletteView->pTransPalettes[0];
+     case 3:
+-        return (int)gpGfxPaletteView->pScreenPalette;
++        return (D2_INTPTR)gpGfxPaletteView->pScreenPalette;
+     case 4:
+-        return (int)gpGfxPaletteView->pLuminancePalette;
++        return (D2_INTPTR)gpGfxPaletteView->pLuminancePalette;
+     case 6:
+-        return (int)gpGfxPaletteView->pDarkBlendPalette;
++        return (D2_INTPTR)gpGfxPaletteView->pDarkBlendPalette;
+     }
+     return 0;
+ }
+@@ -731,7 +734,7 @@
+         pGammaTable = gpGfxPaletteView->pRemap;
+ 
+     CelDraw(pContext, nX, nY, gnGdiOriginX, gnModeWidth,
+-        gpScreenBuffer_007C9154, gnRenderHeight, gnRenderWidth, (int)pGammaTable, nCaps, (int)pPalette);
++        gpScreenBuffer_007C9154, gnRenderHeight, gnRenderWidth, (D2_INTPTR)pGammaTable, nCaps, (D2_INTPTR)pPalette);
+     return 1;
+ }
+ 
+@@ -759,7 +762,7 @@
+             pPaletteTable = gpGfxPaletteView->pStandardShiftPalettes[nPalette];
+ 
+         CelDraw(pContext, nX, nY, gnGdiOriginX, gnModeWidth,
+-            gpScreenBuffer_007C9154, gnRenderHeight, gnRenderWidth, (int)pGammaTable, nCaps, (int)pPaletteTable);
++            gpScreenBuffer_007C9154, gnRenderHeight, gnRenderWidth, (D2_INTPTR)pGammaTable, nCaps, (D2_INTPTR)pPaletteTable);
+     }
+     return 1;
+ }
+diff -ruN a/Source/D2Gfx/SRC/Window.cpp b/Source/D2Gfx/SRC/Window.cpp
+--- a/Source/D2Gfx/SRC/Window.cpp	2026-12-01 13:41:25.907808717 -0800
++++ b/Source/D2Gfx/SRC/Window.cpp	2026-12-01 13:41:25.934496555 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2Gfx.h"
+ 
+ #include "D2GameTypes.h"
+@@ -95,7 +98,7 @@
+     long lParam;
+ };
+ 
+-extern "C" __declspec(dllimport) unsigned int __stdcall SHAppBarMessage(unsigned long dwMessage, _AppBarData* pData); // 0x006CC434
++extern "C" __declspec(dllimport) D2_UINTPTR __stdcall SHAppBarMessage(unsigned long dwMessage, _AppBarData* pData); // 0x006CC434
+ 
+ extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hWnd, tagRECT* lpRect); // 0x006CC4BC
+ 
+diff -ruN a/Source/D2Glide/D2Glide.h b/Source/D2Glide/D2Glide.h
+--- a/Source/D2Glide/D2Glide.h	2026-12-01 13:41:25.908222516 -0800
++++ b/Source/D2Glide/D2Glide.h	2026-12-01 13:41:25.934602663 -0800
+@@ -1,5 +1,8 @@
+ #pragma once
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2DDrawTypes.h"
+ #include "D2GfxTypes.h"
+ #include "D2GlideTypes.h"
+@@ -66,7 +69,7 @@
+ void __cdecl sub_00509AA0_GlideSuspend(); // 0x00509AA0
+ void __fastcall GLVERTEX_SetVertexAmbientColor(D2GlideSpriteVertexStrc* pVertex, unsigned char nShade); // 0x0050DBE0
+ void __fastcall GLIDE_BindTileTexture(D2GlideTileStrc* pTile); // 0x0050FBD0
+-void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nArg11); // 0x006014C0
++void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, int nArg10, D2_INTPTR nArg11); // 0x006014C0
+ void* __fastcall FOG_Alloc(int nSize, const char* szFile, int nLine, int n0); // 0x0040B380
+ 
+ #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
+diff -ruN a/Source/D2Glide/Src/glCore.cpp b/Source/D2Glide/Src/glCore.cpp
+--- a/Source/D2Glide/Src/glCore.cpp	2026-12-01 13:41:25.907952664 -0800
++++ b/Source/D2Glide/Src/glCore.cpp	2026-12-01 13:41:25.934665962 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Glide.h"
+ 
+ #include "D2GfxTypes.h"
+@@ -624,7 +627,7 @@
+ }
+ 
+ // 0x00509430
+-int __fastcall GLCORE_SetOption(int nOption, int nValue)
++int __fastcall GLCORE_SetOption(int nOption, D2_INTPTR nValue)
+ {
+     switch (nOption)
+     {
+diff -ruN a/Source/D2Glide/Src/glSprite.cpp b/Source/D2Glide/Src/glSprite.cpp
+--- a/Source/D2Glide/Src/glSprite.cpp	2026-12-01 13:41:25.908103482 -0800
++++ b/Source/D2Glide/Src/glSprite.cpp	2026-12-01 13:41:25.934757393 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Glide.h"
+ #include "D2CelContext.h"
+ #include "D2CMPApi.h"
+@@ -56,7 +59,7 @@
+ 
+ static int __stdcall GLSPRITE_ClipSprite(D2GlideTexInfoStrc* pInfo, int nY, const D2BoundsStrc* pBounds, int nX, D2ClipStrc* pClip); // 0x0050B390
+ 
+-static int __stdcall GLSPRITE_UploadTexInfo(int nPalette, int nColor, int nType, D2GlideTexInfoStrc* pInfo); // 0x0050A450
++static int __stdcall GLSPRITE_UploadTexInfo(D2_INTPTR nPalette, int nColor, int nType, D2GlideTexInfoStrc* pInfo); // 0x0050A450
+ 
+ typedef void (__stdcall* PFNGLIDEDRAWVERTEXARRAY)(int nMode, int nCount, void* pVertices, int nStride);
+ 
+@@ -261,7 +264,7 @@
+ static void GLSPRITE_SetSpriteBlendMode(int nMode); // 0x0050ABF0
+ 
+ // 0x0050A450
+-static int __stdcall GLSPRITE_UploadTexInfo(int nPalette, int nColor, int nType, D2GlideTexInfoStrc* pInfo)
++static int __stdcall GLSPRITE_UploadTexInfo(D2_INTPTR nPalette, int nColor, int nType, D2GlideTexInfoStrc* pInfo)
+ {
+     D2CelStrc* pCell = pInfo->pContext->pCel;
+     D2_ASSERT(pCell, 0x12D);
+@@ -530,7 +533,7 @@
+ 
+ static void GLSPRITE_SetupTexInfoSize(D2GlideTexInfoStrc* pInfo); // 0x0050A2D0
+ 
+-static int __stdcall GLSPRITE_UploadTexInfo(int nPalette, int nColor, D2GlideTexInfoStrc* pInfo, int nType); // 0x0050A450
++static int __stdcall GLSPRITE_UploadTexInfo(D2_INTPTR nPalette, int nColor, D2GlideTexInfoStrc* pInfo, int nType); // 0x0050A450
+ 
+ static void __stdcall GLSPRITE_DrawIsoQuad(int nX, int nY, D2GlideTexInfoStrc* pInfo); // 0x0050A7B0
+ 
+@@ -672,7 +675,7 @@
+ 		|| (gatGlideSpriteVertices[2].x >= 0.0f && gatGlideSpriteVertices[2].x < nScreenWidth && gatGlideSpriteVertices[2].y >= 0.0f && gatGlideSpriteVertices[2].y < nScreenHeight)
+ 		|| (gatGlideSpriteVertices[3].x >= 0.0f && gatGlideSpriteVertices[3].x < nScreenWidth && gatGlideSpriteVertices[3].y >= 0.0f && gatGlideSpriteVertices[3].y < nScreenHeight))
+ 	{
+-		if (!GLSPRITE_UploadTexInfo((int)pPalette, 0, 1, &tInfo))
++		if (!GLSPRITE_UploadTexInfo((D2_INTPTR)pPalette, 0, 1, &tInfo))
+ 		{
+ 			return 1;
+ 		}
+diff -ruN a/Source/D2Glide/Unknown_0050BD30.cpp b/Source/D2Glide/Unknown_0050BD30.cpp
+--- a/Source/D2Glide/Unknown_0050BD30.cpp	2026-12-01 13:41:25.908191698 -0800
++++ b/Source/D2Glide/Unknown_0050BD30.cpp	2026-12-01 13:41:25.934845964 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Glide.h"
+ #include "D2DrlgMaps.h"
+ #include "D2Structs.h"
+@@ -496,7 +499,7 @@
+ 
+                 nStartX += 0x8000;
+                 nStartY += 0x8000;
+-            } while ((int)pVertex < (int)(gaGlideTileGrid + 15));
++            } while ((D2_INTPTR)pVertex < (D2_INTPTR)(gaGlideTileGrid + 15));
+ 
+             gpfnGrDrawVertexArray(4, 10, gapGlideTileStripA);
+             gpfnGrDrawVertexArray(4, 10, gapGlideTileStripB);
+diff -ruN a/Source/D2Hell/SRC/Archive.cpp b/Source/D2Hell/SRC/Archive.cpp
+--- a/Source/D2Hell/SRC/Archive.cpp	2026-12-01 13:41:25.908330768 -0800
++++ b/Source/D2Hell/SRC/Archive.cpp	2026-12-01 13:41:25.934955560 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Hell.h"
+ #include "FogApi.h"
+ #include "FogApi.h"
+@@ -19,7 +22,7 @@
+ 
+ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+ 
+-static void* __stdcall ARCHIVE_FindAndOpenArchive(char* szOutPath, const char* szFileName, int nPriority, int bSomething); // 0x00517299
++static void* __stdcall ARCHIVE_FindAndOpenArchive(char* szOutPath, const char* szFileName, int nPriority, D2_INTPTR bSomething); // 0x00517299
+ 
+ int __stdcall SFileCloseArchive(void* hArchive); // 0x00419A80
+ 
+@@ -194,7 +197,7 @@
+ }
+ 
+ // 0x00517299
+-static void* __stdcall ARCHIVE_FindAndOpenArchive(char* szOutPath, const char* szFileName, int nPriority, int bSomething)
++static void* __stdcall ARCHIVE_FindAndOpenArchive(char* szOutPath, const char* szFileName, int nPriority, D2_INTPTR bSomething)
+ {
+     unsigned int nFlags = 2;
+     if (bSomething)
+@@ -235,7 +238,7 @@
+     pMpqHandle->hArchive = 0;
+     do
+     {
+-        pMpqHandle->hArchive = ARCHIVE_FindAndOpenArchive(pMpqHandle->szPath, szName, nPriority, (int)szModule);
++        pMpqHandle->hArchive = ARCHIVE_FindAndOpenArchive(pMpqHandle->szPath, szName, nPriority, (D2_INTPTR)szModule);
+         if (!pMpqHandle->hArchive)
+         {
+             if (!pfShowMessage || !pfShowMessage())
+diff -ruN a/Source/D2Hell/SRC/Fault.cpp b/Source/D2Hell/SRC/Fault.cpp
+--- a/Source/D2Hell/SRC/Fault.cpp	2026-12-01 13:41:25.908382842 -0800
++++ b/Source/D2Hell/SRC/Fault.cpp	2026-12-01 13:41:25.935024752 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifdef _WIN64
+ #include <intrin.h>
+ #endif
+@@ -92,9 +98,9 @@
+ }
+ 
+ // 0x005174AA
+-int D2StormLinkStrc::sub_005174AA_Next()
++D2_INTPTR D2StormLinkStrc::sub_005174AA_Next()
+ {
+-    int nNext = (int)m_next;
++    D2_INTPTR nNext = (D2_INTPTR)m_next;
+     if (nNext <= 0)
+     {
+         nNext = 0;
+@@ -103,9 +109,9 @@
+ }
+ 
+ // 0x005174B4
+-int D2StormLinkStrc::sub_005174B4_RawNext()
++D2_INTPTR D2StormLinkStrc::sub_005174B4_RawNext()
+ {
+-    return (int)m_next;
++    return (D2_INTPTR)m_next;
+ }
+ 
+ extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void*,const char*,const char*,unsigned int); // 0x006CC464
+@@ -586,9 +592,9 @@
+ }
+ 
+ // 0x005174C0
+-D2StormLinkStrc* __thiscall D2StormLinkStrc::sub_005174C0(int nLinkOffset)
++D2StormLinkStrc* __thiscall D2StormLinkStrc::sub_005174C0(D2_INTPTR nLinkOffset)
+ {
+-    int nNextLink = (int)m_next;
++    D2_INTPTR nNextLink = (D2_INTPTR)m_next;
+     if (nNextLink < 0)
+     {
+         return (D2StormLinkStrc*)~nNextLink;
+@@ -596,7 +602,7 @@
+ 
+     if (nLinkOffset < 0)
+     {
+-        nLinkOffset = (int)this - (int)m_prevlink->m_next;
++        nLinkOffset = (D2_INTPTR)this - (D2_INTPTR)m_prevlink->m_next;
+     }
+ 
+     return (D2StormLinkStrc*)(nNextLink + nLinkOffset);
+@@ -651,7 +657,7 @@
+ {
+     D2StormLinkStrc* pTerminator = &pList->m_terminator;
+     pTerminator->m_prevlink = pTerminator;
+-    pList->m_terminator.m_next = (char*)~(unsigned int)pTerminator;
++    pList->m_terminator.m_next = (char*)~(D2_UINTPTR)pTerminator;
+ }
+ 
+ // 0x00517512
+@@ -696,7 +702,7 @@
+ void D2StormListStrc::sub_00517546_Initialize(int offset) {
+  m_linkoffset=offset;
+  m_terminator.m_prevlink=&m_terminator;
+- m_terminator.m_next=(char*)~(unsigned int)&m_terminator;
++ m_terminator.m_next=(char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ struct D2Node0051755CStrc;
+@@ -753,7 +759,7 @@
+ // 0x005175CB
+ char* D2StormListStrc::sub_005175CB_Next(char* node) {
+  char* next=sub_0051752F_GetLink(node)->m_next;
+- return (int)next<=0?0:next;
++ return (D2_INTPTR)next<=0?0:next;
+ }
+ 
+ // 0x00517607
+@@ -779,7 +785,7 @@
+ {
+     m_linkoffset = 0;
+     m_terminator.m_prevlink = &m_terminator;
+-    m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++    m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+ }
+ 
+ // 0x00517619
+@@ -807,13 +813,13 @@
+ struct D2ListStrc {
+     int nLinkOffset;
+     TSLink tTerminator;
+-    void __thiscall sub_005175F1_UnlinkEntry(int offset); // 0x005175F1
++    void __thiscall sub_005175F1_UnlinkEntry(D2_INTPTR offset); // 0x005175F1
+     void __thiscall sub_0051763C_UnlinkAll();
+     D2ListStrc()
+     {
+         nLinkOffset = 0;
+         tTerminator.m_prevlink = &tTerminator;
+-        tTerminator.m_next = (void*)~(unsigned int)&tTerminator;
++        tTerminator.m_next = (void*)~(D2_UINTPTR)&tTerminator;
+     }
+     ~D2ListStrc()
+     {
+@@ -825,7 +831,7 @@
+ void __thiscall D2ListStrc::sub_0051763C_UnlinkAll()
+ {
+     for (;;) {
+-        int first = (int)tTerminator.m_next > 0 ? (int)tTerminator.m_next : 0;
++        D2_INTPTR first = (D2_INTPTR)tTerminator.m_next > 0 ? (D2_INTPTR)tTerminator.m_next : 0;
+         if (!first) return;
+         sub_005175F1_UnlinkEntry(first);
+     }
+@@ -855,7 +861,7 @@
+ struct TMESSAGESOURCE {
+     int unk0;
+     int unk4;
+-    int nHead;
++    D2_INTPTR nHead;
+     void __thiscall sub_005176B4_Destroy(int bFree); // 0x005176B4
+     void __thiscall Clear();
+ };
+@@ -940,7 +946,7 @@
+ struct D2MessageNode;
+ struct D2MessageLink {
+  D2MessageLink* m_prevlink; D2MessageNode* m_next;
+- D2MessageNode* Next() {return (int)m_next>0?m_next:0;}
++ D2MessageNode* Next() {return (D2_INTPTR)m_next>0?m_next:0;}
+ };
+ struct D2MessageNode {
+  D2MessageLink link;
+@@ -958,7 +964,7 @@
+  if(gtFaultHandlerLock.bInitialized) {
+   EnterCriticalSection(&gtFaultHandlerLock.tLock);
+   D2MessageNode* p=gtMessages.Head();
+-  for(; (int)p>0; p=gtMessages.Link((char*)p)->m_next) {
++  for(; (D2_INTPTR)p>0; p=gtMessages.Link((char*)p)->m_next) {
+    if(p->callback(id,dest,size)) {
+     LeaveCriticalSection(&gtFaultHandlerLock.tLock);
+     return;
+diff -ruN a/Source/D2Hell/Unknown_00517623.cpp b/Source/D2Hell/Unknown_00517623.cpp
+--- a/Source/D2Hell/Unknown_00517623.cpp	2026-12-01 13:41:25.908443315 -0800
++++ b/Source/D2Hell/Unknown_00517623.cpp	2026-12-01 13:41:25.935104500 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ struct D2StormLinkStrc;
+ struct D2LinkStrc;
+ struct D2ListStrc;
+@@ -15,7 +18,7 @@
+ 
+ struct D2LinkStrc {
+     D2LinkStrc* previous;
+-    unsigned int next;
++    D2_UINTPTR next;
+     inline D2LinkStrc() {
+         memset(this, 0, sizeof(*this));
+         previous = this;
+@@ -46,7 +49,7 @@
+ // 0x00517628
+ D2ListStrc::D2ListStrc() {
+     linkOffset = 0;
+-    head.next = ~(unsigned int)&head;
++    head.next = ~(D2_UINTPTR)&head;
+ }
+ 
+ // 0x00517658
+diff -ruN a/Source/D2Hell/Unknown_005176D3.cpp b/Source/D2Hell/Unknown_005176D3.cpp
+--- a/Source/D2Hell/Unknown_005176D3.cpp	2026-12-01 13:41:25.908461547 -0800
++++ b/Source/D2Hell/Unknown_005176D3.cpp	2026-12-01 13:41:25.935130408 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2StormLink.h"
+ 
+ struct D2StormListStrc;
+@@ -20,7 +23,7 @@
+ 
+ struct D2LinkStrc {
+     D2LinkStrc* previous;
+-    unsigned int next;
++    D2_UINTPTR next;
+     inline D2LinkStrc() {
+         memset(this, 0, sizeof(*this));
+         previous = this;
+@@ -44,5 +47,5 @@
+ // 0x005176E4
+ D2ListStrc::D2ListStrc() {
+     linkOffset = 0;
+-    head.next = ~(unsigned int)&head;
++    head.next = ~(D2_UINTPTR)&head;
+ }
+diff -ruN a/Source/D2Lang/StrTable/strtable.cpp b/Source/D2Lang/StrTable/strtable.cpp
+--- a/Source/D2Lang/StrTable/strtable.cpp	2026-12-01 13:41:25.908526232 -0800
++++ b/Source/D2Lang/StrTable/strtable.cpp	2026-12-01 13:41:25.935187761 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Lang.h"
+ #include "D2LangTypes.h"
+ #include "FogApi.h"
+@@ -474,7 +477,7 @@
+ // 0x005251C0
+ int __stdcall STRTABLE_GetSystemLanguage(){
+     void* hKey;
+-    if (!RegOpenKeyExA((void*)0x80000001, "Control Panel\\International", 0, 0x20019, &hKey))
++    if (!RegOpenKeyExA((void*)(D2_INTPTR)(int)0x80000001, "Control Panel\\International", 0, 0x20019, &hKey))
+     {
+         unsigned long nType;
+         unsigned long nLength;
+diff -ruN a/Source/D2Lang/Unknown_00526490.cpp b/Source/D2Lang/Unknown_00526490.cpp
+--- a/Source/D2Lang/Unknown_00526490.cpp	2026-12-01 13:41:25.908672186 -0800
++++ b/Source/D2Lang/Unknown_00526490.cpp	2026-12-01 13:41:25.935293810 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2Lang.h"
+ #include "D2LangTypes.h"
+ #include "D2Unicode.h"
+@@ -314,7 +317,7 @@
+         return;
+     }
+ 
+-    int nArg = *(const int*)(&pFormat + 1);
++    D2_INTPTR nArg = *(const D2_INTPTR*)(&pFormat + 1);
+     pBuffer->wChar = 0;
+     int nPos = 0;
+     const Unicode* pFound = 0;
+@@ -327,7 +330,7 @@
+     szPercent[0].wChar = '%';
+     szPercent[1].wChar = 0;
+     Unicode wSpec;
+-    const int* pArgs = (const int*)(&pFormat + 1);
++    const D2_INTPTR* pArgs = (const D2_INTPTR*)(&pFormat + 1);
+ 
+     do
+     {
+diff -ruN a/Source/D2Net/SRC/Server.cpp b/Source/D2Net/SRC/Server.cpp
+--- a/Source/D2Net/SRC/Server.cpp	2026-12-01 13:41:25.910513578 -0800
++++ b/Source/D2Net/SRC/Server.cpp	2026-12-01 13:41:25.935360242 -0800
+@@ -62,9 +62,9 @@
+ 
+ // Several of the queue server's routines that the exports below return the result of return nothing: the exports
+ // return what the routine leaves in EAX, so they call it through one of these types.
+-typedef int (__stdcall* D2NetQServerCall1)(D2QueueServerStrc*, int);
++typedef int (__stdcall* D2NetQServerCall1)(D2QueueServerStrc*, D2_INTPTR);
+ typedef int (__stdcall* D2NetQServerCall2)(D2QueueServerStrc*, int, int);
+-typedef int (__stdcall* D2NetQServerCall3)(D2QueueServerStrc*, int, int, int);
++typedef int (__stdcall* D2NetQServerCall3)(D2QueueServerStrc*, int, D2_INTPTR, int);
+ typedef int (__fastcall* D2NetQServerFastCall2)(D2QueueServerStrc*, int, int);
+ 
+ int gnLocalClientGameGuid;                                                                         // 0x00882D0C
+@@ -174,19 +174,19 @@
+ }
+ 
+ // 0x0052B2D0
+-int __stdcall SERVER_ReadGamePacket(int nArg1, int nArg2)
++int __stdcall SERVER_ReadGamePacket(D2_INTPTR nArg1, int nArg2)
+ {
+     return FOG_PopQueuedMessage(gpServer, 1, (void*)nArg1, nArg2);
+ }
+ 
+ // 0x0052B2F0
+-int __stdcall SERVER_ReadSystemPacket(int nArg1, int nArg2)
++int __stdcall SERVER_ReadSystemPacket(D2_INTPTR nArg1, int nArg2)
+ {
+     return FOG_PopQueuedMessage(gpServer, 0, (void*)nArg1, nArg2);
+ }
+ 
+ // 0x0052B310
+-int __stdcall SERVER_ReadAdminPacket(int nArg1, int nArg2)
++int __stdcall SERVER_ReadAdminPacket(D2_INTPTR nArg1, int nArg2)
+ {
+     return FOG_PopQueuedMessage(gpServer, 2, (void*)nArg1, nArg2);
+ }
+@@ -278,7 +278,7 @@
+ }
+ 
+ // 0x0052B5A0
+-void __stdcall SERVER_SetAddressCallback(int nClientId)
++void __stdcall SERVER_SetAddressCallback(D2_INTPTR nClientId)
+ {
+     if (!gpServer)
+     {
+@@ -291,7 +291,7 @@
+ // 0x0052B5C0
+ int __stdcall SERVER_SetRemoveClientCallback(D2NET_Unk_Callback pfCallback)
+ {
+-    return ((D2NetQServerCall1)FOG_SetRemoveClientCallback)(gpServer, (int)pfCallback);
++    return ((D2NetQServerCall1)FOG_SetRemoveClientCallback)(gpServer, (D2_INTPTR)pfCallback);
+ }
+ 
+ // 0x0052B5E0
+@@ -342,13 +342,13 @@
+ // 0x0052B6F0
+ void __fastcall D2NET_10028_Return()
+ {
+-    FOG_10182_Return((int)gpServer);
++    FOG_10182_Return((D2_INTPTR)gpServer);
+ }
+ 
+ // 0x0052B700
+ void __stdcall D2NET_10029_Return(int nUnused)
+ {
+-    FOG_10183_Return((int)gpServer, nUnused);
++    FOG_10183_Return((D2_INTPTR)gpServer, nUnused);
+ }
+ 
+ // 0x0052B720
+diff -ruN a/Source/D2Win/D2Win.h b/Source/D2Win/D2Win.h
+--- a/Source/D2Win/D2Win.h	2026-12-01 13:41:25.912030530 -0800
++++ b/Source/D2Win/D2Win.h	2026-12-01 13:41:25.935420425 -0800
+@@ -36,7 +36,7 @@
+ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
+ int __cdecl HELL_FindLowestSetBit(unsigned int dwMask); // 0x00517ABB
+ extern "C" D2_SIZE_T __security_cookie; // 0x00749DE0
+-extern "C" void __fastcall __security_check_cookie(unsigned int nCookie); // 0x00681A48
++extern "C" void __fastcall __security_check_cookie(D2_SIZE_T nCookie); // 0x00681A48
+ extern D2ArchiveHandleStrc* gpD2XVideoMPQ; // 0x007D562C
+ extern D2GraphicsInterfaceStrc* gpGraphicsInterface; // 0x007C8CC0
+ extern int gbDrawCursor; // 0x0072DC3C
+diff -ruN a/Source/Fog/Src/AsyncData.cpp b/Source/Fog/Src/AsyncData.cpp
+--- a/Source/Fog/Src/AsyncData.cpp	2026-12-01 13:41:25.912963190 -0800
++++ b/Source/Fog/Src/AsyncData.cpp	2026-12-01 13:41:25.935475903 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "Fog.h"
+ #include "FogApi.h"
+ #include "StormApi2.h"
+@@ -269,7 +272,7 @@
+         pAsync->pEventSlot->pAsyncOp = pAsync;
+         pAsync->tOverlapped.hEvent = pAsync->pEventSlot->hEvent;
+         pAsync->tOverlapped.Offset = nFileOffset;
+-        FOG_FReadFile(pAsync->hFile, pAsync->ptBuffer, pAsync->nFileSize, 0, &pAsync->tOverlapped, (int)pAsyncOpDesc, nPriority);
++        FOG_FReadFile(pAsync->hFile, pAsync->ptBuffer, pAsync->nFileSize, 0, &pAsync->tOverlapped, (D2_INTPTR)pAsyncOpDesc, nPriority);
+         return pAsync;
+     }
+     FOG_FReadFile(pAsync->hFile, pAsync->ptBuffer, pAsync->nFileSize, 0, 0, 0, nPriority);
+diff -ruN a/Source/Fog/Src/ErrorManager.cpp b/Source/Fog/Src/ErrorManager.cpp
+--- a/Source/Fog/Src/ErrorManager.cpp	2026-12-01 13:41:25.912793259 -0800
++++ b/Source/Fog/Src/ErrorManager.cpp	2026-12-01 13:41:25.935685619 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifdef _WIN64
+ #include <intrin.h>
+ #endif
+@@ -585,7 +591,7 @@
+     if (tInfo.Protect != 4)
+         return 0;
+     *pEnd = (unsigned long)tInfo.BaseAddress + tInfo.RegionSize;
+-    if (*pEnd <= (unsigned long)pAddress)
++    if (*pEnd <= (D2_UINTPTR)pAddress)
+         return 0;
+     *ppBase = tInfo.AllocationBase;
+     if (!VirtualQuery(tInfo.AllocationBase, &tInfo, sizeof(tInfo)))
+@@ -643,7 +649,7 @@
+     if (bResult)
+     {
+         *pStackTop = dwEnd;
+-        *pStackSize = dwEnd - (unsigned long)pBase;
++        *pStackSize = dwEnd - (D2_UINTPTR)pBase;
+     }
+     if (hThread)
+     {
+@@ -2168,7 +2174,7 @@
+         ERRORMANAGER_LogPoolError("(3) Pool Blocks overflowed at %d", pSystem->nPoolBlocks);
+         D2_ASSERT(pBlock, 904);
+     }
+-    const int nBucket = (int)pBlock % 1023;
++    const int nBucket = (D2_INTPTR)pBlock % 1023;
+     EnterCriticalSection(&pSystem->tLock);
+     *pBlock = (int)pSystem->apLargeBlocks[nBucket];
+     pSystem->apLargeBlocks[nBucket] = pBlock;
+@@ -2180,7 +2186,7 @@
+ void __fastcall ERRORMANAGER_PoolFreeLarge(D2PoolSystemStrc* pSystem, int* pBlock, const char* szFile, int nLine)
+ {
+     pBlock -= 1;
+-    const int nBucket = (int)pBlock % 1023;
++    const int nBucket = (D2_INTPTR)pBlock % 1023;
+     int* pPrev = 0;
+     EnterCriticalSection(&pSystem->tLock);
+     for (int* pEntry = pSystem->apLargeBlocks[nBucket]; pEntry; pEntry = (int*)*pEntry)
+@@ -3365,7 +3371,7 @@
+ void* __fastcall ERRORMANAGER_PoolReallocLarge(D2PoolSystemStrc* pSystem, int* pBlock, int nSize, const char* szFile, int nLine)
+ {
+     pBlock -= 1;
+-    const int nBucket = (int)pBlock % 1023;
++    const int nBucket = (D2_INTPTR)pBlock % 1023;
+     int* pPrevious = 0;
+     EnterCriticalSection(&pSystem->tLock);
+     int* pCurrent = pSystem->apLargeBlocks[nBucket];
+@@ -3387,7 +3393,7 @@
+                 ERRORMANAGER_LogPoolError("Unable to allocate free block of %s", nSize);
+                 D2_ASSERT(pNewBlock, 1057);
+             }
+-            const int nNewBucket = (int)pNewBlock % 1023;
++            const int nNewBucket = (D2_INTPTR)pNewBlock % 1023;
+             *pNewBlock = (int)pSystem->apLargeBlocks[nNewBucket];
+             pSystem->apLargeBlocks[nNewBucket] = pNewBlock;
+             LeaveCriticalSection(&pSystem->tLock);
+@@ -4095,7 +4101,7 @@
+     DeleteCriticalSection(&pSystem->tLock);
+     memset(pSystem, 0, sizeof(D2PoolSystemStrc));
+     EnterCriticalSection(&gtPoolManager.tLock);
+-    gtPoolManager.anFreeIndex[gtPoolManager.nFreeCount] = ((unsigned int)pSystem - (unsigned int)&gtPoolManager.aSystems[0]) / sizeof(D2PoolSystemStrc);
++    gtPoolManager.anFreeIndex[gtPoolManager.nFreeCount] = ((D2_UINTPTR)pSystem - (D2_UINTPTR)&gtPoolManager.aSystems[0]) / sizeof(D2PoolSystemStrc);
+     gtPoolManager.nFreeCount++;
+     LeaveCriticalSection(&gtPoolManager.tLock);
+     if (pSystem == &gtPoolManager.aSystems[0])
+diff -ruN a/Source/Fog/Src/LogManager.cpp b/Source/Fog/Src/LogManager.cpp
+--- a/Source/Fog/Src/LogManager.cpp	2026-12-01 13:41:25.913130098 -0800
++++ b/Source/Fog/Src/LogManager.cpp	2026-12-01 13:41:25.935914080 -0800
+@@ -1,3 +1,9 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "Fog.h"
+ #include "D2GameTypes.h"
+ #include "D2FogTypes.h"
+@@ -85,7 +91,7 @@
+     void InitializeTerminator()
+     {
+         m_terminator.m_prevlink = &m_terminator;
+-        m_terminator.m_next = (char*)~(unsigned int)&m_terminator;
++        m_terminator.m_next = (char*)~(D2_UINTPTR)&m_terminator;
+     }
+     void IGNORELIST_ResetStringList();
+ };
+@@ -521,7 +527,7 @@
+ // The queue's first message, or 0 when the terminator's link carries the complemented list address.
+ static inline LogManager::Message* LOGMANAGER_QueuedNode(LogManager::Message* pNext)
+ {
+-    if ((int)pNext > 0)
++    if ((D2_INTPTR)pNext > 0)
+         return pNext;
+     return 0;
+ }
+@@ -891,7 +897,7 @@
+     while (nRemain > 0)
+     {
+         const unsigned int nOffset = pCur - pData;
+-        fprintf(pFile, pDump->bShortAddress ? gszLogDumpAddress16 : gszLogDumpAddress32, bFirst ? szTime : szWhite, szLabel, pDump->bShortAddress ? nOffset : (unsigned int)pDump->pAddress + nOffset);
++        fprintf(pFile, pDump->bShortAddress ? gszLogDumpAddress16 : gszLogDumpAddress32, bFirst ? szTime : szWhite, szLabel, pDump->bShortAddress ? nOffset : (D2_UINTPTR)pDump->pAddress + nOffset);
+         bFirst = 0;
+         unsigned int nLine = nRemain < 16 ? nRemain : 16;
+ 
+diff -ruN a/Source/Fog/Src/QServer/QServer.cpp b/Source/Fog/Src/QServer/QServer.cpp
+--- a/Source/Fog/Src/QServer/QServer.cpp	2026-12-01 13:41:25.912574312 -0800
++++ b/Source/Fog/Src/QServer/QServer.cpp	2026-12-01 13:41:25.936067193 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "Fog.h"
+ #include "D2QServer.h"
+ #include "D2GameTypes.h"
+@@ -1013,12 +1016,12 @@
+ }
+ 
+ // 0x006BF5F0
+-void __stdcall FOG_10182_Return(int nUnused1)
++void __stdcall FOG_10182_Return(D2_INTPTR nUnused1)
+ {
+ }
+ 
+ // 0x006BF600
+-void __stdcall FOG_10183_Return(int nUnused1, int nUnused2)
++void __stdcall FOG_10183_Return(D2_INTPTR nUnused1, int nUnused2)
+ {
+ }
+ 
+diff -ruN a/Source/Fog/Src/QServer/QServerNT.cpp b/Source/Fog/Src/QServer/QServerNT.cpp
+--- a/Source/Fog/Src/QServer/QServerNT.cpp	2026-12-01 13:41:25.912670894 -0800
++++ b/Source/Fog/Src/QServer/QServerNT.cpp	2026-12-01 13:41:25.936181937 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "Fog.h"
+ #include "D2QServer.h"
+ #include "D2SysTypes.h"
+@@ -211,7 +214,7 @@
+ 
+     pAddrLen = (int*)accept(pServer->hListenSockets[nSlot], pAddr, pAddrLen);
+     QueryPerformanceCounter(&pServer->aStats[nSlot].aTimes[1]);
+-    if ((unsigned int)pAddrLen == (unsigned int)-1)
++    if ((D2_UINTPTR)pAddrLen == (unsigned int)-1)
+     {
+         EnterCriticalSection(pLock);
+         ++pServer->aStats[nSlot].nAcceptErrors;
+@@ -245,25 +248,25 @@
+         ++pServer->aStats[nSlot].nRejected;
+         LeaveCriticalSection(pLock);
+         const char* szReason = nReason == 1 ? "user on hack list" : (nReason == 2 ? "user logged on twice" : "user spamming with reconnects");
+-        LOGMANAGER_LogWritePrefixedLine("HACK", "[sQSNTAccept]               *** Deleted socket %d (%s) - %s ***", (unsigned int)pAddrLen, inet_ntoa(pAddr->sin_addr.s_addr), szReason);
+-        FOG_SOCKET_CloseSocket((unsigned int)pAddrLen);
++        LOGMANAGER_LogWritePrefixedLine("HACK", "[sQSNTAccept]               *** Deleted socket %d (%s) - %s ***", (D2_UINTPTR)pAddrLen, inet_ntoa(pAddr->sin_addr.s_addr), szReason);
++        FOG_SOCKET_CloseSocket((D2_UINTPTR)pAddrLen);
+         return (unsigned int)-1;
+     }
+ 
+-    D2QClientStrc* ptClient = QSrvAddClient(pServer, (unsigned int)pAddrLen, pAddr->sin_addr.s_addr);
++    D2QClientStrc* ptClient = QSrvAddClient(pServer, (D2_UINTPTR)pAddrLen, pAddr->sin_addr.s_addr);
+     ptClient->nSlot = nSlot;
+     QueryPerformanceCounter(&pServer->aStats[nSlot].aTimes[5]);
+ 
+     unsigned long nNonBlocking = 1;
+-    ioctlsocket((unsigned int)pAddrLen, 0x8004667E, &nNonBlocking);
++    ioctlsocket((D2_UINTPTR)pAddrLen, 0x8004667E, &nNonBlocking);
+     nReason = 0x10;
+-    sub_006B018C_GetSockAddr((unsigned int)pAddrLen, &ptClient->tPeerAddr, &nReason);
++    sub_006B018C_GetSockAddr((D2_UINTPTR)pAddrLen, &ptClient->tPeerAddr, &nReason);
+     SMemZero(ptClient->tPeerAddr.sin_zero, 8);
+     nReason = 0x10;
+-    sub_006B0144_GetSockAddr((unsigned int)pAddrLen, &ptClient->tLocalAddr, &nReason);
++    sub_006B0144_GetSockAddr((D2_UINTPTR)pAddrLen, &ptClient->tLocalAddr, &nReason);
+     SMemZero(ptClient->tLocalAddr.sin_zero, 8);
+-    D2_ASSERT((unsigned int)ptClient->hSocket == (unsigned int)pAddrLen, 0x4E4);
+-    CreateIoCompletionPort((unsigned int)pAddrLen, pServer->hPorts[nSlot], ptClient->nId, 0);
++    D2_ASSERT((D2_UINTPTR)ptClient->hSocket == (D2_UINTPTR)pAddrLen, 0x4E4);
++    CreateIoCompletionPort((D2_UINTPTR)pAddrLen, pServer->hPorts[nSlot], ptClient->nId, 0);
+     QueryPerformanceCounter(&pServer->aStats[nSlot].aTimes[6]);
+ 
+     if (!QSERVERNT_PostRead(pServer, ptClient))
+@@ -282,7 +285,7 @@
+     EnterCriticalSection(pLock);
+     ++pServer->aStats[nSlot].nAccepted;
+     LeaveCriticalSection(pLock);
+-    return (unsigned int)pAddrLen;
++    return (D2_UINTPTR)pAddrLen;
+ }
+ 
+ // 0x006C2760
+diff -ruN a/Source/Fog/Unknown_00401DF0.cpp b/Source/Fog/Unknown_00401DF0.cpp
+--- a/Source/Fog/Unknown_00401DF0.cpp	2026-12-01 13:41:25.913698540 -0800
++++ b/Source/Fog/Unknown_00401DF0.cpp	2026-12-01 13:41:25.936261730 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2GameTypes.h"
+ #include "D2CrashTypes.h"
+ #include "D2FogTypes.h"
+@@ -156,7 +159,7 @@
+     if (tInfo.Protect != 4)
+         return 0;
+     *pEnd = (unsigned long)tInfo.BaseAddress + tInfo.RegionSize;
+-    if (*pEnd <= (unsigned long)pAddress)
++    if (*pEnd <= (D2_UINTPTR)pAddress)
+         return 0;
+     *ppBase = tInfo.AllocationBase;
+     if (!VirtualQuery(tInfo.AllocationBase, &tInfo, sizeof(tInfo)))
+@@ -214,7 +217,7 @@
+     if (bResult)
+     {
+         *pStackTop = dwEnd;
+-        *pStackSize = dwEnd - (unsigned long)pBase;
++        *pStackSize = dwEnd - (D2_UINTPTR)pBase;
+     }
+     if (hThread)
+     {
+diff -ruN a/Source/Fog/Unknown_00402380.cpp b/Source/Fog/Unknown_00402380.cpp
+--- a/Source/Fog/Unknown_00402380.cpp	2026-12-01 13:41:25.913360224 -0800
++++ b/Source/Fog/Unknown_00402380.cpp	2026-12-01 13:41:25.936320400 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2GameTypes.h"
+ #include "D2CrashTypes.h"
+ #include "D2FogTypes.h"
+@@ -121,7 +124,7 @@
+     if (tInfo.Protect != 4)
+         return 0;
+     *pEnd = (unsigned long)tInfo.BaseAddress + tInfo.RegionSize;
+-    if (*pEnd <= (unsigned long)pAddress)
++    if (*pEnd <= (D2_UINTPTR)pAddress)
+         return 0;
+     *ppBase = tInfo.AllocationBase;
+     if (!VirtualQuery(tInfo.AllocationBase, &tInfo, sizeof(tInfo)))
+@@ -178,7 +181,7 @@
+     if (bResult)
+     {
+         *pStackTop = dwEnd;
+-        *pStackSize = dwEnd - (unsigned long)pBase;
++        *pStackSize = dwEnd - (D2_UINTPTR)pBase;
+     }
+     if (hThread)
+     {
+diff -ruN a/Source/Fog/Unknown_004025F0.cpp b/Source/Fog/Unknown_004025F0.cpp
+--- a/Source/Fog/Unknown_004025F0.cpp	2026-12-01 13:41:25.913741321 -0800
++++ b/Source/Fog/Unknown_004025F0.cpp	2026-12-01 13:41:25.936396265 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2GameTypes.h"
+ #include "D2CrashTypes.h"
+ #include "D2FogTypes.h"
+@@ -154,7 +157,7 @@
+     if (tInfo.Protect != 4)
+         return 0;
+     *pEnd = (unsigned long)tInfo.BaseAddress + tInfo.RegionSize;
+-    if (*pEnd <= (unsigned long)pAddress)
++    if (*pEnd <= (D2_UINTPTR)pAddress)
+         return 0;
+     *ppBase = tInfo.AllocationBase;
+     if (!VirtualQuery(tInfo.AllocationBase, &tInfo, sizeof(tInfo)))
+@@ -211,7 +214,7 @@
+     if (bResult)
+     {
+         *pStackTop = dwEnd;
+-        *pStackSize = dwEnd - (unsigned long)pBase;
++        *pStackSize = dwEnd - (D2_UINTPTR)pBase;
+     }
+     if (hThread)
+     {
+diff -ruN a/Source/Fog/Unknown_00402820.cpp b/Source/Fog/Unknown_00402820.cpp
+--- a/Source/Fog/Unknown_00402820.cpp	2026-12-01 13:41:25.913431030 -0800
++++ b/Source/Fog/Unknown_00402820.cpp	2026-12-01 13:41:25.936478059 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "Fog.h"
+ 
+ #include "D2GameTypes.h"
+@@ -980,7 +983,7 @@
+     if (tInfo.Protect != 4)
+         return 0;
+     *pEnd = (unsigned long)tInfo.BaseAddress + tInfo.RegionSize;
+-    if (*pEnd <= (unsigned long)pAddress)
++    if (*pEnd <= (D2_UINTPTR)pAddress)
+         return 0;
+     *ppBase = tInfo.AllocationBase;
+     if (!VirtualQuery(tInfo.AllocationBase, &tInfo, sizeof(tInfo)))
+@@ -1038,7 +1041,7 @@
+     if (bResult)
+     {
+         *pStackTop = dwEnd;
+-        *pStackSize = dwEnd - (unsigned long)pBase;
++        *pStackSize = dwEnd - (D2_UINTPTR)pBase;
+     }
+     if (hThread)
+     {
+diff -ruN a/Source/Include/D2BNClientApi.h b/Source/Include/D2BNClientApi.h
+--- a/Source/Include/D2BNClientApi.h	2026-12-01 13:41:25.915449628 -0800
++++ b/Source/Include/D2BNClientApi.h	2026-12-01 13:41:25.936556516 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // D2BNClient's exports that the other modules call; included only by the units that use it.
+ 
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ struct D2FileTimeStrc;
+ 
+ void __cdecl BNCLIENT_DeleteQueueLock(); // 0x00518C20
+@@ -16,7 +19,7 @@
+ extern "C" void __fastcall BNDOWNLOAD_ClearReply(unsigned char nSlot); // 0x00520C00
+ extern "C" int __fastcall BNDOWNLOAD_GetReplyValue(unsigned char nSlot); // 0x00520C20
+ void __fastcall BNDOWNLOAD_FillRandomBytes(char* szBuffer, int nSize); // 0x00522BC0
+-unsigned int __fastcall BNDOWNLOAD_DecryptData(unsigned char* data,unsigned int size,unsigned int key); // 0x00522E10
++unsigned int __fastcall BNDOWNLOAD_DecryptData(unsigned char* data,unsigned int size,D2_UINTPTR key); // 0x00522E10
+ const char* __fastcall GRID_GetCDKey(int nSlot); // 0x00523AB0
+ extern int gnLastStatus; // 0x0072FFA8
+ extern int gdwGlobal_00730190; // 0x00730190
+diff -ruN a/Source/Include/D2BNClientDecls.h b/Source/Include/D2BNClientDecls.h
+--- a/Source/Include/D2BNClientDecls.h	2026-12-01 13:41:25.914347953 -0800
++++ b/Source/Include/D2BNClientDecls.h	2026-12-01 13:41:25.936607325 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // D2BNClient's exports that the other modules call; included only by the units that use it.
+ 
++#ifndef D2_LONGPTR
++#define D2_LONGPTR long
++#endif
+ class BNGatewayAccess;
+ struct D2BnCheckAdReplyStrc;
+ struct D2BnClientIdReplyStrc;
+@@ -107,7 +110,7 @@
+ int __cdecl GAME_GetExeInfo(); // 0x00523AA0
+ extern "C" extern const char gszTypeNewsTableItem_0072FF8C[24]; // 0x0072FF8C
+ extern int gbDnsPending; // 0x008818E0
+-extern long gnConnected; // 0x00881BF0
++extern D2_LONGPTR gnConnected; // 0x00881BF0
+ extern long gnDnsDone; // 0x00881BFC
+ extern unsigned int gnNewsNewest; // 0x00881C44
+ extern int ganSlotArrayA[94]; // 0x00882128
+diff -ruN a/Source/Include/D2CMPDecls.h b/Source/Include/D2CMPDecls.h
+--- a/Source/Include/D2CMPDecls.h	2026-12-01 13:41:25.925672904 -0800
++++ b/Source/Include/D2CMPDecls.h	2026-12-01 13:41:25.936652731 -0800
+@@ -35,7 +35,7 @@
+ void __stdcall D2CMPPalShiftSetAct(int nMode); // 0x00600C00
+ int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections); // 0x00600C90
+ int __stdcall D2CMPSpriteCanConvertDirections(int nDirections, int nNewDirections); // 0x00600D30
+-void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nArg11); // 0x006014C0
++void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, int nArg10, D2_INTPTR nArg11); // 0x006014C0
+ void __stdcall TileLibraryAddProject(D2TileLibraryHeaderStrc** ptTileLibrary, const char* szFilePath); // 0x00604A40
+ int __stdcall TileLibraryGetTiles(D2TileLibraryHashStrc** ppProjects, int nOrientation, int nMainIndex, int nSubIndex, D2TileLibraryEntryStrc** ppTiles, int nMaxTiles); // 0x00604AE0
+ int __fastcall FASTCMP_LoadPcxPalette(const char* szFileName); // 0x00605340
+diff -ruN a/Source/Include/D2NetApi.h b/Source/Include/D2NetApi.h
+--- a/Source/Include/D2NetApi.h	2026-12-01 13:41:25.926212610 -0800
++++ b/Source/Include/D2NetApi.h	2026-12-01 13:41:25.936695497 -0800
+@@ -15,9 +15,9 @@
+ void __stdcall SERVER_SetMaxClientsPerGame(int nArg1); // 0x0052B250
+ int __stdcall SERVER_SetHackListEnabled(int nArg1); // 0x0052B280
+ void __cdecl SERVER_Release(); // 0x0052B2A0
+-int __stdcall SERVER_ReadGamePacket(int nArg1, int nArg2); // 0x0052B2D0
+-int __stdcall SERVER_ReadSystemPacket(int nArg1, int nArg2); // 0x0052B2F0
+-int __stdcall SERVER_ReadAdminPacket(int nArg1, int nArg2); // 0x0052B310
++int __stdcall SERVER_ReadGamePacket(D2_INTPTR nArg1, int nArg2); // 0x0052B2D0
++int __stdcall SERVER_ReadSystemPacket(D2_INTPTR nArg1, int nArg2); // 0x0052B2F0
++int __stdcall SERVER_ReadAdminPacket(D2_INTPTR nArg1, int nArg2); // 0x0052B310
+ unsigned int __stdcall SERVER_SendPacketToClient(char nSendMode, void* pClientId, void* pPacketArg, unsigned int nPacketSize); // 0x0052B330
+ int __stdcall CLIENT_ObjectCall_6BED90(int nArg1, D2_INTPTR nArg2, int nArg3); // 0x0052B490
+ int __stdcall SERVER_HackListClient(int nArg1, D2_INTPTR nArg2, int nArg3); // 0x0052B4F0
+diff -ruN a/Source/Include/D2StormLink.h b/Source/Include/D2StormLink.h
+--- a/Source/Include/D2StormLink.h	2026-12-01 13:41:25.925115262 -0800
++++ b/Source/Include/D2StormLink.h	2026-12-01 13:41:25.936733802 -0800
+@@ -53,10 +53,10 @@
+     void sub_00417E50(); // 0x00417E50
+     void sub_0041C650(); // 0x0041C650
+     D2StormLinkStrc* sub_00426930_NextLink(int nLinkOffset); // 0x00426930
+-    int sub_005174AA_Next(); // 0x005174AA
+-    int sub_005174B4_RawNext(); // 0x005174B4
++    D2_INTPTR sub_005174AA_Next(); // 0x005174AA
++    D2_INTPTR sub_005174B4_RawNext(); // 0x005174B4
+     void sub_005174B8_Clear(); // 0x005174B8
+-    D2StormLinkStrc* __thiscall sub_005174C0(int nLinkOffset); // 0x005174C0
++    D2StormLinkStrc* __thiscall sub_005174C0(D2_INTPTR nLinkOffset); // 0x005174C0
+     void __thiscall sub_005174E2_Unlink(); // 0x005174E2
+     void __thiscall sub_0051752A_ForwardUnlink(); // 0x0051752A
+ };
+diff -ruN a/Source/Include/FogApi.h b/Source/Include/FogApi.h
+--- a/Source/Include/FogApi.h	2026-12-01 13:41:25.924752227 -0800
++++ b/Source/Include/FogApi.h	2026-12-01 13:41:25.936794877 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // Fog's exports that the other modules call: the error handler and the memory functions.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct AsyncData;
+ struct D2BitBufferStrc;
+ struct D2FogSystemInfoStrc;
+@@ -49,4 +52,4 @@
+ int __cdecl ERRORMANAGER_IsDbgHelpLoaded(); // 0x00402A80
+ int __fastcall ERRORMANAGER_GetModuleDirectory(char* szPath, unsigned int nSize); // 0x00406B60
+ int __stdcall FOG_GetLinkIndex(D2TxtLinkStrc* pLink, const char* szText, int bLogError); // 0x006BD3C0
+-void __stdcall FOG_10182_Return(int nUnused1); // 0x006BF5F0
++void __stdcall FOG_10182_Return(D2_INTPTR nUnused1); // 0x006BF5F0
+diff -ruN a/Source/Include/FogApi2.h b/Source/Include/FogApi2.h
+--- a/Source/Include/FogApi2.h	2026-12-01 13:41:25.924788494 -0800
++++ b/Source/Include/FogApi2.h	2026-12-01 13:41:25.936842208 -0800
+@@ -1,6 +1,9 @@
+ #pragma once
+ // Fog's exports that the other modules call and FogApi.h doesn't declare; included only by the units that use it.
+ 
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct AsyncData;
+ struct AsyncDataLoadFileCallback;
+ struct D2BinFieldStrc;
+@@ -80,7 +83,7 @@
+ void __stdcall FOG_SetClientContext(void* pContainer, int nKey, int nValue); // 0x006BF0A0
+ int __stdcall FOG_GetClientContext(void* pContainer, int nKey); // 0x006BF0C0
+ void __stdcall FOG_SetHackListEnabled(D2QueueServerStrc* pServer, int bEnabled); // 0x006BF4E0
+-void __stdcall FOG_10183_Return(int nUnused1, int nUnused2); // 0x006BF600
++void __stdcall FOG_10183_Return(D2_INTPTR nUnused1, int nUnused2); // 0x006BF600
+ void __fastcall FOG_AddAddressMask(D2QueueServerStrc* pServer, int nMaskIndex, unsigned int nKey); // 0x006BF610
+ int __fastcall QSERVER_CheckClientMask(D2QueueServerStrc* server, int clientId); // 0x006BF6C0
+ int __stdcall FOG_ShutdownServer(D2QueueServerStrc* pServer, char* pData, int nSize); // 0x006C0170
+diff -ruN a/Source/Main/Main.cpp b/Source/Main/Main.cpp
+--- a/Source/Main/Main.cpp	2026-12-01 13:41:25.926813736 -0800
++++ b/Source/Main/Main.cpp	2026-12-01 13:41:25.936927787 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2FogTypes.h"
+ #ifndef D2_SIZE_T
+ #define D2_SIZE_T unsigned int
+@@ -295,10 +298,10 @@
+ void __cdecl MoveBetaSettingsToRelease()
+ {
+     HKEY hBeta;
+-    if (0 == RegOpenKeyA((HKEY)0x80000002, "SOFTWARE\\Blizzard Entertainment\\Diablo II Beta", &hBeta))
++    if (0 == RegOpenKeyA((HKEY)(D2_INTPTR)(int)0x80000002, "SOFTWARE\\Blizzard Entertainment\\Diablo II Beta", &hBeta))
+     {
+         HKEY hKey;
+-        RegCreateKeyA((HKEY)0x80000002, "SOFTWARE\\Blizzard Entertainment\\Diablo II", &hKey);
++        RegCreateKeyA((HKEY)(D2_INTPTR)(int)0x80000002, "SOFTWARE\\Blizzard Entertainment\\Diablo II", &hKey);
+         int i = 0;
+         unsigned long cchValue;
+         unsigned long cbData;
+@@ -317,7 +320,7 @@
+         while (0 == RegSetValueExA(hKey, szValue, 0, dwRegType, bData, cbData));
+         RegCloseKey(hKey);
+         RegCloseKey(hBeta);
+-        RegDeleteKeyA((HKEY)0x80000002, "SOFTWARE\\Blizzard Entertainment\\Diablo II Beta");
++        RegDeleteKeyA((HKEY)(D2_INTPTR)(int)0x80000002, "SOFTWARE\\Blizzard Entertainment\\Diablo II Beta");
+     }
+     char szPath[0x104] = { 0 };
+     FOG_GetInstallPath(szPath, 0x104);

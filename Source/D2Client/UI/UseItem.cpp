@@ -77,12 +77,7 @@ static void USEITEM_ToggleUseMode(D2UnitStrc* pItem);
 
 extern const char gszUseItemCpp[]; // 0x006DAB50
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void*,int,D2_SIZE_T);
-
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
+extern "C" void* __cdecl memset(void*,int,unsigned int);
 
 void* gpUpgradeCel; // 0x007C5494
 

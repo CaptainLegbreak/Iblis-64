@@ -20,10 +20,7 @@ int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char*
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
 void __stdcall DRLGVER_SplitVerticesAtOrths(D2PoolSystemStrc* pMemPool, D2DrlgVertexStrc* pCurrentVertex, D2DrlgCoordStrc* pDrlgCoord, unsigned char nDirection, D2DrlgOrthStrc* pCurrentRoomData); // 0x0067CE20
 

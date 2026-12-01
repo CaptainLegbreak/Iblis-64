@@ -71,10 +71,7 @@ static int PLAYERPETS_GetFirstPetGUID(D2UnitStrc* pPlayer, int nPetType);
 
 typedef void (__fastcall* SUNIT_IterateFn)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDest, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize); // 0x00681EF0
 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 

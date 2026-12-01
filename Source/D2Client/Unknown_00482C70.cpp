@@ -86,7 +86,7 @@ extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 
 
-void __stdcall sub_00420290_HandleMsg(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
+int __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
 
 
 
@@ -159,7 +159,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x00
 
 void __fastcall sub_00480930(int nType, int nUnitId); // 0x00480930
 
-void __cdecl sub_004B90B0(); // 0x004B90B0
+extern "C" void __cdecl MONSTER_SendState(); // 0x004B90B0
 
 extern int gnStashObjectId; // 0x00721E54
 
@@ -277,7 +277,7 @@ void __fastcall sub_0046EE80_DrawCursorItem(D2UnitStrc* pItem, int nX, int nY); 
 void __stdcall sub_00483E40(D2UnitStrc* pItem, D2InventoryGridInfoStrc* pGrid, int nX, int nY); // 0x00483E40
 
 
-extern unsigned int gSelectionState; // 0x007BCC50
+extern unsigned int gbCubeItemClicked; // 0x007BCC50
 
 extern unsigned char gPaletteA;
 
@@ -318,9 +318,8 @@ extern D2AuxLevelEntryStrc gaAuxLevelEntries[]; // 0x00721D98
 
 static void __stdcall INV_GetItemDamageRange(D2UnitStrc* pItem, D2UnitStrc* pUnit, int nStatMin, int nStatMax, int* pnMin, int* pnMax, int* pbModified);
 
-Unicode* __fastcall sub_00526F20(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
-void __fastcall sub_004521C0_SetTextColor(Unicode* pText, int nColor); // 0x004521C0
+Unicode* __fastcall INV_PrefixColorCode(Unicode* pText, int nDigit); // 0x004521C0
 
 
 
@@ -337,10 +336,7 @@ static int __stdcall INV_IsMouseInBox(int nLeft, int nBottom, int nWidth, int nH
 
 
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 extern "C" size_t __cdecl strlen(const char* szString);
 
@@ -364,17 +360,12 @@ extern void* gpCellFile_007BEF2C; // 0x007BEF2C
 
 extern void* gpCellFile_007BEF20; // 0x007BEF20
 
-extern D2HirelingIconRecordStrc* gpHirelingRecords_007BEEAC; // 0x007BEEAC
+extern void** gpHirelingRecords; // 0x007BEEAC
 
 
 
 
-int __fastcall sub_004DF9D0_CheckCacheEntry(int nId);                                                       // 0x004DF9D0
-
-void __stdcall TEXTURE_CelDraw(D2GfxDataStrc* pData, int nXPos, int nYPos, unsigned int dwGamma, int eDrawMode, unsigned char* pPalette); // 0x004F6480
-
-
-
+D2SlotStrc* __fastcall SoundChannelFind(int nOwner); // 0x004DF9D0
 
 void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit);                       // 0x00648B90
 
@@ -639,7 +630,7 @@ extern "C" __declspec(dllimport) short __stdcall GetAsyncKeyState(int vKey);
 
 
 
-unsigned char __stdcall ITEMS_GetInvPage(D2UnitStrc* pItem); // 0x00628250
+char __stdcall ITEMS_GetInventoryPage(D2UnitStrc* pItem); // 0x00628250
 
 int __stdcall INVENTORY_GetFreePosition(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nInventoryRecordId, int* pFreeX, int* pFreeY, unsigned char nPage); // 0x0063B850
 

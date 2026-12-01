@@ -2,10 +2,7 @@
 #include "D2DrlgMaps.h"
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode);
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
 extern D2GlideTileCacheStrc gtGlideTileCache; // 0x0087EB48
 extern D2GlideFloorCacheStrc gtGlideFloorCache; // 0x0087EB68

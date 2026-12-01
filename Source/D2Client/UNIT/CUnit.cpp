@@ -97,10 +97,7 @@ void __stdcall DUNGEON_GameSubtileToClientCoords(int* pX, int* pY);             
 
 #define UNIT_TILE 5
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
 
 
@@ -475,7 +472,7 @@ int __fastcall CUNIT_IsPetSkillTarget(D2UnitStrc* pUnit, D2UnitStrc* pTarget); /
 
 
 
-extern "C" void* __cdecl memmove(void*, const void*, D2_SIZE_T); // 0x00683840
+extern "C" void* __cdecl memmove(void*, const void*, unsigned int); // 0x00683840
 
 static int __stdcall CUNIT_IsInObjectSelectBox(int nY, D2ObjectsTxt* pObjectsTxtRecord, D2UnitStrc* pUnit, int nX);
 

@@ -203,10 +203,7 @@ typedef char check_D2SetItemsTxt_size[sizeof(D2SetItemsTxt) == 0x1B8 ? 1 : -1];
 
 extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" D2_SIZE_T __cdecl strlen(const char* sz);
+extern "C" unsigned int __cdecl strlen(const char* sz);
 
 
 extern "C" const char gszTxtField_magic[]; // 0x006DCFBC
@@ -492,7 +489,7 @@ void __fastcall DATATBLS_MonPresetPlaceLinker(char* pSrc, D2MonPresetTxt* pRecor
 
 void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 D2ObjectsTxt* gpObjectsTxt; // 0x0096D470
 
@@ -507,10 +504,7 @@ int gnShrinesTxtRecordCount; // 0x0096D46C
 
 struct D2UniqueNameTablesStrc;
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-typedef D2_SIZE_T size_t;
+typedef unsigned int size_t;
 
 #include "D2UniqueNameTablesStrc.h"
 

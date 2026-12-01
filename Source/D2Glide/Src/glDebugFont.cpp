@@ -2,18 +2,13 @@
 #include "D2DrlgMaps.h"
 #include "FogApi.h"
 #include "D2GfxApi2.h"
+#include "D2GfxDecls.h"
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
 extern "C" __declspec(dllimport) void* __stdcall CreateCompatibleDC(void* hdc); // 0x006CC0A0
 
 extern "C" __declspec(dllimport) void* __stdcall CreateCompatibleBitmap(void* hdc, int cx, int cy); // 0x006CC0E4
-
-extern int ganSubtileRowXOffset[]; // 0x0072DB48
-
-extern int ganSubtileRowWidth[]; // 0x0072DB84
-
-extern int ganSubtileRowSrcOffset[]; // 0x0072DBC0
 
 extern unsigned long gdwGlideDebugFontTextColor; // 0x0072F2B0
 

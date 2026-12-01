@@ -42,10 +42,7 @@ void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone)
 int __cdecl CHARSEL_ScanCharFiles();
 extern int gnBusy; // 0x00779DAC
 extern char* gpszName; // 0x00779DB0
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDest, int nValue, D2_SIZE_T nSize);
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize);
 void __fastcall CHARSEL_UseName(char* szName); // 0x0043ADB0
 extern "C" int gnTopRow; // 0x00779DC8
 extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);

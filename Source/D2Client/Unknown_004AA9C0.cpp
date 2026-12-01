@@ -21,10 +21,7 @@
 #include "D2ClientApi.h"
 struct D2SkillStrc;
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                              // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                              // 0x00681EF0
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szBuffer, const char* szFormat, ...);           // 0x006CC468
 
 extern const unsigned int gdwBitMasks[];                                                                          // 0x006CE268
@@ -367,7 +364,7 @@ void __cdecl SKILLTREE_DrawTabCel()
 
     D2GfxDataStrc tContext;
     memset(&tContext, 0, sizeof(tContext));
-    tContext.pCelFile = sub_00454600();
+    tContext.pCelFile = GAME_GetBuySellButtonCells();
     tContext.nFrame = (gbSkillTabPressed != 0) + 10;
     tContext.nDirection = 0;
     TEXTURE_CelDraw(&tContext, nX, gnScreenHeight + gnPanelOffsetY - 63, -1, 5, 0);

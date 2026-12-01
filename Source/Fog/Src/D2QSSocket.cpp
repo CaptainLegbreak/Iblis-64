@@ -32,12 +32,9 @@ struct D2ThreadRecord006BC5A0Strc
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 extern const char gszAssert_006CC837[]; // 0x006CC837
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" D2_SIZE_T __cdecl strlen(const char*);
-extern "C" void* __cdecl memset(void*, int, D2_SIZE_T);
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
+extern "C" unsigned int __cdecl strlen(const char*);
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 void __fastcall D2QSQUEUE_InitQueue(D2QSQueueStrc* pQueue); // 0x006C1F60
 void __fastcall D2QSQUEUE_Destroy(D2QSQueueStrc* pQueue); // 0x006C1F80
 void __fastcall D2QSQUEUE_Push(D2QSQueueStrc* pQueue, const void* pSource, unsigned short nLength); // 0x006C1FF0

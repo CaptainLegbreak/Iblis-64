@@ -48,7 +48,7 @@ int gnTradeState; // 0x007C0E7C
 
 char gbTradeActive; // 0x007C0E80
 
-extern "C" void __fastcall sub_00478600_SendPacket(unsigned char command, unsigned short value, unsigned short first, unsigned short second); // 0x00478600
+void __fastcall MSG_SendShorts(char nHeader, short nArg1, short nArg2, short nArg3); // 0x00478600
 
 
 
@@ -481,7 +481,7 @@ int __cdecl MONSTER_GetPrimaryTradeGold()
 // 0x004B90B0
 extern "C" void __cdecl MONSTER_SendState()
 {
-    sub_00478600_SendPacket(0x4F, 7, 0, 0);
+    MSG_SendShorts(0x4F, 7, 0, 0);
     gnTradeState = 3;
 }
 

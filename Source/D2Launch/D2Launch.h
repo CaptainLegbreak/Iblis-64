@@ -92,10 +92,7 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalS
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC214
 extern "C" __declspec(dllimport) void* __stdcall FindFirstFileA(const char* szFileName, D2FindDataStrc* pFindData); // 0x006CC1CC
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount); // 0x00687330
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
 extern "C" const char gszDataLocal[]; // 0x006D41A8
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" const char gszFormatD[]; // 0x006D57BC
@@ -109,7 +106,7 @@ extern "C" const unsigned char gabDefault[]; // 0x006D4D88
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 extern "C" int __cdecl sscanf(const char* szSource, const char* szFormat, ...); // 0x00684BD5
 extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine); // 0x00408A60
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 extern D2ComInterfaceStrc* gpFuncTable; // 0x0077ABF0
 extern D2ConfigStrc* gpCharInfo; // 0x0077BBD8
 extern D2LaunchFuncsStrc* gpLaunchFuncs; // 0x0077B09C
@@ -257,10 +254,7 @@ struct D2LaunchSlotStrc
     void* pData;
 };
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-typedef D2_SIZE_T size_t;
+typedef unsigned int size_t;
 int __fastcall MAINMENUS_ReadPaletteFiles(const char* szFile1, const char* szFile2); // 0x0042F2E0
 extern "C" void __cdecl MAINMENUS_ConfigureLanguageLayout(); // 0x00432EF0
 void __cdecl MAINMENUS_DestroyStatusScreen(); // 0x0042F880

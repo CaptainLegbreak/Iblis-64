@@ -7,7 +7,7 @@ struct D2StormBigStrc;
 void __cdecl BNSEND_ReseedLogin(); // 0x00521B50
 void __cdecl BNSEND_ClearSrpState(); // 0x00521B90
 void __cdecl BSHA_ClearContexts(); // 0x005241A0
-void __fastcall BSHA_GetDigest(int nIndex, unsigned int* pDigest); // 0x005241C0
+void __fastcall BSHA_GetDigest(int nIndex, void* pDigest); // 0x005241C0
 void __fastcall BSHA_HashBlock(int nIndex, const void* pBlock, unsigned int* pDigest); // 0x00524200
 void __fastcall BSHA_InitContext(int nIndex); // 0x00524280
 void __cdecl IDEA_ClearKeySchedules(); // 0x00524740

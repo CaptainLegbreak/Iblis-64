@@ -1,8 +1,5 @@
 #include "CrashyReport.h"
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-typedef D2_SIZE_T size_t;
+typedef unsigned int size_t;
 struct _iobuf;
 
 extern "C" char* __cdecl strrchr(const char* szString, int nChar);                                          // 0x00682990

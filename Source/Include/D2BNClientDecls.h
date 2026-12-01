@@ -1,7 +1,7 @@
 #pragma once
 // D2BNClient's exports that the other modules call; included only by the units that use it.
 
-struct BNGatewayAccess;
+class BNGatewayAccess;
 struct D2BnCheckAdReplyStrc;
 struct D2BnClientIdReplyStrc;
 struct D2BnReply00520DC0Strc;

@@ -12,11 +12,8 @@
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 extern "C" __declspec(noreturn) void __cdecl exit(int); // 0x00681E09
 #define D2_ASSERT(expr,line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memcpy(void*, const void*, D2_SIZE_T);
-extern "C" int __cdecl memcmp(const void*, const void*, D2_SIZE_T);
+extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
+extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
 static inline unsigned int RollRandom(D2SeedStrc* pSeed)
 {
  unsigned __int64 nSeed = pSeed->nHighSeed + 0x6AC690C5i64 * pSeed->nLowSeed;

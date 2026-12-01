@@ -47,10 +47,7 @@ struct D2BnDownloadReplyStrc;
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long* pDestination, long nExchange, long nComparand); // 0x006CC3A0
 
@@ -132,9 +129,9 @@ extern "C" __declspec(dllimport) void* __stdcall GetModuleHandleA(const char* sz
 
 extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char* lpFileName); // 0x006CC1A0
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
+extern "C" unsigned int __cdecl strlen(const char* szString);
 
 extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
 
@@ -350,10 +347,7 @@ CCritSect gtBnLogLock;                                                          
 
 extern unsigned int gnVersion; // 0x0088252C
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-typedef D2_SIZE_T size_t;
+typedef unsigned int size_t;
 
 
 int __stdcall SRegSaveValue(const char* szKeyName, const char* szValueName, unsigned int nFlags, unsigned long dwValue); // 0x004150E0
@@ -1739,8 +1733,9 @@ void __fastcall BNDOWNLOAD_HashTransform(D2BnetHashContextStrc* context)
 }
 
 // 0x005209D0
-void __fastcall BNDOWNLOAD_HashBuffer(unsigned int* pOut, const void* pData, unsigned int nSize)
+void __fastcall BNDOWNLOAD_HashBuffer(void* pDigest, const void* pData, unsigned int nSize)
 {
+    unsigned int* const pOut = static_cast<unsigned int*>(pDigest);
     D2BnetHashContextStrc tContext;
     tContext.state[0] = 0x67452301;
     tContext.state[1] = 0xEFCDAB89;

@@ -39,10 +39,7 @@ unsigned int gnNewsFirstIndex;        // 0x00881C40
 
 int (__fastcall* gpfnNewsMessage)(unsigned int nStamp, const char* szText); // 0x00881C28
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-inline void* operator new(D2_SIZE_T, void* pPlace) throw();
+inline void* operator new(unsigned int, void* pPlace) throw();
 
 extern "C" size_t __cdecl strlen(const char* szString);
 
@@ -236,7 +233,7 @@ inline void D2StormArray408Strc::operator delete(void* pMemory)
     SMemFree(pMemory, "delete", -1, 0);
 }
 
-inline void* operator new(D2_SIZE_T, void* pPlace) throw()
+inline void* operator new(unsigned int, void* pPlace) throw()
 {
     return pPlace;
 }
@@ -489,7 +486,7 @@ void sub_W11_EmitDeleteStormArray408(D2StormArray408Strc* pArray)
 }
 
 // 0x0051DF90
-int __fastcall BNNEWS_TryDecodeCDKey(const char* szKey, void* pArg2, void* pArg3, void* pArg4)
+int __fastcall BNNEWS_TryDecodeCDKey(const char* szKey, int* pArg2, int* pArg3, char* pArg4)
 {
     if (!szKey)
         return 0;

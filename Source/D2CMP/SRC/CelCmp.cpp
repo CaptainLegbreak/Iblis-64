@@ -342,10 +342,7 @@ extern const CELDRAWFN gpfnCelDraw[]; // 0x006E3688
 
 
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
 int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections); // 0x00600C90
 
@@ -926,7 +923,7 @@ extern const CelFileBuildFn gapfnCelFileBuilders[]; // 0x006E3680
 
 D2CelListSyncTable gCelListTable; // 0x008E8CC0
 
-inline void* __cdecl operator new(D2_SIZE_T nSize, void* pWhere) throw();
+inline void* __cdecl operator new(unsigned int nSize, void* pWhere) throw();
 
 inline void __cdecl operator delete(void* pMemory)
 {
@@ -2085,7 +2082,7 @@ struct Library
 };
 }
 
-inline void* __cdecl operator new(D2_SIZE_T nSize, void* pWhere) throw()
+inline void* __cdecl operator new(unsigned int nSize, void* pWhere) throw()
 {
     return pWhere;
 }

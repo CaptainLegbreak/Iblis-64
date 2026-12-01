@@ -22,7 +22,7 @@ extern D2PaletteTableStrc* gpGfxPaletteView; // 0x007C9150
 extern unsigned int gaGlideDebugLight[0x400]; // 0x0087F0D0
 extern int gnGlideDebugX; // 0x008800D0
 extern int gnGlideDebugY; // 0x008800D4
-extern void** gppGlideDebugBuffer; // 0x00880454
+extern struct D2GlideDebugCellStrc** gppGlideDebugBuffer; // 0x00880454
 extern unsigned int gnGlideBinkY; // 0x00880C04
 extern unsigned int gnGlideBinkFlags; // 0x00880C14
 extern int gbDDrawPlayingVideo; // 0x0088126C

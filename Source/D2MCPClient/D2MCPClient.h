@@ -1,6 +1,6 @@
 #pragma once
 
-int __stdcall D2QSSOCKET_SendPacket(void* pConnection, const unsigned char* pBuffer, int nSize); // 0x006BC8A0
+int __stdcall D2QSSOCKET_SendPacket(struct D2ThreadRecord006BC5A0Strc* pConnection, const unsigned char* pBuffer, int nSize); // 0x006BC8A0
 void __stdcall CHATDLG_SetMcpResult(int nValue); // 0x00449BF0
 void __stdcall CHATDLG_SetCharCreateReceived(int nValue); // 0x00449C20
 struct D2LaunchAddressStrc

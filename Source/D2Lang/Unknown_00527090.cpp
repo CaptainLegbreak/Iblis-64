@@ -35,10 +35,7 @@ struct UnicodeZ
 #include "D2UnicodeChar.h"
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
+extern "C" unsigned int __cdecl strlen(const char* szString);
 static bool UNICODE_EndsWithCharOf(const char* szChars, const Unicode* pText); // 0x005271A0
 
 // 0x00527090

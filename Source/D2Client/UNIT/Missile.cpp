@@ -72,10 +72,7 @@ struct D2ScatterRateStrc;
 
 typedef void (__fastcall* MissileInitFunc)(D2UnitStrc* pMissile, int nArg);
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 // memset is the library function in this file, not the compiler's built-in: MISSILE_CltDoRandomTrail (0x004D3630) and
 // MISSILE_CltDoFallingSpawn (0x004D66E0) keep their calls ahead of it and store at once after it, which the compiler
 // does only when the fill is a call it knows nothing about. The parameter blocks cleared with `= {}` are the ones
@@ -7577,7 +7574,7 @@ struct D2UnitStrc;
 
 struct D2DataTablesStrc;
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540
 

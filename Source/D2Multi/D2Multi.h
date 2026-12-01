@@ -53,10 +53,7 @@ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x00
 extern "C" int __cdecl tolower(int nChar); // 0x0068523E
 extern "C" int __cdecl toupper(int nChar); // 0x00685385
 extern "C" void __cdecl srand(unsigned int nSeed); // 0x00687454
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x00683840
+extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize); // 0x00683840
 extern D2CelFileStrc* gpChatBackground; // 0x0077BC04
 extern D2ComInterfaceStrc* gpFuncTable; // 0x0077ABF0
 extern D2LaunchCharEntryStrc* gpCharList; // 0x00779DBC
@@ -173,10 +170,7 @@ typedef void (__cdecl* D2LaunchDoneFn)();
 
 #include "D2Win32Types.h"
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-typedef D2_SIZE_T size_t;
+typedef unsigned int size_t;
 
 
 void __cdecl CHATDLG_RefreshChatScreen(); // 0x0043FBD0

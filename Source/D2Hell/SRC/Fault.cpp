@@ -10,10 +10,7 @@
 #include "StormApi2.h"
 #include "D2ClientApi.h"
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
 
 extern const char* gpReference; // 0x0072F9F0
 
@@ -155,7 +152,7 @@ extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int 
 
 extern "C" __declspec(dllimport) DWORD __stdcall GetLastError(void); // 0x006CC1B4
 
-void* __cdecl operator new(D2_SIZE_T nSize); // 0x00405410
+void* __cdecl operator new(unsigned int nSize); // 0x00405410
 
 void __cdecl operator delete(void* pMemory); // 0x004053F0
 
@@ -645,7 +642,7 @@ struct D2StormRecordStrc {
  D2StormRecordStrc() {tLink.m_prevlink=0;tLink.m_next=0;}
  void sub_005176B4_Release(unsigned int flags); // 0x005176B4
 };
-inline void* operator new(D2_SIZE_T,void* p) throw() {return p;}
+inline void* operator new(unsigned int,void* p) throw() {return p;}
 
 // 0x0051752A
 void D2StormLinkStrc::sub_0051752A_ForwardUnlink()

@@ -26,7 +26,7 @@ int __stdcall SErrRegisterMessageSource(unsigned short wFacility, void* hModule,
 int __stdcall SErrGetErrorStr(unsigned long error, char* buffer, unsigned long size); // 0x0041C430
 void __stdcall SStrTokenize(const char** pszString, char* szBuffer, unsigned int nBufferChars, const char* szWhitespace, int* pQuoted); // 0x00413B80
 char* __stdcall SStrChrR(const char* szString, char nChar); // 0x004134D0
-int __stdcall SRegLoadData(const char* szKeyName, const char* szValueName, unsigned int nFlags, unsigned char* pData, unsigned long nSize, unsigned long* pcbData); // 0x00414DE0
+int __stdcall SRegLoadData(const char* szKeyName, const char* szValueName, unsigned int nFlags, void* pData, unsigned long nSize, unsigned long* pcbData); // 0x00414DE0
 int __stdcall SFileCloseArchive(void* hArchive); // 0x00419A80
 unsigned int __stdcall SStrHashHT(const char* szPath); // 0x00414150
 int __cdecl SFileDdaDestroy(); // 0x00419F30

@@ -18,6 +18,7 @@
 #include "D2GlideApi.h"
 #include "D2SoundApi2.h"
 #include "D2SoundDecls.h"
+#include "D2GfxApi.h"
 
 
 
@@ -116,17 +117,11 @@ struct D2DSBufferCaps { unsigned long dwSize; unsigned long dwFlags; unsigned lo
 
 struct D2DSCaps { unsigned long dwSize; unsigned long a[10]; unsigned long dwMaxHw3DAllBuffers; unsigned long b[12]; };
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC210
 
 extern "C" long __stdcall DirectSoundCreate(const D2GuidStrc* pGuid, D2DirectSoundStrc** ppDS, void* pOuter); // 0x006B1344
-
-void* __cdecl WINDOW_GetWindow(); // 0x004F59A0
-
 
 const char* __fastcall D2SOUND_GetDirectSoundErrorString(long hResult); // 0x00513ED0
 

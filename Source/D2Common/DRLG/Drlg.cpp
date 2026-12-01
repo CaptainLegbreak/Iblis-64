@@ -103,10 +103,7 @@ void __fastcall DRLGMAZE_ResetMazeRecord(D2DrlgLevelStrc*, int); // 0x00673FE0
 
 extern "C" int __stdcall DRLG_FreeInactiveVisRoomTiles(D2DrlgLevelStrc*); // 0x00643060
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-typedef D2_SIZE_T size_t;
+typedef unsigned int size_t;
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, size_t nSize); // 0x00681EF0
 

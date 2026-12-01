@@ -25,14 +25,13 @@
 #include "FogApi.h"
 #include "D2GfxApi.h"
 #include "D2WardenRC4.h"
+#include "D2GfxDecls.h"
 
 int __cdecl UI_GetPanelSlideMode(); // 0x0045AE90
 
 void __fastcall SCMD_ReadGridCell(int nA, int nB, unsigned char* pByte0, unsigned char* pByte1, unsigned char* pByte2, unsigned char* pByte3); // 0x00475AA0
 
 void __stdcall DWALL_DrawCellTiles(D2ViewCellStrc* pCell, int nArg, D2ViewStrc* pView); // 0x004DEF80
-
-int __stdcall TILE_ShadowTileDraw(D2TileLibraryEntryStrc* pTile, int nXPos, int nYPos, int eDrawMode, int nScreenPanels); // 0x004F6980
 
 extern int gnEnvironLevelId; // 0x007C8C7C
 
@@ -64,10 +63,7 @@ D2UnitStrc* __fastcall CUNIT_GetPathTargetUnit(D2UnitStrc* pUnit); // 0x004648F0
 
 enum { SUCCESS_VALUE = 1 };
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 
 D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams); // 0x004CD540

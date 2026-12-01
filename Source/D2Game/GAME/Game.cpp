@@ -11,10 +11,7 @@
 #include "D2Drlg.h"
 #include "D2GameServer.h"
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-inline void* __cdecl operator new(D2_SIZE_T nSize, void* pWhere) throw()
+inline void* __cdecl operator new(unsigned int nSize, void* pWhere) throw()
 {
     return pWhere;
 }
@@ -212,7 +209,7 @@ int gbD2ServerCallbackFunctionsInitialized;                                     
 
 typedef void(__fastcall* UnitDescriptionFunction)(char* szDescription, int nClassId);
 
-extern "C" void* __cdecl memset(void* pDest, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize); // 0x00681EF0
 
 extern UnitDescriptionFunction gpfnGetDescription[5]; // 0x0073107C
 
@@ -646,7 +643,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 int __stdcall SERVER_SendPacketToClient(unsigned char,int,void*,int);  // 0x0052B330
 
 
-extern "C" int __cdecl strncmp(const char*,const char*,D2_SIZE_T);
+extern "C" int __cdecl strncmp(const char*,const char*,unsigned int);
 
 
 enum { MODE_MASK = 15 };

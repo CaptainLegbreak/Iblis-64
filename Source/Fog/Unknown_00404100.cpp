@@ -1,7 +1,4 @@
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-typedef D2_SIZE_T size_t;
+typedef unsigned int size_t;
 typedef char* va_list;
 
 extern "C" char* __cdecl strrchr(const char* szString, int nChar);                                          // 0x00682990

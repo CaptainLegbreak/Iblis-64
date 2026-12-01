@@ -1,0 +1,2187 @@
+diff -ruN a/Source/D2BNClient/CACHE.CPP b/Source/D2BNClient/CACHE.CPP
+--- a/Source/D2BNClient/CACHE.CPP	2026-12-01 13:41:42.346546574 -0800
++++ b/Source/D2BNClient/CACHE.CPP	2026-12-01 13:41:42.393965262 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "D2BNClient.h"
+ #include "CCritSect.h"
+ #include "D2BnCache.h"
+@@ -849,4 +852,4 @@
+     0xB3667A2E, 0xC4614AB8, 0x5D681B02, 0x2A6F2B94, 0xB40BBE37, 0xC30C8EA1, 0x5A05DF1B, 0x2D02EF8D
+ };
+ 
+-extern void* ghCacheFile = (void*)0xFFFFFFFF; // 0x0072FB78
++extern void* ghCacheFile = (void*)(D2_INTPTR)-1; // 0x0072FB78
+diff -ruN a/Source/D2Client/CORE/WINMAIN.CPP b/Source/D2Client/CORE/WINMAIN.CPP
+--- a/Source/D2Client/CORE/WINMAIN.CPP	2026-12-01 13:41:42.347073126 -0800
++++ b/Source/D2Client/CORE/WINMAIN.CPP	2026-12-01 13:41:42.484174730 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2Client.h"
+ #include "D2Unicode.h"
+ #include "D2McpPackets.h"
+@@ -2023,19 +2026,19 @@
+ extern "C" struct d2data_0070EE10_t gData_0070EE10; // 0x0070EE10
+ 
+ extern "C" const struct d2data_006D5BE0_t gData_006D5BE0 = {
+-    (const void*)(unsigned int)&RECORD_RegisterLngArgument,
++    (const void*)(D2_UINTPTR)&RECORD_RegisterLngArgument,
+     (const void*)"Available command line options:\n  -set[default command line]\t\tSet new default command line string\n  -lng[lngfile]\t\t\tUse \"lngfile\" for language resources\n"
+ }; // 0x006D5BE0
+ 
+ extern const D2SCmdArgStrc gaCommandLineArgs[8] = {
+-    { 0, 0xFFFFFFFF, (const char *)"?", (void*)(unsigned int)&WINMAIN_ShowCommandLineHelp },
+-    { 0, 0xFFFFFFFF, (const char *)"h", (void*)(unsigned int)&WINMAIN_ShowCommandLineHelp },
+-    { 0, 0xFFFFFFFF, (const char *)"help", (void*)(unsigned int)&WINMAIN_ShowCommandLineHelp },
+-    { 0x20000, 0xFFFFFFFF, (const char *)"set", (void*)(unsigned int)&WINMAIN_SaveDefaultCmdLine },
+-    { 0x20000, 0xFFFFFFFF, (const char *)"mode", (void*)(unsigned int)&WINMAIN_SetLaunchMode },
+-    { 0, 0xFFFFFFFF, (const char *)"c", (void*)(unsigned int)&WINMAIN_RunMemoryTest },
+-    { 0, 0xFFFFFFFF, (const char *)"r", (void*)(unsigned int)&WINMAIN_HandleToggleFlagsOption },
+-    { 0, 0xFFFFFFFF, (const char *)"p", (void*)(unsigned int)&WINMAIN_HandlePlaybackOption }
++    { 0, 0xFFFFFFFF, (const char *)"?", (void*)(D2_UINTPTR)&WINMAIN_ShowCommandLineHelp },
++    { 0, 0xFFFFFFFF, (const char *)"h", (void*)(D2_UINTPTR)&WINMAIN_ShowCommandLineHelp },
++    { 0, 0xFFFFFFFF, (const char *)"help", (void*)(D2_UINTPTR)&WINMAIN_ShowCommandLineHelp },
++    { 0x20000, 0xFFFFFFFF, (const char *)"set", (void*)(D2_UINTPTR)&WINMAIN_SaveDefaultCmdLine },
++    { 0x20000, 0xFFFFFFFF, (const char *)"mode", (void*)(D2_UINTPTR)&WINMAIN_SetLaunchMode },
++    { 0, 0xFFFFFFFF, (const char *)"c", (void*)(D2_UINTPTR)&WINMAIN_RunMemoryTest },
++    { 0, 0xFFFFFFFF, (const char *)"r", (void*)(D2_UINTPTR)&WINMAIN_HandleToggleFlagsOption },
++    { 0, 0xFFFFFFFF, (const char *)"p", (void*)(D2_UINTPTR)&WINMAIN_HandlePlaybackOption }
+ }; // 0x006D5BE8
+ 
+ extern const char* gaszLaunchModeNames[7] = { 0, 0, "Game" }; // 0x0070EE70
+@@ -2066,11 +2069,11 @@
+ 
+ extern "C" struct d2data_0070EE54_t gData_0070EE54 = {
+     { 0x00 },
+-    (const void*)(unsigned int)&GAME_RunGameSession,
+-    (const void*)(unsigned int)&GAME_PushState,
+-    (const void*)(unsigned int)&GAME_ShutdownClient,
+-    (const void*)(unsigned int)&WINMAIN_StartSession,
+-    (const void*)(unsigned int)&WINMAIN_StopSession
++    (const void*)(D2_UINTPTR)&GAME_RunGameSession,
++    (const void*)(D2_UINTPTR)&GAME_PushState,
++    (const void*)(D2_UINTPTR)&GAME_ShutdownClient,
++    (const void*)(D2_UINTPTR)&WINMAIN_StartSession,
++    (const void*)(D2_UINTPTR)&WINMAIN_StopSession
+ }; // 0x0070EE54
+ 
+ extern int gbExitApplication = 1; // 0x0070EE8C
+diff -ruN a/Source/D2Client/D2Client.h b/Source/D2Client/D2Client.h
+--- a/Source/D2Client/D2Client.h	2026-12-01 13:41:42.351550960 -0800
++++ b/Source/D2Client/D2Client.h	2026-12-01 13:41:42.474059901 -0800
+@@ -928,8 +928,8 @@
+ #define GFX_ENTRY_COUNT 20
+ #define GFX_INDEX_COUNT 16
+ #define HOTKEY_UNBOUND 0xFFFF
+-#define I07_OFFSET(s, m) ((unsigned int)&((s*)0)->m)
+-#define I20_OFFSET(s, m) ((unsigned int)&((s*)0)->m)
++#define I07_OFFSET(s, m) ((D2_UINTPTR)&((s*)0)->m)
++#define I20_OFFSET(s, m) ((D2_UINTPTR)&((s*)0)->m)
+ #define KEY_WHEEL_DOWN 0x104
+ #define KEY_WHEEL_UP 0x103
+ #define NULL 0
+diff -ruN a/Source/D2Client/ENGINE/Cursor.cpp b/Source/D2Client/ENGINE/Cursor.cpp
+--- a/Source/D2Client/ENGINE/Cursor.cpp	2026-12-01 13:41:42.347131606 -0800
++++ b/Source/D2Client/ENGINE/Cursor.cpp	2026-12-01 13:41:42.510045604 -0800
+@@ -1,4 +1,7 @@
+ // Built /GS-: the buffer in 0x004680B0 has no security cookie.
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -689,37 +692,37 @@
+ 
+ extern "C" struct d2data_00712020_t gData_00712020 = {
+     { 0x01 },
+-    (const void*)(unsigned int)&CURSOR_DrawDefaultCursor,
++    (const void*)(D2_UINTPTR)&CURSOR_DrawDefaultCursor,
+     (const void*)"Gaunt",
+     {
+         0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x01
+     },
+-    (const void*)(unsigned int)&CURSOR_DrawDefaultCursor,
++    (const void*)(D2_UINTPTR)&CURSOR_DrawDefaultCursor,
+     (const void*)"grasp",
+     {
+         0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x40, 0x00, 0x00, 0x00,
+         0x01
+     },
+-    (const void*)(unsigned int)&CURSOR_DrawDefaultCursor,
++    (const void*)(D2_UINTPTR)&CURSOR_DrawDefaultCursor,
+     (const void*)"ohand",
+     {
+         0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00,
+         0x01
+     },
+-    (const void*)(unsigned int)&CURSOR_DrawDefaultCursor,
++    (const void*)(D2_UINTPTR)&CURSOR_DrawDefaultCursor,
+     (const void*)"orotate",
+     {
+         0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x40, 0x00, 0x00, 0x00,
+         0x01
+     },
+-    (const void*)(unsigned int)&CURSOR_DrawDefaultCursor,
++    (const void*)(D2_UINTPTR)&CURSOR_DrawDefaultCursor,
+     (const void*)"ppress",
+     {
+         0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x40, 0x00, 0x00, 0x00,
+         0x01
+     },
+-    (const void*)(unsigned int)&CURSOR_DrawDefaultCursor,
++    (const void*)(D2_UINTPTR)&CURSOR_DrawDefaultCursor,
+     (const void*)"protate",
+     { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01 }
+ }; // 0x00712020
+@@ -727,14 +730,14 @@
+ 
+ extern "C" struct d2data_007120C8_t gData_007120C8 = {
+     { 0x00 },
+-    (const void*)(unsigned int)&CURSOR_DrawCursorCel,
++    (const void*)(D2_UINTPTR)&CURSOR_DrawCursorCel,
+     (const void*)"buysell"
+ }; // 0x007120C8
+ 
+ extern D2MsgHandlerEntryStrc gaCursorMsgHandlers[3] = {
+-    { 0, 512, (void*)(unsigned int)&CURSOR_HandleMouseMotion },
+-    { 0, 160, (void*)(unsigned int)&CURSOR_MsgHandler },
+-    { 0, 514, (void*)(unsigned int)&CURSOR_HandleButtonUp }
++    { 0, 512, (void*)(D2_UINTPTR)&CURSOR_HandleMouseMotion },
++    { 0, 160, (void*)(D2_UINTPTR)&CURSOR_MsgHandler },
++    { 0, 514, (void*)(D2_UINTPTR)&CURSOR_HandleButtonUp }
+ }; // 0x00711FEC
+ 
+ extern "C" struct d2data_007120EC_t gData_007120EC = {
+diff -ruN a/Source/D2Client/GAME/Game.cpp b/Source/D2Client/GAME/Game.cpp
+--- a/Source/D2Client/GAME/Game.cpp	2026-12-01 13:41:42.347289407 -0800
++++ b/Source/D2Client/GAME/Game.cpp	2026-12-01 13:41:42.522435880 -0800
+@@ -1207,7 +1207,7 @@
+ extern int gnHoverTextColor;                                                                       // 0x007A2F30
+ 
+ 
+-#define OFFSET(T,m) ((unsigned int)&(((T*)0)->m))
++#define OFFSET(T,m) ((D2_UINTPTR)&(((T*)0)->m))
+ 
+ struct D2DrlgStrc;
+ 
+@@ -5405,44 +5405,44 @@
+     0x1503, 0x1504, 0x1505, 0x14F0, 0x14F4, 0x14F3, 0x14F2, 0x14F1, 0x14EF, 0x2775, 0x2776, 0x14FA, 0x14FB
+ }; // 0x0070F384
+ 
+-extern "C" D2MsgHandlerEntryStrc gaGameWheelHandlers[1] = { { 0, 522, (void*)(unsigned int)&GAME_HandleMouseWheel } }; // 0x0070F2C4
++extern "C" D2MsgHandlerEntryStrc gaGameWheelHandlers[1] = { { 0, 522, (void*)(D2_UINTPTR)&GAME_HandleMouseWheel } }; // 0x0070F2C4
+ 
+ extern "C" struct d2data_0070F2D0_t gData_0070F2D0 = {
+     { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02 },
+-    (const void*)(unsigned int)&GAME_HandleLeftButtonDown,
++    (const void*)(D2_UINTPTR)&GAME_HandleLeftButtonDown,
+     { 0x00, 0x00, 0x00, 0x00, 0x02, 0x02 },
+-    (const void*)(unsigned int)&GAME_HandleLeftButtonUp,
++    (const void*)(D2_UINTPTR)&GAME_HandleLeftButtonUp,
+     { 0x00, 0x00, 0x00, 0x00, 0x04, 0x02 },
+-    (const void*)(unsigned int)&GAME_HandleRightButtonDown,
++    (const void*)(D2_UINTPTR)&GAME_HandleRightButtonDown,
+     { 0x00, 0x00, 0x00, 0x00, 0x05, 0x02 },
+-    (const void*)(unsigned int)&GAME_HandleRightButtonUp,
++    (const void*)(D2_UINTPTR)&GAME_HandleRightButtonUp,
+     { 0x03, 0x00, 0x00, 0x00, 0x5B },
+-    (const void*)(unsigned int)&GAME_SwallowMessage,
++    (const void*)(D2_UINTPTR)&GAME_SwallowMessage,
+     { 0x03, 0x00, 0x00, 0x00, 0x5C },
+-    (const void*)(unsigned int)&GAME_SwallowMessage,
++    (const void*)(D2_UINTPTR)&GAME_SwallowMessage,
+     { 0x03, 0x00, 0x00, 0x00, 0x5D },
+-    (const void*)(unsigned int)&GAME_SwallowMessage,
++    (const void*)(D2_UINTPTR)&GAME_SwallowMessage,
+     { 0x00, 0x00, 0x00, 0x00, 0x12, 0x01 },
+-    (const void*)(unsigned int)&GAME_HandleSysCommand,
++    (const void*)(D2_UINTPTR)&GAME_HandleSysCommand,
+     { 0x00, 0x00, 0x00, 0x00, 0x10 },
+-    (const void*)(unsigned int)&GAME_HandleCloseMessage,
++    (const void*)(D2_UINTPTR)&GAME_HandleCloseMessage,
+     { 0x00, 0x00, 0x00, 0x00, 0x1C },
+-    (const void*)(unsigned int)&GAME_HandleActivateApp
++    (const void*)(D2_UINTPTR)&GAME_HandleActivateApp
+ }; // 0x0070F2D0
+ 
+ extern "C" D2MsgHandlerEntryStrc gaMiddleButtonHandlers[2] = {
+-    { 0, 520, (void*)(unsigned int)&GAME_HandleMiddleButtonUp },
+-    { 0, 519, (void*)(unsigned int)&GAME_HandleMiddleButtonDown }
++    { 0, 520, (void*)(D2_UINTPTR)&GAME_HandleMiddleButtonUp },
++    { 0, 519, (void*)(D2_UINTPTR)&GAME_HandleMiddleButtonDown }
+ }; // 0x0070F348
+ 
+ extern "C" D2MsgHandlerEntryStrc gaXButtonHandlers[2] = {
+-    { 0, 523, (void*)(unsigned int)&GAME_HandleXButtonDown },
+-    { 0, 524, (void*)(unsigned int)&GAME_HandleXButtonUp }
++    { 0, 523, (void*)(D2_UINTPTR)&GAME_HandleXButtonDown },
++    { 0, 524, (void*)(D2_UINTPTR)&GAME_HandleXButtonUp }
+ }; // 0x0070F360
+ 
+ extern "C" struct d2data_0070F378_t gData_0070F378 = {
+     { 0x00 },
+-    (const void*)(unsigned int)&GAME_HandleMouseWheel
++    (const void*)(D2_UINTPTR)&GAME_HandleMouseWheel
+ }; // 0x0070F378
+ 
+ extern int gnState_0070EF18 = 5; // 0x0070EF18
+@@ -5476,25 +5476,25 @@
+ extern int gnLineHeight = 19; // 0x007111C8
+ 
+ extern D2MsgHandlerEntryStrc gaBetaScreenHandlers[7] = {
+-    { 0, 513, (void*)(unsigned int)&GAME_AdvanceBetaScreen },
+-    { 0, 516, (void*)(unsigned int)&GAME_AdvanceBetaScreen },
+-    { 0, 256, (void*)(unsigned int)&GAME_AdvanceBetaScreenNoRepeat },
+-    { 0, 28, (void*)(unsigned int)&GAME_HandleActivateApp },
+-    { 3, 91, (void*)(unsigned int)&GAME_SwallowMessage },
+-    { 3, 92, (void*)(unsigned int)&GAME_SwallowMessage },
+-    { 3, 93, (void*)(unsigned int)&GAME_SwallowMessage }
++    { 0, 513, (void*)(D2_UINTPTR)&GAME_AdvanceBetaScreen },
++    { 0, 516, (void*)(D2_UINTPTR)&GAME_AdvanceBetaScreen },
++    { 0, 256, (void*)(D2_UINTPTR)&GAME_AdvanceBetaScreenNoRepeat },
++    { 0, 28, (void*)(D2_UINTPTR)&GAME_HandleActivateApp },
++    { 3, 91, (void*)(D2_UINTPTR)&GAME_SwallowMessage },
++    { 3, 92, (void*)(D2_UINTPTR)&GAME_SwallowMessage },
++    { 3, 93, (void*)(D2_UINTPTR)&GAME_SwallowMessage }
+ }; // 0x0070F3C0
+ 
+ extern D2MsgHandlerEntryStrc gaEndScreenHandlers[9] = {
+-    { 0, 513, (void*)(unsigned int)&GAME_HandleEndScreenButtonDown },
+-    { 0, 516, (void*)(unsigned int)&GAME_HandleEndScreenButtonDown },
+-    { 0, 514, (void*)(unsigned int)&GAME_HandleEndScreenButtonUp },
+-    { 0, 517, (void*)(unsigned int)&GAME_HandleEndScreenButtonUp },
+-    { 0, 256, (void*)(unsigned int)&GAME_HandleKeyDown },
+-    { 0, 28, (void*)(unsigned int)&GAME_HandleActivateApp },
+-    { 3, 91, (void*)(unsigned int)&GAME_SwallowMessage },
+-    { 3, 92, (void*)(unsigned int)&GAME_SwallowMessage },
+-    { 3, 93, (void*)(unsigned int)&GAME_SwallowMessage }
++    { 0, 513, (void*)(D2_UINTPTR)&GAME_HandleEndScreenButtonDown },
++    { 0, 516, (void*)(D2_UINTPTR)&GAME_HandleEndScreenButtonDown },
++    { 0, 514, (void*)(D2_UINTPTR)&GAME_HandleEndScreenButtonUp },
++    { 0, 517, (void*)(D2_UINTPTR)&GAME_HandleEndScreenButtonUp },
++    { 0, 256, (void*)(D2_UINTPTR)&GAME_HandleKeyDown },
++    { 0, 28, (void*)(D2_UINTPTR)&GAME_HandleActivateApp },
++    { 3, 91, (void*)(D2_UINTPTR)&GAME_SwallowMessage },
++    { 3, 92, (void*)(D2_UINTPTR)&GAME_SwallowMessage },
++    { 3, 93, (void*)(D2_UINTPTR)&GAME_SwallowMessage }
+ }; // 0x0070F418
+ // 0x00453BB0
+ void __cdecl GAME_DrawEntryList()
+diff -ruN a/Source/D2Client/GAME/Lng.cpp b/Source/D2Client/GAME/Lng.cpp
+--- a/Source/D2Client/GAME/Lng.cpp	2026-12-01 13:41:42.347366564 -0800
++++ b/Source/D2Client/GAME/Lng.cpp	2026-12-01 13:41:42.519882618 -0800
+@@ -2,6 +2,9 @@
+ // argument, loading and freeing the language DLL, and its message source. Its fallback message names the file:
+ // "Stupid Lng.cpp error." (0x006D5EA8). Its data starts with its own copy of the language-name table (0x0070F728,
+ // the marker below), past the end of Game.cpp's data (0x0070F564), so it is its own object.
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2LanguageNames.h"
+ 
+ #include "D2Client.h"
+@@ -129,7 +132,7 @@
+ 
+ 
+ 
+-#define OFFSET(T,m) ((unsigned int)&(((T*)0)->m))
++#define OFFSET(T,m) ((D2_UINTPTR)&(((T*)0)->m))
+ 
+ struct D2DrlgStrc;
+ 
+diff -ruN a/Source/D2Client/Sound/SoundHdr.cpp b/Source/D2Client/Sound/SoundHdr.cpp
+--- a/Source/D2Client/Sound/SoundHdr.cpp	2026-12-01 13:41:42.349541930 -0800
++++ b/Source/D2Client/Sound/SoundHdr.cpp	2026-12-01 13:41:42.508839647 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -61,7 +64,7 @@
+ 
+ struct D2SlotStrc;
+ 
+-#define OFFSET(T, M) ((unsigned int)&(((T*)0)->M))
++#define OFFSET(T, M) ((D2_UINTPTR)&(((T*)0)->M))
+ 
+ struct D2ClientCacheNodeStrc;
+ 
+diff -ruN a/Source/D2Client/UI/UseItem.cpp b/Source/D2Client/UI/UseItem.cpp
+--- a/Source/D2Client/UI/UseItem.cpp	2026-12-01 13:41:42.349781771 -0800
++++ b/Source/D2Client/UI/UseItem.cpp	2026-12-01 13:41:42.502922914 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -648,12 +651,12 @@
+ }; // 0x00727900
+ 
+ extern D2MsgHandlerEntryStrc gaUseItemHandlers[8] = {
+-    { 0, 514, (void*)(unsigned int)&USEITEM_OnHotspotClick },
+-    { 0, 513, (void*)(unsigned int)&USEITEM_ClickMsg },
+-    { 0, 516, (void*)(unsigned int)&USEITEM_ClickMsg },
+-    { 0, 517, (void*)(unsigned int)&USEITEM_OnHotspotClick },
+-    { 0, 512, (void*)(unsigned int)&USEITEM_MouseMoveMsg },
+-    { 3, 27, (void*)(unsigned int)&USEITEM_OnPanelCloseMsg },
+-    { 3, 32, (void*)(unsigned int)&USEITEM_OnPanelCloseMsg },
+-    { 0, 258, (void*)(unsigned int)&USEITEM_EatMsg }
++    { 0, 514, (void*)(D2_UINTPTR)&USEITEM_OnHotspotClick },
++    { 0, 513, (void*)(D2_UINTPTR)&USEITEM_ClickMsg },
++    { 0, 516, (void*)(D2_UINTPTR)&USEITEM_ClickMsg },
++    { 0, 517, (void*)(D2_UINTPTR)&USEITEM_OnHotspotClick },
++    { 0, 512, (void*)(D2_UINTPTR)&USEITEM_MouseMoveMsg },
++    { 3, 27, (void*)(D2_UINTPTR)&USEITEM_OnPanelCloseMsg },
++    { 3, 32, (void*)(D2_UINTPTR)&USEITEM_OnPanelCloseMsg },
++    { 0, 258, (void*)(D2_UINTPTR)&USEITEM_EatMsg }
+ }; // 0x00727950
+diff -ruN a/Source/D2Client/UI/automap.cpp b/Source/D2Client/UI/automap.cpp
+--- a/Source/D2Client/UI/automap.cpp	2026-12-01 13:41:42.349650403 -0800
++++ b/Source/D2Client/UI/automap.cpp	2026-12-01 13:41:42.493299783 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifdef _WIN64
+ #include <intrin.h>
+ #endif
+@@ -41,7 +44,7 @@
+ #include "D2ClientWardenModule.h"
+ #include "D2LangDecls.h"
+ 
+-#define OFFSET(T, M) ((unsigned int)&(((T*)0)->M))
++#define OFFSET(T, M) ((D2_UINTPTR)&(((T*)0)->M))
+ 
+ #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
+ 
+diff -ruN a/Source/D2Client/UI/chat.cpp b/Source/D2Client/UI/chat.cpp
+--- a/Source/D2Client/UI/chat.cpp	2026-12-01 13:41:42.350264616 -0800
++++ b/Source/D2Client/UI/chat.cpp	2026-12-01 13:41:42.507485123 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2Client.h"
+ #include "D2ClientFuncs.h"
+ #include "D2Constants.h"
+@@ -1951,31 +1954,31 @@
+ 
+ extern "C" struct d2data_00712F4C_t gData_00712F4C = {
+     { 0x00, 0x00, 0x00, 0x00, 0x02, 0x01 },
+-    (const void*)(unsigned int)&CHAT_OnChatChar,
++    (const void*)(D2_UINTPTR)&CHAT_OnChatChar,
+     { 0x03, 0x00, 0x00, 0x00, 0x26 },
+-    (const void*)(unsigned int)&CHAT_HandleChatKeyDown,
++    (const void*)(D2_UINTPTR)&CHAT_HandleChatKeyDown,
+     { 0x03, 0x00, 0x00, 0x00, 0x28 },
+-    (const void*)(unsigned int)&CHAT_HandleChatKeyDown,
++    (const void*)(D2_UINTPTR)&CHAT_HandleChatKeyDown,
+     { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02 },
+-    (const void*)(unsigned int)&CHAT_CloseChatOnPanelClickMsg
++    (const void*)(D2_UINTPTR)&CHAT_CloseChatOnPanelClickMsg
+ }; // 0x00712F4C
+ #pragma comment(linker, "/alternatename:?gaChatHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_00712F4C")
+ 
+ extern "C" struct d2data_00712FA8_t gData_00712FA8 = {
+     { 0x00, 0x00, 0x00, 0x00, 0x82, 0x02 },
+-    (const void*)(unsigned int)&CHAT_ImeNotifyMsg,
++    (const void*)(D2_UINTPTR)&CHAT_ImeNotifyMsg,
+     { 0x00, 0x00, 0x00, 0x00, 0x0F, 0x01 },
+-    (const void*)(unsigned int)&CHAT_OnImeComposition,
++    (const void*)(D2_UINTPTR)&CHAT_OnImeComposition,
+     { 0x00, 0x00, 0x00, 0x00, 0x0D, 0x01 },
+-    (const void*)(unsigned int)&CHAT_HandleImeStartComposition,
++    (const void*)(D2_UINTPTR)&CHAT_HandleImeStartComposition,
+     { 0x00, 0x00, 0x00, 0x00, 0x0E, 0x01 },
+-    (const void*)(unsigned int)&CHAT_ResetImeCompositionMsg,
++    (const void*)(D2_UINTPTR)&CHAT_ResetImeCompositionMsg,
+     { 0x00, 0x00, 0x00, 0x00, 0x84, 0x02 },
+-    (const void*)(unsigned int)&CHAT_SetMsgHandled,
++    (const void*)(D2_UINTPTR)&CHAT_SetMsgHandled,
+     { 0x00, 0x00, 0x00, 0x00, 0x85, 0x02 },
+-    (const void*)(unsigned int)&CHAT_SetMsgHandled,
++    (const void*)(D2_UINTPTR)&CHAT_SetMsgHandled,
+     { 0x00, 0x00, 0x00, 0x00, 0x83, 0x02 },
+-    (const void*)(unsigned int)&CHAT_SetMsgHandled
++    (const void*)(D2_UINTPTR)&CHAT_SetMsgHandled
+ }; // 0x00712FA8
+ #pragma comment(linker, "/alternatename:?gaChatInputHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_00712FA8")
+ 
+diff -ruN a/Source/D2Client/UI/dialog.cpp b/Source/D2Client/UI/dialog.cpp
+--- a/Source/D2Client/UI/dialog.cpp	2026-12-01 13:41:42.349795741 -0800
++++ b/Source/D2Client/UI/dialog.cpp	2026-12-01 13:41:42.495954916 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -1122,7 +1125,7 @@
+ 
+ extern const char* gaszDialogCels[1] = { (const char*)&gszData_00727498 }; // 0x007274AC
+ 
+-extern D2MsgHandlerEntryStrc gaDialogWheelHandlers[1] = { { 0, 522, (void*)(unsigned int)&DIALOG_WheelMsg } }; // 0x007273E4
++extern D2MsgHandlerEntryStrc gaDialogWheelHandlers[1] = { { 0, 522, (void*)(D2_UINTPTR)&DIALOG_WheelMsg } }; // 0x007273E4
+ 
+ extern "C" struct d2data_007273F0_t gData_007273F0 = {
+     { 0x03 }
+@@ -1132,38 +1135,38 @@
+ extern int gnGlobal_007273F4 = 27; // 0x007273F4
+ 
+ extern "C" struct d2data_007273F8_t gData_007273F8 = {
+-    (const void*)(unsigned int)&DIALOG_KeyMsg,
++    (const void*)(D2_UINTPTR)&DIALOG_KeyMsg,
+     { 0x03 }
+ }; // 0x007273F8
+ 
+ extern int gnGlobal_00727400 = 27; // 0x00727400
+ 
+ extern "C" struct d2data_00727404_t gData_00727404 = {
+-    (const void*)(unsigned int)&DIALOG_KeyMsg,
++    (const void*)(D2_UINTPTR)&DIALOG_KeyMsg,
+     { 0x00, 0x00, 0x00, 0x00, 0x02, 0x02 },
+-    (const void*)(unsigned int)&DIALOG_LButtonUpMsg,
++    (const void*)(D2_UINTPTR)&DIALOG_LButtonUpMsg,
+     { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02 },
+-    (const void*)(unsigned int)&DIALOG_LButtonDownMsg,
++    (const void*)(D2_UINTPTR)&DIALOG_LButtonDownMsg,
+     { 0x00, 0x00, 0x00, 0x00, 0x05, 0x02 },
+-    (const void*)(unsigned int)&DIALOG_LButtonUpMsg,
++    (const void*)(D2_UINTPTR)&DIALOG_LButtonUpMsg,
+     { 0x00, 0x00, 0x00, 0x00, 0x04, 0x02 },
+-    (const void*)(unsigned int)&DIALOG_LButtonDownMsg,
++    (const void*)(D2_UINTPTR)&DIALOG_LButtonDownMsg,
+     { 0x03, 0x00, 0x00, 0x00, 0x26 },
+-    (const void*)(unsigned int)&DIALOG_SelectPreviousAltMsg,
++    (const void*)(D2_UINTPTR)&DIALOG_SelectPreviousAltMsg,
+     { 0x03, 0x00, 0x00, 0x00, 0x28 },
+-    (const void*)(unsigned int)&DIALOG_SelectNextAltMsg,
++    (const void*)(D2_UINTPTR)&DIALOG_SelectNextAltMsg,
+     { 0x03, 0x00, 0x00, 0x00, 0x27 },
+-    (const void*)(unsigned int)&DIALOG_SelectPreviousMsg,
++    (const void*)(D2_UINTPTR)&DIALOG_SelectPreviousMsg,
+     { 0x03, 0x00, 0x00, 0x00, 0x25 },
+-    (const void*)(unsigned int)&DIALOG_SelectNextMsg,
++    (const void*)(D2_UINTPTR)&DIALOG_SelectNextMsg,
+     { 0x03, 0x00, 0x00, 0x00, 0x0D },
+-    (const void*)(unsigned int)&DIALOG_EnterMsg,
++    (const void*)(D2_UINTPTR)&DIALOG_EnterMsg,
+     { 0x03, 0x00, 0x00, 0x00, 0x1B },
+-    (const void*)(unsigned int)&ROSTERPETS_HandleDialogEscape,
++    (const void*)(D2_UINTPTR)&ROSTERPETS_HandleDialogEscape,
+     { 0x00, 0x00, 0x00, 0x00, 0x02, 0x01 },
+-    (const void*)(unsigned int)&DIALOG_KeyDownMsg,
++    (const void*)(D2_UINTPTR)&DIALOG_KeyDownMsg,
+     { 0x00, 0x00, 0x00, 0x00, 0x00, 0x02 },
+-    (const void*)(unsigned int)&DIALOG_MouseMoveMsg
++    (const void*)(D2_UINTPTR)&DIALOG_MouseMoveMsg
+ }; // 0x00727404
+ 
+ extern "C" struct d2data_007273A8_t gData_007273A8 = {
+diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
+--- a/Source/D2Client/UI/inv.cpp	2026-12-01 13:41:42.349828220 -0800
++++ b/Source/D2Client/UI/inv.cpp	2026-12-01 13:41:42.501496005 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -71,7 +74,7 @@
+ 
+ #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
+ 
+-#define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
++#define OFFSET(T,F) ((D2_UINTPTR)&(((T*)0)->F))
+ 
+ 
+ 
+diff -ruN a/Source/D2Client/UI/text.cpp b/Source/D2Client/UI/text.cpp
+--- a/Source/D2Client/UI/text.cpp	2026-12-01 13:41:42.350067160 -0800
++++ b/Source/D2Client/UI/text.cpp	2026-12-01 13:41:42.505667211 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -43,7 +46,7 @@
+ #include "D2LanguageNames.h"
+ #include "D2ClientDecls.h"
+ 
+-#define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
++#define OFFSET(T,F) ((D2_UINTPTR)&(((T*)0)->F))
+ 
+ struct D2MsgHandlerEntryStrc;
+ 
+@@ -3716,13 +3719,13 @@
+ extern int gnTextTop = 12; // 0x007225FC
+ 
+ extern D2MsgHandlerEntryStrc gaTextMsgHandlers[7] = {
+-    { 0, 517, (void*)(unsigned int)&TEXT_EatMsg },
+-    { 0, 516, (void*)(unsigned int)&D2CLIENT_CloseNPCTalk },
+-    { 0, 513, (void*)(unsigned int)&D2CLIENT_CloseNPCTalk },
+-    { 3, 27, (void*)(unsigned int)&TEXT_KeyUpMsg },
+-    { 3, 32, (void*)(unsigned int)&TEXT_KeyUpMsg },
+-    { 0, 258, (void*)(unsigned int)&TEXT_HotkeyMsg },
+-    { 0, 260, (void*)(unsigned int)&TEXT_KeyDownMsg }
++    { 0, 517, (void*)(D2_UINTPTR)&TEXT_EatMsg },
++    { 0, 516, (void*)(D2_UINTPTR)&D2CLIENT_CloseNPCTalk },
++    { 0, 513, (void*)(D2_UINTPTR)&D2CLIENT_CloseNPCTalk },
++    { 3, 27, (void*)(D2_UINTPTR)&TEXT_KeyUpMsg },
++    { 3, 32, (void*)(D2_UINTPTR)&TEXT_KeyUpMsg },
++    { 0, 258, (void*)(D2_UINTPTR)&TEXT_HotkeyMsg },
++    { 0, 260, (void*)(D2_UINTPTR)&TEXT_KeyDownMsg }
+ }; // 0x00722600
+ 
+ extern "C" const char gszFormatSound[8] = "%c%c%d"; // 0x006DA194
+diff -ruN a/Source/D2Client/UI/ui.cpp b/Source/D2Client/UI/ui.cpp
+--- a/Source/D2Client/UI/ui.cpp	2026-12-01 13:41:42.350111367 -0800
++++ b/Source/D2Client/UI/ui.cpp	2026-12-01 13:41:42.487542709 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -3731,84 +3734,84 @@
+ extern "C" struct d2data_0070F818_t gData_0070F818; // 0x0070F818
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D5F58[4] = {
+-    { 0, 513, (void*)(unsigned int)&INV_HandlePanelClick },
+-    { 0, 514, (void*)(unsigned int)&INV_NpcPanelMouseMove },
+-    { 0, 516, (void*)(unsigned int)&INV_GridClickMsg },
+-    { 0, 512, (void*)(unsigned int)&INV_UpdateInventoryHover }
++    { 0, 513, (void*)(D2_UINTPTR)&INV_HandlePanelClick },
++    { 0, 514, (void*)(D2_UINTPTR)&INV_NpcPanelMouseMove },
++    { 0, 516, (void*)(D2_UINTPTR)&INV_GridClickMsg },
++    { 0, 512, (void*)(D2_UINTPTR)&INV_UpdateInventoryHover }
+ }; // 0x006D5F58
+ #pragma comment(linker, "/alternatename:?gaInventoryHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D5F58")
+ 
+ extern const D2PanelHotkeysStrc gtNpcShopHotkeys = { 4, -1, 5, -1, -1, -1, 7, -1, (D2MsgHandlerEntryStrc *)&gaNpcShopHandlers }; // 0x006D5F88
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D5FAC[2] = {
+-    { 0, 513, (void*)(unsigned int)&SKILLTREE_OnLButtonDown },
+-    { 0, 514, (void*)(unsigned int)&sub_004ABC30 }
++    { 0, 513, (void*)(D2_UINTPTR)&SKILLTREE_OnLButtonDown },
++    { 0, 514, (void*)(D2_UINTPTR)&sub_004ABC30 }
+ }; // 0x006D5FAC
+ #pragma comment(linker, "/alternatename:?gaSkillTreeHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D5FAC")
+ 
+-extern "C" const D2MsgHandlerEntryStrc gData_006D5FC4[1] = { { 0, 513, (void*)(unsigned int)&SPELLSEL_SkillSelectClickMsg } }; // 0x006D5FC4
++extern "C" const D2MsgHandlerEntryStrc gData_006D5FC4[1] = { { 0, 513, (void*)(D2_UINTPTR)&SPELLSEL_SkillSelectClickMsg } }; // 0x006D5FC4
+ #pragma comment(linker, "/alternatename:?gaMiniSkillHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D5FC4")
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D5FD0[2] = {
+-    { 0, 513, (void*)(unsigned int)&TEXT_OnLButtonDown },
+-    { 0, 514, (void*)(unsigned int)&TEXT_OnLButtonUp }
++    { 0, 513, (void*)(D2_UINTPTR)&TEXT_OnLButtonDown },
++    { 0, 514, (void*)(D2_UINTPTR)&TEXT_OnLButtonUp }
+ }; // 0x006D5FD0
+ #pragma comment(linker, "/alternatename:?gaStatScreenHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D5FD0")
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D5FE8[2] = {
+-    { 0, 513, (void*)(unsigned int)&sub_004A66E0 },
+-    { 0, 514, (void*)(unsigned int)&TEXT_StatButtonUpMsg }
++    { 0, 513, (void*)(D2_UINTPTR)&sub_004A66E0 },
++    { 0, 514, (void*)(D2_UINTPTR)&TEXT_StatButtonUpMsg }
+ }; // 0x006D5FE8
+ #pragma comment(linker, "/alternatename:?gaNewStatsHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D5FE8")
+ 
+-extern "C" const D2MsgHandlerEntryStrc gData_006D6000[1] = { { 3, 122, (void*)(unsigned int)&HIREABLES_PetIconClickMsg } }; // 0x006D6000
++extern "C" const D2MsgHandlerEntryStrc gData_006D6000[1] = { { 3, 122, (void*)(D2_UINTPTR)&HIREABLES_PetIconClickMsg } }; // 0x006D6000
+ #pragma comment(linker, "/alternatename:?gaPetIconHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D6000")
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D600C[2] = {
+-    { 0, 513, (void*)(unsigned int)&sub_004A6790 },
+-    { 0, 514, (void*)(unsigned int)&TEXT_SkillButtonUpMsg }
++    { 0, 513, (void*)(D2_UINTPTR)&sub_004A6790 },
++    { 0, 514, (void*)(D2_UINTPTR)&TEXT_SkillButtonUpMsg }
+ }; // 0x006D600C
+ #pragma comment(linker, "/alternatename:?gaNewSkillsHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D600C")
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D6030[7] = {
+-    { 0, 513, (void*)(unsigned int)&ESCMENU_OptionMouseDown },
+-    { 0, 514, (void*)(unsigned int)&ESCMENU_OptionMouseUp },
+-    { 3, 40, (void*)(unsigned int)&ESCMENU_SelectNextOption },
+-    { 3, 38, (void*)(unsigned int)&ESCMENU_SelectPreviousOption },
+-    { 3, 37, (void*)(unsigned int)&ESCMENU_OptionKeyLeft },
+-    { 3, 39, (void*)(unsigned int)&ESCMENU_OptionKeyRight },
+-    { 3, 13, (void*)(unsigned int)&ESCMENU_OptionActivate }
++    { 0, 513, (void*)(D2_UINTPTR)&ESCMENU_OptionMouseDown },
++    { 0, 514, (void*)(D2_UINTPTR)&ESCMENU_OptionMouseUp },
++    { 3, 40, (void*)(D2_UINTPTR)&ESCMENU_SelectNextOption },
++    { 3, 38, (void*)(D2_UINTPTR)&ESCMENU_SelectPreviousOption },
++    { 3, 37, (void*)(D2_UINTPTR)&ESCMENU_OptionKeyLeft },
++    { 3, 39, (void*)(D2_UINTPTR)&ESCMENU_OptionKeyRight },
++    { 3, 13, (void*)(D2_UINTPTR)&ESCMENU_OptionActivate }
+ }; // 0x006D6030
+ #pragma comment(linker, "/alternatename:?gaEscMenuHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D6030")
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D615C[4] = {
+-    { 0, 516, (void*)(unsigned int)&TEXT_QuestButtonDownMsg },
+-    { 0, 517, (void*)(unsigned int)&TEXT_QuestButtonUpMsg },
+-    { 0, 513, (void*)(unsigned int)&TEXT_QuestButtonDownMsg },
+-    { 0, 514, (void*)(unsigned int)&TEXT_QuestButtonUpMsg }
++    { 0, 516, (void*)(D2_UINTPTR)&TEXT_QuestButtonDownMsg },
++    { 0, 517, (void*)(D2_UINTPTR)&TEXT_QuestButtonUpMsg },
++    { 0, 513, (void*)(D2_UINTPTR)&TEXT_QuestButtonDownMsg },
++    { 0, 514, (void*)(D2_UINTPTR)&TEXT_QuestButtonUpMsg }
+ }; // 0x006D615C
+ #pragma comment(linker, "/alternatename:?gaQuestLogHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D615C")
+ 
+ extern const D2PanelHotkeysStrc gtQuestScreenHotkeys = { 5, -1, 6, -1, -1, -1, -1, -1, (D2MsgHandlerEntryStrc *)&gaQuestScreenHandlers }; // 0x006D618C
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D61B0[2] = {
+-    { 0, 513, (void*)(unsigned int)&TEXT_PanelClickMsg },
+-    { 0, 516, (void*)(unsigned int)&TEXT_PanelClickMsg }
++    { 0, 513, (void*)(D2_UINTPTR)&TEXT_PanelClickMsg },
++    { 0, 516, (void*)(D2_UINTPTR)&TEXT_PanelClickMsg }
+ }; // 0x006D61B0
+ #pragma comment(linker, "/alternatename:?gaIniScrollHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D61B0")
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D61C8[5] = {
+-    { 0, 513, (void*)(unsigned int)&TEXT_WaypointMouseDown },
+-    { 0, 514, (void*)(unsigned int)&TEXT_OnWaypointMouseUp },
+-    { 0, 516, (void*)(unsigned int)&TEXT_WaypointMouseDown },
+-    { 0, 517, (void*)(unsigned int)&TEXT_OnWaypointMouseUp },
+-    { 0, 258, (void*)(unsigned int)&TEXT_WaypointKeyMsg }
++    { 0, 513, (void*)(D2_UINTPTR)&TEXT_WaypointMouseDown },
++    { 0, 514, (void*)(D2_UINTPTR)&TEXT_OnWaypointMouseUp },
++    { 0, 516, (void*)(D2_UINTPTR)&TEXT_WaypointMouseDown },
++    { 0, 517, (void*)(D2_UINTPTR)&TEXT_OnWaypointMouseUp },
++    { 0, 258, (void*)(D2_UINTPTR)&TEXT_WaypointKeyMsg }
+ }; // 0x006D61C8
+ #pragma comment(linker, "/alternatename:?gaWaypointHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D61C8")
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D621C[2] = {
+-    { 0, 513, (void*)(unsigned int)&TEXT_OnRosterMouseDown },
+-    { 0, 514, (void*)(unsigned int)&sub_0049BDD0 }
++    { 0, 513, (void*)(D2_UINTPTR)&TEXT_OnRosterMouseDown },
++    { 0, 514, (void*)(D2_UINTPTR)&sub_0049BDD0 }
+ }; // 0x006D621C
+ #pragma comment(linker, "/alternatename:?gaPartyScreenHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D621C")
+ 
+@@ -3821,86 +3824,86 @@
+ extern const D2PanelHotkeysStrc gtBeltRowsHotkeys = { 0, -1, 1, -1, -1, -1, -1, -1, (D2MsgHandlerEntryStrc *)&gaBeltRowsHandlers }; // 0x006D62A0
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D6318[3] = {
+-    { 0, 513, (void*)(unsigned int)&WARDENCLIENT_HandlePetIconClick },
+-    { 0, 512, (void*)(unsigned int)&HIREABLES_HirelingIconHoverMsg },
+-    { 0, 516, (void*)(unsigned int)&HIREABLES_HirelingIconClickMsg }
++    { 0, 513, (void*)(D2_UINTPTR)&WARDENCLIENT_HandlePetIconClick },
++    { 0, 512, (void*)(D2_UINTPTR)&HIREABLES_HirelingIconHoverMsg },
++    { 0, 516, (void*)(D2_UINTPTR)&HIREABLES_HirelingIconClickMsg }
+ }; // 0x006D6318
+ #pragma comment(linker, "/alternatename:?gaHireIconHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D6318")
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D633C[3] = {
+-    { 0, 513, (void*)(unsigned int)&INV_MercPanelClickMsg },
+-    { 0, 514, (void*)(unsigned int)&INV_MercInvClickMsg },
+-    { 0, 512, (void*)(unsigned int)&INV_MercPanelHoverMsg }
++    { 0, 513, (void*)(D2_UINTPTR)&INV_MercPanelClickMsg },
++    { 0, 514, (void*)(D2_UINTPTR)&INV_MercInvClickMsg },
++    { 0, 512, (void*)(D2_UINTPTR)&INV_MercPanelHoverMsg }
+ }; // 0x006D633C
+ #pragma comment(linker, "/alternatename:?gaMercInvHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D633C")
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D6360[2] = {
+-    { 0, 513, (void*)(unsigned int)&INV_CloseRecipeScrollClickMsg },
+-    { 0, 512, (void*)(unsigned int)&sub_0048BDF0_Nop }
++    { 0, 513, (void*)(D2_UINTPTR)&INV_CloseRecipeScrollClickMsg },
++    { 0, 512, (void*)(D2_UINTPTR)&sub_0048BDF0_Nop }
+ }; // 0x006D6360
+ #pragma comment(linker, "/alternatename:?gaRecipeScrollHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D6360")
+ 
+ extern D2MsgHandlerEntryStrc gaNpcShopHandlers[8] = {
+-    { 0, 516, (void*)(unsigned int)&INV_InventoryClickMsg },
+-    { 0, 513, (void*)(unsigned int)&sub_00491D20 },
+-    { 0, 514, (void*)(unsigned int)&sub_00488B00 },
+-    { 0, 512, (void*)(unsigned int)&INV_NpcShopMouseMoveMsg },
+-    { 3, 27, (void*)(unsigned int)&INV_ResetShopCursorMsg },
+-    { 3, 32, (void*)(unsigned int)&INV_ResetShopCursorMsg },
+-    { 3, 13, (void*)(unsigned int)&INV_OpenChatKeyMsg },
+-    { 3, 87, (void*)(unsigned int)&INV_WeaponSwapKeyMsg }
++    { 0, 516, (void*)(D2_UINTPTR)&INV_InventoryClickMsg },
++    { 0, 513, (void*)(D2_UINTPTR)&sub_00491D20 },
++    { 0, 514, (void*)(D2_UINTPTR)&sub_00488B00 },
++    { 0, 512, (void*)(D2_UINTPTR)&INV_NpcShopMouseMoveMsg },
++    { 3, 27, (void*)(D2_UINTPTR)&INV_ResetShopCursorMsg },
++    { 3, 32, (void*)(D2_UINTPTR)&INV_ResetShopCursorMsg },
++    { 3, 13, (void*)(D2_UINTPTR)&INV_OpenChatKeyMsg },
++    { 3, 87, (void*)(D2_UINTPTR)&INV_WeaponSwapKeyMsg }
+ }; // 0x0070F878
+ 
+ extern D2MsgHandlerEntryStrc gaQuestScreenHandlers[7] = {
+-    { 0, 516, (void*)(unsigned int)&sub_004A3E40 },
+-    { 0, 517, (void*)(unsigned int)&TEXT_QuestLButtonUpMsg },
+-    { 0, 513, (void*)(unsigned int)&sub_004A3E40 },
+-    { 0, 514, (void*)(unsigned int)&TEXT_QuestLButtonUpMsg },
+-    { 3, 27, (void*)(unsigned int)&TEXT_CloseQuestPanelMsg },
+-    { 3, 27, (void*)(unsigned int)&TEXT_CloseQuestPanelMsg },
+-    { 3, 27, (void*)(unsigned int)&TEXT_CloseQuestPanelMsg }
++    { 0, 516, (void*)(D2_UINTPTR)&sub_004A3E40 },
++    { 0, 517, (void*)(D2_UINTPTR)&TEXT_QuestLButtonUpMsg },
++    { 0, 513, (void*)(D2_UINTPTR)&sub_004A3E40 },
++    { 0, 514, (void*)(D2_UINTPTR)&TEXT_QuestLButtonUpMsg },
++    { 3, 27, (void*)(D2_UINTPTR)&TEXT_CloseQuestPanelMsg },
++    { 3, 27, (void*)(D2_UINTPTR)&TEXT_CloseQuestPanelMsg },
++    { 3, 27, (void*)(D2_UINTPTR)&TEXT_CloseQuestPanelMsg }
+ }; // 0x0070F8D8
+ 
+ extern D2MsgHandlerEntryStrc gaMpTradeHandlers[13] = {
+-    { 0, 516, (void*)(unsigned int)&INV_ConsumeMsg },
+-    { 0, 517, (void*)(unsigned int)&INV_ConsumeMsg },
+-    { 0, 513, (void*)(unsigned int)&sub_00492310 },
+-    { 0, 514, (void*)(unsigned int)&INV_TradePanelMsg },
+-    { 0, 512, (void*)(unsigned int)&INV_TradeMouseMoveMsg },
+-    { 3, 27, (void*)(unsigned int)&INV_TradeCancelMsg },
+-    { 3, 32, (void*)(unsigned int)&INV_TradeCancelMsg },
+-    { 3, 192, (void*)(unsigned int)&INV_KeyNoRepeatMsg },
+-    { 3, 13, (void*)(unsigned int)&INV_OpenChatKeyMsg },
+-    { 3, 32, (void*)(unsigned int)&INV_TradeCancelMsg },
+-    { 3, 192, (void*)(unsigned int)&INV_KeyNoRepeatMsg },
+-    { 3, 78, (void*)(unsigned int)&SCMD_HandleResetMessage },
+-    { 3, 87, (void*)(unsigned int)&INV_WeaponSwapKeyMsg }
++    { 0, 516, (void*)(D2_UINTPTR)&INV_ConsumeMsg },
++    { 0, 517, (void*)(D2_UINTPTR)&INV_ConsumeMsg },
++    { 0, 513, (void*)(D2_UINTPTR)&sub_00492310 },
++    { 0, 514, (void*)(D2_UINTPTR)&INV_TradePanelMsg },
++    { 0, 512, (void*)(D2_UINTPTR)&INV_TradeMouseMoveMsg },
++    { 3, 27, (void*)(D2_UINTPTR)&INV_TradeCancelMsg },
++    { 3, 32, (void*)(D2_UINTPTR)&INV_TradeCancelMsg },
++    { 3, 192, (void*)(D2_UINTPTR)&INV_KeyNoRepeatMsg },
++    { 3, 13, (void*)(D2_UINTPTR)&INV_OpenChatKeyMsg },
++    { 3, 32, (void*)(D2_UINTPTR)&INV_TradeCancelMsg },
++    { 3, 192, (void*)(D2_UINTPTR)&INV_KeyNoRepeatMsg },
++    { 3, 78, (void*)(D2_UINTPTR)&SCMD_HandleResetMessage },
++    { 3, 87, (void*)(D2_UINTPTR)&INV_WeaponSwapKeyMsg }
+ }; // 0x0070F930
+ 
+ extern D2MsgHandlerEntryStrc gaStashHandlers[8] = {
+-    { 0, 516, (void*)(unsigned int)&INV_InventoryClickMsg },
+-    { 0, 513, (void*)(unsigned int)&INV_StashButtonDownMsg },
+-    { 0, 514, (void*)(unsigned int)&INV_StashClickMsg },
+-    { 0, 512, (void*)(unsigned int)&INV_StashMouseMoveMsg },
+-    { 3, 27, (void*)(unsigned int)&INV_StashCloseMsg },
+-    { 3, 32, (void*)(unsigned int)&INV_StashCloseMsg },
+-    { 3, 13, (void*)(unsigned int)&INV_OpenChatKeyMsg },
+-    { 3, 87, (void*)(unsigned int)&INV_WeaponSwapKeyMsg }
++    { 0, 516, (void*)(D2_UINTPTR)&INV_InventoryClickMsg },
++    { 0, 513, (void*)(D2_UINTPTR)&INV_StashButtonDownMsg },
++    { 0, 514, (void*)(D2_UINTPTR)&INV_StashClickMsg },
++    { 0, 512, (void*)(D2_UINTPTR)&INV_StashMouseMoveMsg },
++    { 3, 27, (void*)(D2_UINTPTR)&INV_StashCloseMsg },
++    { 3, 32, (void*)(D2_UINTPTR)&INV_StashCloseMsg },
++    { 3, 13, (void*)(D2_UINTPTR)&INV_OpenChatKeyMsg },
++    { 3, 87, (void*)(D2_UINTPTR)&INV_WeaponSwapKeyMsg }
+ }; // 0x0070F9D0
+ 
+ extern D2MsgHandlerEntryStrc gaCubeHandlers[7] = {
+-    { 0, 516, (void*)(unsigned int)&INV_InventoryClickMsg },
+-    { 0, 513, (void*)(unsigned int)&INV_CubeButtonUpMsg },
+-    { 0, 514, (void*)(unsigned int)&INV_CubeClickMsg },
+-    { 0, 512, (void*)(unsigned int)&INV_CubeMouseMoveMsg },
+-    { 3, 27, (void*)(unsigned int)&INV_CubeCloseMsg },
+-    { 3, 32, (void*)(unsigned int)&INV_CubeCloseMsg },
+-    { 3, 13, (void*)(unsigned int)&INV_OpenChatKeyMsg }
++    { 0, 516, (void*)(D2_UINTPTR)&INV_InventoryClickMsg },
++    { 0, 513, (void*)(D2_UINTPTR)&INV_CubeButtonUpMsg },
++    { 0, 514, (void*)(D2_UINTPTR)&INV_CubeClickMsg },
++    { 0, 512, (void*)(D2_UINTPTR)&INV_CubeMouseMoveMsg },
++    { 3, 27, (void*)(D2_UINTPTR)&INV_CubeCloseMsg },
++    { 3, 32, (void*)(D2_UINTPTR)&INV_CubeCloseMsg },
++    { 3, 13, (void*)(D2_UINTPTR)&INV_OpenChatKeyMsg }
+ }; // 0x0070FA30
+ 
+ extern D2MsgHandlerEntryStrc gaBeltRowsHandlers[2] = {
+-    { 3, 32, (void*)(unsigned int)&PANEL_CloseUIVarsMsg },
+-    { 3, 32, (void*)(unsigned int)&PANEL_CloseUIVarsMsg }
++    { 3, 32, (void*)(D2_UINTPTR)&PANEL_CloseUIVarsMsg },
++    { 3, 32, (void*)(D2_UINTPTR)&PANEL_CloseUIVarsMsg }
+ }; // 0x0070FA84
+ 
+ extern int gbUIVarDelayEnabled = 1; // 0x0070FA9C
+@@ -3920,74 +3923,74 @@
+     1, 1, 0, 0, 1, 1
+ }; // 0x006D6378
+ 
+-extern "C" const D2MsgHandlerEntryStrc gData_006D6024[1] = { { 0, 522, (void*)(unsigned int)&TEXT_KeyConfigWheelMsg } }; // 0x006D6024
++extern "C" const D2MsgHandlerEntryStrc gData_006D6024[1] = { { 0, 522, (void*)(D2_UINTPTR)&TEXT_KeyConfigWheelMsg } }; // 0x006D6024
+ #pragma comment(linker, "/alternatename:?gaKeyConfigWheelHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D6024")
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D6084[5] = {
+-    { 3, 38, (void*)(unsigned int)&AUTOMAP_DecreaseBaseY },
+-    { 3, 40, (void*)(unsigned int)&AUTOMAP_IncreaseBaseY },
+-    { 3, 39, (void*)(unsigned int)&AUTOMAP_IncreaseBaseX },
+-    { 3, 37, (void*)(unsigned int)&AUTOMAP_DecreaseBaseX },
+-    { 3, 35, (void*)(unsigned int)&sub_00457510_Nop }
++    { 3, 38, (void*)(D2_UINTPTR)&AUTOMAP_DecreaseBaseY },
++    { 3, 40, (void*)(D2_UINTPTR)&AUTOMAP_IncreaseBaseY },
++    { 3, 39, (void*)(D2_UINTPTR)&AUTOMAP_IncreaseBaseX },
++    { 3, 37, (void*)(D2_UINTPTR)&AUTOMAP_DecreaseBaseX },
++    { 3, 35, (void*)(D2_UINTPTR)&sub_00457510_Nop }
+ }; // 0x006D6084
+ #pragma comment(linker, "/alternatename:?gaAutomapHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D6084")
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D60C0[13] = {
+-    { 0, 513, (void*)(unsigned int)&ROSTERPETS_HandlePanelButtonDown },
+-    { 0, 514, (void*)(unsigned int)&TEXT_KeyConfigButtonUpMsg },
+-    { 0, 516, (void*)(unsigned int)&ROSTERPETS_HandlePanelButtonDown },
+-    { 0, 517, (void*)(unsigned int)&TEXT_KeyConfigButtonUpMsg },
+-    { 3, 40, (void*)(unsigned int)&TEXT_NextEntryMsg },
+-    { 3, 38, (void*)(unsigned int)&TEXT_PrevEntryMsg },
+-    { 3, 37, (void*)(unsigned int)&TEXT_SelectSecondaryColumnMsg },
+-    { 3, 39, (void*)(unsigned int)&TEXT_SelectPrimaryColumnMsg },
+-    { 3, 13, (void*)(unsigned int)&TEXT_ApplyEntryMsg },
+-    { 3, 46, (void*)(unsigned int)&TEXT_ClearEntryKeyMsg },
+-    { 3, 8, (void*)(unsigned int)&TEXT_ClearEntryKeyMsg },
+-    { 3, 27, (void*)(unsigned int)&TEXT_CancelKeyConfigMsg },
+-    { 3, 32, (void*)(unsigned int)&TEXT_CancelKeyConfigMsg }
++    { 0, 513, (void*)(D2_UINTPTR)&ROSTERPETS_HandlePanelButtonDown },
++    { 0, 514, (void*)(D2_UINTPTR)&TEXT_KeyConfigButtonUpMsg },
++    { 0, 516, (void*)(D2_UINTPTR)&ROSTERPETS_HandlePanelButtonDown },
++    { 0, 517, (void*)(D2_UINTPTR)&TEXT_KeyConfigButtonUpMsg },
++    { 3, 40, (void*)(D2_UINTPTR)&TEXT_NextEntryMsg },
++    { 3, 38, (void*)(D2_UINTPTR)&TEXT_PrevEntryMsg },
++    { 3, 37, (void*)(D2_UINTPTR)&TEXT_SelectSecondaryColumnMsg },
++    { 3, 39, (void*)(D2_UINTPTR)&TEXT_SelectPrimaryColumnMsg },
++    { 3, 13, (void*)(D2_UINTPTR)&TEXT_ApplyEntryMsg },
++    { 3, 46, (void*)(D2_UINTPTR)&TEXT_ClearEntryKeyMsg },
++    { 3, 8, (void*)(D2_UINTPTR)&TEXT_ClearEntryKeyMsg },
++    { 3, 27, (void*)(D2_UINTPTR)&TEXT_CancelKeyConfigMsg },
++    { 3, 32, (void*)(D2_UINTPTR)&TEXT_CancelKeyConfigMsg }
+ }; // 0x006D60C0
+ #pragma comment(linker, "/alternatename:?gaKeyConfigHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D60C0")
+ 
+ extern "C" const struct d2data_006D6204_t gData_006D6204 = {
+     { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02 },
+-    (const void*)(unsigned int)&MINIPANEL_SlotsClick,
++    (const void*)(D2_UINTPTR)&MINIPANEL_SlotsClick,
+     { 0x00, 0x00, 0x00, 0x00, 0x02, 0x02 },
+-    (const void*)(unsigned int)&MINIPANEL_SlotsClickMsg
++    (const void*)(D2_UINTPTR)&MINIPANEL_SlotsClickMsg
+ }; // 0x006D6204
+ #pragma comment(linker, "/alternatename:?gtMiniPanelHandlers_006D6204@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D6204")
+ 
+ extern "C" const struct d2data_006D62C4_t gData_006D62C4 = {
+     { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02 },
+-    (const void*)(unsigned int)&ROSTERPETS_HandleHelpButtonDown,
++    (const void*)(D2_UINTPTR)&ROSTERPETS_HandleHelpButtonDown,
+     { 0x00, 0x00, 0x00, 0x00, 0x02, 0x02 },
+-    (const void*)(unsigned int)&INV_HelpCloseButtonMsg,
++    (const void*)(D2_UINTPTR)&INV_HelpCloseButtonMsg,
+     { 0x03, 0x00, 0x00, 0x00, 0x20 },
+-    (const void*)(unsigned int)&INV_OnKeyCloseHelp,
++    (const void*)(D2_UINTPTR)&INV_OnKeyCloseHelp,
+     { 0x03, 0x00, 0x00, 0x00, 0x1B },
+-    (const void*)(unsigned int)&INV_OnKeyCloseHelp,
++    (const void*)(D2_UINTPTR)&INV_OnKeyCloseHelp,
+     { 0x00, 0x00, 0x00, 0x00, 0x02, 0x01 },
+-    (const void*)(unsigned int)&sub_00494FB0_Nop
++    (const void*)(D2_UINTPTR)&sub_00494FB0_Nop
+ }; // 0x006D62C4
+ #pragma comment(linker, "/alternatename:?gtUIVar33Handlers_006D62C4@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D62C4")
+ 
+ extern "C" const struct d2data_006D5F28_t gData_006D5F28 = {
+     { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02 },
+-    (const void*)(unsigned int)&PANEL_OnMouseClick,
++    (const void*)(D2_UINTPTR)&PANEL_OnMouseClick,
+     { 0x00, 0x00, 0x00, 0x00, 0x02, 0x02 },
+-    (const void*)(unsigned int)&PANEL_BeltMouseReleaseMsg,
++    (const void*)(D2_UINTPTR)&PANEL_BeltMouseReleaseMsg,
+     { 0x00, 0x00, 0x00, 0x00, 0x00, 0x02 },
+-    (const void*)(unsigned int)&PANEL_BeltMouseMove,
++    (const void*)(D2_UINTPTR)&PANEL_BeltMouseMove,
+     { 0x00, 0x00, 0x00, 0x00, 0x04, 0x02 },
+-    (const void*)(unsigned int)&PANEL_BeltClickMsg
++    (const void*)(D2_UINTPTR)&PANEL_BeltClickMsg
+ }; // 0x006D5F28
+ #pragma comment(linker, "/alternatename:?gaGameUIHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D5F28")
+ 
+ extern "C" const struct d2data_006D6300_t gData_006D6300 = {
+     { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02 },
+-    (const void*)(unsigned int)&HIREABLES_ButtonDownMsg,
++    (const void*)(D2_UINTPTR)&HIREABLES_ButtonDownMsg,
+     { 0x00, 0x00, 0x00, 0x00, 0x02, 0x02 },
+-    (const void*)(unsigned int)&HIREABLES_ButtonUpMsg
++    (const void*)(D2_UINTPTR)&HIREABLES_ButtonUpMsg
+ }; // 0x006D6300
+ #pragma comment(linker, "/alternatename:?gaHelpButtonHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D6300")
+ 
+diff -ruN a/Source/D2Client/UNIT/Item.cpp b/Source/D2Client/UNIT/Item.cpp
+--- a/Source/D2Client/UNIT/Item.cpp	2026-12-01 13:41:42.350445589 -0800
++++ b/Source/D2Client/UNIT/Item.cpp	2026-12-01 13:41:42.518750397 -0800
+@@ -3523,7 +3523,7 @@
+ extern "C" struct d2data_00727A4C_t gData_00727A4C; // 0x00727A4C
+ extern "C" struct d2data_007279EC_t gData_007279EC; // 0x007279EC
+ 
+-extern void* gpfnClientStateEvents[2] = { 0, (void*)(unsigned int)&SKILLDESC_OwnerMissileEvent }; // 0x00727DB4
++extern void* gpfnClientStateEvents[2] = { 0, (void*)(D2_UINTPTR)&SKILLDESC_OwnerMissileEvent }; // 0x00727DB4
+ 
+ extern int gaCursorKind[2] = { 0, 2 }; // 0x00727A40
+ 
+diff -ruN a/Source/D2Client/UNIT/Monster.cpp b/Source/D2Client/UNIT/Monster.cpp
+--- a/Source/D2Client/UNIT/Monster.cpp	2026-12-01 13:41:42.350382978 -0800
++++ b/Source/D2Client/UNIT/Monster.cpp	2026-12-01 13:41:42.516829315 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2MissileIds.h"
+ #include "D2StateIds.h"
+ #include "D2MonsterIds.h"
+@@ -32,7 +35,7 @@
+ 
+ #define STAT_ARMORCLASS_VS_HTH 33
+ 
+-#define H12_OFFSET(s, m) ((unsigned int)&((s*)0)->m)
++#define H12_OFFSET(s, m) ((D2_UINTPTR)&((s*)0)->m)
+ 
+ struct D2PoolSystemStrc;
+ struct D2R01LightStrc;
+diff -ruN a/Source/D2Client/Unknown_0044B400.cpp b/Source/D2Client/Unknown_0044B400.cpp
+--- a/Source/D2Client/Unknown_0044B400.cpp	2026-12-01 13:41:42.351296608 -0800
++++ b/Source/D2Client/Unknown_0044B400.cpp	2026-12-01 13:41:42.477210166 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2LanguageNames.h"
+ #include "D2Client.h"
+ #include "D2ClientFuncs.h"
+@@ -264,6 +267,6 @@
+ extern "C" struct d2data_0070EE0C_t gData_0070EE0C; // 0x0070EE0C
+ 
+ extern "C" struct d2data_0070EE0C_t gData_0070EE0C = {
+-    (const void*)(unsigned int)&WINMAIN_RunLauncher
++    (const void*)(D2_UINTPTR)&WINMAIN_RunLauncher
+ }; // 0x0070EE0C
+ #pragma comment(linker, "/alternatename:?gtClientInterface@@3UD2ClientInterfaceStrc@@A=_gData_0070EE0C")
+diff -ruN a/Source/D2Client/Unknown_00451E70.cpp b/Source/D2Client/Unknown_00451E70.cpp
+--- a/Source/D2Client/Unknown_00451E70.cpp	2026-12-01 13:41:42.351052955 -0800
++++ b/Source/D2Client/Unknown_00451E70.cpp	2026-12-01 13:41:42.475114927 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -283,10 +286,10 @@
+ extern int gbClientAppActive = 1; // 0x0070F7E0
+ 
+ extern D2MsgHandlerEntryStrc gaWindowMsgHandlers[4] = {
+-    { 0, 2, (void*)(unsigned int)&SCMD_HandleQuitMessage },
+-    { 0, 28, (void*)(unsigned int)&SCMD_OnActivateApp },
+-    { 0, 132, (void*)(unsigned int)&SCMD_HandleDefaultMessage },
+-    { 1, 40100, (void*)(unsigned int)&SCMD_HandleCloseMessage }
++    { 0, 2, (void*)(D2_UINTPTR)&SCMD_HandleQuitMessage },
++    { 0, 28, (void*)(D2_UINTPTR)&SCMD_OnActivateApp },
++    { 0, 132, (void*)(D2_UINTPTR)&SCMD_HandleDefaultMessage },
++    { 1, 40100, (void*)(D2_UINTPTR)&SCMD_HandleCloseMessage }
+ }; // 0x0070F7E4
+ 
+ 
+diff -ruN a/Source/D2Client/Unknown_00460420.cpp b/Source/D2Client/Unknown_00460420.cpp
+--- a/Source/D2Client/Unknown_00460420.cpp	2026-12-01 13:41:42.351340479 -0800
++++ b/Source/D2Client/Unknown_00460420.cpp	2026-12-01 13:41:42.475774688 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2LanguageNames.h"
+ 
+ #include "D2Client.h"
+@@ -478,15 +481,15 @@
+ }
+ 
+ extern D2MsgHandlerEntryStrc gaPopupHandlers[4] = {
+-    { 0, 513, (void*)(unsigned int)&AUTOMAP_PopupButtonDownMsg },
+-    { 0, 514, (void*)(unsigned int)&ROSTERPETS_HandlePopupButtonUp },
+-    { 3, 27, (void*)(unsigned int)&SCMD_HandlePopupEscape },
+-    { 3, 13, (void*)(unsigned int)&SCMD_ConfirmPopup }
++    { 0, 513, (void*)(D2_UINTPTR)&AUTOMAP_PopupButtonDownMsg },
++    { 0, 514, (void*)(D2_UINTPTR)&ROSTERPETS_HandlePopupButtonUp },
++    { 3, 27, (void*)(D2_UINTPTR)&SCMD_HandlePopupEscape },
++    { 3, 13, (void*)(D2_UINTPTR)&SCMD_ConfirmPopup }
+ }; // 0x00711D40
+ 
+ extern D2MsgHandlerEntryStrc gaOkCancelHandlers[4] = {
+-    { 0, 513, (void*)(unsigned int)&AUTOMAP_PopupTwoButtonDownMsg },
+-    { 0, 514, (void*)(unsigned int)&AUTOMAP_PopupTwoButtonUpMsg },
+-    { 3, 27, (void*)(unsigned int)&UI_SetCancelFlag },
+-    { 3, 13, (void*)(unsigned int)&SCMD_ConfirmOkCancelPopup }
++    { 0, 513, (void*)(D2_UINTPTR)&AUTOMAP_PopupTwoButtonDownMsg },
++    { 0, 514, (void*)(D2_UINTPTR)&AUTOMAP_PopupTwoButtonUpMsg },
++    { 3, 27, (void*)(D2_UINTPTR)&UI_SetCancelFlag },
++    { 3, 13, (void*)(D2_UINTPTR)&SCMD_ConfirmOkCancelPopup }
+ }; // 0x00711D70
+diff -ruN a/Source/D2Client/Unknown_00482C70.cpp b/Source/D2Client/Unknown_00482C70.cpp
+--- a/Source/D2Client/Unknown_00482C70.cpp	2026-12-01 13:41:42.351390614 -0800
++++ b/Source/D2Client/Unknown_00482C70.cpp	2026-12-01 13:41:42.478554238 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2LanguageNames.h"
+ #include "D2ClientUi.h"
+ #include "D2Txt.h"
+@@ -44,7 +47,7 @@
+ 
+ #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
+ 
+-#define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
++#define OFFSET(T,F) ((D2_UINTPTR)&(((T*)0)->F))
+ 
+ struct D2CelFileStrc;
+ 
+diff -ruN a/Source/D2Client/Unknown_004A43E0.cpp b/Source/D2Client/Unknown_004A43E0.cpp
+--- a/Source/D2Client/Unknown_004A43E0.cpp	2026-12-01 13:41:42.351130904 -0800
++++ b/Source/D2Client/Unknown_004A43E0.cpp	2026-12-01 13:41:42.470194274 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -45,7 +48,7 @@
+ #include "D2HellApi.h"
+ #include "D2LangDecls.h"
+ 
+-#define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
++#define OFFSET(T,F) ((D2_UINTPTR)&(((T*)0)->F))
+ 
+ struct D2MsgHandlerEntryStrc;
+ 
+@@ -1976,34 +1979,34 @@
+     { 41, 0xF8D }
+ }; // 0x00724468
+ 
+-extern D2MsgHandlerEntryStrc gaKeyCaptureMButtonHandlers[1] = { { 0, 519, (void*)(unsigned int)&TEXT_WheelCaptureMsg } }; // 0x0072472C
++extern D2MsgHandlerEntryStrc gaKeyCaptureMButtonHandlers[1] = { { 0, 519, (void*)(D2_UINTPTR)&TEXT_WheelCaptureMsg } }; // 0x0072472C
+ 
+ extern D2MsgHandlerEntryStrc gaKeyCaptureHandlers[6] = {
+-    { 0, 513, (void*)(unsigned int)&TEXT_RegisterPressMsgHandler },
+-    { 0, 516, (void*)(unsigned int)&TEXT_RegisterPressMsgHandler },
+-    { 0, 256, (void*)(unsigned int)&TEXT_KeyDownMsgHandler },
+-    { 0, 260, (void*)(unsigned int)&TEXT_KeyDownMsgHandler },
+-    { 0, 257, (void*)(unsigned int)&TEXT_KeyUpMsgHandler },
+-    { 0, 261, (void*)(unsigned int)&TEXT_KeyUpMsgHandler }
++    { 0, 513, (void*)(D2_UINTPTR)&TEXT_RegisterPressMsgHandler },
++    { 0, 516, (void*)(D2_UINTPTR)&TEXT_RegisterPressMsgHandler },
++    { 0, 256, (void*)(D2_UINTPTR)&TEXT_KeyDownMsgHandler },
++    { 0, 260, (void*)(D2_UINTPTR)&TEXT_KeyDownMsgHandler },
++    { 0, 257, (void*)(D2_UINTPTR)&TEXT_KeyUpMsgHandler },
++    { 0, 261, (void*)(D2_UINTPTR)&TEXT_KeyUpMsgHandler }
+ }; // 0x00724738
+ 
+-extern D2MsgHandlerEntryStrc gaKeyCaptureXButtonHandlers[1] = { { 0, 523, (void*)(unsigned int)&TEXT_ButtonCaptureMsg } }; // 0x00724780
++extern D2MsgHandlerEntryStrc gaKeyCaptureXButtonHandlers[1] = { { 0, 523, (void*)(D2_UINTPTR)&TEXT_ButtonCaptureMsg } }; // 0x00724780
+ 
+-extern D2MsgHandlerEntryStrc gaKeyCaptureWheelHandlers[1] = { { 0, 522, (void*)(unsigned int)&TEXT_WheelMsgHandler } }; // 0x0072478C
++extern D2MsgHandlerEntryStrc gaKeyCaptureWheelHandlers[1] = { { 0, 522, (void*)(D2_UINTPTR)&TEXT_WheelMsgHandler } }; // 0x0072478C
+ 
+ extern "C" struct d2data_007246D8_t gData_007246D8 = {
+     { 0x86, 0x0F },
+-    (const void*)(unsigned int)&TEXT_CancelKeyConfig,
++    (const void*)(D2_UINTPTR)&TEXT_CancelKeyConfig,
+     {
+         0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x84, 0x0F
+     },
+-    (const void*)(unsigned int)&TEXT_ResetKeyConfigDefaults,
++    (const void*)(D2_UINTPTR)&TEXT_ResetKeyConfigDefaults,
+     {
+         0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x85, 0x0F
+     },
+-    (const void*)(unsigned int)&TEXT_AcceptKeyConfig,
++    (const void*)(D2_UINTPTR)&TEXT_AcceptKeyConfig,
+     { 0x02 }
+ }; // 0x007246D8
+ #pragma comment(linker, "/alternatename:?gaKeyConfigButtons@@3PAUD2KeyConfigButtonStrc@@A=_gData_007246D8")
+diff -ruN a/Source/D2Client/Unknown_004A6460.cpp b/Source/D2Client/Unknown_004A6460.cpp
+--- a/Source/D2Client/Unknown_004A6460.cpp	2026-12-01 13:41:42.351153923 -0800
++++ b/Source/D2Client/Unknown_004A6460.cpp	2026-12-01 13:41:42.471929814 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -46,7 +49,7 @@
+ #include "D2HellApi.h"
+ #include "D2LangDecls.h"
+ 
+-#define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
++#define OFFSET(T,F) ((D2_UINTPTR)&(((T*)0)->F))
+ 
+ struct D2MsgHandlerEntryStrc;
+ 
+diff -ruN a/Source/D2Common/D2Common.h b/Source/D2Common/D2Common.h
+--- a/Source/D2Common/D2Common.h	2026-12-01 13:41:42.353755580 -0800
++++ b/Source/D2Common/D2Common.h	2026-12-01 13:41:42.403030262 -0800
+@@ -1,5 +1,8 @@
+ #pragma once
+ 
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ struct D2PoolSystemStrc;
+ struct D2ActiveRoomStrc;
+ struct D2BitBufferStrc;
+@@ -340,7 +343,7 @@
+ #define NUM_ENVIRONMENT_CYCLES 6
+ #define NUM_GRID_BODYLOCS 11
+ #define NUM_TIME_RATES 3
+-#define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
++#define OFFSET(T,F) ((D2_UINTPTR)&(((T*)0)->F))
+ #define OPDATA_COUNT 16
+ #define OPSTAT_COUNT 3
+ #define PATHTYPE_BLESSEDHAMMER 14
+diff -ruN a/Source/D2Common/DRLG/OutDesr.cpp b/Source/D2Common/DRLG/OutDesr.cpp
+--- a/Source/D2Common/DRLG/OutDesr.cpp	2026-12-01 13:41:42.352296775 -0800
++++ b/Source/D2Common/DRLG/OutDesr.cpp	2026-12-01 13:41:42.421828767 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2LevelIds.h"
+ #include "D2DrlgTiles.h"
+ #include "D2TxtItems.h"
+@@ -91,7 +94,7 @@
+ #ifndef D2_LAYOUT_CHECK_FAIL
+ #define D2_LAYOUT_CHECK_FAIL -1
+ #endif
+-#define M303_OFFSET_CHECK(name, type, field, offset) typedef char name[((unsigned int)&((type*)0)->field == (offset)) ? 1 : D2_LAYOUT_CHECK_FAIL]
++#define M303_OFFSET_CHECK(name, type, field, offset) typedef char name[((D2_UINTPTR)&((type*)0)->field == (offset)) ? 1 : D2_LAYOUT_CHECK_FAIL]
+ 
+ M303_OFFSET_CHECK(M303_check_pOutdoors, D2DrlgLevelStrc, pOutdoors, 0x14);
+ 
+diff -ruN a/Source/D2Common/DRLG/OutPlace.cpp b/Source/D2Common/DRLG/OutPlace.cpp
+--- a/Source/D2Common/DRLG/OutPlace.cpp	2026-12-01 13:41:42.352216538 -0800
++++ b/Source/D2Common/DRLG/OutPlace.cpp	2026-12-01 13:41:42.423941196 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2Common.h"
+ #include "D2CommonInternal.h"
+ 
+@@ -1346,11 +1349,11 @@
+ }; // 0x006F112C
+ 
+ extern "C" const D2DrlgLinkStrc gData_006F0750[15] = {
+-    { (void*)(unsigned int)&DRLGOUTPLACE_PlaceAtLevelDefOffset, 4, -1, -1 },
+-    { (void*)(unsigned int)&DRLGOUTPLACE_TryNextSideOffset, 3, 0, -1 },
+-    { (void*)(unsigned int)&DRLGOUTPLACE_LinkStepDirectionSideSized, 2, 1, -1 },
+-    { (void*)(unsigned int)&DRLGOUTPLACE_LinkStepDirectionSide, 1, 2, -1 },
+-    { (void*)(unsigned int)&DRLGOUTPLACE_TryNextSideOffset, 17, 1, -1 },
++    { (void*)(D2_UINTPTR)&DRLGOUTPLACE_PlaceAtLevelDefOffset, 4, -1, -1 },
++    { (void*)(D2_UINTPTR)&DRLGOUTPLACE_TryNextSideOffset, 3, 0, -1 },
++    { (void*)(D2_UINTPTR)&DRLGOUTPLACE_LinkStepDirectionSideSized, 2, 1, -1 },
++    { (void*)(D2_UINTPTR)&DRLGOUTPLACE_LinkStepDirectionSide, 1, 2, -1 },
++    { (void*)(D2_UINTPTR)&DRLGOUTPLACE_TryNextSideOffset, 17, 1, -1 },
+     { 0, 0, -1, -1 }
+ }; // 0x006F0750
+ #pragma comment(linker, "/alternatename:?gAct1WildernessDrlgLink@@3PAUD2DrlgLinkStrc@@A=_gData_006F0750")
+diff -ruN a/Source/D2Common/SKILLS/Skills.cpp b/Source/D2Common/SKILLS/Skills.cpp
+--- a/Source/D2Common/SKILLS/Skills.cpp	2026-12-01 13:41:42.353077558 -0800
++++ b/Source/D2Common/SKILLS/Skills.cpp	2026-12-01 13:41:42.419673330 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2ItemTypes.h"
+ 
+ #include "D2DrlgMaps.h"
+@@ -4654,6 +4657,6 @@
+ 
+ extern const int gnShapeshiftMonModes[16] = { 0, 1, 2, 4, 7, 8, 9, 10, 13, 14, 15, 16, 17, 19, 18, 3 }; // 0x006EB308
+ 
+-extern void* gpSkillsCalcFunctions[14] = { (void*)(unsigned int)&SKILLS_GetMinimum, (void*)0x2, (void*)(unsigned int)&SKILLS_GetMaximum, (void*)0x2, (void*)(unsigned int)&DUNGEON_SkillCalcGetRandomNumberInRange, (void*)0x2, (void*)(unsigned int)&SKILLS_CalcOtherSkillParamCallback, (void*)0x2, (void*)(unsigned int)&SKILLS_CalcMissileParamCallback, (void*)0x2, (void*)(unsigned int)&SKILLS_ItemCalcStatParamCallback, (void*)0x2, (void*)(unsigned int)&SKILLS_CalcNestedParamCallback, (void*)0x3 }; // 0x00745774
++extern void* gpSkillsCalcFunctions[14] = { (void*)(D2_UINTPTR)&SKILLS_GetMinimum, (void*)0x2, (void*)(D2_UINTPTR)&SKILLS_GetMaximum, (void*)0x2, (void*)(D2_UINTPTR)&DUNGEON_SkillCalcGetRandomNumberInRange, (void*)0x2, (void*)(D2_UINTPTR)&SKILLS_CalcOtherSkillParamCallback, (void*)0x2, (void*)(D2_UINTPTR)&SKILLS_CalcMissileParamCallback, (void*)0x2, (void*)(D2_UINTPTR)&SKILLS_ItemCalcStatParamCallback, (void*)0x2, (void*)(D2_UINTPTR)&SKILLS_CalcNestedParamCallback, (void*)0x3 }; // 0x00745774
+ 
+ extern int gnSkillsCalcFunctions = 7; // 0x007457AC
+diff -ruN a/Source/D2Common/Stats/StatsEx.cpp b/Source/D2Common/Stats/StatsEx.cpp
+--- a/Source/D2Common/Stats/StatsEx.cpp	2026-12-01 13:41:42.353134000 -0800
++++ b/Source/D2Common/Stats/StatsEx.cpp	2026-12-01 13:41:42.409698389 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2StateIds.h"
+ 
+ #include "D2Path.h"
+@@ -3036,7 +3039,7 @@
+     return DATATBLS_CalcEvaluateExpression(&sgptDataTables->pItemsCode[nCalc], sgptDataTables->nItemsCodeSize - nCalc, STATLIST_ReturnZero, gpItemsCalcFunctions, gnItemsCalcFunctions, &pItemCalc);
+ }
+ 
+-extern void* gpItemsCalcFunctions[8] = { (void*)(unsigned int)&STATLIST_GetMinimum, (void*)0x2, (void*)(unsigned int)&STATLIST_GetMaximum, (void*)0x2, (void*)(unsigned int)&DUNGEON_ItemCalcGetRandomNumberInRange, (void*)0x2, (void*)(unsigned int)&STATLIST_ItemCalcGetStatValue, (void*)0x2 }; // 0x0074463C
++extern void* gpItemsCalcFunctions[8] = { (void*)(D2_UINTPTR)&STATLIST_GetMinimum, (void*)0x2, (void*)(D2_UINTPTR)&STATLIST_GetMaximum, (void*)0x2, (void*)(D2_UINTPTR)&DUNGEON_ItemCalcGetRandomNumberInRange, (void*)0x2, (void*)(D2_UINTPTR)&STATLIST_ItemCalcGetStatValue, (void*)0x2 }; // 0x0074463C
+ 
+ extern int gnItemsCalcFunctions = 4; // 0x0074465C
+ #include "D2CommonApi.h"
+diff -ruN a/Source/D2Common/UNITS/Missile.cpp b/Source/D2Common/UNITS/Missile.cpp
+--- a/Source/D2Common/UNITS/Missile.cpp	2026-12-01 13:41:42.353225992 -0800
++++ b/Source/D2Common/UNITS/Missile.cpp	2026-12-01 13:41:42.405365004 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2Common.h"
+ #include "D2CommonInternal.h"
+ #include "D2StatIds.h"
+@@ -1352,6 +1355,6 @@
+     }
+ }
+ 
+-extern void* gpfnMissileCalcFunctions[8] = { (void*)(unsigned int)&MISSILE_GetMinimum, (void*)0x2, (void*)(unsigned int)&MISSILE_GetMaximum, (void*)0x2, (void*)(unsigned int)&MISSILE_GetRandomNumberInRange, (void*)0x2, (void*)(unsigned int)&MISSILE_GetSpecialParamValueForSkillMissile, (void*)0x2 }; // 0x00745828
++extern void* gpfnMissileCalcFunctions[8] = { (void*)(D2_UINTPTR)&MISSILE_GetMinimum, (void*)0x2, (void*)(D2_UINTPTR)&MISSILE_GetMaximum, (void*)0x2, (void*)(D2_UINTPTR)&MISSILE_GetRandomNumberInRange, (void*)0x2, (void*)(D2_UINTPTR)&MISSILE_GetSpecialParamValueForSkillMissile, (void*)0x2 }; // 0x00745828
+ 
+ extern int gnMissileCalcFunctionCount = 4; // 0x00745848
+diff -ruN a/Source/D2Game/GAME/Game.cpp b/Source/D2Game/GAME/Game.cpp
+--- a/Source/D2Game/GAME/Game.cpp	2026-12-01 13:41:42.354697509 -0800
++++ b/Source/D2Game/GAME/Game.cpp	2026-12-01 13:41:42.461299766 -0800
+@@ -4290,31 +4290,31 @@
+ extern int gnTargetFrameRate = 25; // 0x00731014
+ 
+ extern "C" struct d2data_00731018_t gtDefaultServerCallbackFunctions = {
+-    (const void*)(unsigned int)&GAME_DefaultCloseGame,
+-    (const void*)(unsigned int)&NET_DefaultLeaveGame,
+-    (const void*)(unsigned int)&GAME_DefaultGetDatabaseCharacter,
+-    (const void*)(unsigned int)&NET_DefaultSaveDatabaseCharacter,
+-    (const void*)(unsigned int)&NET_DefaultServerLogMessage,
+-    (const void*)(unsigned int)&NET_DefaultEnterGame,
+-    (const void*)(unsigned int)&NET_DefaultFindPlayerToken,
+-    (const void*)(unsigned int)&GAME_DefaultSaveDatabaseGuild,
+-    (const void*)(unsigned int)&GAME_DefaultUnlockDatabaseCharacter,
+-    (const void*)(unsigned int)&GAME_DefaultUnusedCallback24,
+-    (const void*)(unsigned int)&NET_DefaultUpdateCharacterLadder,
+-    (const void*)(unsigned int)&GAME_DefaultUpdateGameInformation,
+-    (const void*)(unsigned int)&GAME_DefaultGetGameServerInfo,
+-    (const void*)(unsigned int)&GAME_DefaultGetValue,
+-    (const void*)(unsigned int)&GAME_DefaultRelockDatabaseCharacter,
+-    (const void*)(unsigned int)&GAME_DefaultLoadComplete,
+-    (const void*)(unsigned int)&GAME_DefaultUnusedCallback40,
+-    (const void*)(unsigned int)&GAME_DefaultUnusedCallback44,
+-    (const void*)(unsigned int)&GAME_DefaultUnusedCallback48,
+-    (const void*)(unsigned int)&GAME_DefaultUnusedCallback4C,
+-    (const void*)(unsigned int)&GAME_DefaultUnusedCallback50,
+-    (const void*)(unsigned int)&GAME_ZeroBlock8,
+-    (const void*)(unsigned int)&sub_0052BF90_GetData6E0550,
+-    (const void*)(unsigned int)&sub_0052BFA0_GetData6E0568,
+-    (const void*)(unsigned int)&sub_0052BFB0_Stub
++    (const void*)(D2_UINTPTR)&GAME_DefaultCloseGame,
++    (const void*)(D2_UINTPTR)&NET_DefaultLeaveGame,
++    (const void*)(D2_UINTPTR)&GAME_DefaultGetDatabaseCharacter,
++    (const void*)(D2_UINTPTR)&NET_DefaultSaveDatabaseCharacter,
++    (const void*)(D2_UINTPTR)&NET_DefaultServerLogMessage,
++    (const void*)(D2_UINTPTR)&NET_DefaultEnterGame,
++    (const void*)(D2_UINTPTR)&NET_DefaultFindPlayerToken,
++    (const void*)(D2_UINTPTR)&GAME_DefaultSaveDatabaseGuild,
++    (const void*)(D2_UINTPTR)&GAME_DefaultUnlockDatabaseCharacter,
++    (const void*)(D2_UINTPTR)&GAME_DefaultUnusedCallback24,
++    (const void*)(D2_UINTPTR)&NET_DefaultUpdateCharacterLadder,
++    (const void*)(D2_UINTPTR)&GAME_DefaultUpdateGameInformation,
++    (const void*)(D2_UINTPTR)&GAME_DefaultGetGameServerInfo,
++    (const void*)(D2_UINTPTR)&GAME_DefaultGetValue,
++    (const void*)(D2_UINTPTR)&GAME_DefaultRelockDatabaseCharacter,
++    (const void*)(D2_UINTPTR)&GAME_DefaultLoadComplete,
++    (const void*)(D2_UINTPTR)&GAME_DefaultUnusedCallback40,
++    (const void*)(D2_UINTPTR)&GAME_DefaultUnusedCallback44,
++    (const void*)(D2_UINTPTR)&GAME_DefaultUnusedCallback48,
++    (const void*)(D2_UINTPTR)&GAME_DefaultUnusedCallback4C,
++    (const void*)(D2_UINTPTR)&GAME_DefaultUnusedCallback50,
++    (const void*)(D2_UINTPTR)&GAME_ZeroBlock8,
++    (const void*)(D2_UINTPTR)&sub_0052BF90_GetData6E0550,
++    (const void*)(D2_UINTPTR)&sub_0052BFA0_GetData6E0568,
++    (const void*)(D2_UINTPTR)&sub_0052BFB0_Stub
+ }; // 0x00731018
+ 
+ extern int gbCheckHeartbeat = 1; // 0x00730FFC
+diff -ruN a/Source/D2Game/MISSILES/MissMode.cpp b/Source/D2Game/MISSILES/MissMode.cpp
+--- a/Source/D2Game/MISSILES/MissMode.cpp	2026-12-01 13:41:42.355053536 -0800
++++ b/Source/D2Game/MISSILES/MissMode.cpp	2026-12-01 13:41:42.439756568 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -6096,14 +6099,14 @@
+ 
+ extern D2MissileUnitFindTableStrc gtMissileCollisionModes[9] = {
+     { 0 },
+-    { (void*)(unsigned int)&MISSMODE_UnitFindCallback_CanCollideWithGoodAlignmentUnit, 132 },
+-    { (void*)(unsigned int)&MISSMODE_UnitFindCallback_CanCollideWithMonster, 260 },
+-    { (void*)(unsigned int)&MISSMODE_UnitFindCallback_CanCollideWithPlayerOrMonster, 388 },
++    { (void*)(D2_UINTPTR)&MISSMODE_UnitFindCallback_CanCollideWithGoodAlignmentUnit, 132 },
++    { (void*)(D2_UINTPTR)&MISSMODE_UnitFindCallback_CanCollideWithMonster, 260 },
++    { (void*)(D2_UINTPTR)&MISSMODE_UnitFindCallback_CanCollideWithPlayerOrMonster, 388 },
+     { 0 },
+-    { (void*)(unsigned int)&MISSMODE_UnitFindCallback_CanCollideWithMonster, 260 },
++    { (void*)(D2_UINTPTR)&MISSMODE_UnitFindCallback_CanCollideWithMonster, 260 },
+     { 0, 4 },
+-    { (void*)(unsigned int)&MISSMODE_UnitFindCallback_CanMissileDestroy, 64 },
+-    { (void*)(unsigned int)&MISSMODE_UnitFindCallback_CanCollideWithPlayerOrMonster, 389 }
++    { (void*)(D2_UINTPTR)&MISSMODE_UnitFindCallback_CanMissileDestroy, 64 },
++    { (void*)(D2_UINTPTR)&MISSMODE_UnitFindCallback_CanCollideWithPlayerOrMonster, 389 }
+ }; // 0x0073C720
+ 
+ extern const int gnSrvDo15_YPositions[64] = {
+diff -ruN a/Source/D2Game/MONSTER/MonsterMode.cpp b/Source/D2Game/MONSTER/MonsterMode.cpp
+--- a/Source/D2Game/MONSTER/MonsterMode.cpp	2026-12-01 13:41:42.355201038 -0800
++++ b/Source/D2Game/MONSTER/MonsterMode.cpp	2026-12-01 13:41:42.463641568 -0800
+@@ -2383,33 +2383,33 @@
+ }; // 0x0073C578
+ 
+ extern const D2MonModeCallbackTableStrc gMonModeCallbacks[16] = {
+-    { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartDeath, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_UpdateDeath, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_EndDeath, 1 },
+-    { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartNeutral, (MonModeUnitFunc)(unsigned int)&D2GAME_RemoveModeChangeEventCallback },
+-    { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartWalk, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_UpdateWalk, 0, 1 },
+-    { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartGetHit, (MonModeUnitFunc)(unsigned int)&D2GAME_RemoveModeChangeEventCallback, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_HandleEndAnimation, 1 },
+-    { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_HandleEndAnimation, 1 },
+-    { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_HandleEndAnimation, 1 },
+-    { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartBlock, (MonModeUnitFunc)(unsigned int)&D2GAME_RemoveModeChangeEventCallback, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_HandleEndAnimation, 1 },
+-    { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_HandleEndAnimation, 1 },
+-    { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_HandleEndAnimation, 1 },
+-    { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_HandleEndAnimation, 1 },
+-    { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartSkill3, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_UpdateSkill3, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_EndSkill3 },
+-    { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartSkill4, (MonModeUnitFunc)(unsigned int)&D2GAME_RemoveModeChangeEventCallback },
+-    { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartDead, (MonModeUnitFunc)(unsigned int)&D2GAME_RemoveModeChangeEventCallback },
+-    { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartKnockback, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_UpdateKnockback, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_EndKnockback, 1 },
+-    { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartSequence, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_UpdateSequence, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_HandleEndAnimation, 1 },
+-    { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartRun, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_UpdateRun, 0, 1 }
++    { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartDeath, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_UpdateDeath, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_EndDeath, 1 },
++    { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartNeutral, (MonModeUnitFunc)(D2_UINTPTR)&D2GAME_RemoveModeChangeEventCallback },
++    { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartWalk, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_UpdateWalk, 0, 1 },
++    { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartGetHit, (MonModeUnitFunc)(D2_UINTPTR)&D2GAME_RemoveModeChangeEventCallback, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_HandleEndAnimation, 1 },
++    { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_HandleEndAnimation, 1 },
++    { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_HandleEndAnimation, 1 },
++    { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartBlock, (MonModeUnitFunc)(D2_UINTPTR)&D2GAME_RemoveModeChangeEventCallback, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_HandleEndAnimation, 1 },
++    { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_HandleEndAnimation, 1 },
++    { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_HandleEndAnimation, 1 },
++    { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_HandleEndAnimation, 1 },
++    { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartSkill3, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_UpdateSkill3, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_EndSkill3 },
++    { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartSkill4, (MonModeUnitFunc)(D2_UINTPTR)&D2GAME_RemoveModeChangeEventCallback },
++    { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartDead, (MonModeUnitFunc)(D2_UINTPTR)&D2GAME_RemoveModeChangeEventCallback },
++    { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartKnockback, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_UpdateKnockback, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_EndKnockback, 1 },
++    { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartSequence, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_UpdateSequence, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_HandleEndAnimation, 1 },
++    { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartRun, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_UpdateRun, 0, 1 }
+ }; // 0x006E2260
+ 
+-extern const D2MonModeCallbackTableStrc gDiablo_Skill4_Callbacks = { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_HandleEndAnimation, 1 }; // 0x006E2360
++extern const D2MonModeCallbackTableStrc gDiablo_Skill4_Callbacks = { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_HandleEndAnimation, 1 }; // 0x006E2360
+ 
+-extern const D2MonModeCallbackTableStrc gDiablo_Skill3_Callbacks = { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_HandleEndAnimation, 1 }; // 0x006E2370
++extern const D2MonModeCallbackTableStrc gDiablo_Skill3_Callbacks = { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_HandleEndAnimation, 1 }; // 0x006E2370
+ 
+-extern const D2MonModeCallbackTableStrc gTrappedSoul_Attack_Callbacks = { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_EndTrappedSoulAttack, 1 }; // 0x006E2380
++extern const D2MonModeCallbackTableStrc gTrappedSoul_Attack_Callbacks = { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_EndTrappedSoulAttack, 1 }; // 0x006E2380
+ 
+-extern const D2MonModeCallbackTableStrc gTrappedSoul_Skill_Callbacks = { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_EndTrappedSoulSkill, 1 }; // 0x006E2390
++extern const D2MonModeCallbackTableStrc gTrappedSoul_Skill_Callbacks = { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_EndTrappedSoulSkill, 1 }; // 0x006E2390
+ 
+-extern const D2MonModeCallbackTableStrc gShadowMasterWarrior_Skill4_Callbacks = { (MonModeStartFunc)(unsigned int)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(unsigned int)&MONSTERMODE_HandleEndAnimation, 1 }; // 0x006E23A0
++extern const D2MonModeCallbackTableStrc gShadowMasterWarrior_Skill4_Callbacks = { (MonModeStartFunc)(D2_UINTPTR)&MONSTERMODE_StartAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_UpdateAttackOrSkill, (MonModeUnitFunc)(D2_UINTPTR)&MONSTERMODE_HandleEndAnimation, 1 }; // 0x006E23A0
+ 
+ extern const D2MonModeInfoTableStrc gtMonsterModeEventPolicies[16] = {
+     { 0, 1 },
+diff -ruN a/Source/D2Game/MONSTER/MonsterUnique.cpp b/Source/D2Game/MONSTER/MonsterUnique.cpp
+--- a/Source/D2Game/MONSTER/MonsterUnique.cpp	2026-12-01 13:41:42.355252992 -0800
++++ b/Source/D2Game/MONSTER/MonsterUnique.cpp	2026-12-01 13:41:42.466685038 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -3816,8 +3819,8 @@
+ 
+ extern "C" struct d2data_0073BF5C_t gData_0073BF5C = {
+     { 0x00 },
+-    (const void*)(unsigned int)&MONSTERUNIQUE_UMod1_RandomName,
+-    (const void*)(unsigned int)&MONSTERUNIQUE_UMod2_HealthBonus
++    (const void*)(D2_UINTPTR)&MONSTERUNIQUE_UMod1_RandomName,
++    (const void*)(D2_UINTPTR)&MONSTERUNIQUE_UMod2_HealthBonus
+ }; // 0x0073BF5C
+ 
+ extern const int gnBugLightningYOffsets[4] = { -1, 0, 1 }; // 0x006E2198
+diff -ruN a/Source/D2Game/Quests/QUESTS.CPP b/Source/D2Game/Quests/QUESTS.CPP
+--- a/Source/D2Game/Quests/QUESTS.CPP	2026-12-01 13:41:42.355787694 -0800
++++ b/Source/D2Game/Quests/QUESTS.CPP	2026-12-01 13:41:42.444268568 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #include "D2ObjectIds.h"
+ #include "D2MonsterIds.h"
+ #include "D2LevelIds.h"
+@@ -2871,43 +2874,43 @@
+ extern int gnQuestIntroTableCount = 4; // 0x007318AC
+ 
+ extern D2QuestInitTableStrc sgQuestInit[37] = {
+-    { (void*)(unsigned int)&ACT1Q0_InitQuestData, 0, { 0 }, 0x64, 1 },
+-    { (void*)(unsigned int)&ACT1Q1_InitQuestData, 0, { 0 }, 0x64, 0, { 0 }, 1, 1 },
+-    { (void*)(unsigned int)&ACT1Q2_InitQuestData, 0, { 0 }, 0x64, 0, { 0 }, 2, 2 },
+-    { (void*)(unsigned int)&ACT1Q3_InitQuestData, 0, { 0 }, 0x64, 0, { 0 }, 3, 3 },
+-    { (void*)(unsigned int)&ACT1Q4_InitQuestData, 0, { 0 }, 0x64, 0, { 0 }, 4, 4 },
+-    { (void*)(unsigned int)&ACT1Q5_InitQuestData, 0, { 0 }, 0x64, 0, { 0 }, 5, 5 },
+-    { (void*)(unsigned int)&ACT1Q6_InitQuestData, 0, { 0 }, 0x64, 0, { 0 }, 6, 6 },
+-    { (void*)(unsigned int)&ACT1Q7_InitQuestData, 0, { 0 }, 0x64, 0, { 0 }, 30, 41 },
+-    { (void*)(unsigned int)&ACT2Q0_InitQuestData, 1, { 0 }, 0x64, 1, { 0 }, 7, 8 },
+-    { (void*)(unsigned int)&ACT2Q1_InitQuestData, 1, { 0 }, 0x64, 0, { 0 }, 8, 9 },
+-    { (void*)(unsigned int)&ACT2Q2_InitQuestData, 1, { 0 }, 0x64, 1, { 0 }, 9, 10 },
+-    { (void*)(unsigned int)&ACT2Q3_InitQuestData, 1, { 0 }, 0x64, 0, { 0 }, 10, 11 },
+-    { (void*)(unsigned int)&ACT2Q4_InitQuestData, 1, { 0 }, 0x64, 0, { 0 }, 11, 12 },
+-    { (void*)(unsigned int)&ACT2Q5_InitQuestData, 1, { 0 }, 0x64, 0, { 0 }, 12, 13 },
+-    { (void*)(unsigned int)&ACT2Q6_InitQuestData, 1, { 0 }, 0x64, 0, { 0 }, 13, 14 },
+-    { (void*)(unsigned int)&ACT2Q7_InitQuestData, 1, { 0 }, 0x64, 1, { 0 }, 26, 30 },
+-    { (void*)(unsigned int)&ACT2Q8_InitQuestData, 1, { 0 }, 0x64, 1, { 0 }, 27, 31 },
+-    { (void*)(unsigned int)&ACT3Q0_InitQuestData, 2, { 0 }, 0x64, 1, { 0 }, 14, 16 },
+-    { (void*)(unsigned int)&ACT3Q1_InitQuestData, 2, { 0 }, 0x64, 0, { 0 }, 15, 17 },
+-    { (void*)(unsigned int)&ACT3Q2_InitQuestData, 2, { 0 }, 0x64, 0, { 0 }, 16, 18 },
+-    { (void*)(unsigned int)&ACT3Q3_InitQuestData, 2, { 0 }, 0x64, 0, { 0 }, 17, 19 },
+-    { (void*)(unsigned int)&ACT3Q4_InitQuestData, 2, { 0 }, 0x64, 0, { 0 }, 18, 20 },
+-    { (void*)(unsigned int)&ACT3Q5_InitQuestData, 2, { 0 }, 0x64, 0, { 0 }, 19, 21 },
+-    { (void*)(unsigned int)&ACT3Q6_InitQuestData, 2, { 0 }, 0x64, 0, { 0 }, 20, 22 },
+-    { (void*)(unsigned int)&ACT3Q7_InitQuestData, 2, { 0 }, 0x64, 0, { 0 }, 28, 32 },
+-    { (void*)(unsigned int)&ACT4Q0_InitQuestData, 3, { 0 }, 0x64, 1, { 0 }, 21, 24 },
+-    { (void*)(unsigned int)&ACT4Q1_InitQuestData, 3, { 0 }, 0, 0, { 0 }, 22, 25 },
+-    { (void*)(unsigned int)&ACT4Q2_InitQuestData, 3, { 0 }, 0, 0, { 0 }, 23, 26 },
+-    { (void*)(unsigned int)&ACT4Q3_InitQuestData, 3, { 0 }, 0, 0, { 0 }, 24, 27 },
+-    { (void*)(unsigned int)&ACT1Q7_InitQuestData, 0, { 0 }, 0x64, 1, { 0 }, 25, 29 },
+-    { (void*)(unsigned int)&ACT4Q4_InitQuestData, 3, { 0 }, 0x64, 1, { 0 }, 29, 33 },
+-    { (void*)(unsigned int)&ACT5Q1_InitQuestData, 4, { 0 }, 0, 0, { 0 }, 31, 35 },
+-    { (void*)(unsigned int)&ACT5Q2_InitQuestData, 4, { 0 }, 0, 0, { 0 }, 32, 36 },
+-    { (void*)(unsigned int)&ACT5Q3_InitQuestData, 4, { 0 }, 0, 0, { 0 }, 33, 37 },
+-    { (void*)(unsigned int)&ACT5Q4_InitQuestData, 4, { 0 }, 0, 0, { 0 }, 34, 38 },
+-    { (void*)(unsigned int)&ACT5Q5_InitQuestData, 4, { 0 }, 0, 0, { 0 }, 35, 39 },
+-    { (void*)(unsigned int)&ACT5Q6_InitQuestData, 4, { 0 }, 0, 0, { 0 }, 36, 40 }
++    { (void*)(D2_UINTPTR)&ACT1Q0_InitQuestData, 0, { 0 }, 0x64, 1 },
++    { (void*)(D2_UINTPTR)&ACT1Q1_InitQuestData, 0, { 0 }, 0x64, 0, { 0 }, 1, 1 },
++    { (void*)(D2_UINTPTR)&ACT1Q2_InitQuestData, 0, { 0 }, 0x64, 0, { 0 }, 2, 2 },
++    { (void*)(D2_UINTPTR)&ACT1Q3_InitQuestData, 0, { 0 }, 0x64, 0, { 0 }, 3, 3 },
++    { (void*)(D2_UINTPTR)&ACT1Q4_InitQuestData, 0, { 0 }, 0x64, 0, { 0 }, 4, 4 },
++    { (void*)(D2_UINTPTR)&ACT1Q5_InitQuestData, 0, { 0 }, 0x64, 0, { 0 }, 5, 5 },
++    { (void*)(D2_UINTPTR)&ACT1Q6_InitQuestData, 0, { 0 }, 0x64, 0, { 0 }, 6, 6 },
++    { (void*)(D2_UINTPTR)&ACT1Q7_InitQuestData, 0, { 0 }, 0x64, 0, { 0 }, 30, 41 },
++    { (void*)(D2_UINTPTR)&ACT2Q0_InitQuestData, 1, { 0 }, 0x64, 1, { 0 }, 7, 8 },
++    { (void*)(D2_UINTPTR)&ACT2Q1_InitQuestData, 1, { 0 }, 0x64, 0, { 0 }, 8, 9 },
++    { (void*)(D2_UINTPTR)&ACT2Q2_InitQuestData, 1, { 0 }, 0x64, 1, { 0 }, 9, 10 },
++    { (void*)(D2_UINTPTR)&ACT2Q3_InitQuestData, 1, { 0 }, 0x64, 0, { 0 }, 10, 11 },
++    { (void*)(D2_UINTPTR)&ACT2Q4_InitQuestData, 1, { 0 }, 0x64, 0, { 0 }, 11, 12 },
++    { (void*)(D2_UINTPTR)&ACT2Q5_InitQuestData, 1, { 0 }, 0x64, 0, { 0 }, 12, 13 },
++    { (void*)(D2_UINTPTR)&ACT2Q6_InitQuestData, 1, { 0 }, 0x64, 0, { 0 }, 13, 14 },
++    { (void*)(D2_UINTPTR)&ACT2Q7_InitQuestData, 1, { 0 }, 0x64, 1, { 0 }, 26, 30 },
++    { (void*)(D2_UINTPTR)&ACT2Q8_InitQuestData, 1, { 0 }, 0x64, 1, { 0 }, 27, 31 },
++    { (void*)(D2_UINTPTR)&ACT3Q0_InitQuestData, 2, { 0 }, 0x64, 1, { 0 }, 14, 16 },
++    { (void*)(D2_UINTPTR)&ACT3Q1_InitQuestData, 2, { 0 }, 0x64, 0, { 0 }, 15, 17 },
++    { (void*)(D2_UINTPTR)&ACT3Q2_InitQuestData, 2, { 0 }, 0x64, 0, { 0 }, 16, 18 },
++    { (void*)(D2_UINTPTR)&ACT3Q3_InitQuestData, 2, { 0 }, 0x64, 0, { 0 }, 17, 19 },
++    { (void*)(D2_UINTPTR)&ACT3Q4_InitQuestData, 2, { 0 }, 0x64, 0, { 0 }, 18, 20 },
++    { (void*)(D2_UINTPTR)&ACT3Q5_InitQuestData, 2, { 0 }, 0x64, 0, { 0 }, 19, 21 },
++    { (void*)(D2_UINTPTR)&ACT3Q6_InitQuestData, 2, { 0 }, 0x64, 0, { 0 }, 20, 22 },
++    { (void*)(D2_UINTPTR)&ACT3Q7_InitQuestData, 2, { 0 }, 0x64, 0, { 0 }, 28, 32 },
++    { (void*)(D2_UINTPTR)&ACT4Q0_InitQuestData, 3, { 0 }, 0x64, 1, { 0 }, 21, 24 },
++    { (void*)(D2_UINTPTR)&ACT4Q1_InitQuestData, 3, { 0 }, 0, 0, { 0 }, 22, 25 },
++    { (void*)(D2_UINTPTR)&ACT4Q2_InitQuestData, 3, { 0 }, 0, 0, { 0 }, 23, 26 },
++    { (void*)(D2_UINTPTR)&ACT4Q3_InitQuestData, 3, { 0 }, 0, 0, { 0 }, 24, 27 },
++    { (void*)(D2_UINTPTR)&ACT1Q7_InitQuestData, 0, { 0 }, 0x64, 1, { 0 }, 25, 29 },
++    { (void*)(D2_UINTPTR)&ACT4Q4_InitQuestData, 3, { 0 }, 0x64, 1, { 0 }, 29, 33 },
++    { (void*)(D2_UINTPTR)&ACT5Q1_InitQuestData, 4, { 0 }, 0, 0, { 0 }, 31, 35 },
++    { (void*)(D2_UINTPTR)&ACT5Q2_InitQuestData, 4, { 0 }, 0, 0, { 0 }, 32, 36 },
++    { (void*)(D2_UINTPTR)&ACT5Q3_InitQuestData, 4, { 0 }, 0, 0, { 0 }, 33, 37 },
++    { (void*)(D2_UINTPTR)&ACT5Q4_InitQuestData, 4, { 0 }, 0, 0, { 0 }, 34, 38 },
++    { (void*)(D2_UINTPTR)&ACT5Q5_InitQuestData, 4, { 0 }, 0, 0, { 0 }, 35, 39 },
++    { (void*)(D2_UINTPTR)&ACT5Q6_InitQuestData, 4, { 0 }, 0, 0, { 0 }, 36, 40 }
+ }; // 0x00731510
+ 
+ extern int gnQuestInitTableCount = 37; // 0x00731888
+diff -ruN a/Source/D2Game/SKILLS/Skills.cpp b/Source/D2Game/SKILLS/Skills.cpp
+--- a/Source/D2Game/SKILLS/Skills.cpp	2026-12-01 13:41:42.357014852 -0800
++++ b/Source/D2Game/SKILLS/Skills.cpp	2026-12-01 13:41:42.454149524 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -4511,37 +4514,37 @@
+ 
+ extern "C" struct d2data_007325B0_t gData_007325B0 = {
+     { 0x00 },
+-    (const void*)(unsigned int)&SKILLS_EventFunc01_ChillingArmor,
+-    (const void*)(unsigned int)&SKILLS_EventFunc02_FrozenArmor,
+-    (const void*)(unsigned int)&SKILLS_EventFunc03_ShiverArmor,
+-    (const void*)(unsigned int)&SKILLS_EventFunc04_ReflectPhysicalDamage,
+-    (const void*)(unsigned int)&SKILLS_EventFunc05_LifeTap,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc06_AttackerTakesDamage,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc07_Knockback,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc08_Howl,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc09_Stupidity,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc10_AttackerTakesLightDamage,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc11_ApplyFireDamage,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc12_ApplyColdDamage,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc13_DamageToMana,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc14_Freeze,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc15_OpenWounds,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc16_CrushingBlow,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc17_ManaAfterKill,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc18_HealAfterDemonKill,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc19_Slow,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc20_SkillOnAttackHitKill,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc21_SkillOnGetHit,
+-    (const void*)(unsigned int)&SKILLS_EventFunc22_AbsorbPhysicalDamage,
+-    (const void*)(unsigned int)&D2GAME_EventFunc23,
+-    (const void*)(unsigned int)&SKILLS_EventFunc24_EnergyShield,
+-    (const void*)(unsigned int)&SKILLS_EventFunc25_AbsorbElementalDamage,
+-    (const void*)(unsigned int)&SKILLS_EventFunc26_ShareDamageWithOwner,
+-    (const void*)(unsigned int)&SKILLS_EventFunc27_Slow,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc28_HealAfterKill,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc29_RestInPeace,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc30_SkillOnDeathLevelup,
+-    (const void*)(unsigned int)&SKILLITEM_EventFunc31_Reanimate,
++    (const void*)(D2_UINTPTR)&SKILLS_EventFunc01_ChillingArmor,
++    (const void*)(D2_UINTPTR)&SKILLS_EventFunc02_FrozenArmor,
++    (const void*)(D2_UINTPTR)&SKILLS_EventFunc03_ShiverArmor,
++    (const void*)(D2_UINTPTR)&SKILLS_EventFunc04_ReflectPhysicalDamage,
++    (const void*)(D2_UINTPTR)&SKILLS_EventFunc05_LifeTap,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc06_AttackerTakesDamage,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc07_Knockback,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc08_Howl,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc09_Stupidity,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc10_AttackerTakesLightDamage,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc11_ApplyFireDamage,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc12_ApplyColdDamage,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc13_DamageToMana,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc14_Freeze,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc15_OpenWounds,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc16_CrushingBlow,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc17_ManaAfterKill,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc18_HealAfterDemonKill,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc19_Slow,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc20_SkillOnAttackHitKill,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc21_SkillOnGetHit,
++    (const void*)(D2_UINTPTR)&SKILLS_EventFunc22_AbsorbPhysicalDamage,
++    (const void*)(D2_UINTPTR)&D2GAME_EventFunc23,
++    (const void*)(D2_UINTPTR)&SKILLS_EventFunc24_EnergyShield,
++    (const void*)(D2_UINTPTR)&SKILLS_EventFunc25_AbsorbElementalDamage,
++    (const void*)(D2_UINTPTR)&SKILLS_EventFunc26_ShareDamageWithOwner,
++    (const void*)(D2_UINTPTR)&SKILLS_EventFunc27_Slow,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc28_HealAfterKill,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc29_RestInPeace,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc30_SkillOnDeathLevelup,
++    (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc31_Reanimate,
+     { 0x00 }
+ }; // 0x007325B0
+ #pragma comment(linker, "/alternatename:?gpfnSkillEventCallbacks@@3QBQ6IHPAUD2GameStrc@@HPAUD2UnitStrc@@1PAUD2DamageStrc@@HH@ZB=_gData_007325B0")
+diff -ruN a/Source/D2Game/Unknown_00555C90.cpp b/Source/D2Game/Unknown_00555C90.cpp
+--- a/Source/D2Game/Unknown_00555C90.cpp	2026-12-01 13:41:42.357465746 -0800
++++ b/Source/D2Game/Unknown_00555C90.cpp	2026-12-01 13:41:42.432749146 -0800
+@@ -1,4 +1,7 @@
+-#define FIELD_OFFSET(s, m) ((unsigned int)&(((s*)0)->m))
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
++#define FIELD_OFFSET(s, m) ((D2_UINTPTR)&(((s*)0)->m))
+ 
+ struct FieldRecord;
+ struct ThreeFieldRecord;
+diff -ruN a/Source/D2Launch/Src/MainMenus.cpp b/Source/D2Launch/Src/MainMenus.cpp
+--- a/Source/D2Launch/Src/MainMenus.cpp	2026-12-01 13:41:42.358757769 -0800
++++ b/Source/D2Launch/Src/MainMenus.cpp	2026-12-01 13:41:42.400176562 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_INTPTR
+ #define D2_INTPTR int
+ #endif
+@@ -6089,26 +6092,26 @@
+ }; // 0x00708C80
+ 
+ extern D2LaunchControlTemplateStrc gatControlTemplates[333] = {
+-    { 2, 0, 479, 640, 480, 0, 0, (void*)&gpBlizNoCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_PlayIntroAndLeave },
+-    { 8, 8, 0, 0, 0, 0, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_PlayIntroAndLeave },
+-    { 2, 0, 599, 800, 600, 0, 0, (void*)&gpTrademarkCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_LeaveTrademarkScreen, 0, (void*)(unsigned int)&MAINMENUS_LeaveTrademarkScreen },
+-    { 8, 9, 0, 0, 0, 0, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_LeaveTrademarkScreen },
++    { 2, 0, 479, 640, 480, 0, 0, (void*)&gpBlizNoCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_PlayIntroAndLeave },
++    { 8, 8, 0, 0, 0, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_PlayIntroAndLeave },
++    { 2, 0, 599, 800, 600, 0, 0, (void*)&gpTrademarkCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_LeaveTrademarkScreen, 0, (void*)(D2_UINTPTR)&MAINMENUS_LeaveTrademarkScreen },
++    { 8, 9, 0, 0, 0, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_LeaveTrademarkScreen },
+     { 4, 100, 580, 600, 80, 0, 0, 0, 0, 0, (void*)&gData_007089DC, 2 },
+     { 2, 240, 120, 320, 151, 0, 0, (void*)&gpDiablo2LogoCelFile },
+     { 3, 400, 120, 181, 170, 0, 0, 0, 0, (void*)&gData_00708C30 },
+     { 3, 400, 120, 188, 177, 0, 0, 0, 0, (void*)&gData_00708C80 },
+     { 2, 0, 599, 800, 600, 0, 0, (void*)&gpTitleScreenCelFile },
+-    { 6, 264, 224, 272, 35, 0, 5106, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnSinglePlayer },
+-    { 6, 264, 266, 272, 35, 0, 5107, (void*)&gpWideButtonBlank02CelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnBattleNet },
+-    { 6, 264, 291, 272, 25, 0, 0, (void*)&gpNarrowButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_CreateGatewayScreen },
+-    { 6, 264, 333, 272, 35, 0, 5108, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnCreate },
+-    { 6, 264, 528, 135, 25, 0, 5110, (void*)&gpShortButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_CreateCreditsScreen },
+-    { 6, 402, 528, 135, 25, 0, 5111, (void*)&gpShortButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_ShowLevelScreen },
+-    { 6, 264, 568, 272, 35, 27, 5109, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_Leave },
+-    { 6, 264, 324, 272, 35, 0, 5106, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnSinglePlayer },
+-    { 6, 264, 366, 272, 35, 0, 5107, (void*)&gpWideButtonBlank02CelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnBattleNet },
+-    { 6, 264, 391, 272, 25, 0, 0, (void*)&gpNarrowButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_CreateGatewayScreen },
+-    { 6, 264, 433, 272, 35, 0, 5108, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnCreate },
++    { 6, 264, 224, 272, 35, 0, 5106, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnSinglePlayer },
++    { 6, 264, 266, 272, 35, 0, 5107, (void*)&gpWideButtonBlank02CelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnBattleNet },
++    { 6, 264, 291, 272, 25, 0, 0, (void*)&gpNarrowButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CreateGatewayScreen },
++    { 6, 264, 333, 272, 35, 0, 5108, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnCreate },
++    { 6, 264, 528, 135, 25, 0, 5110, (void*)&gpShortButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CreateCreditsScreen },
++    { 6, 402, 528, 135, 25, 0, 5111, (void*)&gpShortButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ShowLevelScreen },
++    { 6, 264, 568, 272, 35, 27, 5109, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_Leave },
++    { 6, 264, 324, 272, 35, 0, 5106, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnSinglePlayer },
++    { 6, 264, 366, 272, 35, 0, 5107, (void*)&gpWideButtonBlank02CelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnBattleNet },
++    { 6, 264, 391, 272, 25, 0, 0, (void*)&gpNarrowButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CreateGatewayScreen },
++    { 6, 264, 433, 272, 35, 0, 5108, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnCreate },
+     { 4, 150, 300, 500, 100, 0, 0, 0, 0, 0, (void*)&gData_007089AC, 34 },
+     { 2, 319, 347, 169, 26, 0, 0, (void*)&gpTextBox2CelFile },
+     { 2, 319, 401, 169, 26, 0, 0, (void*)&gpTextBox2CelFile },
+@@ -6123,253 +6126,253 @@
+     { 4, 0, 260, 800, 50, 0, 0, 0, 0, 0, (void*)&gData_007089B4, 2 },
+     { 4, 200, 350, 400, 100, 0, 0, 0, 0, 0, (void*)&gData_007089C4, 2 },
+     { 4, 0, 310, 800, 50, 0, 0, 0, 0, 0, (void*)&gData_007089B4, 2 },
+-    { 1, 322, 342, 162, 19, 8, 4, 0, 0, (void*)(unsigned int)&MAINMENUS_LoginOk, (void*)&gData_007089DC },
+-    { 1, 322, 396, 162, 19, 8, 4, 0, 0, (void*)(unsigned int)&MAINMENUS_LoginOk, (void*)&gData_007089DC, 33 },
+-    { 6, 264, 572, 272, 35, 0, 5221, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_CheckFreeSpace },
+-    { 6, 264, 528, 272, 35, 0, 11108, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_StoreAccount },
+-    { 6, 264, 484, 272, 35, 13, 5288, (void*)&gp3WideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_LoginOk, 0, 0, 32 },
+-    { 6, 33, 572, 128, 35, 27, 5101, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_Callback },
++    { 1, 322, 342, 162, 19, 8, 4, 0, 0, (void*)(D2_UINTPTR)&MAINMENUS_LoginOk, (void*)&gData_007089DC },
++    { 1, 322, 396, 162, 19, 8, 4, 0, 0, (void*)(D2_UINTPTR)&MAINMENUS_LoginOk, (void*)&gData_007089DC, 33 },
++    { 6, 264, 572, 272, 35, 0, 5221, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CheckFreeSpace },
++    { 6, 264, 528, 272, 35, 0, 11108, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_StoreAccount },
++    { 6, 264, 484, 272, 35, 13, 5288, (void*)&gp3WideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_LoginOk, 0, 0, 32 },
++    { 6, 33, 572, 128, 35, 27, 5101, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_Callback },
+     { 4, 590, 545, 205, 32, 0, 0, 0, 0, 0, (void*)&gData_007089C4, 2 },
+     { 2, 0, 599, 800, 600, 0, 0, (void*)&gpCreditsBckgCelFile },
+-    { 6, 33, 578, 128, 35, 27, 5101, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_Callback },
++    { 6, 33, 578, 128, 35, 27, 5101, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_Callback },
+     { 4, 560, 615, 250, 610, 0, 0, 0, 0, 0, (void*)&gData_007089D4, 144 },
+     { 4, 570, 615, 250, 610, 0, 0, 0, 0, 0, (void*)&gData_007089D4, 128 },
+     { 4, 440, 615, 250, 610, 0, 0, 0, 0, 0, (void*)&gData_007089D4, 130 },
+-    { 8, 50, 0, 0, 0, 0, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_CheckCreditsEnd },
++    { 8, 50, 0, 0, 0, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CheckCreditsEnd },
+     { 4, 400, 615, 250, 610, 0, 0, 0, 0, 0, (void*)&gData_007089D4, 144 },
+     { 4, 410, 615, 250, 610, 0, 0, 0, 0, 0, (void*)&gData_007089D4, 128 },
+     { 4, 280, 615, 250, 610, 0, 0, 0, 0, 0, (void*)&gData_007089D4, 130 },
+     { 2, 237, 555, 326, 341, 0, 0, (void*)&gpCinematicsSelectionCelFile },
+     { 4, 262, 283, 272, 35, 0, 0, 0, 0, 0, (void*)&gData_007089BC, 2 },
+-    { 6, 262, 316, 272, 35, 0, 4137, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_PlayClassicIntro },
+-    { 6, 262, 359, 272, 35, 0, 4138, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_PlayActTwoStart },
+-    { 6, 262, 402, 272, 35, 0, 4139, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_PlayActThreeStart },
+-    { 6, 262, 445, 272, 35, 0, 4140, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_PlayActFourStart },
+-    { 6, 262, 488, 272, 35, 0, 5113, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_PlayActFourEnd },
+-    { 6, 334, 538, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_ReloadAndLeave },
+-    { 6, 281, 337, 96, 32, 27, 5103, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_ShowLevelAndStop, 0, 0, 2 },
+-    { 6, 421, 337, 96, 32, 13, 5102, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&sub_00431920_SetFlagD4, 0, 0, 2 },
+-    { 6, 351, 337, 96, 32, 13, 5102, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&sub_00431910_SetFlagD4, 0, 0, 2 },
++    { 6, 262, 316, 272, 35, 0, 4137, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_PlayClassicIntro },
++    { 6, 262, 359, 272, 35, 0, 4138, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_PlayActTwoStart },
++    { 6, 262, 402, 272, 35, 0, 4139, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_PlayActThreeStart },
++    { 6, 262, 445, 272, 35, 0, 4140, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_PlayActFourStart },
++    { 6, 262, 488, 272, 35, 0, 5113, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_PlayActFourEnd },
++    { 6, 334, 538, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ReloadAndLeave },
++    { 6, 281, 337, 96, 32, 27, 5103, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ShowLevelAndStop, 0, 0, 2 },
++    { 6, 421, 337, 96, 32, 13, 5102, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&sub_00431920_SetFlagD4, 0, 0, 2 },
++    { 6, 351, 337, 96, 32, 13, 5102, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&sub_00431910_SetFlagD4, 0, 0, 2 },
+     { 2, 237, 505, 326, 427, 0, 0, (void*)&gpCinematicsSelectionExpCelFile },
+     { 4, 262, 153, 272, 35, 0, 0, 0, 0, 0, (void*)&gData_007089BC, 2 },
+-    { 6, 262, 181, 272, 35, 0, 21797, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_PlayClassicIntro },
+-    { 6, 262, 224, 272, 35, 0, 21798, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_PlayActTwoStart },
+-    { 6, 262, 268, 272, 35, 0, 21799, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_PlayActThreeStart },
+-    { 6, 262, 310, 272, 35, 0, 21800, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_PlayActFourStart },
+-    { 6, 262, 353, 272, 35, 0, 21801, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_PlayActFourEnd },
+-    { 6, 262, 396, 272, 35, 0, 21802, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_PlayExpansionIntro },
+-    { 6, 262, 439, 272, 35, 0, 21803, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_PlayExpansionOutro },
+-    { 6, 334, 488, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_ReloadAndLeave },
++    { 6, 262, 181, 272, 35, 0, 21797, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_PlayClassicIntro },
++    { 6, 262, 224, 272, 35, 0, 21798, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_PlayActTwoStart },
++    { 6, 262, 268, 272, 35, 0, 21799, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_PlayActThreeStart },
++    { 6, 262, 310, 272, 35, 0, 21800, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_PlayActFourStart },
++    { 6, 262, 353, 272, 35, 0, 21801, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_PlayActFourEnd },
++    { 6, 262, 396, 272, 35, 0, 21802, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_PlayExpansionIntro },
++    { 6, 262, 439, 272, 35, 0, 21803, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_PlayExpansionOutro },
++    { 6, 334, 488, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ReloadAndLeave },
+     { 2, 237, 555, 340, 340, 0, 0, (void*)&gpGWListBoxCelFile },
+     { 4, 237, 270, 340, 35, 0, 0, 0, 0, 0, (void*)&gData_007089BC, 2 },
+     { 4, 257, 345, 320, 84, 0, 0, 0, 0, 0, (void*)&gData_007089CC },
+-    { 4, 257, 500, 292, 160, 0, 0, (void*)&gpJoinGameScrollBarsCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnRealmDoubleClick, (void*)&gData_00708CE8, (void*)&gData_007089DC, 13 },
+-    { 6, 281, 538, 96, 32, 13, 5102, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnRealmSelected },
+-    { 6, 436, 538, 96, 32, 27, 5103, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_ResetAndLeave },
++    { 4, 257, 500, 292, 160, 0, 0, (void*)&gpJoinGameScrollBarsCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnRealmDoubleClick, (void*)&gData_00708CE8, (void*)&gData_007089DC, 13 },
++    { 6, 281, 538, 96, 32, 13, 5102, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnRealmSelected },
++    { 6, 436, 538, 96, 32, 27, 5103, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ResetAndLeave },
+     { 2, 103, 526, 593, 451, 0, 0, (void*)&gpTermsOfUseBckgCelFile },
+     { 4, 120, 467, 560, 318, 0, 0, (void*)&gpJoinGameScrollBarsCelFile, 0, (void*)&gData_00708CDC, (void*)&gData_007089E4, 4 },
+-    { 6, 525, 513, 128, 35, 0, 5181, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnBack },
+-    { 6, 133, 513, 128, 35, 13, 5182, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnShowLogin },
++    { 6, 525, 513, 128, 35, 0, 5181, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnBack },
++    { 6, 133, 513, 128, 35, 13, 5182, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnShowLogin },
+     { 4, 103, 173, 570, 69, 0, 0, 0, 0, 0, (void*)&gData_007089AC, 2 },
+-    { 6, 900, 900, 128, 35, 38, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_ScrollUp, 0, 0, 6 },
+-    { 6, 900, 900, 128, 35, 40, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_ScrollDown, 0, 0, 6 },
+-    { 1, 322, 342, 162, 19, 8, 4, 0, 0, (void*)(unsigned int)&MAINMENUS_CreateAccountOk, (void*)&gData_007089DC },
+-    { 1, 322, 396, 162, 19, 8, 4, 0, 0, (void*)(unsigned int)&MAINMENUS_CreateAccountOk, (void*)&gData_007089DC, 33 },
+-    { 1, 322, 450, 162, 19, 8, 4, 0, 0, (void*)(unsigned int)&MAINMENUS_CreateAccountOk, (void*)&gData_007089DC, 33 },
+-    { 6, 627, 572, 128, 35, 13, 5102, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_CreateAccountOk },
+-    { 6, 33, 572, 128, 35, 27, 5101, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnShowLogin },
+-    { 1, 322, 342, 162, 19, 8, 4, 0, 0, (void*)(unsigned int)&MAINMENUS_ChangePasswordOk, (void*)&gData_007089DC },
+-    { 1, 322, 396, 162, 19, 8, 4, 0, 0, (void*)(unsigned int)&MAINMENUS_ChangePasswordOk, (void*)&gData_007089DC, 33 },
+-    { 1, 322, 450, 162, 19, 8, 4, 0, 0, (void*)(unsigned int)&MAINMENUS_ChangePasswordOk, (void*)&gData_007089DC, 33 },
+-    { 1, 322, 504, 162, 19, 8, 4, 0, 0, (void*)(unsigned int)&MAINMENUS_ChangePasswordOk, (void*)&gData_007089DC, 33 },
+-    { 6, 627, 572, 128, 35, 13, 5102, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_ChangePasswordOk },
+-    { 6, 33, 572, 128, 35, 27, 5101, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OpenInfoScreen },
++    { 6, 900, 900, 128, 35, 38, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ScrollUp, 0, 0, 6 },
++    { 6, 900, 900, 128, 35, 40, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ScrollDown, 0, 0, 6 },
++    { 1, 322, 342, 162, 19, 8, 4, 0, 0, (void*)(D2_UINTPTR)&MAINMENUS_CreateAccountOk, (void*)&gData_007089DC },
++    { 1, 322, 396, 162, 19, 8, 4, 0, 0, (void*)(D2_UINTPTR)&MAINMENUS_CreateAccountOk, (void*)&gData_007089DC, 33 },
++    { 1, 322, 450, 162, 19, 8, 4, 0, 0, (void*)(D2_UINTPTR)&MAINMENUS_CreateAccountOk, (void*)&gData_007089DC, 33 },
++    { 6, 627, 572, 128, 35, 13, 5102, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CreateAccountOk },
++    { 6, 33, 572, 128, 35, 27, 5101, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnShowLogin },
++    { 1, 322, 342, 162, 19, 8, 4, 0, 0, (void*)(D2_UINTPTR)&MAINMENUS_ChangePasswordOk, (void*)&gData_007089DC },
++    { 1, 322, 396, 162, 19, 8, 4, 0, 0, (void*)(D2_UINTPTR)&MAINMENUS_ChangePasswordOk, (void*)&gData_007089DC, 33 },
++    { 1, 322, 450, 162, 19, 8, 4, 0, 0, (void*)(D2_UINTPTR)&MAINMENUS_ChangePasswordOk, (void*)&gData_007089DC, 33 },
++    { 1, 322, 504, 162, 19, 8, 4, 0, 0, (void*)(D2_UINTPTR)&MAINMENUS_ChangePasswordOk, (void*)&gData_007089DC, 33 },
++    { 6, 627, 572, 128, 35, 13, 5102, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ChangePasswordOk },
++    { 6, 33, 572, 128, 35, 27, 5101, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OpenInfoScreen },
+     { 4, 103, 173, 570, 69, 0, 0, 0, 0, 0, (void*)&gData_007089AC, 2 },
+     { 4, 110, 480, 570, 318, 0, 0, 0, 0, 0, (void*)&gData_007089DC, 2 },
+     { 4, 110, 610, 570, 318, 0, 0, 0, 0, 0, (void*)&gData_007089DC, 2 },
+     { 4, 110, 700, 570, 318, 0, 0, 0, 0, 0, (void*)&gData_007089DC, 2 },
+-    { 6, 525, 513, 128, 35, 13, 5102, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_ConnectOk },
+-    { 6, 133, 513, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_BackToLogin },
++    { 6, 525, 513, 128, 35, 13, 5102, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ConnectOk },
++    { 6, 133, 513, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_BackToLogin },
+     { 2, 513, 80, 272, 73, 0, 0, (void*)&gpRealmSelectCelFile },
+     { 4, 559, 33, 183, 18, 0, 0, 0, 0, 0, (void*)&gData_007089C4, 2 },
+-    { 6, 513, 105, 272, 25, 0, 11057, (void*)&gpRealmSelectButtonThinCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_CopyName },
++    { 6, 513, 105, 272, 25, 0, 11057, (void*)&gpRealmSelectButtonThinCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_CopyName },
+     { 4, 528, 96, 246, 47, 0, 0, 0, 0, 0, (void*)&gData_007089AC, 2 },
+     { 2, 609, 83, 182, 71, 0, 0, (void*)&gpRealmSelectCelFile },
+     { 4, 629, 44, 145, 21, 0, 0, 0, 0, 0, (void*)&gData_007089C4, 2 },
+-    { 6, 609, 113, 182, 30, 0, 11057, (void*)&gpRealmSelectButtonThinCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_CopyName },
++    { 6, 609, 113, 182, 30, 0, 11057, (void*)&gpRealmSelectButtonThinCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_CopyName },
+     { 4, 626, 100, 151, 44, 0, 0, 0, 0, 0, (void*)&gData_007089BC, 2 },
+     { 2, 451, 455, 340, 340, 0, 0, (void*)&gpGWListBoxCelFile },
+     { 4, 451, 173, 340, 35, 0, 0, 0, 0, 0, (void*)&gData_007089BC, 2 },
+     { 4, 461, 230, 320, 70, 0, 0, 0, 0, 0, (void*)&gData_007089CC },
+-    { 4, 471, 400, 292, 160, 0, 0, (void*)&gpJoinGameScrollBarsCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnRealmListClick, (void*)&gData_00708CF4, (void*)&gData_007089DC, 13 },
+-    { 6, 495, 438, 96, 32, 13, 5102, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_OnRealmChosen },
+-    { 6, 650, 438, 96, 32, 27, 5103, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_OnName },
++    { 4, 471, 400, 292, 160, 0, 0, (void*)&gpJoinGameScrollBarsCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnRealmListClick, (void*)&gData_00708CF4, (void*)&gData_007089DC, 13 },
++    { 6, 495, 438, 96, 32, 13, 5102, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnRealmChosen },
++    { 6, 650, 438, 96, 32, 27, 5103, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnName },
+     { 2, 127, 455, 340, 340, 0, 0, (void*)&gpGWListBoxCelFile },
+     { 4, 127, 173, 340, 35, 0, 0, 0, 0, 0, (void*)&gData_007089BC, 2 },
+     { 4, 137, 230, 320, 70, 0, 0, 0, 0, 0, (void*)&gData_007089CC },
+-    { 4, 147, 400, 292, 160, 0, 0, (void*)&gpJoinGameScrollBarsCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnRealmListClick, (void*)&gData_00708CF4, (void*)&gData_007089DC, 13 },
+-    { 6, 171, 438, 96, 32, 13, 5102, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_OnRealmChosen },
+-    { 6, 326, 438, 96, 32, 27, 5103, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_OnName },
++    { 4, 147, 400, 292, 160, 0, 0, (void*)&gpJoinGameScrollBarsCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnRealmListClick, (void*)&gData_00708CF4, (void*)&gData_007089DC, 13 },
++    { 6, 171, 438, 96, 32, 13, 5102, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnRealmChosen },
++    { 6, 326, 438, 96, 32, 27, 5103, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnName },
+     { 4, 33, 530, 448, 120, 0, 0, 0, 0, 0, (void*)&gData_007089E4 },
+-    { 8, 50, 0, 0, 0, 0, 0, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_PollConnect },
+-    { 6, 514, 572, 272, 35, 0, 5273, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_Back },
+-    { 6, 33, 572, 128, 35, 27, 5101, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_DisconnectAndLeave },
+-    { 6, 193, 572, 128, 35, 0, 5272, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&sub_00439D50_CreateControls },
+-    { 6, 353, 572, 128, 35, 13, 5102, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_OnCharSelectOk },
+-    { 4, 514, 153, 200, 92, 76, 5, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 514, 246, 200, 92, 76, 5, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 514, 339, 200, 92, 76, 5, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 514, 432, 200, 92, 76, 5, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 514, 525, 200, 92, 76, 5, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 37, 178, 200, 92, 76, 3, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 309, 178, 200, 92, 76, 3, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 37, 271, 200, 92, 76, 3, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 309, 271, 200, 92, 76, 3, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 37, 364, 200, 92, 76, 3, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 309, 364, 200, 92, 76, 3, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 37, 457, 200, 92, 76, 3, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 309, 457, 200, 92, 76, 3, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 237, 178, 72, 93, 0, 0, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 509, 178, 72, 93, 0, 0, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 237, 271, 72, 93, 0, 0, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 509, 271, 72, 93, 0, 0, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 237, 364, 72, 93, 0, 0, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 509, 364, 72, 93, 0, 0, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 237, 457, 72, 93, 0, 0, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+-    { 4, 509, 457, 72, 93, 0, 0, 0, (D2LaunchCallback)(unsigned int)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 8, 50, 0, 0, 0, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_PollConnect },
++    { 6, 514, 572, 272, 35, 0, 5273, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_Back },
++    { 6, 33, 572, 128, 35, 27, 5101, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_DisconnectAndLeave },
++    { 6, 193, 572, 128, 35, 0, 5272, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&sub_00439D50_CreateControls },
++    { 6, 353, 572, 128, 35, 13, 5102, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnCharSelectOk },
++    { 4, 514, 153, 200, 92, 76, 5, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 514, 246, 200, 92, 76, 5, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 514, 339, 200, 92, 76, 5, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 514, 432, 200, 92, 76, 5, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 514, 525, 200, 92, 76, 5, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 37, 178, 200, 92, 76, 3, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 309, 178, 200, 92, 76, 3, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 37, 271, 200, 92, 76, 3, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 309, 271, 200, 92, 76, 3, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 37, 364, 200, 92, 76, 3, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 309, 364, 200, 92, 76, 3, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 37, 457, 200, 92, 76, 3, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 309, 457, 200, 92, 76, 3, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 237, 178, 72, 93, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 509, 178, 72, 93, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 237, 271, 72, 93, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 509, 271, 72, 93, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 237, 364, 72, 93, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 509, 364, 72, 93, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 237, 457, 72, 93, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
++    { 4, 509, 457, 72, 93, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnListClick, 0, (void*)&gData_007089C4, 32 },
+     { 4, 45, 318, 531, 140, 0, 0, 0, 0, 0, (void*)&gData_007089BC, 2 },
+     { 4, 37, 178, 547, 35, 0, 0, 0, 0, 0, (void*)&gData_007089E4, 2 },
+-    { 2, 514, 1000, 272, 93, 0, 0, (void*)&gpCharSelectBoxCelFile, 0, 0, (void*)(unsigned int)&CHARSEL_OnListKeyDown },
+-    { 2, 514, 1000, 272, 93, 0, 0, (void*)&gpCharSelectBoxGreyCelFile, 0, 0, (void*)(unsigned int)&CHARSEL_OnListKeyDown },
++    { 2, 514, 1000, 272, 93, 0, 0, (void*)&gpCharSelectBoxCelFile, 0, 0, (void*)(D2_UINTPTR)&CHARSEL_OnListKeyDown },
++    { 2, 514, 1000, 272, 93, 0, 0, (void*)&gpCharSelectBoxGreyCelFile, 0, 0, (void*)(D2_UINTPTR)&CHARSEL_OnListKeyDown },
+     { 4, 514, 385, 272, 93, 0, 0, 0, 0, 0, (void*)&gData_007089BC, 2 },
+-    { 6, 634, 50, 29, 20, 105, 0, (void*)&gpSelectCharArrowsCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_ScrollUp, 0, 0, 8 },
+-    { 6, 634, 555, 29, 20, 99, 0, (void*)&gpSelectCharArrowsCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_ScrollDown, (void*)0x2, 0, 16 },
++    { 6, 634, 50, 29, 20, 105, 0, (void*)&gpSelectCharArrowsCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_ScrollUp, 0, 0, 8 },
++    { 6, 634, 555, 29, 20, 99, 0, (void*)&gpSelectCharArrowsCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_ScrollDown, (void*)0x2, 0, 16 },
+     { 4, 70, 103, 450, 50, 0, 0, 0, 0, 0, (void*)&gData_007089AC, 34 },
+     { 4, 85, 78, 466, 42, 0, 0, 0, 0, 0, (void*)&gData_007089AC, 34 },
+     { 4, 86, 143, 400, 50, 0, 0, 0, 0, 0, (void*)&gData_007089B4, 2 },
+     { 4, 86, 178, 400, 50, 0, 0, 0, 0, 0, (void*)&gData_007089B4, 2 },
+-    { 2, 512, 150, 84, 86, 0, 0, (void*)&gpCreateNewCharImageCelFile, 0, 0, (void*)(unsigned int)&CHARSEL_OnListKeyDown },
++    { 2, 512, 150, 84, 86, 0, 0, (void*)&gpCreateNewCharImageCelFile, 0, 0, (void*)(D2_UINTPTR)&CHARSEL_OnListKeyDown },
+     { 4, 86, 300, 400, 200, 0, 0, 0, 0, 0, (void*)&gData_007089EC, 2 },
+     { 2, 0, 599, 800, 600, 0, 0, (void*)&gpCharacterSelectScreenExpCelFile },
+-    { 6, 627, 572, 128, 35, 13, 5102, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_OnCharSelectOk },
+-    { 6, 33, 572, 128, 35, 27, 5101, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_DisconnectAndLeave },
+-    { 6, 33, 528, 168, 60, 0, 10832, (void*)&gpTallButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_Back, 0, 0, 64 },
+-    { 6, 233, 528, 168, 60, 0, 22732, (void*)&gpTallButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_CreateExpansionControls, 0, 0, 64 },
+-    { 6, 433, 528, 168, 60, 0, 5272, (void*)&gpTallButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&sub_00439D50_CreateControls, 0, 0, 64 },
+-    { 4, 564, 457, 34, 371, 0, 0, (void*)&gpJoinGameScrollBarsCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_OnScroll, (void*)&gData_00708D00, (void*)&gData_007089DC, 5 },
+-    { 6, 264, 297, 272, 35, 82, 10018, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_OnNormalDifficulty },
+-    { 6, 264, 340, 272, 35, 78, 10017, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_OnNightmareDifficulty },
+-    { 6, 264, 383, 272, 35, 72, 10016, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_OnHellDifficulty },
++    { 6, 627, 572, 128, 35, 13, 5102, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnCharSelectOk },
++    { 6, 33, 572, 128, 35, 27, 5101, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_DisconnectAndLeave },
++    { 6, 33, 528, 168, 60, 0, 10832, (void*)&gpTallButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_Back, 0, 0, 64 },
++    { 6, 233, 528, 168, 60, 0, 22732, (void*)&gpTallButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_CreateExpansionControls, 0, 0, 64 },
++    { 6, 433, 528, 168, 60, 0, 5272, (void*)&gpTallButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&sub_00439D50_CreateControls, 0, 0, 64 },
++    { 4, 564, 457, 34, 371, 0, 0, (void*)&gpJoinGameScrollBarsCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnScroll, (void*)&gData_00708D00, (void*)&gData_007089DC, 5 },
++    { 6, 264, 297, 272, 35, 82, 10018, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnNormalDifficulty },
++    { 6, 264, 340, 272, 35, 78, 10017, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnNightmareDifficulty },
++    { 6, 264, 383, 272, 35, 72, 10016, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnHellDifficulty },
+     { 4, 264, 260, 272, 35, 0, 0, 0, 0, 0, (void*)&gData_007089BC, 2 },
+     { 2, 237, 400, 326, 200, 0, 0, (void*)&gpDifficultyLevelsCelFile },
+-    { 6, 900, 900, 10, 10, 27, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_CloseBox },
++    { 6, 900, 900, 10, 10, 27, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CloseBox },
+     { 4, 0, 80, 800, 50, 0, 0, 0, 0, 0, (void*)&gData_007089B4, 2 },
+-    { 6, 33, 572, 128, 35, 27, 5101, (void*)&gpMediumSelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&sub_00430C30_OnCancel },
+-    { 6, 627, 572, 128, 35, 13, 5102, (void*)&gpMediumSelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnCharCreateOk },
++    { 6, 33, 572, 128, 35, 27, 5101, (void*)&gpMediumSelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&sub_00430C30_OnCancel },
++    { 6, 627, 572, 128, 35, 13, 5102, (void*)&gpMediumSelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnCharCreateOk },
+     { 2, 0, 599, 800, 600, 0, 0, (void*)&gpCharacterCreateCelFile },
+     { 3, 345, 470, 110, 127, 1, 3, (void*)&gpFireCelFile },
+     { 3, 345, 454, 110, 127, 1, 3, (void*)&gpFireCelFile },
+-    { 3, 195, 341, 88, 184, 0, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708AA0, (void*)(unsigned int)&MAINMENUS_OnHoverAmazon },
+-    { 3, 301, 333, 88, 184, 0, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708AF0, (void*)(unsigned int)&MAINMENUS_OnHoverNecromancer },
+-    { 3, 400, 330, 88, 184, 0, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708B40, (void*)(unsigned int)&MAINMENUS_OnHoverBarbarian },
+-    { 3, 521, 344, 88, 184, 0, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708B90, (void*)(unsigned int)&MAINMENUS_OnHoverSorceress },
+-    { 3, 610, 359, 88, 184, 0, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708BE0, (void*)(unsigned int)&MAINMENUS_OnHoverPaladin },
+-    { 3, 217, 360, 88, 184, 0, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708AF0, (void*)(unsigned int)&MAINMENUS_OnHoverNecromancer },
+-    { 3, 626, 353, 88, 184, 0, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708B90, (void*)(unsigned int)&MAINMENUS_OnHoverSorceress },
+-    { 3, 521, 339, 88, 184, 0, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708BE0, (void*)(unsigned int)&MAINMENUS_OnHoverPaladin },
+-    { 3, 100, 337, 88, 184, 0, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708AA0, (void*)(unsigned int)&MAINMENUS_OnHoverAmazon },
++    { 3, 195, 341, 88, 184, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708AA0, (void*)(D2_UINTPTR)&MAINMENUS_OnHoverAmazon },
++    { 3, 301, 333, 88, 184, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708AF0, (void*)(D2_UINTPTR)&MAINMENUS_OnHoverNecromancer },
++    { 3, 400, 330, 88, 184, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708B40, (void*)(D2_UINTPTR)&MAINMENUS_OnHoverBarbarian },
++    { 3, 521, 344, 88, 184, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708B90, (void*)(D2_UINTPTR)&MAINMENUS_OnHoverSorceress },
++    { 3, 610, 359, 88, 184, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708BE0, (void*)(D2_UINTPTR)&MAINMENUS_OnHoverPaladin },
++    { 3, 217, 360, 88, 184, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708AF0, (void*)(D2_UINTPTR)&MAINMENUS_OnHoverNecromancer },
++    { 3, 626, 353, 88, 184, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708B90, (void*)(D2_UINTPTR)&MAINMENUS_OnHoverSorceress },
++    { 3, 521, 339, 88, 184, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708BE0, (void*)(D2_UINTPTR)&MAINMENUS_OnHoverPaladin },
++    { 3, 100, 337, 88, 184, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708AA0, (void*)(D2_UINTPTR)&MAINMENUS_OnHoverAmazon },
+     { 4, 339, 581, 100, 32, 0, 0, 0, 0, 0, (void*)&gData_007089C4 },
+-    { 6, 319, 560, 15, 16, 0, 0, (void*)&gpClickBoxCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_ToggleHardcore, 0, 0, 2 },
++    { 6, 319, 560, 15, 16, 0, 0, (void*)&gpClickBoxCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ToggleHardcore, 0, 0, 2 },
+     { 4, 339, 561, 200, 32, 0, 0, 0, 0, 0, (void*)&gData_007089C4 },
+-    { 6, 319, 540, 15, 16, 0, 0, (void*)&gpClickBoxCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_ToggleLadder, 0, 0, 2 },
++    { 6, 319, 540, 15, 16, 0, 0, (void*)&gpClickBoxCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ToggleLadder, 0, 0, 2 },
+     { 4, 339, 581, 200, 32, 0, 0, 0, 0, 0, (void*)&gData_007089C4 },
+-    { 6, 319, 560, 15, 16, 0, 0, (void*)&gpClickBoxCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_ToggleLadder, 0, 0, 2 },
++    { 6, 319, 560, 15, 16, 0, 0, (void*)&gpClickBoxCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ToggleLadder, 0, 0, 2 },
+     { 4, 339, 601, 200, 32, 0, 0, 0, 0, 0, (void*)&gData_007089C4 },
+-    { 6, 319, 580, 15, 16, 0, 0, (void*)&gpClickBoxCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_ToggleLadder, 0, 0, 2 },
++    { 6, 319, 580, 15, 16, 0, 0, (void*)&gpClickBoxCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ToggleLadder, 0, 0, 2 },
+     { 4, 0, 180, 800, 100, 0, 0, 0, 0, 0, (void*)&gData_007089B4, 2 },
+     { 4, 250, 210, 300, 100, 0, 0, 0, 0, 0, (void*)&gData_007089C4, 2 },
+     { 4, 210, 610, 430, 120, 0, 0, 0, 0, 0, (void*)&gData_007089CC },
+     { 2, 319, 519, 169, 26, 0, 0, (void*)&gpTextBoxCelFile },
+     { 4, 321, 512, 200, 32, 0, 0, 0, 0, 0, (void*)&gData_007089C4 },
+     { 4, 339, 561, 100, 32, 0, 0, 0, 0, 0, (void*)&gData_007089C4 },
+-    { 6, 319, 540, 15, 16, 0, 0, (void*)&gpClickBoxCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_ToggleHardcore, 0, 0, 2 },
+-    { 1, 318, 510, 157, 16, 8, 4, 0, 0, (void*)(unsigned int)&MAINMENUS_OnCharCreateOk, (void*)&gData_007089DC },
++    { 6, 319, 540, 15, 16, 0, 0, (void*)&gpClickBoxCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ToggleHardcore, 0, 0, 2 },
++    { 1, 318, 510, 157, 16, 8, 4, 0, 0, (void*)(D2_UINTPTR)&MAINMENUS_OnCharCreateOk, (void*)&gData_007089DC },
+     { 2, 268, 350, 264, 176, 0, 0, (void*)&gpPopUpOkCancelCelFile },
+-    { 6, 281, 337, 96, 32, 0, 5103, (void*)&gpOkCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_BackToCharCreate, 0, 0, 2 },
+-    { 6, 421, 337, 96, 32, 0, 5102, (void*)&gpOkCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_SubmitCharacter, 0, 0, 2 },
++    { 6, 281, 337, 96, 32, 0, 5103, (void*)&gpOkCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_BackToCharCreate, 0, 0, 2 },
++    { 6, 421, 337, 96, 32, 0, 5102, (void*)&gpOkCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_SubmitCharacter, 0, 0, 2 },
+     { 4, 268, 320, 264, 120, 10, 8, 0, 0, 0, (void*)&gData_007089C4, 2 },
+-    { 3, 232, 364, 88, 184, 0, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708A00, (void*)(unsigned int)&MAINMENUS_OnSelectAssassin },
+-    { 3, 720, 370, 88, 184, 0, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708A50, (void*)(unsigned int)&MAINMENUS_OnSelectDruid },
++    { 3, 232, 364, 88, 184, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708A00, (void*)(D2_UINTPTR)&MAINMENUS_OnSelectAssassin },
++    { 3, 720, 370, 88, 184, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_SelectCharacterClass, (void*)&gData_00708A50, (void*)(D2_UINTPTR)&MAINMENUS_OnSelectDruid },
+     { 4, 339, 561, 200, 32, 0, 0, 0, 0, 0, (void*)&gData_007089C4 },
+-    { 6, 319, 540, 15, 16, 0, 0, (void*)&gpClickBoxCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_ToggleExpansion, 0, 0, 2 },
++    { 6, 319, 540, 15, 16, 0, 0, (void*)&gpClickBoxCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ToggleExpansion, 0, 0, 2 },
+     { 2, 319, 540, 15, 16, 0, 0, (void*)&gpJoinGameClickBoxGreyCelFile },
+     { 2, 268, 350, 264, 176, 0, 0, (void*)&gpPopUpOkCancel2CelFile },
+-    { 6, 281, 337, 96, 32, 27, 5167, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_OnClosePopup, 0, 0, 2 },
+-    { 6, 421, 337, 96, 32, 0, 5166, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_JoinSelected, 0, 0, 2 },
++    { 6, 281, 337, 96, 32, 27, 5167, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnClosePopup, 0, 0, 2 },
++    { 6, 421, 337, 96, 32, 0, 5166, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_JoinSelected, 0, 0, 2 },
+     { 4, 268, 320, 264, 120, 10, 8, 0, 0, 0, (void*)&gData_007089C4, 2 },
+     { 2, 268, 350, 264, 176, 0, 0, (void*)&gpPopUpOkCancel2CelFile },
+-    { 6, 281, 337, 96, 32, 27, 5167, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_DestroyIfExpansion, 0, 0, 2 },
+-    { 6, 421, 337, 96, 32, 0, 5166, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_OnCharSelect, 0, 0, 2 },
++    { 6, 281, 337, 96, 32, 27, 5167, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_DestroyIfExpansion, 0, 0, 2 },
++    { 6, 421, 337, 96, 32, 0, 5166, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_OnCharSelect, 0, 0, 2 },
+     { 4, 268, 310, 264, 120, 9, 0, 0, 0, 0, (void*)&gData_007089CC, 2 },
+     { 2, 268, 350, 264, 176, 0, 0, (void*)&gpPopUpOkCelFile },
+-    { 6, 351, 337, 96, 32, 27, 5103, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_CallGatewayDone, 0, 0, 2 },
++    { 6, 351, 337, 96, 32, 27, 5103, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CallGatewayDone, 0, 0, 2 },
+     { 4, 268, 300, 264, 100, 10, 8, 0, 0, 0, (void*)&gData_007089BC, 2 },
+-    { 6, 351, 337, 96, 32, 13, 5102, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_CallGatewayDone, 0, 0, 2 },
++    { 6, 351, 337, 96, 32, 13, 5102, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CallGatewayDone, 0, 0, 2 },
+     { 2, 222, 426, 340, 224, 0, 0, (void*)&gpPopUp340x224CelFile },
+-    { 6, 330, 416, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_CallGatewayDone },
++    { 6, 330, 416, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CallGatewayDone },
+     { 4, 222, 280, 340, 60, 0, 0, 0, 0, 0, (void*)&gData_007089B4, 2 },
+     { 4, 222, 360, 340, 70, 10, 8, 0, 0, 0, (void*)&gData_007089BC, 2 },
+     { 4, 222, 370, 340, 20, 10, 4, 0, 0, 0, (void*)&gData_007089DC, 2 },
+     { 2, 195, 422, 410, 245, 0, 0, (void*)&gpPopUpWideCelFile },
+-    { 6, 335, 412, 128, 35, 13, 5102, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_CallGatewayDone },
++    { 6, 335, 412, 128, 35, 13, 5102, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CallGatewayDone },
+     { 4, 195, 237, 410, 40, 0, 0, 0, 0, 0, (void*)&gData_007089B4, 2 },
+     { 4, 199, 377, 402, 140, 10, 8, 0, 0, 0, (void*)&gData_007089BC },
+     { 2, 158, 460, 485, 290, 0, 0, (void*)&gpPopUpLargestCelFile },
+-    { 6, 335, 450, 128, 35, 13, 5102, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_CallGatewayDone },
++    { 6, 335, 450, 128, 35, 13, 5102, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CallGatewayDone },
+     { 4, 158, 220, 485, 40, 0, 0, 0, 0, 0, (void*)&gData_007089B4, 2 },
+     { 4, 162, 420, 477, 200, 10, 0, 0, 0, 0, (void*)&gData_007089BC },
+     { 4, 162, 320, 477, 100, 10, 0, 0, 0, 0, (void*)&gData_007089BC },
+     { 4, 162, 420, 477, 100, 10, 0, 0, 0, 0, (void*)&gData_007089C4 },
+     { 2, 158, 460, 485, 290, 0, 0, (void*)&gpPopUpLargestCelFile },
+-    { 6, 335, 450, 128, 35, 13, 5102, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_CallGatewayDone },
++    { 6, 335, 450, 128, 35, 13, 5102, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CallGatewayDone },
+     { 4, 158, 220, 485, 40, 0, 0, 0, 0, 0, (void*)&gData_007089B4, 2 },
+     { 4, 162, 270, 477, 50, 10, 0, 0, 0, 0, (void*)&gData_007089BC },
+     { 4, 158, 310, 485, 40, 0, 0, 0, 0, 0, (void*)&gData_007089BC, 2 },
+     { 4, 162, 420, 477, 100, 10, 0, 0, 0, 0, (void*)&gData_007089C4 },
+     { 2, 268, 350, 264, 176, 0, 0, (void*)&gpPopUpOk2CelFile },
+-    { 6, 351, 337, 96, 32, 13, 5102, (void*)&gpOkCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_CallGatewayDone, 0, 0, 2 },
++    { 6, 351, 337, 96, 32, 13, 5102, (void*)&gpOkCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CallGatewayDone, 0, 0, 2 },
+     { 4, 268, 320, 264, 120, 10, 8, 0, 0, 0, (void*)&gData_007089BC, 2 },
+-    { 6, 351, 337, 96, 32, 27, 5103, (void*)&gpOkCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_CallGatewayDone, 0, 0, 2 },
+-    { 8, 40, 0, 0, 0, 0, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_ShowCantConnect },
+-    { 6, 351, 337, 96, 32, 27, 5103, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_CancelDownload, 0, 0, 2 },
+-    { 6, 351, 337, 96, 32, 13, 5102, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_CancelDownload, 0, 0, 2 },
++    { 6, 351, 337, 96, 32, 27, 5103, (void*)&gpOkCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CallGatewayDone, 0, 0, 2 },
++    { 8, 40, 0, 0, 0, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ShowCantConnect },
++    { 6, 351, 337, 96, 32, 27, 5103, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CancelDownload, 0, 0, 2 },
++    { 6, 351, 337, 96, 32, 13, 5102, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CancelDownload, 0, 0, 2 },
+     { 4, 268, 337, 264, 120, 10, 8, 0, 0, 0, (void*)&gData_007089BC, 2 },
+-    { 6, 264, 310, 272, 35, 0, 5115, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnOpenBattleNet },
+-    { 6, 264, 350, 272, 35, 0, 5116, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OpenTcpIpScreen },
+-    { 6, 264, 568, 272, 35, 27, 5103, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_LeaveTcpIpScreen },
++    { 6, 264, 310, 272, 35, 0, 5115, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnOpenBattleNet },
++    { 6, 264, 350, 272, 35, 0, 5116, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OpenTcpIpScreen },
++    { 6, 264, 568, 272, 35, 27, 5103, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_LeaveTcpIpScreen },
+     { 2, 0, 599, 800, 600, 0, 0, (void*)&gpTcpIpBckgCelFile },
+     { 4, 100, 76, 600, 40, 0, 0, 0, 0, 0, (void*)&gData_007089AC, 2 },
+     { 4, 270, 156, 272, 40, 0, 0, 0, 0, 0, (void*)&gData_007089C4, 2 },
+     { 4, 265, 171, 272, 40, 0, 0, 0, 0, 0, (void*)&gData_007089C4, 2 },
+-    { 6, 265, 206, 272, 35, 0, 5118, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnTcpIpHost, 0, (void*)(unsigned int)&sub_00430120_OnToggle },
+-    { 6, 265, 264, 272, 35, 0, 5119, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_CreateTcpIpScreen, 0, (void*)(unsigned int)&sub_00430160_OnToggle },
++    { 6, 265, 206, 272, 35, 0, 5118, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnTcpIpHost, 0, (void*)(D2_UINTPTR)&sub_00430120_OnToggle },
++    { 6, 265, 264, 272, 35, 0, 5119, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CreateTcpIpScreen, 0, (void*)(D2_UINTPTR)&sub_00430160_OnToggle },
+     { 4, 265, 520, 272, 210, 0, 0, 0, 0, 0, (void*)&gData_007089EC, 2 },
+     { 4, 265, 520, 272, 210, 2, 0, 0, 0, 0, (void*)&gData_007089EC, 2 },
+-    { 6, 39, 571, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnCreate },
+-    { 8, 5000, 0, 0, 0, 0, 0, 0, (D2LaunchCallback)(unsigned int)&MAINMENUS_ShowAddress },
++    { 6, 39, 571, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnCreate },
++    { 8, 5000, 0, 0, 0, 0, 0, 0, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ShowAddress },
+     { 4, 300, 250, 200, 50, 0, 0, 0, 0, 0, (void*)&gData_007089C4, 2 },
+-    { 1, 300, 268, 213, 20, 0, 0, 0, 0, (void*)(unsigned int)&MAINMENUS_JoinTcpIp, (void*)&gData_007089DC },
++    { 1, 300, 268, 213, 20, 0, 0, 0, 0, (void*)(D2_UINTPTR)&MAINMENUS_JoinTcpIp, (void*)&gData_007089DC },
+     { 2, 291, 270, 218, 26, 0, 0, (void*)&gpIPAddressBoxCelFile },
+     { 2, 268, 350, 264, 176, 0, 0, (void*)&gpPopUpOkCancel2CelFile },
+-    { 6, 281, 337, 96, 32, 27, 5103, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnTcpIpJoin },
+-    { 6, 421, 337, 96, 32, 13, 5102, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_JoinTcpIp },
++    { 6, 281, 337, 96, 32, 27, 5103, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnTcpIpJoin },
++    { 6, 421, 337, 96, 32, 13, 5102, (void*)&gpCancelButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_JoinTcpIp },
+     { 4, 0, 96, 800, 30, 0, 0, 0, 0, 0, (void*)&gData_007089B4, 2 },
+     { 4, 323, 134, 300, 30, 0, 0, 0, 0, 0, (void*)&gData_007089B4, 16 },
+     { 4, 351, 134, 425, 30, 0, 0, 0, 0, 0, (void*)&gData_007089B4 },
+     { 4, 0, 599, 200, 40, 0, 0, 0, 0, 0, (void*)&gData_007089C4, 2 },
+     { 2, 0, 599, 800, 600, 0, 0, (void*)&gpDownloadPatchBckgCelFile },
+     { 2, 400, 300, 207, 172, 0, 0, (void*)&gpDownloadPatchBall2CelFile },
+-    { 6, 336, 540, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_CancelDownload },
++    { 6, 336, 540, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_CancelDownload },
+     { 13, 195, 422, 410, 245, 4, 4, (void*)&gpTileableDialogCelFile },
+     { 6, 335, 412, 128, 35, 0, 0, (void*)&gpMediumButtonBlankCelFile },
+     { 6, 415, 412, 128, 35, 0, 0, (void*)&gpMediumButtonBlankCelFile },
+@@ -6385,43 +6388,43 @@
+     { 4, 252, 394, 300, 32, 0, 0, 0, 0, 0, (void*)&gData_007089C4 },
+     { 1, 253, 342, 293, 19, 8, 4, 0, 0, 0, (void*)&gData_007089DC },
+     { 1, 253, 396, 293, 19, 8, 4, 0, 0, 0, (void*)&gData_007089DC },
+-    { 6, 265, 527, 272, 35, 13, 11097, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_ConfirmText },
+-    { 6, 265, 572, 272, 35, 0, 11098, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_AskEmailRegistration },
+-    { 6, 33, 572, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnConnectCancel },
++    { 6, 265, 527, 272, 35, 13, 11097, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ConfirmText },
++    { 6, 265, 572, 272, 35, 0, 11098, (void*)&gpWideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_AskEmailRegistration },
++    { 6, 33, 572, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnConnectCancel },
+     { 4, 0, 310, 800, 50, 0, 0, 0, 0, 0, (void*)&gData_007089B4, 2 },
+-    { 6, 627, 572, 128, 35, 0, 11062, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&CHARSEL_SubmitPasswordReset },
+-    { 6, 33, 572, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_ShowInfoScreen },
++    { 6, 627, 572, 128, 35, 0, 11062, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&CHARSEL_SubmitPasswordReset },
++    { 6, 33, 572, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ShowInfoScreen },
+     { 4, 158, 500, 480, 220, 10, 8, 0, 0, 0, (void*)&gData_007089C4, 2 },
+     { 2, 248, 427, 300, 26, 0, 0, (void*)&gpEditTextBoxWideCelFile },
+     { 4, 250, 420, 300, 32, 0, 0, 0, 0, 0, (void*)&gData_007089C4 },
+-    { 1, 251, 422, 293, 19, 8, 4, 0, 0, (void*)(unsigned int)&CHARSEL_SubmitPasswordReset, (void*)&gData_007089DC },
++    { 1, 251, 422, 293, 19, 8, 4, 0, 0, (void*)(D2_UINTPTR)&CHARSEL_SubmitPasswordReset, (void*)&gData_007089DC },
+     { 2, 248, 477, 300, 26, 0, 0, (void*)&gpEditTextBoxWideCelFile },
+     { 4, 250, 470, 300, 32, 0, 0, 0, 0, 0, (void*)&gData_007089C4 },
+-    { 1, 251, 472, 293, 19, 8, 4, 0, 0, (void*)(unsigned int)&CHARSEL_SubmitPasswordReset, (void*)&gData_007089DC },
++    { 1, 251, 472, 293, 19, 8, 4, 0, 0, (void*)(D2_UINTPTR)&CHARSEL_SubmitPasswordReset, (void*)&gData_007089DC },
+     { 4, 0, 285, 800, 35, 0, 0, 0, 0, 0, (void*)&gData_007089B4, 2 },
+     { 4, 0, 300, 800, 16, 0, 0, 0, 0, 0, (void*)&gData_007089C4, 2 },
+     { 4, 0, 385, 800, 16, 0, 0, 0, 0, 0, (void*)&gData_007089C4, 2 },
+     { 4, 0, 470, 800, 16, 0, 0, 0, 0, 0, (void*)&gData_007089C4, 2 },
+-    { 6, 264, 335, 272, 35, 0, 11050, (void*)&gp3WideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OpenLoginScreen },
+-    { 6, 264, 420, 272, 35, 0, 11113, (void*)&gp3WideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnEmailScreen },
+-    { 6, 264, 505, 272, 35, 0, 11115, (void*)&gp3WideButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnPasswordScreen },
+-    { 6, 33, 572, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&sub_004371D0_OnShowLogin },
++    { 6, 264, 335, 272, 35, 0, 11050, (void*)&gp3WideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OpenLoginScreen },
++    { 6, 264, 420, 272, 35, 0, 11113, (void*)&gp3WideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnEmailScreen },
++    { 6, 264, 505, 272, 35, 0, 11115, (void*)&gp3WideButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnPasswordScreen },
++    { 6, 33, 572, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&sub_004371D0_OnShowLogin },
+     { 4, 0, 310, 800, 50, 0, 0, 0, 0, 0, (void*)&gData_007089B4, 2 },
+     { 4, 158, 500, 480, 220, 10, 8, 0, 0, 0, (void*)&gData_007089C4, 2 },
+     { 2, 248, 402, 300, 26, 0, 0, (void*)&gpEditTextBoxWideCelFile },
+     { 4, 250, 395, 300, 32, 0, 0, 0, 0, 0, (void*)&gData_007089C4 },
+-    { 1, 251, 397, 293, 19, 8, 4, 0, 0, (void*)(unsigned int)&MAINMENUS_ChangePassword, (void*)&gData_007089DC },
++    { 1, 251, 397, 293, 19, 8, 4, 0, 0, (void*)(D2_UINTPTR)&MAINMENUS_ChangePassword, (void*)&gData_007089DC },
+     { 2, 248, 452, 300, 26, 0, 0, (void*)&gpEditTextBoxWideCelFile },
+     { 4, 250, 445, 300, 32, 0, 0, 0, 0, 0, (void*)&gData_007089C4 },
+-    { 1, 251, 447, 293, 19, 8, 4, 0, 0, (void*)(unsigned int)&MAINMENUS_ChangePassword, (void*)&gData_007089DC },
++    { 1, 251, 447, 293, 19, 8, 4, 0, 0, (void*)(D2_UINTPTR)&MAINMENUS_ChangePassword, (void*)&gData_007089DC },
+     { 2, 248, 502, 300, 26, 0, 0, (void*)&gpEditTextBoxWideCelFile },
+     { 4, 250, 495, 300, 32, 0, 0, 0, 0, 0, (void*)&gData_007089C4 },
+-    { 1, 251, 497, 293, 19, 8, 4, 0, 0, (void*)(unsigned int)&MAINMENUS_ChangePassword, (void*)&gData_007089DC },
++    { 1, 251, 497, 293, 19, 8, 4, 0, 0, (void*)(D2_UINTPTR)&MAINMENUS_ChangePassword, (void*)&gData_007089DC },
+     { 2, 248, 552, 300, 26, 0, 0, (void*)&gpEditTextBoxWideCelFile },
+     { 4, 250, 545, 300, 32, 0, 0, 0, 0, 0, (void*)&gData_007089C4 },
+-    { 1, 251, 547, 293, 19, 8, 4, 0, 0, (void*)(unsigned int)&MAINMENUS_ChangePassword, (void*)&gData_007089DC },
+-    { 6, 627, 572, 128, 35, 0, 11062, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_ChangePassword },
+-    { 6, 33, 572, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(unsigned int)&MAINMENUS_OnInfoScreen }
++    { 1, 251, 547, 293, 19, 8, 4, 0, 0, (void*)(D2_UINTPTR)&MAINMENUS_ChangePassword, (void*)&gData_007089DC },
++    { 6, 627, 572, 128, 35, 0, 11062, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_ChangePassword },
++    { 6, 33, 572, 128, 35, 27, 5103, (void*)&gpMediumButtonBlankCelFile, (D2LaunchCallback)(D2_UINTPTR)&MAINMENUS_OnInfoScreen }
+ }; // 0x00708D10
+ 
+ extern int gnTextMode = -1; // 0x00708D0C
+diff -ruN a/Source/Fog/Unknown_00401010.cpp b/Source/Fog/Unknown_00401010.cpp
+--- a/Source/Fog/Unknown_00401010.cpp	2026-12-01 13:41:42.360829397 -0800
++++ b/Source/Fog/Unknown_00401010.cpp	2026-12-01 13:41:42.533721558 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ #include "Fog.h"
+ #include "D2GameTypes.h"
+ 
+@@ -322,4 +325,4 @@
+ 
+ extern "C" const char gszMiniDumpWriteDump[24] = "MiniDumpWriteDump\0\0\0L\x01"; // 0x006FFB94
+ 
+-extern void* ghProcess = (void*)0xFFFFFFFF; // 0x0074C6F0
++extern void* ghProcess = (void*)(D2_INTPTR)-1; // 0x0074C6F0
+diff -ruN a/Source/Include/D2Check.h b/Source/Include/D2Check.h
+--- a/Source/Include/D2Check.h	2026-12-01 13:41:42.369845211 -0800
++++ b/Source/Include/D2Check.h	2026-12-01 13:41:42.530075526 -0800
+@@ -1,8 +1,11 @@
+ // Layout checks for the shared structs: a wrong size or offset makes the array size negative and stops the compile.
+ #pragma once
+ 
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ #ifndef D2_LAYOUT_CHECK_FAIL
+ #define D2_LAYOUT_CHECK_FAIL -1
+ #endif
+ #define D2_CHECK_SIZE(T, n) typedef char D2SizeCheck_##T[(sizeof(T) == (n)) ? 1 : D2_LAYOUT_CHECK_FAIL]
+-#define D2_CHECK_OFFSET(T, m, n) typedef char D2OffsetCheck_##T##_##m[((unsigned int)&((T*)0)->m == (n)) ? 1 : D2_LAYOUT_CHECK_FAIL]
++#define D2_CHECK_OFFSET(T, m, n) typedef char D2OffsetCheck_##T##_##m[((D2_UINTPTR)&((T*)0)->m == (n)) ? 1 : D2_LAYOUT_CHECK_FAIL]
+diff -ruN a/Source/Include/D2Structs.h b/Source/Include/D2Structs.h
+--- a/Source/Include/D2Structs.h	2026-12-01 13:41:42.369886788 -0800
++++ b/Source/Include/D2Structs.h	2026-12-01 13:41:42.528217131 -0800
+@@ -1,6 +1,9 @@
+ // Shared layouts of the game's core structures (names after D2MOO, MIT; see NOTICE-D2MOO).
+ // Offsets are 1.14d's. A field the game uses in more than one way is a union; unknown bytes are unused0xNN, alignment gaps pad0xNN.
+ #pragma once
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
+ struct D2PoolSystemStrc;
+ 
+ #include "D2Constants.h"
+@@ -283,7 +286,7 @@
+ #define D2_LAYOUT_CHECK_FAIL -1
+ #endif
+ #define D2_CHECK_SIZE(T, n) typedef char D2SizeCheck_##T[(sizeof(T) == (n)) ? 1 : D2_LAYOUT_CHECK_FAIL]
+-#define D2_CHECK_OFFSET(T, m, n) typedef char D2OffsetCheck_##T##_##m[((unsigned int)&((T*)0)->m == (n)) ? 1 : D2_LAYOUT_CHECK_FAIL]
++#define D2_CHECK_OFFSET(T, m, n) typedef char D2OffsetCheck_##T##_##m[((D2_UINTPTR)&((T*)0)->m == (n)) ? 1 : D2_LAYOUT_CHECK_FAIL]
+ 
+ D2_CHECK_SIZE(D2SeedStrc, 0x08);
+ D2_CHECK_SIZE(D2StatStrc, 0x08);
+diff -ruN a/Source/Storm/Storm.h b/Source/Storm/Storm.h
+--- a/Source/Storm/Storm.h	2026-12-01 13:41:42.372956849 -0800
++++ b/Source/Storm/Storm.h	2026-12-01 13:41:42.429300513 -0800
+@@ -143,7 +143,7 @@
+ // Storm's assertion in a release build: the condition is not checked, the compiler is told it holds
+ #define SASSERT(expr) __assume(expr)
+ #define INVALID_FILE_HANDLE ((void*)-1)
+-#define OFFSET(T,F) ((unsigned int)&(((T*)0)->F))
++#define OFFSET(T,F) ((D2_UINTPTR)&(((T*)0)->F))
+ #include "SValidate.h"
+ #define _INTSIZEOF(n) ((sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1))
+ #define va_start(ap, v) (ap = (va_list)&v + _INTSIZEOF(v))

@@ -6,10 +6,7 @@
 // DivUInt (0x4225C0) and SubUInt (0x422FC0) are in SBig.cpp; the copies below are for IsPrime.
 #include "D2StormTypes.h"
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-inline void* operator new(D2_SIZE_T, void* pWhere) throw()
+inline void* operator new(unsigned int, void* pWhere) throw()
 {
     return pWhere;
 }

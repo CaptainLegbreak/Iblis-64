@@ -4,10 +4,7 @@
 struct D2PoolSystemStrc;
 struct D2HoverTextStrc;
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-typedef D2_SIZE_T size_t;
+typedef unsigned int size_t;
 
 struct D2HoverTextStrc
 {

@@ -141,10 +141,7 @@ extern "C" Unit* __stdcall INVENTORY_UnitIsItem(Unit*); // 0x0063DFD0
 extern "C" __declspec(dllimport) int __stdcall CopyRect(tagRECT* lprcDst, const tagRECT* lprcSrc); // 0x006CC458
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC1FC
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC210
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount); // 0x00687330
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
 extern "C" const char gszA1Q2SourceFile[]; // 0x006E1B98
 extern "C" const char gszA1Q4SourceFile[]; // 0x006E1C48
 extern "C" const char gszFormatD[]; // 0x006D57BC
@@ -177,7 +174,7 @@ extern "C" int __stdcall PATH_GetYPosition(StaticPath*); // 0x00648900
 int __stdcall MISSILE_GetLevel(D2UnitStrc* pMissile); // 0x0064A210
 int __stdcall MISSILE_GetSkill(D2UnitStrc* pMissile); // 0x0064A280
 int __stdcall DATATBLS_GetMonsterChainInfo(int nMonsterId, int* pMaxChainId, int* pChainId); // 0x006510C0
-extern "C" D2_SIZE_T __cdecl fread(void* pBuffer, D2_SIZE_T nSize, D2_SIZE_T nCount, _iobuf* pFile); // 0x00684782
+extern "C" unsigned int __cdecl fread(void* pBuffer, unsigned int nSize, unsigned int nCount, _iobuf* pFile); // 0x00684782
 extern "C" unsigned int __security_cookie; // 0x00749DE0
 extern "C" void __cdecl _chkstk(); // 0x006831B0
 void __fastcall D2GAME_BOSSES_AssignUMod(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int bUnique); // 0x005A4850
@@ -1162,9 +1159,6 @@ D2_CHECK_SIZE(D2Unk0056DCC0Strc, 0x24);
 D2_CHECK_SIZE(D2UnkMonCreateStrc3, 0x0C);
 D2_CHECK_SIZE(D2UnkMonCreateStrc2, 0x3C);
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-typedef D2_SIZE_T size_t;
+typedef unsigned int size_t;
 
 typedef unsigned __int64 uint64_t;

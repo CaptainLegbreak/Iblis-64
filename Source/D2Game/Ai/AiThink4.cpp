@@ -181,10 +181,7 @@ D2UnitStrc* __fastcall AITHINK_TargetCallback_BaalToStairs(D2GameStrc* pGame, D2
 
 int __fastcall AIUTIL_GetDistanceToCoordinates_HalfUnitSize(D2UnitStrc* pUnit, int nX, int nY);             // 0x005DC480
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memcpy(void*,const void*,D2_SIZE_T);
+extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);
 
 
 struct D2SkillStrc;

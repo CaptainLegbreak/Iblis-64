@@ -6,6 +6,7 @@
 #include "D2Palette256.h"
 #include "FogApi.h"
 #include "D2CMPApi.h"
+#include "D2GfxDecls.h"
 
 
 struct D2TransPaletteStrc
@@ -13,16 +14,10 @@ struct D2TransPaletteStrc
     unsigned char data[65536];
 };
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, D2_SIZE_T nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned int nSize); // 0x006829C0
 
 
 void __cdecl PALETTE_ApplyPaletteTables(); // 0x004FB010
-
-void __stdcall D2GFX_SetPalette(tagPALETTEENTRY* pPalette); // 0x004F63D0
-
 
 extern const char gszD2WinPaletteSourceFile[]; // 0x006DC828
 

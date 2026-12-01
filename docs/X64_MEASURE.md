@@ -90,3 +90,5 @@ Units that include generated data (`gen/data/...inc`) need Codex's generation st
 Game.exe first; that output is build output and is never committed here.
 
 Reproduce: `python3 tools/x64_measure.py --cl PATH_TO_X64_CL --jobs 8 [--define NAME=VALUE] --out x64_report.json`.
+
+**Since Dec 1 2026** the fixes below live in this repository as patches, not in Codex: see [X64_PATCHES.md](X64_PATCHES.md) (pass 9).

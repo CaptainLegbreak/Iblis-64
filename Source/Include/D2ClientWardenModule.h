@@ -58,10 +58,7 @@ class WardenModule
 public:
     WardenModule();
     ~WardenModule(); // 0x004E06A0
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-    void* operator new(D2_SIZE_T nSize)
+    void* operator new(unsigned int nSize)
     {
         return SMemAlloc(nSize, ".\\WARDEN\\WardenClient.cpp", 0x10D, 0);
     }

@@ -34,10 +34,7 @@ int __cdecl MAINMENUS_FreeSlots(); // 0x00430A20
 // declared ahead of this one, and 43 are. Add or remove nothing above it.
 extern "C" const char gszEmptyAssertText; // 0x006CC837
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
 void __stdcall INVENTORY_OnBodyLocChanged(D2InventoryStrc* pInventory, int nBodyLoc); // 0x0063BE30
 
@@ -147,7 +144,7 @@ void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone)
 
 int gnBusy; // 0x00779DAC
 
-extern "C" D2_SIZE_T __cdecl strlen(const char* sz);
+extern "C" unsigned int __cdecl strlen(const char* sz);
 
 void __stdcall sub_005041B0_Destroy(D2CelFileStrc* pCellFile, int nFlag); // 0x005041B0
 

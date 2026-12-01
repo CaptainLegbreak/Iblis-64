@@ -364,10 +364,7 @@ extern const char gAgpError[]; // 0x006FBA1C
 
 extern "C" __declspec(noreturn) void __cdecl exit(int); // 0x00681E09
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void*,int,D2_SIZE_T); // 0x00681EF0
+extern "C" void* __cdecl memset(void*,int,unsigned int); // 0x00681EF0
 
 extern "C" __declspec(dllimport) int __stdcall MoveWindow(void*,int,int,int,int,int); // 0x006CC444
 
@@ -549,7 +546,7 @@ extern unsigned long gdwRenderFlags; // 0x0096F3A8
 extern int gnGammaScale;                                                                           // 0x0074C020
 
 
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, D2_SIZE_T nBytes);
+extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned int nBytes);
 
 D2ComObject006B5550Strc* gpObject_00970E64; // 0x00970E64
 
@@ -636,9 +633,9 @@ extern int gnGammaScale; // 0x0074C020
 
 void __fastcall D3DCORE_LogDDrawError(const char* szMessage, int nResult); // 0x006B20E0
 
-extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, D2_SIZE_T nBytes);
+extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned int nBytes);
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 struct D2ComObjectVtbl006B3730Strc
 {
@@ -668,7 +665,7 @@ __declspec(noreturn) void __cdecl exit(int); // 0x00681E09
 
 
 
-int __stdcall SRegLoadData(const char*,const char*,unsigned int,void*,unsigned int,unsigned int*); // 0x00414DE0
+int __stdcall SRegLoadData(const char*,const char*,unsigned int,void*,unsigned long,unsigned long*); // 0x00414DE0
 
 #pragma pack(push, 1)
 
@@ -874,7 +871,7 @@ extern const char gszEnumDirectDrawCreateFailed[]; // 0x006FBED8
 extern const char gszMaxDisplayCountFormat[]; // 0x006FBEFC
 
 extern "C" char* __cdecl strcpy(char*, const char*);
-extern "C" void* __cdecl memset(void*, int, D2_SIZE_T);
+extern "C" void* __cdecl memset(void*, int, unsigned int);
 
 struct D2FloorCacheStrc;
 struct D2SubtileCacheStrc;
@@ -1944,7 +1941,7 @@ int __fastcall D3DCORE_LoadVideoConfiguration(void* window) {
         } else break;
     }
     if (!(gdwRenderFlags & gdwBitMasks[0])) {
-        unsigned int length=16;
+        unsigned long length=16;
         if (!SRegLoadData((const char*)&key,"GUID",0,gtDeviceGuid,16,&length) || length!=16) return 0;
     }
     return 1;
@@ -2444,7 +2441,7 @@ extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
 
 void __fastcall D3DCORE_LogDDrawError(const char* szWhere, int hResult); // 0x006B20E0

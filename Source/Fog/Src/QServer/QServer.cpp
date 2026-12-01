@@ -28,12 +28,9 @@ extern const char gszHackListSizeFormat[]; // 0x006FC4B0
 
 extern unsigned long gdwLastHackListLog; // 0x00989C34
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
 
 extern "C" char* __stdcall inet_ntoa(D2InAddrStrc); // 0x006B013E
@@ -140,7 +137,7 @@ extern "C" void _ReadWriteBarrier(void);
 
 #pragma intrinsic(_ReadWriteBarrier)
 
-extern "C" void* __cdecl memmove(void*,const void*,D2_SIZE_T); // 0x00683840
+extern "C" void* __cdecl memmove(void*,const void*,unsigned int); // 0x00683840
 
 extern const char gszQServerCppFile[]; // 0x006FC460
 
@@ -489,7 +486,7 @@ int D2QueueServerStrc::RefreshRecord(unsigned int nKey)
 }
 
 // 0x006BE9F0
-int __fastcall QSERVER_CheckRecordThreshold(D2QueueServerStrc* table, const unsigned int* keyPointer)
+int __fastcall QSERVER_CheckRecordThreshold(D2QueueServerStrc* table, const unsigned long* keyPointer)
 {
     if (table->nLimit < 0) return 0;
     unsigned int key = *keyPointer;
@@ -1649,7 +1646,7 @@ int __stdcall sub_CallSite_SendToKey(D2QueueServerStrc* pServer, unsigned int nK
 }
 
 // 0x006C0800
-int __fastcall QSERVER_BanAddress(D2QueueServerStrc* pServer, unsigned int* pAddress, const char* szFile, int nLine)
+int __fastcall QSERVER_BanAddress(D2QueueServerStrc* pServer, unsigned long* pAddress, const char* szFile, int nLine)
 {
     unsigned int nAddress = *pAddress;
     unsigned int nBucket = pServer->nMask & nAddress;

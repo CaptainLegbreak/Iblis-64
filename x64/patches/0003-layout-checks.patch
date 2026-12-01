@@ -1,0 +1,1127 @@
+diff -ruN a/Source/D2BNClient/BnDownload.cpp b/Source/D2BNClient/BnDownload.cpp
+--- a/Source/D2BNClient/BnDownload.cpp	2026-12-01 13:41:25.256939222 -0800
++++ b/Source/D2BNClient/BnDownload.cpp	2026-12-01 13:41:25.294121414 -0800
+@@ -165,11 +165,14 @@
+ 
+ BNGatewayAccess gtBnGatewayAccess; // 0x00881838
+ 
+-typedef char check_int_width[(sizeof(int) == 4) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_int_width[(sizeof(int) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_long_width[(sizeof(long) == 4) ? 1 : -1];
++typedef char check_long_width[(sizeof(long) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_uchar_width[(sizeof(unsigned char) == 1) ? 1 : -1];
++typedef char check_uchar_width[(sizeof(unsigned char) == 1) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ extern "C" { long gnPendingCount; }                                                                // 0x00881D5C
+ 
+diff -ruN a/Source/D2CMP/SRC/SpriteCache.cpp b/Source/D2CMP/SRC/SpriteCache.cpp
+--- a/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-01 13:41:25.257419324 -0800
++++ b/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-01 13:41:25.294436150 -0800
+@@ -247,11 +247,14 @@
+     gpfnTileFreeCallback = pfnCallback;
+ }
+ 
+-typedef char check_int_width[(sizeof(int) == 4) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_int_width[(sizeof(int) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_long_width[(sizeof(long) == 4) ? 1 : -1];
++typedef char check_long_width[(sizeof(long) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_uchar_width[(sizeof(unsigned char) == 1) ? 1 : -1];
++typedef char check_uchar_width[(sizeof(unsigned char) == 1) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ extern "C" long gnPendingCount;
+ 
+diff -ruN a/Source/D2CMP/SRC/SubTile.cpp b/Source/D2CMP/SRC/SubTile.cpp
+--- a/Source/D2CMP/SRC/SubTile.cpp	2026-12-01 13:41:25.257448087 -0800
++++ b/Source/D2CMP/SRC/SubTile.cpp	2026-12-01 13:41:25.294582318 -0800
+@@ -47,7 +47,10 @@
+ 
+ struct D2RgbKeyStrc { unsigned char bytes[4]; };
+ 
+-typedef char D2RgbKeyMustBeFourBytes[(sizeof(D2RgbKeyStrc) == 4) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char D2RgbKeyMustBeFourBytes[(sizeof(D2RgbKeyStrc) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ typedef unsigned char (__stdcall* D2PaletteFn)(unsigned char, unsigned char, unsigned char);
+ 
+diff -ruN a/Source/D2Client/GAME/Game.cpp b/Source/D2Client/GAME/Game.cpp
+--- a/Source/D2Client/GAME/Game.cpp	2026-12-01 13:41:25.258134151 -0800
++++ b/Source/D2Client/GAME/Game.cpp	2026-12-01 13:41:25.294948532 -0800
+@@ -1575,7 +1575,10 @@
+     D2PongDataStrc tData;
+ };
+ #pragma pack(pop)
+-typedef char D2MsgHandlerEntrySize[(sizeof(D2MsgHandlerEntryStrc) == 12) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char D2MsgHandlerEntrySize[(sizeof(D2MsgHandlerEntryStrc) == 12) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ extern int gbGameServerReady; // 0x007A0618
+ void __cdecl GAME_DrawLoadingText(); // 0x0044CB60
+ unsigned long gdwPingSamples; // 0x007A04CC
+diff -ruN a/Source/D2Client/GAME/Roster.cpp b/Source/D2Client/GAME/Roster.cpp
+--- a/Source/D2Client/GAME/Roster.cpp	2026-12-01 13:41:25.258308664 -0800
++++ b/Source/D2Client/GAME/Roster.cpp	2026-12-01 13:41:25.295256580 -0800
+@@ -69,7 +69,10 @@
+ D2StoredUnitRecordStrc* __cdecl ROSTER_LeaveParty();                                                  // 0x00479F60
+ 
+ 
+-typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ #pragma intrinsic(memset)
+ 
+diff -ruN a/Source/D2Client/Sound/SoundHdr.cpp b/Source/D2Client/Sound/SoundHdr.cpp
+--- a/Source/D2Client/Sound/SoundHdr.cpp	2026-12-01 13:41:25.258627309 -0800
++++ b/Source/D2Client/Sound/SoundHdr.cpp	2026-12-01 13:41:25.295384833 -0800
+@@ -78,9 +78,12 @@
+ void __fastcall D2SOUNDUTIL_ListAddTail(D2ClientCacheNodeStrc** ppList, int nId); // 0x00516A70
+ 
+ 
+-typedef char NodeFlags[(OFFSET(PlayerNode, flags) == 4) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char NodeFlags[(OFFSET(PlayerNode, flags) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char NodeNext[(OFFSET(PlayerNode, next) == 8) ? 1 : -1];
++typedef char NodeNext[(OFFSET(PlayerNode, next) == 8) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ extern const char gPlayerListFile[];
+ 
+diff -ruN a/Source/D2Client/UI/SkillDesc_004E1FF0.cpp b/Source/D2Client/UI/SkillDesc_004E1FF0.cpp
+--- a/Source/D2Client/UI/SkillDesc_004E1FF0.cpp	2026-12-01 13:41:25.258984162 -0800
++++ b/Source/D2Client/UI/SkillDesc_004E1FF0.cpp	2026-12-01 13:41:25.295524456 -0800
+@@ -93,11 +93,14 @@
+ 
+ 
+ 
+-typedef char check_scalar_width[(sizeof(unsigned int) == 4 && sizeof(int) == 4) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_scalar_width[(sizeof(unsigned int) == 4 && sizeof(int) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_int_width[sizeof(int)==4?1:-1];
++typedef char check_int_width[sizeof(int)==4? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_uint_width[sizeof(unsigned int)==4?1:-1];
++typedef char check_uint_width[sizeof(unsigned int)==4? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ 
+ 
+@@ -117,9 +120,9 @@
+ extern const unsigned int gdwBitMasks[]; // 0x006CE268
+ 
+ 
+-typedef char chkSkillsTxt_M125[sizeof(D2SkillsTxt) == 0x23C ? 1 : -1];
++typedef char chkSkillsTxt_M125[sizeof(D2SkillsTxt) == 0x23C ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char chkSkillDescTxt_M125[sizeof(D2SkillDescTxt) == 0x120 ? 1 : -1];
++typedef char chkSkillDescTxt_M125[sizeof(D2SkillDescTxt) == 0x120 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ 
+ 
+diff -ruN a/Source/D2Client/UI/automap.cpp b/Source/D2Client/UI/automap.cpp
+--- a/Source/D2Client/UI/automap.cpp	2026-12-01 13:41:25.259104844 -0800
++++ b/Source/D2Client/UI/automap.cpp	2026-12-01 13:41:25.295763377 -0800
+@@ -983,9 +983,12 @@
+ 
+ void __stdcall AUTOMAP_BalanceRightHeavy(D2AutomapCellStrc** ppRoot); // 0x004579E0
+ 
+-typedef char NodeFlags[(OFFSET(PlayerNode, flags) == 4) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char NodeFlags[(OFFSET(PlayerNode, flags) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char NodeNext[(OFFSET(PlayerNode, next) == 8) ? 1 : -1];
++typedef char NodeNext[(OFFSET(PlayerNode, next) == 8) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ extern const char gPlayerListFile[];
+ 
+@@ -1266,7 +1269,7 @@
+     unsigned int nSeeds[4];
+ };
+ 
+-typedef char D2AutomapFileHeaderSizeCheck[sizeof(D2AutomapFileHeaderStrc) == 0x18 ? 1 : -1];
++typedef char D2AutomapFileHeaderSizeCheck[sizeof(D2AutomapFileHeaderStrc) == 0x18 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);
+ 
+diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
+--- a/Source/D2Client/UI/inv.cpp	2026-12-01 13:41:25.259224296 -0800
++++ b/Source/D2Client/UI/inv.cpp	2026-12-01 13:41:25.296395925 -0800
+@@ -299,11 +299,14 @@
+     LookupNode* next;
+ };
+ 
+-typedef char LookupNode_key[OFFSET(LookupNode,key)==0x8?1:-1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char LookupNode_key[OFFSET(LookupNode,key)==0x8? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char LookupNode_value[OFFSET(LookupNode,value)==0x1C?1:-1];
++typedef char LookupNode_value[OFFSET(LookupNode,value)==0x1C? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char LookupNode_next[OFFSET(LookupNode,next)==0x30?1:-1];
++typedef char LookupNode_next[OFFSET(LookupNode,next)==0x30? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ extern "C" LookupNode* gLookupHead_007BB5BC;
+ 
+diff -ruN a/Source/D2Client/UI/npcmenu.cpp b/Source/D2Client/UI/npcmenu.cpp
+--- a/Source/D2Client/UI/npcmenu.cpp	2026-12-01 13:41:25.259384786 -0800
++++ b/Source/D2Client/UI/npcmenu.cpp	2026-12-01 13:41:25.297069563 -0800
+@@ -140,7 +140,10 @@
+ 
+ extern D2NpcIndexStrc gaNpcIndex[]; // 0x00726C48
+ 
+-typedef char check_size_npcentry[(sizeof(D2NpcEntryStrc) == 0x16) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_size_npcentry[(sizeof(D2NpcEntryStrc) == 0x16) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ class D2NpcTradeObjStrc
+ {
+@@ -319,9 +322,9 @@
+ 
+ Unicode gwszCost_007C0DF5[40]; // 0x007C0DF5
+ 
+-typedef char sub_I16_AssertUnitSeed[(int)&((D2UnitStrc*)0)->pSeed == 0x20 ? 1 : -1];
++typedef char sub_I16_AssertUnitSeed[(int)&((D2UnitStrc*)0)->pSeed == 0x20 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char sub_I16_AssertUnitInventory[(int)&((D2UnitStrc*)0)->pInventory == 0x60 ? 1 : -1];
++typedef char sub_I16_AssertUnitInventory[(int)&((D2UnitStrc*)0)->pInventory == 0x60 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ const Unicode* __fastcall CUNIT_GetUnitName(D2UnitStrc* pUnit); // 0x00464A60
+ 
+@@ -348,7 +351,7 @@
+ 
+ 
+ 
+-typedef char check_size_npcindex[(sizeof(D2NpcIndexStrc) == 0x27) ? 1 : -1];
++typedef char check_size_npcindex[(sizeof(D2NpcIndexStrc) == 0x27) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ void __cdecl GAME_ResetMouseState(); // 0x0044DA40
+ 
+@@ -496,7 +499,7 @@
+ 
+ typedef int (__cdecl* D2MenuHandler)();
+ 
+-typedef char CheckNpcIndexSize[sizeof(D2NpcIndexStrc)==39?1:-1];
++typedef char CheckNpcIndexSize[sizeof(D2NpcIndexStrc)==39? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ 
+ 
+diff -ruN a/Source/D2Client/UI/text.cpp b/Source/D2Client/UI/text.cpp
+--- a/Source/D2Client/UI/text.cpp	2026-12-01 13:41:25.259508473 -0800
++++ b/Source/D2Client/UI/text.cpp	2026-12-01 13:41:25.297490241 -0800
+@@ -793,15 +793,18 @@
+     int unusedBetweenInputs;
+     int inputCount;
+ };
+-typedef char OutputRecord_size[(sizeof(OutputRecord)==0x120)?1:-1];
+-typedef char InputRecord_size[(sizeof(InputRecord)==0x23c)?1:-1];
+-typedef char InputRecord_value_offset[(FIELD_OFFSET(InputRecord,value)==0x12c)?1:-1];
+-typedef char InputRecord_index_offset[(FIELD_OFFSET(InputRecord,outputIndex)==0x194)?1:-1];
+-typedef char TablesView_size[(sizeof(TablesView)==0xba4)?1:-1];
+-typedef char TablesView_outputs_offset[(FIELD_OFFSET(TablesView,outputs)==0xb8c)?1:-1];
+-typedef char TablesView_outputCount_offset[(FIELD_OFFSET(TablesView,outputCount)==0xb94)?1:-1];
+-typedef char TablesView_inputs_offset[(FIELD_OFFSET(TablesView,inputs)==0xb98)?1:-1];
+-typedef char TablesView_inputCount_offset[(FIELD_OFFSET(TablesView,inputCount)==0xba0)?1:-1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char OutputRecord_size[(sizeof(OutputRecord)==0x120)? 1 : D2_LAYOUT_CHECK_FAIL];
++typedef char InputRecord_size[(sizeof(InputRecord)==0x23c)? 1 : D2_LAYOUT_CHECK_FAIL];
++typedef char InputRecord_value_offset[(FIELD_OFFSET(InputRecord,value)==0x12c)? 1 : D2_LAYOUT_CHECK_FAIL];
++typedef char InputRecord_index_offset[(FIELD_OFFSET(InputRecord,outputIndex)==0x194)? 1 : D2_LAYOUT_CHECK_FAIL];
++typedef char TablesView_size[(sizeof(TablesView)==0xba4)? 1 : D2_LAYOUT_CHECK_FAIL];
++typedef char TablesView_outputs_offset[(FIELD_OFFSET(TablesView,outputs)==0xb8c)? 1 : D2_LAYOUT_CHECK_FAIL];
++typedef char TablesView_outputCount_offset[(FIELD_OFFSET(TablesView,outputCount)==0xb94)? 1 : D2_LAYOUT_CHECK_FAIL];
++typedef char TablesView_inputs_offset[(FIELD_OFFSET(TablesView,inputs)==0xb98)? 1 : D2_LAYOUT_CHECK_FAIL];
++typedef char TablesView_inputCount_offset[(FIELD_OFFSET(TablesView,inputCount)==0xba0)? 1 : D2_LAYOUT_CHECK_FAIL];
+ extern "C" TablesView* gTables_00744304;
+ struct D2ButtonLayoutStrc;
+ union D2SeedStrc;
+diff -ruN a/Source/D2Client/UNIT/Missile.cpp b/Source/D2Client/UNIT/Missile.cpp
+--- a/Source/D2Client/UNIT/Missile.cpp	2026-12-01 13:41:25.259821548 -0800
++++ b/Source/D2Client/UNIT/Missile.cpp	2026-12-01 13:41:25.298061875 -0800
+@@ -255,9 +255,12 @@
+     CLTDO_SLOW_FLAG = 0x100,
+ };
+ 
+-typedef char cc_M439_D2MissilesTxt_size[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char cc_M439_D2MissilesTxt_size[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char cc_M338_D2MissilesTxt_size[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : -1];
++typedef char cc_M338_D2MissilesTxt_size[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ void __fastcall MISSILE_SpawnFollowUp(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3);             // 0x004CE050
+ 
+diff -ruN a/Source/D2Client/UNIT/Monster.cpp b/Source/D2Client/UNIT/Monster.cpp
+--- a/Source/D2Client/UNIT/Monster.cpp	2026-12-01 13:41:25.259978702 -0800
++++ b/Source/D2Client/UNIT/Monster.cpp	2026-12-01 13:41:25.298553177 -0800
+@@ -113,21 +113,24 @@
+ 
+ 
+ 
+-typedef char H12_check_unit_a[(H12_OFFSET(D2UnitStrc, dwAnimMode) == 0x10 && H12_OFFSET(D2UnitStrc, pSeed) == 0x20) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char H12_check_unit_a[(H12_OFFSET(D2UnitStrc, dwAnimMode) == 0x10 && H12_OFFSET(D2UnitStrc, pSeed) == 0x20) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char H12_check_unit_b[(H12_OFFSET(D2UnitStrc, pDynamicPath) == 0x2C && H12_OFFSET(D2UnitStrc, nActionFrame) == 0x4E) ? 1 : -1];
++typedef char H12_check_unit_b[(H12_OFFSET(D2UnitStrc, pDynamicPath) == 0x2C && H12_OFFSET(D2UnitStrc, nActionFrame) == 0x4E) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char H12_check_unit_c[(H12_OFFSET(D2UnitStrc, dwFlags) == 0xC4 && H12_OFFSET(D2UnitStrc, nSeqCurrentFramePrecise) == 0x44) ? 1 : -1];
++typedef char H12_check_unit_c[(H12_OFFSET(D2UnitStrc, dwFlags) == 0xC4 && H12_OFFSET(D2UnitStrc, nSeqCurrentFramePrecise) == 0x44) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char H12_check_txt_a[(H12_OFFSET(D2MonStatsTxt, nSplClientEnd) == 0x1A7 && H12_OFFSET(D2MonStats2Txt, nInfernoRollback) == 0x10A) ? 1 : -1];
++typedef char H12_check_txt_a[(H12_OFFSET(D2MonStatsTxt, nSplClientEnd) == 0x1A7 && H12_OFFSET(D2MonStats2Txt, nInfernoRollback) == 0x10A) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char H12_check_txt_b[(sizeof(D2SkillsTxt) == 0x23C && H12_OFFSET(D2DataTablesStrc, nSkillsTxtRecordCount) == 0xBA0) ? 1 : -1];
++typedef char H12_check_txt_b[(sizeof(D2SkillsTxt) == 0x23C && H12_OFFSET(D2DataTablesStrc, nSkillsTxtRecordCount) == 0xBA0) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char H12_check_txt_c[(H12_OFFSET(D2DataTablesStrc, pSkillsTxt) == 0xB98 && sizeof(D2MissileStrc) == 0x5C) ? 1 : -1];
++typedef char H12_check_txt_c[(H12_OFFSET(D2DataTablesStrc, pSkillsTxt) == 0xB98 && sizeof(D2MissileStrc) == 0x5C) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char H12_check_unit_d[(H12_OFFSET(D2UnitStrc, dwFlagEx) == 0xC8) ? 1 : -1];
++typedef char H12_check_unit_d[(H12_OFFSET(D2UnitStrc, dwFlagEx) == 0xC8) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char H12_check_misc[(H12_OFFSET(D2MissileStrc, nSkillLevel) == 0x30 && sizeof(D2MonAnimRecStrc) == 12) ? 1 : -1];
++typedef char H12_check_misc[(H12_OFFSET(D2MissileStrc, nSkillLevel) == 0x30 && sizeof(D2MonAnimRecStrc) == 12) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ extern D2MonAnimRecStrc gaMonAnimRecords[]; // 0x00725220
+ 
+@@ -163,9 +166,9 @@
+ 
+ void __stdcall PATH_SetDirectionToPoint(D2DynamicPathStrc* pPath, int nX, int nY, int bSetBothDirections); // 0x00649EF0
+ 
+-typedef char I07_check_unit_a[(I07_OFFSET(D2UnitStrc, pSeed) == 0x20 && I07_OFFSET(D2UnitStrc, pDynamicPath) == 0x2C) ? 1 : -1];
++typedef char I07_check_unit_a[(I07_OFFSET(D2UnitStrc, pSeed) == 0x20 && I07_OFFSET(D2UnitStrc, pDynamicPath) == 0x2C) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char I07_check_unit_b[(I07_OFFSET(D2UnitStrc, dwFlagEx) == 0xC8 && I07_OFFSET(D2StaticPathStrc, nYPos) == 0x10) ? 1 : -1];
++typedef char I07_check_unit_b[(I07_OFFSET(D2UnitStrc, dwFlagEx) == 0xC8 && I07_OFFSET(D2StaticPathStrc, nYPos) == 0x10) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ void __stdcall PATH_SetDirection(D2DynamicPathStrc* pPath, D2DirectionArgStrc tDirection); // 0x006488A0
+ 
+@@ -188,21 +191,21 @@
+ 
+ void __stdcall sub_M103_EmitSink(int nValue);
+ 
+-typedef char I20_check_unit_a[(I20_OFFSET(D2UnitStrc, dwAnimMode) == 0x10 && I20_OFFSET(D2UnitStrc, pSeed) == 0x20) ? 1 : -1];
++typedef char I20_check_unit_a[(I20_OFFSET(D2UnitStrc, dwAnimMode) == 0x10 && I20_OFFSET(D2UnitStrc, pSeed) == 0x20) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char I20_check_unit_b[(I20_OFFSET(D2UnitStrc, pDynamicPath) == 0x2C && I20_OFFSET(D2UnitStrc, nActionFrame) == 0x4E) ? 1 : -1];
++typedef char I20_check_unit_b[(I20_OFFSET(D2UnitStrc, pDynamicPath) == 0x2C && I20_OFFSET(D2UnitStrc, nActionFrame) == 0x4E) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char I20_check_unit_c[(I20_OFFSET(D2UnitStrc, dwFlags) == 0xC4 && I20_OFFSET(D2UnitStrc, nSeqCurrentFramePrecise) == 0x44) ? 1 : -1];
++typedef char I20_check_unit_c[(I20_OFFSET(D2UnitStrc, dwFlags) == 0xC4 && I20_OFFSET(D2UnitStrc, nSeqCurrentFramePrecise) == 0x44) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char I20_check_txt_a[(I20_OFFSET(D2MonStatsTxt, nSplClientEnd) == 0x1A7 && I20_OFFSET(D2MonStats2Txt, nInfernoRollback) == 0x10A) ? 1 : -1];
++typedef char I20_check_txt_a[(I20_OFFSET(D2MonStatsTxt, nSplClientEnd) == 0x1A7 && I20_OFFSET(D2MonStats2Txt, nInfernoRollback) == 0x10A) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char I20_check_txt_b[(sizeof(D2SkillsTxt) == 0x23C && I20_OFFSET(D2DataTablesStrc, nSkillsTxtRecordCount) == 0xBA0) ? 1 : -1];
++typedef char I20_check_txt_b[(sizeof(D2SkillsTxt) == 0x23C && I20_OFFSET(D2DataTablesStrc, nSkillsTxtRecordCount) == 0xBA0) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char I20_check_txt_c[(I20_OFFSET(D2DataTablesStrc, pSkillsTxt) == 0xB98 && sizeof(D2MissileStrc) == 0x5C) ? 1 : -1];
++typedef char I20_check_txt_c[(I20_OFFSET(D2DataTablesStrc, pSkillsTxt) == 0xB98 && sizeof(D2MissileStrc) == 0x5C) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char I20_check_unit_d[(I20_OFFSET(D2UnitStrc, dwFlagEx) == 0xC8) ? 1 : -1];
++typedef char I20_check_unit_d[(I20_OFFSET(D2UnitStrc, dwFlagEx) == 0xC8) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char I20_check_misc[(I20_OFFSET(D2MissileStrc, nSkillLevel) == 0x30 && sizeof(D2MonAnimRecStrc) == 12) ? 1 : -1];
++typedef char I20_check_misc[(I20_OFFSET(D2MissileStrc, nSkillLevel) == 0x30 && sizeof(D2MonAnimRecStrc) == 12) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ 
+ static D2MonAnimRecStrc* MONSTER_GetAnimRecord(D2UnitStrc* pUnit); // 0x004AF400
+diff -ruN a/Source/D2Client/UNIT/PlrSkills.cpp b/Source/D2Client/UNIT/PlrSkills.cpp
+--- a/Source/D2Client/UNIT/PlrSkills.cpp	2026-12-01 13:41:25.260162386 -0800
++++ b/Source/D2Client/UNIT/PlrSkills.cpp	2026-12-01 13:41:25.298795426 -0800
+@@ -68,9 +68,12 @@
+ 
+ extern CLIENTSTATEFN gpfnClientStateRemFuncs[]; // 0x0072A710
+ 
+-typedef char check_pointer_width[sizeof(void*)==4?1:-1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_pointer_width[sizeof(void*)==4? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_scalar_width[sizeof(unsigned int)==4?1:-1];
++typedef char check_scalar_width[sizeof(unsigned int)==4? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ 
+ unsigned int __cdecl GAME_GetTickCounter(); // 0x0044DA90
+diff -ruN a/Source/D2Client/Unknown_00451E70.cpp b/Source/D2Client/Unknown_00451E70.cpp
+--- a/Source/D2Client/Unknown_00451E70.cpp	2026-12-01 13:41:25.257601994 -0800
++++ b/Source/D2Client/Unknown_00451E70.cpp	2026-12-01 13:41:25.298967115 -0800
+@@ -41,9 +41,12 @@
+ 
+ Unicode* __fastcall sub_005267E0(Unicode* pDst, const Unicode* pSrc); // 0x005267E0
+ 
+-typedef char check_int_width[(sizeof(int) == 4) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_int_width[(sizeof(int) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : -1];
++typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ 
+ #include "D2MonLvlTxt.h"
+@@ -52,16 +55,16 @@
+ 
+ 
+ 
+-typedef char check_states_size[(sizeof(D2StatesTxt) == 0x3C) ? 1 : -1];
++typedef char check_states_size[(sizeof(D2StatesTxt) == 0x3C) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ 
+-typedef char check_skills_size[(sizeof(D2SkillsTxt) == 0x23C) ? 1 : -1];
++typedef char check_skills_size[(sizeof(D2SkillsTxt) == 0x23C) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_charstats_size[(sizeof(D2CharStatsTxt) == 0xC4) ? 1 : -1];
++typedef char check_charstats_size[(sizeof(D2CharStatsTxt) == 0xC4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_pettype_size[(sizeof(D2PetTypeTxt) == 0xE0) ? 1 : -1];
++typedef char check_pettype_size[(sizeof(D2PetTypeTxt) == 0xE0) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_itemtypes_size[(sizeof(D2ItemTypesTxt) == 0xE4) ? 1 : -1];
++typedef char check_itemtypes_size[(sizeof(D2ItemTypesTxt) == 0xE4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ 
+ struct D2WinMsgStrc;
+diff -ruN a/Source/D2Client/Unknown_004B5810.cpp b/Source/D2Client/Unknown_004B5810.cpp
+--- a/Source/D2Client/Unknown_004B5810.cpp	2026-12-01 13:41:25.260320652 -0800
++++ b/Source/D2Client/Unknown_004B5810.cpp	2026-12-01 13:41:25.299038071 -0800
+@@ -11,7 +11,10 @@
+ 
+ #include "D2ClientNpcMenu.h"
+ 
+-typedef char check_size_npcentry[(sizeof(D2NpcEntryStrc) == 0x16) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_size_npcentry[(sizeof(D2NpcEntryStrc) == 0x16) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ 
+ 
+diff -ruN a/Source/D2Client/Unknown_004BC1B0.cpp b/Source/D2Client/Unknown_004BC1B0.cpp
+--- a/Source/D2Client/Unknown_004BC1B0.cpp	2026-12-01 13:41:25.260908623 -0800
++++ b/Source/D2Client/Unknown_004BC1B0.cpp	2026-12-01 13:41:25.299164224 -0800
+@@ -83,9 +83,12 @@
+ 
+ #pragma pack(pop)
+ 
+-typedef char check_line_size[(sizeof(D2ListBoxLineStrc) == 0x300E) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_line_size[(sizeof(D2ListBoxLineStrc) == 0x300E) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_listbox_size[(sizeof(ListBoxImplementation) == 0x180776) ? 1 : -1];
++typedef char check_listbox_size[(sizeof(ListBoxImplementation) == 0x180776) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ // 0x004BE020
+ void __cdecl TEXT_LoadTextSliderCel()
+diff -ruN a/Source/D2Client/Unknown_004D1300.cpp b/Source/D2Client/Unknown_004D1300.cpp
+--- a/Source/D2Client/Unknown_004D1300.cpp	2026-12-01 13:41:25.260978952 -0800
++++ b/Source/D2Client/Unknown_004D1300.cpp	2026-12-01 13:41:25.299260468 -0800
+@@ -68,9 +68,12 @@
+     CLTDO_SLOW_FLAG = 0x100,
+ };
+ 
+-typedef char cc_M439_D2MissilesTxt_size[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char cc_M439_D2MissilesTxt_size[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char cc_M338_D2MissilesTxt_size[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : -1];
++typedef char cc_M338_D2MissilesTxt_size[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ 
+ 
+diff -ruN a/Source/D2Client/Unknown_004D9FC0.cpp b/Source/D2Client/Unknown_004D9FC0.cpp
+--- a/Source/D2Client/Unknown_004D9FC0.cpp	2026-12-01 13:41:25.260357147 -0800
++++ b/Source/D2Client/Unknown_004D9FC0.cpp	2026-12-01 13:41:25.299317797 -0800
+@@ -23,9 +23,12 @@
+ 
+ extern const unsigned int gdwBitMasks[]; // 0x006CE268
+ 
+-typedef char check_pointer_width[sizeof(void*)==4?1:-1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_pointer_width[sizeof(void*)==4? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_scalar_width[sizeof(unsigned int)==4?1:-1];
++typedef char check_scalar_width[sizeof(unsigned int)==4? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ 
+ // 0x004D9FC0
+diff -ruN a/Source/D2Common/DATATBLS/MonsterTbls.cpp b/Source/D2Common/DATATBLS/MonsterTbls.cpp
+--- a/Source/D2Common/DATATBLS/MonsterTbls.cpp	2026-12-01 13:41:25.262599615 -0800
++++ b/Source/D2Common/DATATBLS/MonsterTbls.cpp	2026-12-01 13:41:25.299493505 -0800
+@@ -164,13 +164,16 @@
+ 
+ #include "D2ItemDataTbl.h"
+ 
+-typedef char check_D2ItemTypesTxt_size[sizeof(D2ItemTypesTxt) == 0xE4 ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_D2ItemTypesTxt_size[sizeof(D2ItemTypesTxt) == 0xE4 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_D2ItemsTxt_size[sizeof(D2ItemsTxt) == 0x1A8 ? 1 : -1];
++typedef char check_D2ItemsTxt_size[sizeof(D2ItemsTxt) == 0x1A8 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_D2TCExInfoStrc_size[sizeof(D2TCExInfoStrc) == 0x1C ? 1 : -1];
++typedef char check_D2TCExInfoStrc_size[sizeof(D2TCExInfoStrc) == 0x1C ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_D2TCExShortStrc_size[sizeof(D2TCExShortStrc) == 0x2C ? 1 : -1];
++typedef char check_D2TCExShortStrc_size[sizeof(D2TCExShortStrc) == 0x2C ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ extern unsigned short gwTreasureClassItemTypes; // 0x0096D4B0
+ 
+@@ -197,9 +200,9 @@
+     int nProb[10];
+ };
+ 
+-typedef char check_D2TreasureClassExTxt_size[sizeof(D2TreasureClassExTxt) == 0x2E0 ? 1 : -1];
++typedef char check_D2TreasureClassExTxt_size[sizeof(D2TreasureClassExTxt) == 0x2E0 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_D2SetItemsTxt_size[sizeof(D2SetItemsTxt) == 0x1B8 ? 1 : -1];
++typedef char check_D2SetItemsTxt_size[sizeof(D2SetItemsTxt) == 0x1B8 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
+ 
+diff -ruN a/Source/D2Common/DRLG/Drlg.cpp b/Source/D2Common/DRLG/Drlg.cpp
+--- a/Source/D2Common/DRLG/Drlg.cpp	2026-12-01 13:41:25.262886167 -0800
++++ b/Source/D2Common/DRLG/Drlg.cpp	2026-12-01 13:41:25.299739982 -0800
+@@ -130,7 +130,10 @@
+ 
+ struct D2DrlgLevelStrc;
+ 
+-typedef char D2DrlgLevelStrc_size_check[(sizeof(D2DrlgLevelStrc) == 0x230) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char D2DrlgLevelStrc_size_check[(sizeof(D2DrlgLevelStrc) == 0x230) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
+ 
+diff -ruN a/Source/D2Common/DRLG/OutDesr.cpp b/Source/D2Common/DRLG/OutDesr.cpp
+--- a/Source/D2Common/DRLG/OutDesr.cpp	2026-12-01 13:41:25.262746481 -0800
++++ b/Source/D2Common/DRLG/OutDesr.cpp	2026-12-01 13:41:25.299912938 -0800
+@@ -88,7 +88,10 @@
+ 
+ typedef int BOOL;
+ 
+-#define M303_OFFSET_CHECK(name, type, field, offset) typedef char name[((unsigned int)&((type*)0)->field == (offset)) ? 1 : -1]
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++#define M303_OFFSET_CHECK(name, type, field, offset) typedef char name[((unsigned int)&((type*)0)->field == (offset)) ? 1 : D2_LAYOUT_CHECK_FAIL]
+ 
+ M303_OFFSET_CHECK(M303_check_pOutdoors, D2DrlgLevelStrc, pOutdoors, 0x14);
+ 
+diff -ruN a/Source/D2Common/DUNGEON/Dungeon.cpp b/Source/D2Common/DUNGEON/Dungeon.cpp
+--- a/Source/D2Common/DUNGEON/Dungeon.cpp	2026-12-01 13:41:25.263289555 -0800
++++ b/Source/D2Common/DUNGEON/Dungeon.cpp	2026-12-01 13:41:25.300057235 -0800
+@@ -124,13 +124,16 @@
+ int __fastcall DRLGROOM_ReorderNearRoomList(D2DrlgRoomStrc* pDrlgRoom, D2ActiveRoomStrc** ppRoomList); // 0x0066BD00
+ 
+ 
+-typedef char sub_G03_AssertRoomSize[sizeof(D2ActiveRoomStrc) == 0x80 ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char sub_G03_AssertRoomSize[sizeof(D2ActiveRoomStrc) == 0x80 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char sub_G03_AssertRoomSeed[(int)&((D2ActiveRoomStrc*)0)->pSeed == 0x6C ? 1 : -1];
++typedef char sub_G03_AssertRoomSeed[(int)&((D2ActiveRoomStrc*)0)->pSeed == 0x6C ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char sub_G03_AssertRoomNext[(int)&((D2ActiveRoomStrc*)0)->pRoomNext == 0x7C ? 1 : -1];
++typedef char sub_G03_AssertRoomNext[(int)&((D2ActiveRoomStrc*)0)->pRoomNext == 0x7C ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char sub_G03_AssertActPool[(int)&((D2DrlgActStrc*)0)->pMemPool == 0x5C ? 1 : -1];
++typedef char sub_G03_AssertActPool[(int)&((D2DrlgActStrc*)0)->pMemPool == 0x5C ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ 
+ void __fastcall DRLGROOM_SetRoom(D2DrlgRoomStrc* pDrlgRoom, D2ActiveRoomStrc* pRoom); // 0x0066BFC0
+diff -ruN a/Source/D2Common/ITEMS/Items.cpp b/Source/D2Common/ITEMS/Items.cpp
+--- a/Source/D2Common/ITEMS/Items.cpp	2026-12-01 13:41:25.263500354 -0800
++++ b/Source/D2Common/ITEMS/Items.cpp	2026-12-01 13:41:25.300440443 -0800
+@@ -292,21 +292,24 @@
+ 
+ unsigned char __stdcall ITEMS_GetAllowedGemSocketsFromItemId(int nItemId);
+ 
+-typedef char check_int_width[(sizeof(int) == 4) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_int_width[(sizeof(int) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : -1];
++typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ #include "D2MonLvlTxt.h"
+ 
+-typedef char check_states_size[(sizeof(D2StatesTxt) == 0x3C) ? 1 : -1];
++typedef char check_states_size[(sizeof(D2StatesTxt) == 0x3C) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_skills_size[(sizeof(D2SkillsTxt) == 0x23C) ? 1 : -1];
++typedef char check_skills_size[(sizeof(D2SkillsTxt) == 0x23C) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_charstats_size[(sizeof(D2CharStatsTxt) == 0xC4) ? 1 : -1];
++typedef char check_charstats_size[(sizeof(D2CharStatsTxt) == 0xC4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_pettype_size[(sizeof(D2PetTypeTxt) == 0xE0) ? 1 : -1];
++typedef char check_pettype_size[(sizeof(D2PetTypeTxt) == 0xE0) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_itemtypes_size[(sizeof(D2ItemTypesTxt) == 0xE4) ? 1 : -1];
++typedef char check_itemtypes_size[(sizeof(D2ItemTypesTxt) == 0xE4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ #define STAT_DURABILITY 72
+ 
+@@ -493,7 +496,7 @@
+ 
+ static int __stdcall ITEMS_DecodeItemBitstreamCompact(D2UnitStrc* pItem, D2BitBufferStrc* pBuffer, int bCheckForHeader, unsigned int dwVersion);
+ 
+-typedef char check_D2RunesTxt_size[sizeof(D2RunesTxt) == 0x120 ? 1 : -1];
++typedef char check_D2RunesTxt_size[sizeof(D2RunesTxt) == 0x120 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ D2RuneDataTbl* __fastcall DATATBLS_GetRuneDataTables(); // 0x00639CB0
+ 
+diff -ruN a/Source/D2Common/PATH/IDAStar.cpp b/Source/D2Common/PATH/IDAStar.cpp
+--- a/Source/D2Common/PATH/IDAStar.cpp	2026-12-01 13:41:25.263718741 -0800
++++ b/Source/D2Common/PATH/IDAStar.cpp	2026-12-01 13:41:25.300835381 -0800
+@@ -36,7 +36,10 @@
+     D2SeedStrc* pSeed;
+ };
+ 
+-typedef char chkIdaCount_M125[(int)&((D2PathIDAStarContextStrc*)0)->nNodesCount == 0x6274 ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char chkIdaCount_M125[(int)&((D2PathIDAStarContextStrc*)0)->nNodesCount == 0x6274 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ // 0x0067A550
+ int __stdcall PATH_IDAStarHeuristic(D2PathPointStrc tPoint1, D2PathPointStrc tPoint2)
+diff -ruN a/Source/D2Common/PATH/Path.cpp b/Source/D2Common/PATH/Path.cpp
+--- a/Source/D2Common/PATH/Path.cpp	2026-12-01 13:41:25.263737630 -0800
++++ b/Source/D2Common/PATH/Path.cpp	2026-12-01 13:41:25.301045956 -0800
+@@ -122,9 +122,12 @@
+ 
+ static BOOL PATH_PreparePathTargetForPathUpdate(D2PathInfoStrc* pPathInfo);
+ 
+-typedef char check_pointer_width[sizeof(void*)==4?1:-1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_pointer_width[sizeof(void*)==4? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_word_width[sizeof(unsigned short)==2?1:-1];
++typedef char check_word_width[sizeof(unsigned short)==2? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ struct DirectionRecord
+ {
+@@ -133,11 +136,11 @@
+     int angle;
+ };
+ 
+-typedef char check_DirectionRecord_y[OFFSET(DirectionRecord,y)==4?1:-1];
++typedef char check_DirectionRecord_y[OFFSET(DirectionRecord,y)==4? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_DirectionRecord_angle[OFFSET(DirectionRecord,angle)==8?1:-1];
++typedef char check_DirectionRecord_angle[OFFSET(DirectionRecord,angle)==8? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_DirectionRecord_size[sizeof(DirectionRecord)==12?1:-1];
++typedef char check_DirectionRecord_size[sizeof(DirectionRecord)==12? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ extern const DirectionRecord gaTanToDirectionTable[128];
+ 
+diff -ruN a/Source/D2Common/UNITS/Missile.cpp b/Source/D2Common/UNITS/Missile.cpp
+--- a/Source/D2Common/UNITS/Missile.cpp	2026-12-01 13:41:25.264108323 -0800
++++ b/Source/D2Common/UNITS/Missile.cpp	2026-12-01 13:41:25.301278793 -0800
+@@ -73,7 +73,10 @@
+ 
+ #pragma pack(pop)
+ 
+-typedef char check_pointer_width[sizeof(void*)==4?1:-1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_pointer_width[sizeof(void*)==4? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ void __stdcall MISSILE_SetTotalFrames(D2UnitStrc* pMissile, int nTotalFrames); // 0x0064A2B0
+ 
+diff -ruN a/Source/D2Direct3D/Src/d3dCore.cpp b/Source/D2Direct3D/Src/d3dCore.cpp
+--- a/Source/D2Direct3D/Src/d3dCore.cpp	2026-12-01 13:41:25.264749228 -0800
++++ b/Source/D2Direct3D/Src/d3dCore.cpp	2026-12-01 13:41:25.301502505 -0800
+@@ -809,10 +809,13 @@
+  HRESULT (__stdcall* EnumTextureFormats)(IDirect3DDevice3*,int(__stdcall*)(void*,void*),void*);
+ };
+ struct IDirect3DDevice3 { IDirect3DDevice3Vtbl* vtbl; };
+-typedef char CheckCapsSize[sizeof(DDCAPS)==0x17c?1:-1];
+-typedef char CheckD3DCapsSize[sizeof(D3DDEVICEDESC)==0xfc?1:-1];
+-typedef char CheckIdentifierSize[sizeof(DDDEVICEIDENTIFIER)==0x428?1:-1];
+-typedef char CheckRendererSize[sizeof(D2RendererInfoStrc)==0x3c0?1:-1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char CheckCapsSize[sizeof(DDCAPS)==0x17c? 1 : D2_LAYOUT_CHECK_FAIL];
++typedef char CheckD3DCapsSize[sizeof(D3DDEVICEDESC)==0xfc? 1 : D2_LAYOUT_CHECK_FAIL];
++typedef char CheckIdentifierSize[sizeof(DDDEVICEIDENTIFIER)==0x428? 1 : D2_LAYOUT_CHECK_FAIL];
++typedef char CheckRendererSize[sizeof(D2RendererInfoStrc)==0x3c0? 1 : D2_LAYOUT_CHECK_FAIL];
+ extern "C" char* __cdecl sub_00687330_Strncpy(char*,const char*,unsigned int); // 0x00687330
+ void __fastcall D3DCORE_LogDDrawError(const char*,int) throw(); // 0x006B20E0
+ int __stdcall D3DCORE_EnumerateDisplayMode(D2DDSurfaceDesc2Strc*,void*); // 0x006B3FD0
+diff -ruN a/Source/D2Direct3D/Src/d3dSprite.cpp b/Source/D2Direct3D/Src/d3dSprite.cpp
+--- a/Source/D2Direct3D/Src/d3dSprite.cpp	2026-12-01 13:41:25.264846490 -0800
++++ b/Source/D2Direct3D/Src/d3dSprite.cpp	2026-12-01 13:41:25.301724075 -0800
+@@ -98,11 +98,14 @@
+     D2TexturePoolEntryStrc* pEntries;
+ };
+ 
+-typedef char check_desc_size[(sizeof(D2DDSurfaceDesc2Strc) == 0x7C) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_desc_size[(sizeof(D2DDSurfaceDesc2Strc) == 0x7C) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_pool_size[(sizeof(D2TexturePoolStrc) == 0x1C) ? 1 : -1];
++typedef char check_pool_size[(sizeof(D2TexturePoolStrc) == 0x1C) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_entry_size[(sizeof(D2TexturePoolEntryStrc) == 0x20) ? 1 : -1];
++typedef char check_entry_size[(sizeof(D2TexturePoolEntryStrc) == 0x20) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ extern "C" const char gszEmptyAssertText;                                                   // 0x006CC837
+ 
+diff -ruN a/Source/D2Game/GAME/Event.cpp b/Source/D2Game/GAME/Event.cpp
+--- a/Source/D2Game/GAME/Event.cpp	2026-12-01 13:41:25.265712381 -0800
++++ b/Source/D2Game/GAME/Event.cpp	2026-12-01 13:41:25.301844454 -0800
+@@ -20,11 +20,14 @@
+ 
+ struct D2EventTimerQueueStrc;
+ 
+-typedef char TimerSizeCheck[(sizeof(D2EventTimerStrc) == 0x30) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char TimerSizeCheck[(sizeof(D2EventTimerStrc) == 0x30) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char SlabSizeCheck[(sizeof(D2EventTimerSlabListStrc) == 0x7088) ? 1 : -1];
++typedef char SlabSizeCheck[(sizeof(D2EventTimerSlabListStrc) == 0x7088) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char QueueSizeCheck[(sizeof(D2EventTimerQueueStrc) == 0xA20) ? 1 : -1];
++typedef char QueueSizeCheck[(sizeof(D2EventTimerQueueStrc) == 0xA20) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ typedef void(__fastcall* EventDefault3)(D2GameStrc*, D2UnitStrc*, int);
+ 
+diff -ruN a/Source/D2Game/MISSILES/MissMode.cpp b/Source/D2Game/MISSILES/MissMode.cpp
+--- a/Source/D2Game/MISSILES/MissMode.cpp	2026-12-01 13:41:25.266149079 -0800
++++ b/Source/D2Game/MISSILES/MissMode.cpp	2026-12-01 13:41:25.302152635 -0800
+@@ -275,7 +275,10 @@
+ 
+ int __fastcall SKILLDESC_GetSummonLevel(int, int); // 0x004EFCB0
+ 
+-typedef char D2MissilesTxt_size_check[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char D2MissilesTxt_size_check[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ static void __stdcall MISSMODE_SetGuidedMissileTarget(D2UnitStrc* pTarget, D2UnitStrc* pMissile);
+ 
+diff -ruN a/Source/D2Game/MONSTER/MonsterRegion.cpp b/Source/D2Game/MONSTER/MonsterRegion.cpp
+--- a/Source/D2Game/MONSTER/MonsterRegion.cpp	2026-12-01 13:41:25.266478658 -0800
++++ b/Source/D2Game/MONSTER/MonsterRegion.cpp	2026-12-01 13:41:25.302516251 -0800
+@@ -273,9 +273,12 @@
+ 
+ struct D2BitBufferStrc;
+ 
+-typedef char QUESTINIT_check_data[sizeof(D2QuestDataStrc) == 0xF8 ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char QUESTINIT_check_data[sizeof(D2QuestDataStrc) == 0xF8 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char QUESTINIT_check_info[sizeof(D2QuestInfoStrc) == 0x24 ? 1 : -1];
++typedef char QUESTINIT_check_info[sizeof(D2QuestInfoStrc) == 0x24 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ extern D2QuestIntroTableStrc sgQuestIntro[];                                                  // 0x0073188C
+ 
+diff -ruN a/Source/D2Game/OBJECTS/objrgn.cpp b/Source/D2Game/OBJECTS/objrgn.cpp
+--- a/Source/D2Game/OBJECTS/objrgn.cpp	2026-12-01 13:41:25.266701343 -0800
++++ b/Source/D2Game/OBJECTS/objrgn.cpp	2026-12-01 13:41:25.302658983 -0800
+@@ -721,9 +721,12 @@
+ 
+ struct D2BitBufferStrc;
+ 
+-typedef char QUESTINIT_check_data[sizeof(D2QuestDataStrc) == 0xF8 ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char QUESTINIT_check_data[sizeof(D2QuestDataStrc) == 0xF8 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char QUESTINIT_check_info[sizeof(D2QuestInfoStrc) == 0x24 ? 1 : -1];
++typedef char QUESTINIT_check_info[sizeof(D2QuestInfoStrc) == 0x24 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ extern D2QuestIntroTableStrc sgQuestIntro[];                                                  // 0x0073188C
+ 
+diff -ruN a/Source/D2Game/PLAYER/PlrMsg.cpp b/Source/D2Game/PLAYER/PlrMsg.cpp
+--- a/Source/D2Game/PLAYER/PlrMsg.cpp	2026-12-01 13:41:25.266932777 -0800
++++ b/Source/D2Game/PLAYER/PlrMsg.cpp	2026-12-01 13:41:25.302924231 -0800
+@@ -246,9 +246,12 @@
+ void __fastcall j_D2GAME_PACKETS_SendPacket0x26_ServerMessage(D2ClientStrc*, void*); // 0x0054A5C0
+ 
+ 
+-typedef char H15_CheckInventoryOffset[(int)&((D2UnitStrc*)0)->pInventory == 0x60 ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char H15_CheckInventoryOffset[(int)&((D2UnitStrc*)0)->pInventory == 0x60 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char H15_CheckGameFrameOffset[(int)&((D2GameStrc*)0)->dwGameFrame == 0xA8 ? 1 : -1];
++typedef char H15_CheckGameFrameOffset[(int)&((D2GameStrc*)0)->dwGameFrame == 0xA8 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ 
+ int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile); // 0x006280A0
+diff -ruN a/Source/D2Game/PLAYER/PlrSave.cpp b/Source/D2Game/PLAYER/PlrSave.cpp
+--- a/Source/D2Game/PLAYER/PlrSave.cpp	2026-12-01 13:41:25.266997216 -0800
++++ b/Source/D2Game/PLAYER/PlrSave.cpp	2026-12-01 13:41:25.303282859 -0800
+@@ -586,7 +586,10 @@
+ 
+ #pragma pack(pop)
+ 
+-typedef char LegacyHeaderSizeCheck[sizeof(D2LegacySaveHeaderStrc)==130?1:-1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char LegacyHeaderSizeCheck[sizeof(D2LegacySaveHeaderStrc)==130? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ extern "C" int __cdecl _stricmp(const char*,const char*); // 0x006841E9
+ 
+diff -ruN a/Source/D2Game/Quests/QUESTS.CPP b/Source/D2Game/Quests/QUESTS.CPP
+--- a/Source/D2Game/Quests/QUESTS.CPP	2026-12-01 13:41:25.267192772 -0800
++++ b/Source/D2Game/Quests/QUESTS.CPP	2026-12-01 13:41:25.303600610 -0800
+@@ -273,9 +273,12 @@
+ 
+ struct D2BitBufferStrc;
+ 
+-typedef char QUESTINIT_check_data[sizeof(D2QuestDataStrc) == 0xF8 ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char QUESTINIT_check_data[sizeof(D2QuestDataStrc) == 0xF8 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char QUESTINIT_check_info[sizeof(D2QuestInfoStrc) == 0x24 ? 1 : -1];
++typedef char QUESTINIT_check_info[sizeof(D2QuestInfoStrc) == 0x24 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ extern D2QuestIntroTableStrc sgQuestIntro[];                                                  // 0x0073188C
+ 
+diff -ruN a/Source/D2Game/SKILLS/SkilPal.cpp b/Source/D2Game/SKILLS/SkilPal.cpp
+--- a/Source/D2Game/SKILLS/SkilPal.cpp	2026-12-01 13:41:25.268415137 -0800
++++ b/Source/D2Game/SKILLS/SkilPal.cpp	2026-12-01 13:41:25.303824054 -0800
+@@ -156,9 +156,12 @@
+ int __stdcall PLRSAVE_ShortenPoisonAndCurses(D2GameStrc* pGame, D2UnitStrc* pUnit, int nPercent); // 0x005CEC90
+ 
+ 
+-typedef char chk_D2DamageStrc_size[sizeof(D2DamageStrc) == 0x70 ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char chk_D2DamageStrc_size[sizeof(D2DamageStrc) == 0x70 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char chk_D2SkillsTxt_size[sizeof(D2SkillsTxt) == 0x23C ? 1 : -1];
++typedef char chk_D2SkillsTxt_size[sizeof(D2SkillsTxt) == 0x23C ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
+ 
+diff -ruN a/Source/D2Game/SKILLS/SkillAss.cpp b/Source/D2Game/SKILLS/SkillAss.cpp
+--- a/Source/D2Game/SKILLS/SkillAss.cpp	2026-12-01 13:41:25.268476849 -0800
++++ b/Source/D2Game/SKILLS/SkillAss.cpp	2026-12-01 13:41:25.304095454 -0800
+@@ -156,9 +156,12 @@
+ #include "D2MonEquipTxt.h"
+ #include "D2ClientDecls.h"
+ 
+-typedef char D2MonEquipTxt_size_check[sizeof(D2MonEquipTxt) == 0x1C ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char D2MonEquipTxt_size_check[sizeof(D2MonEquipTxt) == 0x1C ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char D2UnitStrc_inventory_check[(int)&((D2UnitStrc*)0)->pInventory == 0x60 ? 1 : -1];
++typedef char D2UnitStrc_inventory_check[(int)&((D2UnitStrc*)0)->pInventory == 0x60 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ D2MonEquipTxt* __fastcall SKILLITEM_GetMonEquipTxtRecord(int nMonsterId); // 0x005D30A0
+ 
+diff -ruN a/Source/D2Game/SKILLS/SkillMonst.cpp b/Source/D2Game/SKILLS/SkillMonst.cpp
+--- a/Source/D2Game/SKILLS/SkillMonst.cpp	2026-12-01 13:41:25.268675997 -0800
++++ b/Source/D2Game/SKILLS/SkillMonst.cpp	2026-12-01 13:41:25.304406873 -0800
+@@ -163,7 +163,10 @@
+ 
+ 
+ 
+-typedef char chk_D2SkillsTxt_size[sizeof(D2SkillsTxt) == 0x23C ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char chk_D2SkillsTxt_size[sizeof(D2SkillsTxt) == 0x23C ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ #define STATEMASK_REMHIT 6
+ 
+@@ -2202,9 +2205,9 @@
+ enum { UNIT_FLAG = 0x40 };
+ 
+ 
+-typedef char D2SkillsTxtSizeCheck[sizeof(D2SkillsTxt) == 0x23C ? 1 : -1];
++typedef char D2SkillsTxtSizeCheck[sizeof(D2SkillsTxt) == 0x23C ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char D2UnkNecSkillStrcSizeCheck[sizeof(D2UnkNecSkillStrc) == 0x68 ? 1 : -1];
++typedef char D2UnkNecSkillStrcSizeCheck[sizeof(D2UnkNecSkillStrc) == 0x68 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ extern const int gaMonCurseIds[5]; // 0x006E3228
+ 
+diff -ruN a/Source/D2Game/SKILLS/Skills.cpp b/Source/D2Game/SKILLS/Skills.cpp
+--- a/Source/D2Game/SKILLS/Skills.cpp	2026-12-01 13:41:25.268750363 -0800
++++ b/Source/D2Game/SKILLS/Skills.cpp	2026-12-01 13:41:25.304764476 -0800
+@@ -184,11 +184,14 @@
+ 
+ typedef void (__fastcall* SKILLS_AREAEFFECTFN)(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkillLevel, int nParam);
+ 
+-typedef char H15_CheckSkillsTxtSize[sizeof(D2SkillsTxt) == 0x23C ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char H15_CheckSkillsTxtSize[sizeof(D2SkillsTxt) == 0x23C ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char H15_CheckUnitFlags[(int)&((D2UnitStrc*)0)->dwFlags == 0xC4 ? 1 : -1];
++typedef char H15_CheckUnitFlags[(int)&((D2UnitStrc*)0)->dwFlags == 0xC4 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char H15_CheckSkillsCount[(int)&((D2DataTablesStrc*)0)->nSkillsTxtRecordCount == 0xBA0 ? 1 : -1];
++typedef char H15_CheckSkillsCount[(int)&((D2DataTablesStrc*)0)->nSkillsTxtRecordCount == 0xBA0 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ enum
+ {
+@@ -274,7 +277,7 @@
+ 
+ typedef void (__fastcall* CurseCallbackFunc)(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, int);
+ 
+-typedef char SkillsRecordSize[sizeof(D2SkillsTxt) == 0x23C ? 1 : -1];
++typedef char SkillsRecordSize[sizeof(D2SkillsTxt) == 0x23C ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ typedef int (__fastcall* SkillStartFunc)(D2GameStrc*, D2UnitStrc*, int, int);
+ 
+@@ -395,13 +398,13 @@
+ struct D2PlayerDataStrc;
+ struct D2SaveHeaderStrc;
+ 
+-typedef char M195_CheckUnitFlags[(int)&((D2UnitStrc*)0)->dwFlags == 0xC4 ? 1 : -1];
++typedef char M195_CheckUnitFlags[(int)&((D2UnitStrc*)0)->dwFlags == 0xC4 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char M195_CheckUnitMode[(int)&((D2UnitStrc*)0)->dwAnimMode == 0x10 ? 1 : -1];
++typedef char M195_CheckUnitMode[(int)&((D2UnitStrc*)0)->dwAnimMode == 0x10 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char M195_CheckMonStatsFlags[(int)&((D2MonStatsTxt*)0)->nMonStatsFlags == 0x0C ? 1 : -1];
++typedef char M195_CheckMonStatsFlags[(int)&((D2MonStatsTxt*)0)->nMonStatsFlags == 0x0C ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char M195_CheckMissilesFlags[(int)&((D2MissilesTxt*)0)->nMissileFlags == 0x04 ? 1 : -1];
++typedef char M195_CheckMissilesFlags[(int)&((D2MissilesTxt*)0)->nMissileFlags == 0x04 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ enum
+ {
+diff -ruN a/Source/D2Game/UNIT/SUnitDmg.cpp b/Source/D2Game/UNIT/SUnitDmg.cpp
+--- a/Source/D2Game/UNIT/SUnitDmg.cpp	2026-12-01 13:41:25.269037921 -0800
++++ b/Source/D2Game/UNIT/SUnitDmg.cpp	2026-12-01 13:41:25.305178111 -0800
+@@ -179,9 +179,12 @@
+ void* __fastcall FOG_AllocPool(D2PoolSystemStrc* pMemPool, int nSize, const char* szFile, int nLine, int n0); // 0x0040B430
+ 
+ 
+-typedef char chkCombatNext_M125[(int)&((D2CombatStrc*)0)->pNext == 0x84 ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char chkCombatNext_M125[(int)&((D2CombatStrc*)0)->pNext == 0x84 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char chkUnitCombat_M125[(int)&((D2UnitStrc*)0)->pCombat == 0xAC ? 1 : -1];
++typedef char chkUnitCombat_M125[(int)&((D2UnitStrc*)0)->pCombat == 0xAC ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ struct D2PartyExpStrc
+ {
+diff -ruN a/Source/D2Game/Unknown_00555C90.cpp b/Source/D2Game/Unknown_00555C90.cpp
+--- a/Source/D2Game/Unknown_00555C90.cpp	2026-12-01 13:41:25.269297414 -0800
++++ b/Source/D2Game/Unknown_00555C90.cpp	2026-12-01 13:41:25.305443572 -0800
+@@ -56,39 +56,42 @@
+ 
+ extern "C" TablesPartial* sgptDataTables; // 0x00744304
+ 
+-typedef char check_FieldRecord_value[FIELD_OFFSET(FieldRecord, value) == 0xDC ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_FieldRecord_value[FIELD_OFFSET(FieldRecord, value) == 0xDC ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_FieldRecord_size[sizeof(FieldRecord) == 0xDC + 4 ? 1 : -1];
++typedef char check_FieldRecord_size[sizeof(FieldRecord) == 0xDC + 4 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_ThreeFieldRecord_first[FIELD_OFFSET(ThreeFieldRecord, first) == 0x64 ? 1 : -1];
++typedef char check_ThreeFieldRecord_first[FIELD_OFFSET(ThreeFieldRecord, first) == 0x64 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_ThreeFieldRecord_second[FIELD_OFFSET(ThreeFieldRecord, second) == 0x68 ? 1 : -1];
++typedef char check_ThreeFieldRecord_second[FIELD_OFFSET(ThreeFieldRecord, second) == 0x68 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_ThreeFieldRecord_valid[FIELD_OFFSET(ThreeFieldRecord, valid) == 0x6C ? 1 : -1];
++typedef char check_ThreeFieldRecord_valid[FIELD_OFFSET(ThreeFieldRecord, valid) == 0x6C ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_ThreeFieldRecord_size[sizeof(ThreeFieldRecord) == 0x6C + 4 ? 1 : -1];
++typedef char check_ThreeFieldRecord_size[sizeof(ThreeFieldRecord) == 0x6C + 4 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_FlagsRecord_flags[FIELD_OFFSET(FlagsRecord, flags) == 0x60 ? 1 : -1];
++typedef char check_FlagsRecord_flags[FIELD_OFFSET(FlagsRecord, flags) == 0x60 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_FlagsRecord_size[sizeof(FlagsRecord) == 0x60 + 4 ? 1 : -1];
++typedef char check_FlagsRecord_size[sizeof(FlagsRecord) == 0x60 + 4 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_TableRow_size[sizeof(TableRow) == 0xE4 ? 1 : -1];
++typedef char check_TableRow_size[sizeof(TableRow) == 0xE4 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_TablesPartial_rows[FIELD_OFFSET(TablesPartial, rows) == 0xBF8 ? 1 : -1];
++typedef char check_TablesPartial_rows[FIELD_OFFSET(TablesPartial, rows) == 0xBF8 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_TablesPartial_count[FIELD_OFFSET(TablesPartial, count) == 0xBFC ? 1 : -1];
++typedef char check_TablesPartial_count[FIELD_OFFSET(TablesPartial, count) == 0xBFC ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_TablesPartial_size[sizeof(TablesPartial) == 0xBFC + 4 ? 1 : -1];
++typedef char check_TablesPartial_size[sizeof(TablesPartial) == 0xBFC + 4 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_TypedRecord_type[FIELD_OFFSET(TypedRecord, type) == 0 ? 1 : -1];
++typedef char check_TypedRecord_type[FIELD_OFFSET(TypedRecord, type) == 0 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_TypedRecord_data[FIELD_OFFSET(TypedRecord, data) == 0x14 ? 1 : -1];
++typedef char check_TypedRecord_data[FIELD_OFFSET(TypedRecord, data) == 0x14 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_TypedRecord_size[sizeof(TypedRecord) == 0x14 + 4 ? 1 : -1];
++typedef char check_TypedRecord_size[sizeof(TypedRecord) == 0x14 + 4 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_NestedData_value[FIELD_OFFSET(NestedData, value) == 0 ? 1 : -1];
++typedef char check_NestedData_value[FIELD_OFFSET(NestedData, value) == 0 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_NestedData_size[sizeof(NestedData) == 4 ? 1 : -1];
++typedef char check_NestedData_size[sizeof(NestedData) == 4 ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ struct D2UnkEntry8Strc
+ {
+diff -ruN a/Source/D2Glide/Unknown_0050BD30.cpp b/Source/D2Glide/Unknown_0050BD30.cpp
+--- a/Source/D2Glide/Unknown_0050BD30.cpp	2026-12-01 13:41:25.269778647 -0800
++++ b/Source/D2Glide/Unknown_0050BD30.cpp	2026-12-01 13:41:25.305538939 -0800
+@@ -29,7 +29,10 @@
+ 
+ extern void (__stdcall* gpfnGrBufferClear)(unsigned int color, unsigned int alpha, unsigned int depth); // 0x0087EB88
+ 
+-typedef char cc_M439_D2GlideSpriteVertexStrc_size[sizeof(D2GlideSpriteVertexStrc) == 0x1C ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char cc_M439_D2GlideSpriteVertexStrc_size[sizeof(D2GlideSpriteVertexStrc) == 0x1C ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ struct D2GfxLightStrc;
+ 
+diff -ruN a/Source/D2Sound/Src/D2SoundSmp.cpp b/Source/D2Sound/Src/D2SoundSmp.cpp
+--- a/Source/D2Sound/Src/D2SoundSmp.cpp	2026-12-01 13:41:25.272670598 -0800
++++ b/Source/D2Sound/Src/D2SoundSmp.cpp	2026-12-01 13:41:25.305731197 -0800
+@@ -117,15 +117,18 @@
+     D2LinkStrc_004CA990* pLink;
+ };
+ 
+-typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_ptr_width[(sizeof(void*) == 4) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_size_entry[(sizeof(D2StoredUnitRecordStrc) == 0x67) ? 1 : -1];
++typedef char check_size_entry[(sizeof(D2StoredUnitRecordStrc) == 0x67) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_size_ctrl[(sizeof(ROSTER_SetCtrlState) == 0x60) ? 1 : -1];
++typedef char check_size_ctrl[(sizeof(ROSTER_SetCtrlState) == 0x60) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_size_client[(sizeof(D2ClientStrc) == 0x3D8) ? 1 : -1];
++typedef char check_size_client[(sizeof(D2ClientStrc) == 0x3D8) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+-typedef char check_size_owner[(sizeof(D2OwnerStrc_004CA990) == 0x7C) ? 1 : -1];
++typedef char check_size_owner[(sizeof(D2OwnerStrc_004CA990) == 0x7C) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void); // 0x006CC260
+ 
+diff -ruN a/Source/D2Win/Src/D2Comp.cpp b/Source/D2Win/Src/D2Comp.cpp
+--- a/Source/D2Win/Src/D2Comp.cpp	2026-12-01 13:41:25.273065889 -0800
++++ b/Source/D2Win/Src/D2Comp.cpp	2026-12-01 13:41:25.305932460 -0800
+@@ -251,7 +251,10 @@
+     int nValue;
+ };
+ 
+-typedef char check_size_itemstxt[(sizeof(D2ItemsTxt) == 0x1A8) ? 1 : -1];
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++typedef char check_size_itemstxt[(sizeof(D2ItemsTxt) == 0x1A8) ? 1 : D2_LAYOUT_CHECK_FAIL];
+ 
+ void __fastcall D2COMP_LoadItems(void* hArchive); // 0x00504570
+ 
+diff -ruN a/Source/Include/D2Check.h b/Source/Include/D2Check.h
+--- a/Source/Include/D2Check.h	2026-12-01 13:41:25.278093564 -0800
++++ b/Source/Include/D2Check.h	2026-12-01 13:41:25.306107965 -0800
+@@ -1,5 +1,8 @@
+ // Layout checks for the shared structs: a wrong size or offset makes the array size negative and stops the compile.
+ #pragma once
+ 
+-#define D2_CHECK_SIZE(T, n) typedef char D2SizeCheck_##T[(sizeof(T) == (n)) ? 1 : -1]
+-#define D2_CHECK_OFFSET(T, m, n) typedef char D2OffsetCheck_##T##_##m[((unsigned int)&((T*)0)->m == (n)) ? 1 : -1]
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++#define D2_CHECK_SIZE(T, n) typedef char D2SizeCheck_##T[(sizeof(T) == (n)) ? 1 : D2_LAYOUT_CHECK_FAIL]
++#define D2_CHECK_OFFSET(T, m, n) typedef char D2OffsetCheck_##T##_##m[((unsigned int)&((T*)0)->m == (n)) ? 1 : D2_LAYOUT_CHECK_FAIL]
+diff -ruN a/Source/Include/D2Structs.h b/Source/Include/D2Structs.h
+--- a/Source/Include/D2Structs.h	2026-12-01 13:41:25.286482549 -0800
++++ b/Source/Include/D2Structs.h	2026-12-01 13:41:25.306176138 -0800
+@@ -279,8 +279,11 @@
+ };
+ 
+ // Layout checks: a wrong size or offset makes the array size negative and stops the compile.
+-#define D2_CHECK_SIZE(T, n) typedef char D2SizeCheck_##T[(sizeof(T) == (n)) ? 1 : -1]
+-#define D2_CHECK_OFFSET(T, m, n) typedef char D2OffsetCheck_##T##_##m[((unsigned int)&((T*)0)->m == (n)) ? 1 : -1]
++#ifndef D2_LAYOUT_CHECK_FAIL
++#define D2_LAYOUT_CHECK_FAIL -1
++#endif
++#define D2_CHECK_SIZE(T, n) typedef char D2SizeCheck_##T[(sizeof(T) == (n)) ? 1 : D2_LAYOUT_CHECK_FAIL]
++#define D2_CHECK_OFFSET(T, m, n) typedef char D2OffsetCheck_##T##_##m[((unsigned int)&((T*)0)->m == (n)) ? 1 : D2_LAYOUT_CHECK_FAIL]
+ 
+ D2_CHECK_SIZE(D2SeedStrc, 0x08);
+ D2_CHECK_SIZE(D2StatStrc, 0x08);

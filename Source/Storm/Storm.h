@@ -79,10 +79,7 @@ extern "C" const char gszSignatureName[]; // 0x006CF18C
 extern "C" const char gszSpace[]; // 0x006FFC44
 extern "C" const char gszUncPrefix[]; // 0x006CF098
 extern "C" int __cdecl _snprintf_s(char* szBuffer, unsigned int nSizeOfBuffer, unsigned int nCount, const char* szFormat, ...); // 0x006824CB
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" int __cdecl _strnicmp(const char* szString1, const char* szString2, D2_SIZE_T nCount); // 0x00686040
+extern "C" int __cdecl _strnicmp(const char* szString1, const char* szString2, unsigned int nCount); // 0x00686040
 extern "C" int __cdecl atexit(void (__cdecl* callback)()); // 0x00683824
 extern "C" int __cdecl fclose(_iobuf* pFile); // 0x00681FDC
 extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
@@ -90,7 +87,7 @@ extern "C" int __cdecl toupper(int nChar); // 0x00685385
 extern "C" int __stdcall Module32FirstW(void* hSnapshot, D2ModuleEntry32Strc* pEntry); // 0x006B15AE
 extern "C" int __stdcall Module32NextW(void* hSnapshot, D2ModuleEntry32Strc* pEntry); // 0x006B15B4
 extern "C" int gfSStrInitialized; // 0x007788DC
-extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x00683840
+extern "C" void* __cdecl memmove(void* pDst, const void* pSrc, unsigned int nSize); // 0x00683840
 extern "C" void* __stdcall CreateToolhelp32Snapshot(unsigned long dwFlags, unsigned long dwProcessId); // 0x006B1446
 extern bool gbSymInitialized; // 0x0098A6B0
 extern char gszTypeNameChar[]; // 0x0070888C
@@ -689,10 +686,7 @@ struct code
 
 typedef void (__fastcall* free_func)(void* opaque, void* address);
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-typedef D2_SIZE_T size_t;
+typedef unsigned int size_t;
 
 struct D2StormBigStrc;
 void __cdecl SMemInitialize(); // 0x00411CD0

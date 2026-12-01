@@ -47,8 +47,12 @@ def main():
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--out", default="x64_report.json")
     ap.add_argument("--files")
+    ap.add_argument("--root", help="the tree to compile (default: this repository; tools/x64_apply.py builds x64/tree)")
     ap.add_argument("--define", action="append", default=[], help="an extra /D, e.g. D2_SIZE_T=\"unsigned __int64\"")
     a = ap.parse_args()
+    global ROOT
+    if a.root:
+        ROOT = os.path.abspath(a.root)
     if a.files:
         files = a.files.split(",")
     else:

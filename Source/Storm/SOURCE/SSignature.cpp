@@ -73,10 +73,7 @@ struct D2StormHashBufferStrc
     int unk0x14;
     Sha1 tHash;
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-    static void* operator new(D2_SIZE_T nSize)
+    static void* operator new(unsigned int nSize)
     {
         return SMemAlloc(nSize, gszNew, -1, 0);
     }
@@ -127,7 +124,7 @@ struct BigStack
     void Drop(unsigned int nCount); // 0x00420E00
 };
 
-inline void* operator new(D2_SIZE_T, void* pPlace) throw();
+inline void* operator new(unsigned int, void* pPlace) throw();
 
 void __stdcall SMemMove(void* pDest, const void* pSource, unsigned int nSize);                             // 0x0041D2E0
 
@@ -143,7 +140,7 @@ struct D2StormNodeListAStrc
     void LinkNode(char* pNode, unsigned int nLinkType, char* pExisting);
 };
 
-inline void* operator new(D2_SIZE_T, void* pPlace) throw()
+inline void* operator new(unsigned int, void* pPlace) throw()
 {
     return pPlace;
 }

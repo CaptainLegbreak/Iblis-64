@@ -22,6 +22,7 @@
 #include "D2GdiApi.h"
 #include "D2GlideDecls.h"
 #include "D2GlideApi.h"
+#include "D2GfxDecls.h"
 
 extern int gbGlideDrawing; // 0x0087EFE4
 
@@ -32,11 +33,6 @@ extern int gnGlideColorCombineState; // 0x0087EFD8
 extern int gnGlideTexFilterMode; // 0x0087EFE0
 
 struct D2GlideHwQueryStrc;
-
-extern int gnDisplayType; // 0x007C8CB0
-
-extern int gfFixedAspectRatio; // 0x0072DA7C
-
 
 extern int gnScaleFactor; // 0x0072DB44
 

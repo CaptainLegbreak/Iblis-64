@@ -9,10 +9,7 @@
 #include "D2MultiApi.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();                                    // 0x006CC260
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
+extern "C" unsigned int __cdecl strlen(const char* szString);
 extern D2LaunchGameRecStrc gaNewGames[];                                                           // 0x0077BDC8
 unsigned long gdwGameListLastClickTick;                                                                    // 0x00798CEC
 

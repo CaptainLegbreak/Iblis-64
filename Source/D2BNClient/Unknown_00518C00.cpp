@@ -80,7 +80,7 @@ int __cdecl BNCLIENT_IsExpansion()
     return FOG_IsExpansion();
 }
 
-struct BNGatewayAccess;
+class BNGatewayAccess;
 struct D2FileTimeStrc;
 int __cdecl BNDOWNLOAD_ConfigureLog(int, int); // 0x00518C70
 int __fastcall CACHE_WriteCachedFile(const char*, const void*, unsigned int, const D2FileTimeStrc*, unsigned int, unsigned int); // 0x00519DB0

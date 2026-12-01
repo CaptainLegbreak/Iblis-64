@@ -165,12 +165,9 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetSystemDefaultLCID(vo
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* pDestination, long nExchange, long nComparand); // 0x006CC3A0
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
-extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
+extern "C" unsigned int __cdecl strlen(const char* szString);
 
 extern "C" long __cdecl _time32(long* pTime); // 0x006850E6
 
@@ -200,7 +197,7 @@ extern int gbReady; // 0x00881BF8
 
 extern long gnDnsDone; // 0x00881BFC
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize); // 0x006829C0
 
 int __stdcall SUniConvertWinToUTF16(unsigned short* pDst, const char* szSrc, unsigned int nCount); // 0x006C7960
 
@@ -314,7 +311,7 @@ struct D2BnAdClickStrc
 
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* pThreadAttributes, unsigned long nStackSize, unsigned long (__stdcall* pStartAddress)(void*), void* pParameter, unsigned long nCreationFlags, unsigned long* pThreadId); // 0x006CC250
 
-extern "C" int __cdecl memcmp(const void* pBuffer1, const void* pBuffer2, D2_SIZE_T nSize);
+extern "C" int __cdecl memcmp(const void* pBuffer1, const void* pBuffer2, unsigned int nSize);
 
 int __fastcall BNSEND_SendChangePasswordLegacy(const char* szAccountName, const char* szOldPassword, const char* szNewPassword); // 0x0051A7D0
 
@@ -350,7 +347,7 @@ struct D2BnKeyValuePacketStrc
 };
 
 
-extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount); // 0x00687330
+extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, unsigned int nCount); // 0x00687330
 
 struct D2BnReadUserDataReplyStrc
 {
@@ -2024,7 +2021,7 @@ struct D2CDKeyHash26Strc
     unsigned int nServerToken;
     int nProduct;
     int nValue1;
-    unsigned char abPrivate[12];
+    char abPrivate[12];
 };
 
 struct D2AuthCheck2Strc

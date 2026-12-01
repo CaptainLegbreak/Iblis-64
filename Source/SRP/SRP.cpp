@@ -48,10 +48,7 @@ struct D2BigServerRecordStrc
     unsigned char abServerProof[0x14];
 };
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" int __cdecl memcmp(const void* pBuffer1, const void* pBuffer2, D2_SIZE_T nSize);
+extern "C" int __cdecl memcmp(const void* pBuffer1, const void* pBuffer2, unsigned int nSize);
 
 struct D2BigServerHandlesStrc
 {
@@ -78,7 +75,7 @@ struct D2BigRecordStrc
     D2Blob32Strc tThird;
 };
 
-inline void* operator new(D2_SIZE_T nSize, void* pWhere) throw()
+inline void* operator new(unsigned int nSize, void* pWhere) throw()
 {
     return pWhere;
 }
@@ -104,8 +101,8 @@ struct D2SrpSeedRecordStrc
     int nRandom;
 };
 
-extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
+extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, unsigned int nSize);
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 
 void __fastcall BIGNUM_PowMod(D2StormBigStrc* hResult, D2StormBigStrc* hArg1, D2StormBigStrc* hArg2, D2StormBigStrc* hArg3); // 0x0052A590
 extern const char* gpszSrpSeparator; // 0x00730ADC

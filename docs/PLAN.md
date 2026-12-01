@@ -10,9 +10,9 @@ is the order of work for this repository.
 |---|---|---|
 | 0 | **The source sync** (Codex's Source/ copied in by a sync tool, as Iblis-Engine does). | Source/ synced; the commit recorded. |
 | 1 | **First x64 compile, measured.** Compile every file for x64 and count the errors by kind (inline assembly, pointer/int casts, calling conventions, structure sizes). | A table of counts per module, posted for the Codex lanes: docs/X64_MEASURE.md. |
-| 2 | **Pointers kept in integers.** The audit over the synced source (casts between pointers and 32-bit ints, 32-bit fields assigned from pointers). Fixes go to Codex as `intptr_t`/pointer types, byte-exact for the 2005 build. | 0 left in the audit. |
+| 2 | **Pointers kept in integers.** The audit over the synced source (casts between pointers and 32-bit ints, 32-bit fields assigned from pointers). Fixes are patches in `x64/patches/` (Codex stays the reconstruction), giving pointer-wide types on x64. | 0 left in the audit. |
 | 3 | **Fixed-width wire and file structures.** Packets and save layouts use `uint32_t` and friends, with size checks, so a 64-bit client talks to a 32-bit server and reads its saves. | Every packet and save structure has its size checked on both builds. |
-| 4 | **Inline assembly** (15 lines in 7 files, none of it gameplay) as intrinsics or C++. | x64 compiles with no assembly. |
+| 4 | **Inline assembly** (15 lines in 7 files, none of it gameplay) as intrinsics or C++, as patches. | x64 compiles with no assembly. |
 | 5 | **Libraries that are 32-bit only**, replaced behind the seams 1.14d already has: video (binkw32, SmackW32), graphics (Glide/D2DX, DirectDraw), sound. | The game starts, plays its movies and draws on x64. |
 | 6 | **Replays.** Every replay case runs on the x64 build against stock 1.14d's outputs. | All identical. |
 | 7 | **Saves and multiplayer across builds.** A 64-bit client joins a 32-bit host and the reverse; saves load both ways. | Both directions play. |

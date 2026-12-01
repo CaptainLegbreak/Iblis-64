@@ -90,10 +90,7 @@ extern SymCleanupFn gpfnSymCleanup;                                             
 
 extern "C" int __cdecl _snprintf_s(char* szBuffer, unsigned int nSizeOfBuffer, unsigned int nCount, const char* szFormat, ...); // 0x006824CB
 
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" D2_SIZE_T __cdecl strlen(const char* szString);
+extern "C" unsigned int __cdecl strlen(const char* szString);
 
 typedef void (__fastcall* D2CrashPrintFn)(void* pContext, const char* szText);
 

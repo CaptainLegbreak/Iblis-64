@@ -1,0 +1,24 @@
+diff -ruN a/Source/Runtime/runtime2005.h b/Source/Runtime/runtime2005.h
+--- a/Source/Runtime/runtime2005.h	2026-12-01 13:41:51.760590755 -0800
++++ b/Source/Runtime/runtime2005.h	2026-12-01 13:41:51.767916623 -0800
+@@ -7,6 +7,9 @@
+ // No headers here: a game file that defines offsetof or the like itself must not see the runtime's first. The
+ // counts are unsigned int, which is size_t on 32-bit Windows.
+ 
++#ifndef D2_SIZE_T
++#define D2_SIZE_T unsigned int
++#endif
+ #define strncmp Iblis2005_strncmp
+ #define _strnicmp Iblis2005_strnicmp
+ #define strtol Iblis2005_strtol
+@@ -15,8 +18,8 @@
+ #ifdef __cplusplus
+ extern "C" {
+ #endif
+-int __cdecl Iblis2005_strncmp(const char* szFirst, const char* szLast, unsigned int nCount);
+-int __cdecl Iblis2005_strnicmp(const char* szFirst, const char* szLast, unsigned int nCount);
++int __cdecl Iblis2005_strncmp(const char* szFirst, const char* szLast, D2_SIZE_T nCount);
++int __cdecl Iblis2005_strnicmp(const char* szFirst, const char* szLast, D2_SIZE_T nCount);
+ long __cdecl Iblis2005_strtol(const char* szIn, char** pEnd, int nBase);
+ unsigned long __cdecl Iblis2005_strtoul(const char* szIn, char** pEnd, int nBase);
+ #ifdef __cplusplus

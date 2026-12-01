@@ -15,7 +15,7 @@ static inline void __stdcall QSERVER98_AddClient(D2QueueServerStrc* pServer, uns
 
 
 
-struct D2SocketAddressStrc { unsigned int familyPort; unsigned int address; unsigned int rest[2]; };
+struct D2SocketAddressStrc { unsigned int familyPort; unsigned long address; unsigned int rest[2]; };
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalSectionStrc*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc*);
@@ -25,8 +25,8 @@ extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds);
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* pAttributes, int bManualReset, int bInitialState, const char* szName);
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* pAttributes, unsigned long nStackSize, unsigned long (__stdcall* pfStart)(void*), void* pParameter, unsigned long nFlags, unsigned long* pThreadId);
-int __fastcall QSERVER_CheckRecordThreshold(D2QueueServerStrc*, const unsigned int*); // 0x006BE9F0
-int __fastcall QSERVER_BanAddress(D2QueueServerStrc*,unsigned int*,const char*,int); // 0x006C0800
+int __fastcall QSERVER_CheckRecordThreshold(D2QueueServerStrc*, const unsigned long*); // 0x006BE9F0
+int __fastcall QSERVER_BanAddress(D2QueueServerStrc*,unsigned long*,const char*,int); // 0x006C0800
 int __stdcall sub_006B0186_Select(int,D2FdSetStrc*,void*,D2FdSetStrc*,D2TimevalStrc*); // 0x006B0186
 int __stdcall sub_006B0180_IsSocketSet(int,D2FdSetStrc*); // 0x006B0180
 int __stdcall sub_006B0174_Receive(int,char*,int,int); // 0x006B0174
@@ -38,10 +38,7 @@ int __stdcall sub_006B015C_Ioctl(unsigned int nSocket, unsigned int nCommand, un
 unsigned short __stdcall sub_006B0156_Htons(unsigned short nValue); // 0x006B0156
 int __stdcall sub_006C9B76_Bind(unsigned int nSocket, const D2SockAddrInStrc* pAddress, int nSize); // 0x006C9B76
 int __stdcall sub_006C9B70_Listen(unsigned int nSocket, int nBacklog); // 0x006C9B70
-#ifndef D2_SIZE_T
-#define D2_SIZE_T unsigned int
-#endif
-extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
+extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
 int __stdcall sub_006C9B6A_Accept(int,D2SocketAddressStrc*,int*); // 0x006C9B6A
 extern "C" void __stdcall WSASetLastError(int); // 0x006C9B7C
 int __cdecl sub_006823FD_Format(char*,const char*,...); // 0x006823FD
