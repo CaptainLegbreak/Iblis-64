@@ -1,0 +1,621 @@
+diff -ruN a/Source/D2CMP/SRC/SpriteCache.cpp b/Source/D2CMP/SRC/SpriteCache.cpp
+--- a/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-02 04:20:20.706996954 -0800
++++ b/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-02 03:22:49.880463183 -0800
+@@ -274,7 +274,11 @@
+ 
+ extern "C" { int gnValue_0088CB10; } // 0x0088CB10
+ 
++#ifdef _WIN64
++extern int gnCmpPoolArg; // 0x0088CB18 (x64: the copy in D2CMP/SRC/CelCmp.cpp; on x86 both are this address)
++#else
+ static int gnCmpPoolArg;                                                                           // 0x0088CB18
++#endif
+ 
+ // 0x005FE010
+ void __stdcall D2CMPGetTileCacheHits(int* pnArg, int* pnCountB, int* pnCountA, int* pnHitPercent)
+diff -ruN a/Source/D2CMP/SRC/TileProjects.cpp b/Source/D2CMP/SRC/TileProjects.cpp
+--- a/Source/D2CMP/SRC/TileProjects.cpp	2026-12-02 04:20:20.283416958 -0800
++++ b/Source/D2CMP/SRC/TileProjects.cpp	2026-12-02 03:22:49.880676329 -0800
+@@ -4,7 +4,11 @@
+ #include "D2CMPDecls.h"
+ 
+ 
++#ifdef _WIN64
++D2TileRecordStrc* gpTileRecords; // 0x008ADBB4 (x64: shared with the other copies of 0x008ADBB4)
++#else
+ static D2TileRecordStrc* gpTileRecords;                                                                   // 0x008ADBB4
++#endif
+ 
+ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
+ #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
+diff -ruN a/Source/D2CMP/Unknown_006008D0.cpp b/Source/D2CMP/Unknown_006008D0.cpp
+--- a/Source/D2CMP/Unknown_006008D0.cpp	2026-12-02 04:20:20.283651429 -0800
++++ b/Source/D2CMP/Unknown_006008D0.cpp	2026-12-02 03:22:49.880954722 -0800
+@@ -33,7 +33,11 @@
+ extern "C" char* __cdecl strcat(char* szDest, const char* szSource);
+ unsigned char gaItemShiftMaps[9][105][256];                                                                 // 0x008ADBB8
+ 
++#ifdef _WIN64
++extern D2TileRecordStrc* gpTileRecords; // 0x008ADBB4 (x64: the copy in D2CMP/SRC/TileProjects.cpp; on x86 both are this address)
++#else
+ static D2TileRecordStrc* gpTileRecords; // 0x008ADBB4
++#endif
+ 
+ // 0x006008D0
+ int __stdcall D2CMPIterateAllTiles(TILEFN pfnTile, void* pArg)
+diff -ruN a/Source/D2Client/GAME/Roster.cpp b/Source/D2Client/GAME/Roster.cpp
+--- a/Source/D2Client/GAME/Roster.cpp	2026-12-02 04:20:20.546914034 -0800
++++ b/Source/D2Client/GAME/Roster.cpp	2026-12-02 02:58:51.845081569 -0800
+@@ -403,7 +403,11 @@
+         return pGroup;
+     }
+     pGroup = (D2RosterGroupStrc*)FOG_Alloc(sizeof(D2RosterGroupStrc), ".\\GAME\\Roster.cpp", 0x1FC, 0);
++#ifdef _WIN64
++    memset(pGroup, 0, (D2_SIZE_T)&((D2RosterGroupStrc*)0)->pNext); // x86: 8 = wPartyId + pFirst
++#else
+     memset(pGroup, 0, 8);
++#endif
+     pGroup->wPartyId = wId;
+     pGroup->pNext = gpRosterGroups;
+     gpRosterGroups = pGroup;
+@@ -536,7 +540,11 @@
+         if (!pGroup)
+         {
+             pGroup = (D2RosterGroupStrc*)FOG_Alloc(sizeof(D2RosterGroupStrc), ".\\GAME\\Roster.cpp", 0x1FC, 0);
++#ifdef _WIN64
++            memset(pGroup, 0, (D2_SIZE_T)&((D2RosterGroupStrc*)0)->pNext); // x86: 8 = wPartyId + pFirst
++#else
+             memset(pGroup, 0, 8);
++#endif
+             pGroup->wPartyId = wPartyId;
+             pGroup->pNext = gpRosterGroups;
+             gpRosterGroups = pGroup;
+diff -ruN a/Source/D2Client/GAME/RosterPets.cpp b/Source/D2Client/GAME/RosterPets.cpp
+--- a/Source/D2Client/GAME/RosterPets.cpp	2026-12-02 04:20:20.285991449 -0800
++++ b/Source/D2Client/GAME/RosterPets.cpp	2026-12-02 03:22:49.876279487 -0800
+@@ -77,9 +77,17 @@
+ 
+ static int gnImeState;                                                                               // 0x007BB5F0
+ 
++#ifdef _WIN64
++extern int gnInvMouseX; // 0x007BCA4C (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
++#else
+ static int gnInvMouseX;                                                                               // 0x007BCA4C
++#endif
+ 
++#ifdef _WIN64
++extern int gnInvMouseY; // 0x007BCBD8 (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
++#else
+ static int gnInvMouseY;                                                                               // 0x007BCBD8
++#endif
+ 
+ 
+ static int gbRedraw;                                                                               // 0x007C0280
+diff -ruN a/Source/D2Client/GAME/SCmd.cpp b/Source/D2Client/GAME/SCmd.cpp
+--- a/Source/D2Client/GAME/SCmd.cpp	2026-12-02 04:20:20.762930560 -0800
++++ b/Source/D2Client/GAME/SCmd.cpp	2026-12-02 03:53:00.355339251 -0800
+@@ -597,7 +597,11 @@
+ 
+ static void SCMD_RefreshUnitItems(D2UnitStrc* pUnit); // 0x0045D3B0
+ 
++#ifdef _WIN64
++extern unsigned int gnSaveBufferSize; // 0x007A5228 (x64: the copy in D2Client/GAME/Game.cpp; on x86 both are this address)
++#else
+ static unsigned int gnSaveBufferSize; // 0x007A5228
++#endif
+ 
+ static void SCMD_HandleServerError(D2GSPacketSrvB4* pPacket); // 0x0045C6D0
+ 
+diff -ruN a/Source/D2Client/UI/dialog.cpp b/Source/D2Client/UI/dialog.cpp
+--- a/Source/D2Client/UI/dialog.cpp	2026-12-02 04:20:20.747784829 -0800
++++ b/Source/D2Client/UI/dialog.cpp	2026-12-02 03:08:23.401463028 -0800
+@@ -101,6 +101,17 @@
+ 
+ extern int gnGlobal_00727400; // 0x00727400
+ 
++#ifdef _WIN64
++// x64: on x86 these two ints are the nId (key) fields of gaDialogHandlers[0] and [1], which follow them
++// in memory; here the table is its own record array, so the hotkeys write its fields.
++extern "C" D2MsgHandlerEntryStrc gData_007273F0[14];
++#define D2_DIALOG_HOTKEY_A gData_007273F0[0].nId
++#define D2_DIALOG_HOTKEY_B gData_007273F0[1].nId
++#else
++#define D2_DIALOG_HOTKEY_A gnGlobal_007273F4
++#define D2_DIALOG_HOTKEY_B gnGlobal_00727400
++#endif
++
+ static D2ClientDialogStrc* gpDialogList; // 0x007C0E54
+ 
+ extern "C" void __stdcall DIALOG_SelectPreviousMsg(SMSGHANDLER_PARAMS* pMsg);
+@@ -698,7 +709,7 @@
+         unsigned short nValue = CUNIT_GetHotkeyBinding(0x26, 1);
+         if (nValue != 0xFFFF && nValue <= 0xDF)
+         {
+-            gnGlobal_007273F4 = nValue;
++            D2_DIALOG_HOTKEY_A = nValue;
+         }
+     }
+     if (CUNIT_HasHotkeyBinding(0x26, 0))
+@@ -706,7 +717,7 @@
+         unsigned short nValue = CUNIT_GetHotkeyBinding(0x26, 0);
+         if (nValue != 0xFFFF && nValue <= 0xDF)
+         {
+-            gnGlobal_00727400 = nValue;
++            D2_DIALOG_HOTKEY_B = nValue;
+         }
+     }
+ }
+@@ -1137,8 +1148,8 @@
+ #ifdef _WIN64
+ // x64: gaDialogHandlers's records (D2MsgHandlerEntryStrc), from 1.14d's bytes here (tools/x64_blob.py)
+ extern "C" D2MsgHandlerEntryStrc gData_007273F0[14] = {
+-    { 0x3, 0x0, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_KeyMsg },
+-    { 0x3, 0x0, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_KeyMsg },
++    { 0x3, 27, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_KeyMsg }, // nId: gnGlobal_007273F4 on x86
++    { 0x3, 27, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_KeyMsg }, // nId: gnGlobal_00727400 on x86
+     { 0x0, 0x202, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_LButtonUpMsg },
+     { 0x0, 0x201, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_LButtonDownMsg },
+     { 0x0, 0x205, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_LButtonUpMsg },
+diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
+--- a/Source/D2Client/UI/inv.cpp	2026-12-02 04:20:20.812535368 -0800
++++ b/Source/D2Client/UI/inv.cpp	2026-12-02 03:22:49.877615356 -0800
+@@ -98,7 +98,11 @@
+ 
+ extern int gbPopupDismissed; // 0x007A5254
+ 
++#ifdef _WIN64
++extern D2UnitStrc* gpHoverItem; // 0x007BCBF4 (x64: the copy in D2Client/UI/inv_0048DD90.cpp; on x86 both are this address)
++#else
+ static D2UnitStrc* gpHoverItem; // 0x007BCBF4
++#endif
+ 
+ extern "C" const char gszEmptyAssertText; // 0x006CC837
+ 
+@@ -182,7 +186,11 @@
+ 
+ extern unsigned char gnGlobal_007BB5E0; // 0x007BB5E0
+ 
++#ifdef _WIN64
++extern int gbHoverInGrid; // 0x007BCBE4 (x64: the copy in D2Client/UI/inv_0048DD90.cpp; on x86 both are this address)
++#else
+ static int gbHoverInGrid; // 0x007BCBE4
++#endif
+ 
+ extern int gnRecipeScrollColor; // 0x007BCEA4
+ 
+@@ -732,7 +740,11 @@
+ 
+ static int gbStashGoldButtonDown; // 0x007BCE34
+ 
++#ifdef _WIN64
++int gbStashButtonDown; // 0x007BCE38 (x64: shared with the other copies of 0x007BCE38)
++#else
+ static int gbStashButtonDown; // 0x007BCE38
++#endif
+ 
+ static int gbStashButtonClicked; // 0x007BCE3C
+ 
+@@ -824,7 +836,11 @@
+ 
+ void* gpCelNpcInv; // 0x007BCE88
+ 
++#ifdef _WIN64
++extern int gbPanelButtonDown; // 0x007BCE90 (x64: the copy in D2Client/GAME/RosterPets.cpp; on x86 both are this address)
++#else
+ static int gbPanelButtonDown; // 0x007BCE90
++#endif
+ 
+ void __cdecl INV_SetupPanelButtons();
+ 
+@@ -834,7 +850,11 @@
+ 
+ int gbTradeAcceptedOther; // 0x007BCE14
+ 
++#ifdef _WIN64
++int gbTradeAccepted; // 0x007BCE18 (x64: shared with the other copies of 0x007BCE18)
++#else
+ static int gbTradeAccepted; // 0x007BCE18
++#endif
+ 
+ int gbTradeCancelClicked; // 0x007BCE1C
+ 
+@@ -862,11 +882,19 @@
+ 
+ void* gArchiveB; // 0x007BCC3C
+ 
++#ifdef _WIN64
++int gbCubeButtonDown; // 0x007BCE40 (x64: shared with the other copies of 0x007BCE40)
++#else
+ static int gbCubeButtonDown; // 0x007BCE40
++#endif
+ 
+ static int gbCubeButtonClicked; // 0x007BCE44
+ 
++#ifdef _WIN64
++int gbCubeCloseButtonDown; // 0x007BCE48 (x64: shared with the other copies of 0x007BCE48)
++#else
+ static int gbCubeCloseButtonDown; // 0x007BCE48
++#endif
+ 
+ static int gbCubeCloseClicked; // 0x007BCE4C
+ 
+diff -ruN a/Source/D2Client/UI/inv_0048DD90.cpp b/Source/D2Client/UI/inv_0048DD90.cpp
+--- a/Source/D2Client/UI/inv_0048DD90.cpp	2026-12-02 04:20:20.656657211 -0800
++++ b/Source/D2Client/UI/inv_0048DD90.cpp	2026-12-02 03:22:49.875920331 -0800
+@@ -374,11 +374,26 @@
+ 
+ extern D2CelFileStrc* gpMiniConvertCel; // 0x007BCC28
+ 
++#ifdef _WIN64
++extern void* gArchiveA; // 0x007BCC2C (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
++#define gArchiveA (*(D2CelFileStrc**)&gArchiveA)
++#else
+ static D2CelFileStrc* gArchiveA;                                                                           // 0x007BCC2C
++#endif
+ 
++#ifdef _WIN64
++extern void* gUiArchive; // 0x007BCC30 (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
++#define gUiArchive (*(D2CelFileStrc**)&gUiArchive)
++#else
+ static D2CelFileStrc* gUiArchive;                                                                           // 0x007BCC30
++#endif
+ 
++#ifdef _WIN64
++extern void* gArchiveB; // 0x007BCC3C (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
++#define gArchiveB (*(D2CelFileStrc**)&gArchiveB)
++#else
+ static D2CelFileStrc* gArchiveB;                                                                           // 0x007BCC3C
++#endif
+ 
+ static int gbWeaponSwitch;                                                                               // 0x007BCC4C
+ 
+@@ -426,17 +441,33 @@
+ 
+ extern int gbTradeAcceptedOther; // 0x007BCE14
+ 
++#ifdef _WIN64
++extern int gbTradeAccepted; // 0x007BCE18 (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
++#else
+ static int gbTradeAccepted;                                                                               // 0x007BCE18
++#endif
+ 
+ extern int gbTradeCancelClicked;                                                                               // 0x007BCE1C
+ 
+ static int gbTradeFlag;                                                                                 // 0x007BCE28
+ 
++#ifdef _WIN64
++extern int gbStashButtonDown; // 0x007BCE38 (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
++#else
+ static int gbStashButtonDown;                                                                               // 0x007BCE38
++#endif
+ 
++#ifdef _WIN64
++extern int gbCubeButtonDown; // 0x007BCE40 (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
++#else
+ static int gbCubeButtonDown;                                                                               // 0x007BCE40
++#endif
+ 
++#ifdef _WIN64
++extern int gbCubeCloseButtonDown; // 0x007BCE48 (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
++#else
+ static int gbCubeCloseButtonDown;                                                                               // 0x007BCE48
++#endif
+ 
+ extern void* gpCelInvArmor; // 0x007BCE68
+ 
+@@ -497,12 +528,20 @@
+ 
+ extern int gnGlobal_007BCA40; // 0x007BCA40
+ 
++#ifdef _WIN64
++extern int gnInvMouseX; // 0x007BCA4C (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
++#else
+ static int gnInvMouseX; // 0x007BCA4C
++#endif
+ 
+ extern D2InvRectStrc gtPlayerInvRect; // 0x007BCAA0
+ 
+ 
++#ifdef _WIN64
++extern int gnInvMouseY; // 0x007BCBD8 (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
++#else
+ static int gnInvMouseY; // 0x007BCBD8
++#endif
+ 
+ extern int gnInvPanelMode; // 0x007BCBF0
+ 
+diff -ruN a/Source/D2Client/UI/text.cpp b/Source/D2Client/UI/text.cpp
+--- a/Source/D2Client/UI/text.cpp	2026-12-02 04:20:20.765543958 -0800
++++ b/Source/D2Client/UI/text.cpp	2026-12-02 03:22:49.878911865 -0800
+@@ -505,7 +505,12 @@
+ extern D2WaypointLayoutStrc gaLayouts[9]; // 0x007224E8
+ 
+ 
++#ifdef _WIN64
++extern char gbGlobal_007BF06C; // 0x007BF06C (x64: the copy in D2Client/Unknown_0049BB40.cpp; on x86 both are this address)
++#define gbWaypointClosePressed (*(bool*)&gbGlobal_007BF06C)
++#else
+ static bool gbWaypointClosePressed;                                                                        // 0x007BF06C
++#endif
+ 
+ static int gnWaypointSelected;                                                                       // 0x007BF06D
+ 
+diff -ruN a/Source/D2Client/UI/text_004A10E0.cpp b/Source/D2Client/UI/text_004A10E0.cpp
+--- a/Source/D2Client/UI/text_004A10E0.cpp	2026-12-01 14:38:53.340141536 -0800
++++ b/Source/D2Client/UI/text_004A10E0.cpp	2026-12-02 03:22:49.879991331 -0800
+@@ -27,7 +27,12 @@
+ extern unsigned char gaTextMsgHandlers[]; // 0x00722600
+ extern D2TextBoxStrc* gpTextBox; // 0x007BF0A4
+ extern int gnPreviousTextActive_007BF1C4; // 0x007BF1C4
++#ifdef _WIN64
++extern int gbTextHandlersRegistered; // 0x007BF27C (x64: the copy in D2Client/WARDEN/WardenClient.cpp; on x86 both are this address)
++#define gnHandlersSet_007BF27C (*(int*)&gbTextHandlersRegistered)
++#else
+ static int gnHandlersSet_007BF27C; // 0x007BF27C
++#endif
+ 
+ // 0x0049D370
+ static void TEXT_FreeTextLines(D2SplittedTextStrc* pLine)
+diff -ruN a/Source/D2Client/UNIT/Object.cpp b/Source/D2Client/UNIT/Object.cpp
+--- a/Source/D2Client/UNIT/Object.cpp	2026-12-02 04:20:20.663605756 -0800
++++ b/Source/D2Client/UNIT/Object.cpp	2026-12-02 03:22:49.874522246 -0800
+@@ -28,9 +28,17 @@
+ 
+ int gaAutomapCellTable[0x800]; // 0x007A3150
+ 
++#ifdef _WIN64
++extern int gnAutomapOffsetY; // 0x007A519C (x64: the copy in D2Client/UI/automap.cpp; on x86 both are this address)
++#else
+ static int gnAutomapOffsetY; // 0x007A519C
++#endif
+ 
++#ifdef _WIN64
++extern int gnAutomapScale; // 0x00711254 (x64: the copy in D2Client/UI/automap.cpp; on x86 both are this address)
++#else
+ static int gnAutomapScale; // 0x00711254
++#endif
+ 
+ struct D2R01LightStrc;
+ 
+diff -ruN a/Source/D2Client/Unknown_0047CC90.cpp b/Source/D2Client/Unknown_0047CC90.cpp
+--- a/Source/D2Client/Unknown_0047CC90.cpp	2026-12-02 04:20:20.613646476 -0800
++++ b/Source/D2Client/Unknown_0047CC90.cpp	2026-12-02 03:06:20.411803164 -0800
+@@ -2344,7 +2344,12 @@
+     { 0, 0, 0, "Previous", 0, (void (__fastcall *)(D2OptionEntryStrc *, SMSGHANDLER_PARAMS *))&MINIPANEL_ShowPage0 }
+ }; // 0x00714238
+ 
++#ifdef _WIN64
++// x64: the header is one record here; on x86 its fields after nCount are the gData_00713048 blob that follows it.
++extern D2OptionHeaderStrc gtMainOptionHeader = { 3, 50, 39, 51, 0 }; // 0x00713044
++#else
+ extern D2OptionHeaderStrc gtMainOptionHeader = { 3 }; // 0x00713044
++#endif
+ 
+ extern "C" struct d2data_00713048_t gData_00713048 = {
+     { 0x32, 0x00, 0x00, 0x00, 0x27, 0x00, 0x00, 0x00, 0x33 }
+@@ -2377,13 +2382,23 @@
+     { 0, 0, 0, "SPrevious", 0, (void (__fastcall *)(D2OptionEntryStrc *, SMSGHANDLER_PARAMS *))&sub_0047F460_ShowPage1Twin }
+ }; // 0x00715CC8
+ 
++#ifdef _WIN64
++// x64: the header is one record here; on x86 its fields after nCount are the gData_0071874C blob that follows it.
++extern D2OptionHeaderStrc gtVideoOptionHeader = { 7, 45, 34, 49, 36 }; // 0x00718748
++#else
+ extern D2OptionHeaderStrc gtVideoOptionHeader = { 7 }; // 0x00718748
++#endif
+ 
+ extern "C" struct d2data_0071874C_t gData_0071874C = {
+     { 0x2D, 0x00, 0x00, 0x00, 0x22, 0x00, 0x00, 0x00, 0x31, 0x00, 0x00, 0x00, 0x24 }
+ }; // 0x0071874C
+ 
++#ifdef _WIN64
++// x64: the header is one record here; on x86 its fields after nCount are the gData_00718760 blob that follows it.
++extern D2OptionHeaderStrc gtVideoResOptionHeader = { 8, 45, 34, 49, 36 }; // 0x0071875C
++#else
+ extern D2OptionHeaderStrc gtVideoResOptionHeader = { 8 }; // 0x0071875C
++#endif
+ 
+ extern "C" struct d2data_00718760_t gData_00718760 = {
+     { 0x2D, 0x00, 0x00, 0x00, 0x22, 0x00, 0x00, 0x00, 0x31, 0x00, 0x00, 0x00, 0x24 }
+@@ -2433,13 +2448,23 @@
+     { 0, 0, 0, "SPrevious", 0, (void (__fastcall *)(D2OptionEntryStrc *, SMSGHANDLER_PARAMS *))&sub_0047F460_ShowPage1Twin }
+ }; // 0x0071ACA0
+ 
++#ifdef _WIN64
++// x64: the header is one record here; on x86 its fields after nCount are the gData_0071D724 blob that follows it.
++extern D2OptionHeaderStrc gtAutomapOptionHeader = { 6, 45, 34, 49, 36 }; // 0x0071D720
++#else
+ extern D2OptionHeaderStrc gtAutomapOptionHeader = { 6 }; // 0x0071D720
++#endif
+ 
+ extern "C" struct d2data_0071D724_t gData_0071D724 = {
+     { 0x2D, 0x00, 0x00, 0x00, 0x22, 0x00, 0x00, 0x00, 0x31, 0x00, 0x00, 0x00, 0x24 }
+ }; // 0x0071D724
+ 
++#ifdef _WIN64
++// x64: the header is one record here; on x86 its fields after nCount are the gData_0071D738 blob that follows it.
++extern D2OptionHeaderStrc gtAutomapModeOptionHeader = { 7, 45, 34, 49, 36 }; // 0x0071D734
++#else
+ extern D2OptionHeaderStrc gtAutomapModeOptionHeader = { 7 }; // 0x0071D734
++#endif
+ 
+ extern "C" struct d2data_0071D738_t gData_0071D738 = {
+     { 0x2D, 0x00, 0x00, 0x00, 0x22, 0x00, 0x00, 0x00, 0x31, 0x00, 0x00, 0x00, 0x24 }
+diff -ruN a/Source/D2Client/WARDEN/WardenClient.cpp b/Source/D2Client/WARDEN/WardenClient.cpp
+--- a/Source/D2Client/WARDEN/WardenClient.cpp	2026-12-02 04:20:20.617948630 -0800
++++ b/Source/D2Client/WARDEN/WardenClient.cpp	2026-12-02 03:22:49.879483942 -0800
+@@ -243,7 +243,11 @@
+ 
+ int gnTextLeft; // 0x007BF278
+ 
++#ifdef _WIN64
++int gbTextHandlersRegistered; // 0x007BF27C (x64: shared with the other copies of 0x007BF27C)
++#else
+ static int gbTextHandlersRegistered; // 0x007BF27C
++#endif
+ 
+ int gnGlobal_007BEED4; // 0x007BEED4
+ 
+diff -ruN a/Source/D2Common/DATATBLS/ItemTbls.cpp b/Source/D2Common/DATATBLS/ItemTbls.cpp
+--- a/Source/D2Common/DATATBLS/ItemTbls.cpp	2026-12-02 04:20:20.455734369 -0800
++++ b/Source/D2Common/DATATBLS/ItemTbls.cpp	2026-12-02 03:07:32.374692518 -0800
+@@ -258,6 +258,16 @@
+ 
+ int gnMiscTxtRecordCount; // 0x0096CA74
+ 
++#ifdef _WIN64
++// x64: on x86 these five globals are gItemDataTables' fields 0x08-0x18, which D2Game reads through
++// DATATBLS_GetItemDataTables(); here they are separate objects, so name the fields directly.
++#define gpWeaponsTxt gItemDataTables.pWeapons
++#define gnWeaponsTxtRecordCount gItemDataTables.nWeaponsTxtRecordCount
++#define gpArmorTxt gItemDataTables.pArmor
++#define gnArmorTxtRecordCount gItemDataTables.nArmorTxtRecordCount
++#define gpMiscTxt gItemDataTables.pMisc
++#endif
++
+ struct D2OpStatDataStrc;
+ 
+ struct D2ItemStatCostTxt;
+diff -ruN a/Source/Fog/D2QServer.h b/Source/Fog/D2QServer.h
+--- a/Source/Fog/D2QServer.h	2026-12-01 14:38:53.441433925 -0800
++++ b/Source/Fog/D2QServer.h	2026-12-02 02:48:03.913061418 -0800
+@@ -20,7 +20,11 @@
+ // One per-bucket client lock (0x18 bytes).
+ struct D2QLockStrc
+ {
++#ifdef _WIN64
++    char cs[0x28]; // x64: CRITICAL_SECTION (D2CriticalSectionStrc) is 0x28 bytes; the same array is pLocks
++#else
+     char cs[0x18];
++#endif
+ };
+ 
+ // Connection count per address (server buckets at 0x40).
+diff -ruN a/Source/Fog/Src/QServer/QServer.cpp b/Source/Fog/Src/QServer/QServer.cpp
+--- a/Source/Fog/Src/QServer/QServer.cpp	2026-12-02 04:20:20.472072633 -0800
++++ b/Source/Fog/Src/QServer/QServer.cpp	2026-12-02 03:59:02.245455824 -0800
+@@ -1496,12 +1496,23 @@
+     DeleteCriticalSection(&pServer->tRecordLock);
+     DeleteCriticalSection(&pServer->tClientLock);
+ 
++#ifdef _WIN64
++    // x64: this list holds the freed D2MessageStrc records (pFreeMessages, the same slot). On x86
++    // D2QClientStrc's pNextQueued and D2MessageStrc's pNext are both at 0x5BC; here they differ.
++    while (pServer->pFreeMessages)
++    {
++        D2MessageStrc* pNext = pServer->pFreeMessages->pNext;
++        FOG_Free(pServer->pFreeMessages, ".\\Src\\QServer\\QServer.cpp", 0x183, 0);
++        pServer->pFreeMessages = pNext;
++    }
++#else
+     while (pServer->pFreeClients)
+     {
+         D2QClientStrc* pNext = pServer->pFreeClients->pNextQueued;
+         FOG_Free(pServer->pFreeClients, ".\\Src\\QServer\\QServer.cpp", 0x183, 0);
+         pServer->pFreeClients = pNext;
+     }
++#endif
+ 
+     while (pServer->pFreeRecords)
+     {
+diff -ruN a/Source/Fog/Src/QServer/QServerNT.cpp b/Source/Fog/Src/QServer/QServerNT.cpp
+--- a/Source/Fog/Src/QServer/QServerNT.cpp	2026-12-02 04:20:20.472716933 -0800
++++ b/Source/Fog/Src/QServer/QServerNT.cpp	2026-12-02 03:53:00.347304913 -0800
+@@ -25,7 +25,7 @@
+ 
+ 
+ 
+-extern "C" __declspec(dllimport) int __stdcall GetQueuedCompletionStatus(void* hPort, unsigned long* pBytes, unsigned long* pKey, D2QOverlappedStrc** ppOverlapped, unsigned long nTimeout);
++extern "C" __declspec(dllimport) int __stdcall GetQueuedCompletionStatus(void* hPort, unsigned long* pBytes, D2_UINTPTR* pKey, D2QOverlappedStrc** ppOverlapped, unsigned long nTimeout); // x64: the key is ULONG_PTR
+ 
+ extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
+ 
+@@ -46,7 +46,7 @@
+ 
+ extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64* pCounter);
+ 
+-extern "C" __declspec(dllimport) void* __stdcall CreateIoCompletionPort(unsigned int hFile, void* hPort, unsigned int nKey, unsigned int nThreads);
++extern "C" __declspec(dllimport) void* __stdcall CreateIoCompletionPort(D2_INTPTR hFile, void* hPort, D2_UINTPTR nKey, unsigned int nThreads); // x64: HANDLE and ULONG_PTR
+ 
+ #ifndef D2_SIZE_T
+ #define D2_SIZE_T unsigned int
+@@ -182,7 +182,12 @@
+ // 0x006C23B0
+ static void __stdcall QSERVERNT_QueueMessage(D2QClientStrc* pConn, const void* pData, unsigned int nSize)
+ {
++#ifdef _WIN64
++    // x64: the node's header (size, next) is 16 bytes, not 8
++    D2QWriteNodeStrc* pMsg = (D2QWriteNodeStrc*)FOG_Alloc(nSize + (unsigned int)(D2_UINTPTR)&((D2QWriteNodeStrc*)0)->pData, ".\\Src\\QServer\\QServerNT.cpp", 0x440, 0);
++#else
+     D2QWriteNodeStrc* pMsg = (D2QWriteNodeStrc*)FOG_Alloc(nSize + 8, ".\\Src\\QServer\\QServerNT.cpp", 0x440, 0);
++#endif
+     memcpy(pMsg->pData, pData, nSize);
+     pMsg->nSize = nSize;
+     pMsg->pNext = 0;
+@@ -428,7 +433,7 @@
+ // 0x006C3120
+ unsigned int __fastcall QSERVERNT_Start(D2QueueServerStrc* pServer, int nPort)
+ {
+-    void* hPort = CreateIoCompletionPort((unsigned int)-1, 0, 0, 0);
++    void* hPort = CreateIoCompletionPort((D2_INTPTR)-1, 0, 0, 0); // INVALID_HANDLE_VALUE at pointer width
+     D2_ASSERT(hPort, 0x4E);
+ 
+     unsigned int s = socket(2, 1, 0);
+@@ -494,7 +499,7 @@
+ int __fastcall QSERVERNT_ServiceSlot(D2QueueServerStrc* pServer, int nSlot, unsigned long nTimeout)
+ {
+     unsigned long nBytes;
+-    unsigned long nKey;
++    D2_UINTPTR nKey;
+     D2QOverlappedStrc* pOverlapped;
+     int nResult = 0;
+     unsigned long nStart = GetTickCount();
+@@ -516,10 +521,18 @@
+             unsigned int nFlags = pOverlapped->nFlags;
+             bRead = QS_IS_READ(nFlags);
+             bWrite = QS_IS_WRITE(nFlags);
++#ifdef _WIN64
++            // x64: the overlapped records' offsets in the client record (0x44 and 0x5C on x86)
++            if (bRead)
++                pOwner = (D2QClientStrc*)((char*)pOverlapped - (D2_UINTPTR)&((D2QClientStrc*)0)->tRead);
++            else if (bWrite)
++                pOwner = (D2QClientStrc*)((char*)pOverlapped - (D2_UINTPTR)&((D2QClientStrc*)0)->tWrite);
++#else
+             if (bRead)
+                 pOwner = (D2QClientStrc*)((char*)pOverlapped - 0x44);
+             else if (bWrite)
+                 pOwner = (D2QClientStrc*)((char*)pOverlapped - 0x5C);
++#endif
+             if (pClient != pOwner)
+                 FOG_TraceErrorLog("", "GQCS1b nClientId %d does not match overlapped ptClient 0x%08X %d", nKey, pClient, nFlags);
+         }
+@@ -562,7 +575,7 @@
+                 {
+                     FOG_TraceLog("QSRV", "WARNING: IO Completion on unknown overlapped structure.");
+                     FOG_TraceLog("QSRV", "  IOCP = 0x%08X/0x%08X, ptClient = 0x%08X/0x%08X.",
+-                                     (char*)pOverlapped - 0x44, pOverlapped, pClient, &pClient->tRead);
++                                     (char*)pOverlapped - (D2_UINTPTR)&((D2QClientStrc*)0)->tRead, pOverlapped, pClient, &pClient->tRead);
+                 }
+             }
+             else
+diff -ruN a/Source/Include/D2NetTypes.h b/Source/Include/D2NetTypes.h
+--- a/Source/Include/D2NetTypes.h	2026-12-02 04:20:20.577631093 -0800
++++ b/Source/Include/D2NetTypes.h	2026-12-02 01:31:10.183211426 -0800
+@@ -43,7 +43,7 @@
+ struct D2FdSetStrc
+ {
+     unsigned int fd_count; // 0x00
+-    unsigned int fd_array[64]; // 0x04
++    D2_UINTPTR fd_array[64]; // 0x04 (x64: 0x08; winsock's SOCKET is pointer-wide)
+ };
+ 
+ struct D2HostentStrc
+@@ -60,7 +60,7 @@
+ D2_CHECK_SIZE(D2SockAddrInStrc, 0x10);
+ D2_CHECK_MEM_SIZE(D2WSADataStrc, 0x190);
+ D2_CHECK_SIZE(D2TimevalStrc, 0x8);
+-D2_CHECK_SIZE(D2FdSetStrc, 0x104);
++D2_CHECK_SIZE(D2FdSetStrc, D2_X86_SIZE(char[0x208], 0x104)); // x64: winsock's own fd_set, 0x208 bytes
+ 
+ struct D2PacketBufferStrc
+ {
