@@ -1,0 +1,112 @@
+diff -ruN a/Source/D2CMP/SRC/Codec.cpp b/Source/D2CMP/SRC/Codec.cpp
+--- a/Source/D2CMP/SRC/Codec.cpp	2026-12-01 20:18:24.743278228 -0800
++++ b/Source/D2CMP/SRC/Codec.cpp	2026-12-01 20:06:45.984298861 -0800
+@@ -48,7 +48,18 @@
+ #endif
+ extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+ 
++#ifdef _WIN64
++// x64: CodecEncodeSprite is handed a D2DccFrameStrc (the pixels are its nCellsX, the pitch nCellsY, topDown
++// bBottomUp); its pointers move those fields on x64, so the view follows that layout
++struct D2SpritePixelsStrc { int unknown00,width,height,unknown0C,unknown10,unknown14; unsigned char* unknown18; int unknown20; unsigned char* pixels; int pitch; int topDown; };
++static_assert((D2_UINTPTR)&((D2SpritePixelsStrc*)0)->width == (D2_UINTPTR)&((D2DccFrameStrc*)0)->nWidth, "D2SpritePixelsStrc.width");
++static_assert((D2_UINTPTR)&((D2SpritePixelsStrc*)0)->height == (D2_UINTPTR)&((D2DccFrameStrc*)0)->nHeight, "D2SpritePixelsStrc.height");
++static_assert((D2_UINTPTR)&((D2SpritePixelsStrc*)0)->pixels == (D2_UINTPTR)&((D2DccFrameStrc*)0)->nCellsX, "D2SpritePixelsStrc.pixels");
++static_assert((D2_UINTPTR)&((D2SpritePixelsStrc*)0)->pitch == (D2_UINTPTR)&((D2DccFrameStrc*)0)->nCellsY, "D2SpritePixelsStrc.pitch");
++static_assert((D2_UINTPTR)&((D2SpritePixelsStrc*)0)->topDown == (D2_UINTPTR)&((D2DccFrameStrc*)0)->bBottomUp, "D2SpritePixelsStrc.topDown");
++#else
+ struct D2SpritePixelsStrc { int unknown00,width,height; char unknown0C[0x14]; unsigned char* pixels; int pitch; int topDown; };
++#endif
+ 
+ 
+ void* __cdecl sub_006829C0_Copy(void* dest,const void* source,unsigned int size); // 0x006829C0
+diff -ruN a/Source/Fog/Fog.h b/Source/Fog/Fog.h
+--- a/Source/Fog/Fog.h	2026-12-01 20:18:24.672681449 -0800
++++ b/Source/Fog/Fog.h	2026-12-01 20:14:15.291115778 -0800
+@@ -119,10 +119,22 @@
+ struct AsyncDataLoadFileCallback
+ {
+     unsigned long (__stdcall* callback)(void* pFileData, size_t nDataLength, AsyncDataLoadFileCallback* pCallbackData);
++#ifdef _WIN64
++    // x64: the caller's descriptor is copied in and handed back to its callback, which writes its own fields: the
++    // layout of D2CMP's D2CmpLoadDescStrc (two pointers, two ints), so pData and nFileSize stay its nResult and nSize
++    void* userData[2];
++    unsigned long userData2[2];
++#else
+     unsigned long userData[4];
++#endif
+     void* pData;
+     size_t nFileSize;
+ };
++#ifdef _WIN64
++typedef char D2CheckAsyncDescData[(D2_UINTPTR)&((AsyncDataLoadFileCallback*)0)->pData == 0x20 ? 1 : -1];
++typedef char D2CheckAsyncDescSize[(D2_UINTPTR)&((AsyncDataLoadFileCallback*)0)->nFileSize == 0x28 ? 1 : -1];
++typedef char D2CheckAsyncDescTotal[sizeof(AsyncDataLoadFileCallback) == 0x30 ? 1 : -1];
++#endif
+ 
+ typedef int BOOL;
+ 
+@@ -187,8 +199,14 @@
+ 
+ struct D2OverlappedStrc
+ {
++#ifdef _WIN64
++    // x64: OVERLAPPED's ULONG_PTR fields, which ReadFile and GetOverlappedResult write
++    unsigned __int64 Internal;
++    unsigned __int64 InternalHigh;
++#else
+     unsigned long Internal;
+     unsigned long InternalHigh;
++#endif
+     unsigned long Offset;
+     unsigned long OffsetHigh;
+     void* hEvent;
+@@ -252,8 +270,14 @@
+ 
+ struct D2QOverlappedStrc
+ {
++#ifdef _WIN64
++    // x64: OVERLAPPED's ULONG_PTR fields
++    unsigned __int64 nInternal;
++    unsigned __int64 nInternalHigh;
++#else
+     unsigned long nInternal;
+     unsigned long nInternalHigh;
++#endif
+     unsigned long nOffset;
+     unsigned long nOffsetHigh;
+     void* hEvent;
+diff -ruN a/Source/Include/D2CmpTypes.h b/Source/Include/D2CmpTypes.h
+--- a/Source/Include/D2CmpTypes.h	2026-12-01 20:18:24.736257080 -0800
++++ b/Source/Include/D2CmpTypes.h	2026-12-01 20:14:15.291771484 -0800
+@@ -122,6 +122,12 @@
+     D2_INTPTR nResult; // 0x14
+     int nSize; // 0x18
+ };
++#ifdef _WIN64
++// x64: Fog's AsyncDataLoadFileCallback copies this descriptor and hands the copy back (Fog/Fog.h pins the same numbers)
++typedef char D2CheckCmpLoadDescResult[(D2_UINTPTR)&((D2CmpLoadDescStrc*)0)->nResult == 0x20 ? 1 : -1];
++typedef char D2CheckCmpLoadDescSize[(D2_UINTPTR)&((D2CmpLoadDescStrc*)0)->nSize == 0x28 ? 1 : -1];
++typedef char D2CheckCmpLoadDescTotal[sizeof(D2CmpLoadDescStrc) == 0x30 ? 1 : -1];
++#endif
+ 
+ struct D2CmpTileStrc
+ {
+diff -ruN a/Source/Storm/SOURCE/SFILE.CPP b/Source/Storm/SOURCE/SFILE.CPP
+--- a/Source/Storm/SOURCE/SFILE.CPP	2026-12-01 20:18:24.593673170 -0800
++++ b/Source/Storm/SOURCE/SFILE.CPP	2026-12-01 20:10:43.276001232 -0800
+@@ -3088,8 +3088,14 @@
+ 
+ struct D2StormOverlappedStrc
+ {
++#ifdef _WIN64
++    // x64: OVERLAPPED's ULONG_PTR fields, which ReadFile writes
++    unsigned __int64 nInternal;
++    unsigned __int64 nInternalHigh;
++#else
+     unsigned int nInternal;
+     unsigned int nInternalHigh;
++#endif
+     unsigned int nOffset;
+     unsigned int nOffsetHigh;
+     void* hEvent;
