@@ -34,7 +34,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 
 #pragma pack(pop)
 
-void __fastcall SOUNDINST_StopSound(void* pUnitSfx); // 0x004BA840
+void __fastcall SOUNDINST_StopSound(int nSfxHandle); // 0x004BA840
 
 
 

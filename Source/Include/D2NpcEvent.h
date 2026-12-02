@@ -5,7 +5,11 @@
 
 struct D2NpcEventStrc
 {
-    D2UnitStrc* pUnit;
+    union
+    {
+        D2UnitStrc* pUnit;
+        int nLevel; // restock events (nAction 4)
+    };
     int nAction;
     int nParam;
     int field_C;

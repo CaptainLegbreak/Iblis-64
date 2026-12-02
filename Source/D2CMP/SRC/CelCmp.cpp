@@ -1303,7 +1303,7 @@ int __stdcall CelFileSerialize(D2CelFileStrc* pCelFile, D2CelFileStrc** ppNewCel
 }
 
 // 0x00601340
-void __stdcall CelFileNormalize(D2CelFileStrc* pFile, D2CelFileStrc** ppOutFile, const char* szFile, int nLine, int nSpecVersion, int nUnused)
+void __stdcall CelFileNormalize(D2CelFileStrc* pFile, D2CelFileStrc** ppOutFile, const char* szFile, int nLine, int nSpecVersion, const char* szPath)
 {
     if (!pFile)
     {
@@ -1506,7 +1506,7 @@ void __stdcall CelDrawEx(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int
 }
 
 // 0x00601730
-void __stdcall CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY, int nClipLeft, int nClipRight, unsigned char* pBuffer, int nHeightLimit, int nPitch, int nTable, int nColor)
+void __stdcall CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY, int nClipLeft, int nClipRight, unsigned char* pBuffer, int nHeightLimit, int nPitch, unsigned char* pShadowTable, int nColor)
 {
     D2CelFileStrc* pCelFile = (D2CelFileStrc*)pContext->pCelFile;
     if (pCelFile)
@@ -1545,7 +1545,7 @@ void __stdcall CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY, int nClipL
     }
 
     const int nStart = nX - nSkip;
-    CelDrawRleShadow(pCel, pBuffer + nY * nPitch + nStart, nStart, nClipLeft, nClipRight, nPitch, nSkip, nLines, nTable, nColor);
+    CelDrawRleShadow(pCel, pBuffer + nY * nPitch + nStart, nStart, nClipLeft, nClipRight, nPitch, nSkip, nLines, pShadowTable, nColor);
 }
 
 // 0x00601810

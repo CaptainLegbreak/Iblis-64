@@ -1355,10 +1355,10 @@ struct D2SkillsTxt;
 
 
 
-int __fastcall SPELLSEL_GetSkillIconCel(D2SkillsTxt* pSkillsTxt); // 0x004A8C80
+void* __fastcall SPELLSEL_GetSkillIconCel(D2SkillsTxt* pSkillsTxt); // 0x004A8C80
 
 
-void __fastcall SPELLSEL_DrawSkillInfoBase(int nValue, D2SkillsTxt* pSkillsTxt, int nOwnerGUID, int nCharges, int nState, int nX, int nY, int nArg); // 0x004A9690
+void __fastcall SPELLSEL_DrawSkillInfoBase(void* pCellFile, D2SkillsTxt* pSkillsTxt, int nOwnerGUID, int nCharges, int nState, int nX, int nY, int nArg); // 0x004A9690
 
 
 
@@ -1411,7 +1411,7 @@ void __fastcall WARDENCLIENT_DrawSkillInfo(D2UnitStrc* pUnit, D2SkillStrc* pSkil
         return;
     }
 
-    const int nValue = SPELLSEL_GetSkillIconCel(pSkillsTxt);
+    void* const pCellFile = SPELLSEL_GetSkillIconCel(pSkillsTxt);
     int nState = SPELLSEL_GetSkillState(pUnit, pSkill);
     if (!(pSkillsTxt->nFlags[1] & gdwBitMasks[0]))
     {
@@ -1437,7 +1437,7 @@ void __fastcall WARDENCLIENT_DrawSkillInfo(D2UnitStrc* pUnit, D2SkillStrc* pSkil
         nQuantity = SKILLS_GetQuantity(pSkill);
     }
 
-    SPELLSEL_DrawSkillInfoBase(nValue, pSkillsTxt, nOwnerGUID, nCharges, nState, nX, nY, nArg);
+    SPELLSEL_DrawSkillInfoBase(pCellFile, pSkillsTxt, nOwnerGUID, nCharges, nState, nX, nY, nArg);
     if (nQuantity)
     {
         SPELLSEL_DrawSkillQuantity(&pSkillsTxt->nSkillId, nState, nQuantity, nX, nY);

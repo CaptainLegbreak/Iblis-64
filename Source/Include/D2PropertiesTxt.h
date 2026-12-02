@@ -6,9 +6,9 @@ struct D2PropertiesTxt
 {
     unsigned short wProp; // 0x00
     unsigned char nSet[7]; // 0x02
-    char unk0x09; // 0x09
+    char unused0x09; // 0x09
     unsigned short wVal[7]; // 0x0A
     unsigned char nFunc[7]; // 0x18
-    char unk0x1F; // 0x1F
+    char unused0x1F; // 0x1F
     unsigned short wStat[7]; // 0x20
 };

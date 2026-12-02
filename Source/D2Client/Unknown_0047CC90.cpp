@@ -122,7 +122,7 @@ struct D2MenuItemStrc
 
 
 
-void __fastcall VIEW_SetGamma(void* pArg); // 0x004776C0
+void __fastcall VIEW_SetGamma(int nGamma); // 0x004776C0
 
 
 
@@ -743,7 +743,7 @@ inline void __fastcall ESCMENU_GammaSelect(D2MenuItemStrc* pItem, SMSGHANDLER_PA
 {
     const unsigned int nGamma = ESCMENU_SliderToValue(pItem, 0x37, 0xFF);
     SRegSaveValue("Diablo II", "Gamma", 0, nGamma);
-    VIEW_SetGamma((void*)nGamma);
+    VIEW_SetGamma(nGamma);
 }
 
 // 0x0047D230

@@ -39,7 +39,7 @@ struct D2LaunchFuncsStrc
     int (__fastcall* pfnRefreshGame)(char*, char*, const char*, int); // 0x34
     D2LaunchGameListStrc* (__fastcall* pfQueryGames)(const char*, const char*, int, int); // 0x38
     int (__fastcall* pfnNotifyJoinedGame)(char*, char*); // 0x3C
-    int pfnSendRealmList; // 0x40
+    struct D2MenuListStrc* (__fastcall* pfnSendRealmList)(int); // 0x40
     D2LaunchPayloadStrc* (__fastcall* pfnLogonRealm)(char*, const char*); // 0x44
     int (__fastcall* pfn0x48)(unsigned long* pValue); // 0x48
     int (__stdcall* pfnGetPatchState)(void); // 0x4C
@@ -65,7 +65,7 @@ struct D2LaunchFuncsStrc
     int (__fastcall* pfnChangePassword)(const char*, const char*, const char*); // 0x9C
     int (__fastcall* pfnGetChangePasswordResult)(int* pResult); // 0xA0
     const char* (__fastcall* pfnQueryAdUrl)(void*); // 0xA4
-    void (__fastcall* pfnLoadBNetNews)(void (__fastcall*)(void*, void*), void (__cdecl*)(void)); // 0xA8
+    void (__fastcall* pfnLoadBNetNews)(int (__fastcall*)(unsigned int, const char*), void (__cdecl*)(void)); // 0xA8
     void (__fastcall* pfnFreeBNetNews)(void); // 0xAC
 };
 

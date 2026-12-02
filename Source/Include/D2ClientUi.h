@@ -162,7 +162,7 @@ struct D2UiRecordStrc
 
 struct D2TimedHintNodeStrc
 {
-    D2TimedHintEntryStrc* pEntry; // 0x00
+    int nSfxHandle; // 0x00
     D2TimedHintNodeStrc* pNext; // 0x04
 };
 

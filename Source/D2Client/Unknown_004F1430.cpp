@@ -35,7 +35,7 @@ void __stdcall UNITFINDS_InitializeUnitFindData(D2PoolSystemStrc* pMemPool, D2Un
 
 
 unsigned int __fastcall SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax); // 0x0045C390
-void __fastcall SOUNDINST_UpdateUnitHint(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
+void __fastcall SOUNDINST_UpdateUnitHint(int nSfxHandle, D2UnitStrc* pUnit, int bForce); // 0x004BA790
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4); // 0x004B9A00
 
 enum D2C_SkillsTxtFlagIndices
@@ -290,15 +290,15 @@ int __fastcall SKILLS_CltDoSpray(D2UnitStrc* pUnit, int nSkillId, int nSkillLeve
     const int bInTown = !pRoom || DUNGEON_IsRoomInTown(pRoom);
     if (pSkillsTxt->wPrgSound > 0)
     {
-        void* pUnitSfx = UNITSND_FindUnitSfxInRange(pUnit, pSkillsTxt->wPrgSound);
+        const int nSfxHandle = UNITSND_FindUnitSfxInRange(pUnit, pSkillsTxt->wPrgSound);
         if (bInTown)
         {
-            if (pUnitSfx)
+            if (nSfxHandle)
             {
-                SOUNDINST_UpdateUnitHint(pUnitSfx, pUnit, 1);
+                SOUNDINST_UpdateUnitHint(nSfxHandle, pUnit, 1);
             }
         }
-        else if (!pUnitSfx)
+        else if (!nSfxHandle)
         {
             SOUNDINST_PlaySound(pSkillsTxt->wPrgSound, pUnit, 0, 0, 0);
         }

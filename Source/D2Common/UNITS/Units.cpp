@@ -1119,7 +1119,7 @@ void __stdcall UNITS_SetMonsterAnimSpeed(D2UnitStrc* pUnit)
 }
 
 // 0x00620E40
-void __stdcall UNITS_GetRunAndWalkSpeedForPlayer(int nUnused, int nCharId, int* pWalkSpeed, int* pRunSpeed)
+void __stdcall UNITS_GetRunAndWalkSpeedForPlayer(D2UnitStrc* pUnit, int nCharId, int* pWalkSpeed, int* pRunSpeed)
 {
     D2CharStatsTxt* pCharStatsTxtRecord = (nCharId >= 0 && nCharId < sgptDataTables->nCharStatsTxtRecordCount) ? &sgptDataTables->pCharStatsTxt[nCharId] : 0;
     *pWalkSpeed = pCharStatsTxtRecord->nWalkSpeed;

@@ -1154,7 +1154,7 @@ int __stdcall PATH_ForceTeleportUnit(D2DynamicPathStrc* pDynamicPath, D2UnitStrc
 }
 
 // 0x00650C60
-BOOL __stdcall D2Common_10230(D2DynamicPathStrc* pDynamicPath, int nUnused, D2ActiveRoomStrc* pRoom, unsigned int X, short Y)
+BOOL __stdcall D2Common_10230(D2DynamicPathStrc* pDynamicPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, unsigned int X, short Y)
 {
     D2PathPointStrc tPos;
     tPos.X = (unsigned short)X;

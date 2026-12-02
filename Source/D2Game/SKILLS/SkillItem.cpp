@@ -1670,7 +1670,7 @@ static inline int sub_GetUnitGUIDChecked(D2UnitStrc* pUnit)
 }
 
 // 0x005C07A0
-int __fastcall SKILLITEM_TimerCallback_ReanimateMonster(D2GameStrc* pGame, int nUnusedRegister, D2UnitStrc* pCorpse, int nUnused1, int nUnused2, int nMonsterId, int nOwnerGUID)
+int __fastcall SKILLITEM_TimerCallback_ReanimateMonster(D2GameStrc* pGame, int nUnusedRegister, D2UnitStrc* pCorpse, D2UnitStrc* pEventSourceUnit, D2DamageStrc* pDamage, int nMonsterId, int nOwnerGUID)
 {
     D2UnitStrc* pOwner = 0;
     if (UNIT_GetUnitType(pCorpse) == 1)

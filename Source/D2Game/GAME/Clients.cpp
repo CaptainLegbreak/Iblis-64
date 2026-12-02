@@ -347,13 +347,13 @@ extern "C" void __fastcall CLIENTS_SetPlayerUnitAlive(D2ClientStrc* pClient)
 }
 
 // 0x005379A0
-void __fastcall CLIENTS_SetGameData(D2ClientStrc* pClient)
+void __fastcall CLIENTS_SetGameData(D2GameStrc* pGame)
 {
-    pClient->nValue_08C = 0;
-    pClient->nValue_088 = 0;
+    pGame->nClients = 0;
+    pGame->pClientList = 0;
     if (gpD2EventCallbackTable && gpD2EventCallbackTable->pfGetValue)
     {
-        *(int*)&pClient->szAccount[3] = gpD2EventCallbackTable->pfGetValue();
+        *(int*)&pGame->pClientInfo = gpD2EventCallbackTable->pfGetValue();
     }
 }
 

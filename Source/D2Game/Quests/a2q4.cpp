@@ -1376,12 +1376,12 @@ void __fastcall ACT2Q4_GetAndUpdatePalaceNpcState(D2GameStrc* pGame, D2UnitStrc*
     {
         if (ACT2Q6_IsAwaitingJerhynTalk(pGame))
         {
-            pQuestDataEx->unk0x12[0] = 1;
+            pQuestDataEx->abJerhynHaremWalk[0] = 1;
         }
 
-        if (pQuestDataEx->unk0x12[0] == 1)
+        if (pQuestDataEx->abJerhynHaremWalk[0] == 1)
         {
-            if (!pQuestDataEx->unk0x12[1] || pQuestDataEx->bJerhynTeleportedToPalace)
+            if (!pQuestDataEx->abJerhynHaremWalk[1] || pQuestDataEx->bJerhynTeleportedToPalace)
             {
                 pQuestDataEx->bPlayerCloseToHaremBlocker = 0;
                 pQuestDataEx->nPlayerCloseToHaremBlockerGUID = 0;
@@ -1390,8 +1390,8 @@ void __fastcall ACT2Q4_GetAndUpdatePalaceNpcState(D2GameStrc* pGame, D2UnitStrc*
                 if (pQuestDataEx->bPlayerCloseToHaremBlocker)
                 {
                     AITACTICS_WalkToTargetCoordinates(pGame, pUnit, pQuestDataEx->pHaremBlockerCoords.nX, pQuestDataEx->pHaremBlockerCoords.nY);
-                    pQuestDataEx->unk0x12[1] = 1;
-                    pQuestDataEx->unk0x12[0] = 0;
+                    pQuestDataEx->abJerhynHaremWalk[1] = 1;
+                    pQuestDataEx->abJerhynHaremWalk[0] = 0;
                     *pContinueAi = 0;
                     *pIdle = 0;
                     return;

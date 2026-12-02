@@ -29,8 +29,8 @@ int __fastcall SOUNDINST_ReadWaveFormat(D2SoundsTxt* pEntry)
     const unsigned char* pSamples = D2SOUNDSMP_ReadWaveHeader((const unsigned int*)pEntry->pData, &nSize, &tFormat);
     if (pSamples && tFormat.wBitsPerSample == 16 && tFormat.nSamplesPerSec == 22050)
     {
-        pEntry->unk0x74[0] = (int)pSamples;
-        pEntry->unk0x74[1] = nSize;
+        pEntry->anSampleData[0] = (int)pSamples;
+        pEntry->anSampleData[1] = nSize;
         pEntry->bStereo = tFormat.nChannels == 2;
         return 1;
     }

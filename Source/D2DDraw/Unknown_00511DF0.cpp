@@ -194,11 +194,12 @@ void __fastcall DDRAW_CelDrawEx(D2GfxDataStrc* context, int x, int y, int top, i
     if (!D2CMPSpriteValidate(context, 0, 1)) return;
     if (D2DDRAW_IsCelOffScreen(context->pCel, x, y, 0)) return;
     int screenHeight = gnRenderHeight;
-    CelDrawEx(context, x, y, gnDDrawClipLeft, gnDDrawClipRight, gpSurfaceBits, screenHeight, gnRenderWidth, 0, DDCORE_GetDrawModePalette(index, &rows), top, rows, 0);
+    const int nRows = rows;
+    CelDrawEx(context, x, y, gnDDrawClipLeft, gnDDrawClipRight, gpSurfaceBits, screenHeight, gnRenderWidth, 0, DDCORE_GetDrawModePalette(index, &rows), top, nRows, 0);
 }
 
 struct D2CelStrc;
-extern int* gpShadowTable_007C9150; // 0x007C9150
+extern unsigned char** gpShadowTable_007C9150; // 0x007C9150
 
 // 0x005122E0
 void __fastcall DDRAW_CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY)
@@ -209,10 +210,10 @@ void __fastcall DDRAW_CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY)
     if (D2DDRAW_IsCelOffScreen(pContext->pCel, nX, nY, 1))
         return;
 
-    int nTable = 0;
+    unsigned char* pShadowTable = 0;
     if (DDCORE_GetBlendedShadows())
-        nTable = *gpShadowTable_007C9150;
-    CelDrawShadow(pContext, nX, nY, gnDDrawClipLeft, gnDDrawClipRight, gpSurfaceBits, gnRenderHeight, gnRenderWidth, nTable, 0);
+        pShadowTable = *gpShadowTable_007C9150;
+    CelDrawShadow(pContext, nX, nY, gnDDrawClipLeft, gnDDrawClipRight, gpSurfaceBits, gnRenderHeight, gnRenderWidth, pShadowTable, 0);
 }
 
 extern "C" const char gszEmptyAssertText;                                                                   // 0x006CC837

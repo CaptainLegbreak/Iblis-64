@@ -89,22 +89,22 @@ char* __fastcall DEBUG_ClearText(int nUnused, char* szText)
 }
 
 // 0x005347B0
-void __fastcall DEBUG_ReportHitChance(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5)
+void __fastcall DEBUG_ReportHitChance(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nChance, int nRand)
 {
 }
 
 // 0x005347C0
-void __fastcall DEBUG_Stub6(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5, int nUnused6)
+void __fastcall DEBUG_Stub6(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nChance, int nRand, const char* szText)
 {
 }
 
 // 0x005347D0
-void __fastcall DEBUG_Stub9(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5, int nUnused6, int nUnused7, int nUnused8, int nUnused9)
+void __fastcall DEBUG_Stub9(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nDamage, int nResistance, int nReduction, int nAmount, const char* szName, unsigned char nFlags)
 {
 }
 
 // 0x005347E0
-void __fastcall DEBUG_ReportAbsorb(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5)
+void __fastcall DEBUG_ReportAbsorb(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nAbsorbed, const char* szName)
 {
 }
 

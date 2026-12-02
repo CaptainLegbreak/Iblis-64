@@ -35,7 +35,7 @@ struct D2SoundsTxt
     int anRecent[2]; // 0x64
     void* pData; // 0x6C
     unsigned int nSize; // 0x70
-    int unk0x74[2]; // 0x74
+    int anSampleData[2]; // 0x74: [0] wave sample start, [1] sample byte count (SOUNDINST_ReadWaveFormat)
     int dwLastUse; // 0x7C
     unsigned char nBlocks; // 0x80
     char bFailed; // 0x81

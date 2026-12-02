@@ -1,6 +1,6 @@
 diff -ruN a/Source/D2BNClient/CACHE.CPP b/Source/D2BNClient/CACHE.CPP
---- a/Source/D2BNClient/CACHE.CPP	2026-12-01 13:41:42.346546574 -0800
-+++ b/Source/D2BNClient/CACHE.CPP	2026-12-01 13:41:42.393965262 -0800
+--- a/Source/D2BNClient/CACHE.CPP	2026-12-02 10:13:12.589909650 -0800
++++ b/Source/D2BNClient/CACHE.CPP	2026-12-02 10:13:07.565735183 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_INTPTR
 +#define D2_INTPTR int
@@ -15,8 +15,8 @@ diff -ruN a/Source/D2BNClient/CACHE.CPP b/Source/D2BNClient/CACHE.CPP
 -extern void* ghCacheFile = (void*)0xFFFFFFFF; // 0x0072FB78
 +extern void* ghCacheFile = (void*)(D2_INTPTR)-1; // 0x0072FB78
 diff -ruN a/Source/D2Client/CORE/WINMAIN.CPP b/Source/D2Client/CORE/WINMAIN.CPP
---- a/Source/D2Client/CORE/WINMAIN.CPP	2026-12-01 13:41:42.347073126 -0800
-+++ b/Source/D2Client/CORE/WINMAIN.CPP	2026-12-01 13:41:42.484174730 -0800
+--- a/Source/D2Client/CORE/WINMAIN.CPP	2026-12-02 10:13:12.593266366 -0800
++++ b/Source/D2Client/CORE/WINMAIN.CPP	2026-12-02 10:13:07.566173638 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -71,8 +71,8 @@ diff -ruN a/Source/D2Client/CORE/WINMAIN.CPP b/Source/D2Client/CORE/WINMAIN.CPP
  
  extern int gbExitApplication = 1; // 0x0070EE8C
 diff -ruN a/Source/D2Client/D2Client.h b/Source/D2Client/D2Client.h
---- a/Source/D2Client/D2Client.h	2026-12-01 13:41:42.351550960 -0800
-+++ b/Source/D2Client/D2Client.h	2026-12-01 13:41:42.474059901 -0800
+--- a/Source/D2Client/D2Client.h	2026-12-02 10:13:12.797304054 -0800
++++ b/Source/D2Client/D2Client.h	2026-12-02 10:13:07.566661026 -0800
 @@ -928,8 +928,8 @@
  #define GFX_ENTRY_COUNT 20
  #define GFX_INDEX_COUNT 16
@@ -85,8 +85,8 @@ diff -ruN a/Source/D2Client/D2Client.h b/Source/D2Client/D2Client.h
  #define KEY_WHEEL_UP 0x103
  #define NULL 0
 diff -ruN a/Source/D2Client/ENGINE/Cursor.cpp b/Source/D2Client/ENGINE/Cursor.cpp
---- a/Source/D2Client/ENGINE/Cursor.cpp	2026-12-01 13:41:42.347131606 -0800
-+++ b/Source/D2Client/ENGINE/Cursor.cpp	2026-12-01 13:41:42.510045604 -0800
+--- a/Source/D2Client/ENGINE/Cursor.cpp	2026-12-02 10:13:12.726578392 -0800
++++ b/Source/D2Client/ENGINE/Cursor.cpp	2026-12-02 10:13:07.567117512 -0800
 @@ -1,4 +1,7 @@
  // Built /GS-: the buffer in 0x004680B0 has no security cookie.
 +#ifndef D2_UINTPTR
@@ -159,8 +159,8 @@ diff -ruN a/Source/D2Client/ENGINE/Cursor.cpp b/Source/D2Client/ENGINE/Cursor.cp
  
  extern "C" struct d2data_007120EC_t gData_007120EC = {
 diff -ruN a/Source/D2Client/GAME/Game.cpp b/Source/D2Client/GAME/Game.cpp
---- a/Source/D2Client/GAME/Game.cpp	2026-12-01 13:41:42.347289407 -0800
-+++ b/Source/D2Client/GAME/Game.cpp	2026-12-01 13:41:42.522435880 -0800
+--- a/Source/D2Client/GAME/Game.cpp	2026-12-02 10:13:12.727740556 -0800
++++ b/Source/D2Client/GAME/Game.cpp	2026-12-02 10:13:07.567670106 -0800
 @@ -1207,7 +1207,7 @@
  extern int gnHoverTextColor;                                                                       // 0x007A2F30
  
@@ -274,8 +274,8 @@ diff -ruN a/Source/D2Client/GAME/Game.cpp b/Source/D2Client/GAME/Game.cpp
  // 0x00453BB0
  void __cdecl GAME_DrawEntryList()
 diff -ruN a/Source/D2Client/GAME/Lng.cpp b/Source/D2Client/GAME/Lng.cpp
---- a/Source/D2Client/GAME/Lng.cpp	2026-12-01 13:41:42.347366564 -0800
-+++ b/Source/D2Client/GAME/Lng.cpp	2026-12-01 13:41:42.519882618 -0800
+--- a/Source/D2Client/GAME/Lng.cpp	2026-12-02 10:13:12.596226184 -0800
++++ b/Source/D2Client/GAME/Lng.cpp	2026-12-02 10:13:07.568306453 -0800
 @@ -2,6 +2,9 @@
  // argument, loading and freeing the language DLL, and its message source. Its fallback message names the file:
  // "Stupid Lng.cpp error." (0x006D5EA8). Its data starts with its own copy of the language-name table (0x0070F728,
@@ -296,8 +296,8 @@ diff -ruN a/Source/D2Client/GAME/Lng.cpp b/Source/D2Client/GAME/Lng.cpp
  struct D2DrlgStrc;
  
 diff -ruN a/Source/D2Client/Sound/SoundHdr.cpp b/Source/D2Client/Sound/SoundHdr.cpp
---- a/Source/D2Client/Sound/SoundHdr.cpp	2026-12-01 13:41:42.349541930 -0800
-+++ b/Source/D2Client/Sound/SoundHdr.cpp	2026-12-01 13:41:42.508839647 -0800
+--- a/Source/D2Client/Sound/SoundHdr.cpp	2026-12-02 10:13:12.730168958 -0800
++++ b/Source/D2Client/Sound/SoundHdr.cpp	2026-12-02 10:13:07.568565899 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -315,8 +315,8 @@ diff -ruN a/Source/D2Client/Sound/SoundHdr.cpp b/Source/D2Client/Sound/SoundHdr.
  struct D2ClientCacheNodeStrc;
  
 diff -ruN a/Source/D2Client/UI/UseItem.cpp b/Source/D2Client/UI/UseItem.cpp
---- a/Source/D2Client/UI/UseItem.cpp	2026-12-01 13:41:42.349781771 -0800
-+++ b/Source/D2Client/UI/UseItem.cpp	2026-12-01 13:41:42.502922914 -0800
+--- a/Source/D2Client/UI/UseItem.cpp	2026-12-02 10:13:12.732654459 -0800
++++ b/Source/D2Client/UI/UseItem.cpp	2026-12-02 10:13:07.568890703 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -346,8 +346,8 @@ diff -ruN a/Source/D2Client/UI/UseItem.cpp b/Source/D2Client/UI/UseItem.cpp
 +    { 0, 258, (void*)(D2_UINTPTR)&USEITEM_EatMsg }
  }; // 0x00727950
 diff -ruN a/Source/D2Client/UI/automap.cpp b/Source/D2Client/UI/automap.cpp
---- a/Source/D2Client/UI/automap.cpp	2026-12-01 13:41:42.349650403 -0800
-+++ b/Source/D2Client/UI/automap.cpp	2026-12-01 13:41:42.493299783 -0800
+--- a/Source/D2Client/UI/automap.cpp	2026-12-02 10:13:12.697637615 -0800
++++ b/Source/D2Client/UI/automap.cpp	2026-12-02 10:13:07.569307055 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -365,8 +365,8 @@ diff -ruN a/Source/D2Client/UI/automap.cpp b/Source/D2Client/UI/automap.cpp
  #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
  
 diff -ruN a/Source/D2Client/UI/chat.cpp b/Source/D2Client/UI/chat.cpp
---- a/Source/D2Client/UI/chat.cpp	2026-12-01 13:41:42.350264616 -0800
-+++ b/Source/D2Client/UI/chat.cpp	2026-12-01 13:41:42.507485123 -0800
+--- a/Source/D2Client/UI/chat.cpp	2026-12-02 10:13:12.601993585 -0800
++++ b/Source/D2Client/UI/chat.cpp	2026-12-02 10:13:07.569813010 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -418,8 +418,8 @@ diff -ruN a/Source/D2Client/UI/chat.cpp b/Source/D2Client/UI/chat.cpp
  #pragma comment(linker, "/alternatename:?gaChatInputHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_00712FA8")
  
 diff -ruN a/Source/D2Client/UI/dialog.cpp b/Source/D2Client/UI/dialog.cpp
---- a/Source/D2Client/UI/dialog.cpp	2026-12-01 13:41:42.349795741 -0800
-+++ b/Source/D2Client/UI/dialog.cpp	2026-12-01 13:41:42.495954916 -0800
+--- a/Source/D2Client/UI/dialog.cpp	2026-12-02 10:13:12.733127050 -0800
++++ b/Source/D2Client/UI/dialog.cpp	2026-12-02 10:13:07.570170145 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -490,8 +490,8 @@ diff -ruN a/Source/D2Client/UI/dialog.cpp b/Source/D2Client/UI/dialog.cpp
  
  extern "C" struct d2data_007273A8_t gData_007273A8 = {
 diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
---- a/Source/D2Client/UI/inv.cpp	2026-12-01 13:41:42.349828220 -0800
-+++ b/Source/D2Client/UI/inv.cpp	2026-12-01 13:41:42.501496005 -0800
+--- a/Source/D2Client/UI/inv.cpp	2026-12-02 10:13:12.734409298 -0800
++++ b/Source/D2Client/UI/inv.cpp	2026-12-02 10:13:07.571095771 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -499,7 +499,7 @@ diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
  #ifndef D2_INTPTR
  #define D2_INTPTR int
  #endif
-@@ -71,7 +74,7 @@
+@@ -70,7 +73,7 @@
  
  #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
  
@@ -509,8 +509,8 @@ diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
  
  
 diff -ruN a/Source/D2Client/UI/text.cpp b/Source/D2Client/UI/text.cpp
---- a/Source/D2Client/UI/text.cpp	2026-12-01 13:41:42.350067160 -0800
-+++ b/Source/D2Client/UI/text.cpp	2026-12-01 13:41:42.505667211 -0800
+--- a/Source/D2Client/UI/text.cpp	2026-12-02 10:13:12.737841933 -0800
++++ b/Source/D2Client/UI/text.cpp	2026-12-02 10:13:07.572208706 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -549,8 +549,8 @@ diff -ruN a/Source/D2Client/UI/text.cpp b/Source/D2Client/UI/text.cpp
  
  extern "C" const char gszFormatSound[8] = "%c%c%d"; // 0x006DA194
 diff -ruN a/Source/D2Client/UI/ui.cpp b/Source/D2Client/UI/ui.cpp
---- a/Source/D2Client/UI/ui.cpp	2026-12-01 13:41:42.350111367 -0800
-+++ b/Source/D2Client/UI/ui.cpp	2026-12-01 13:41:42.487542709 -0800
+--- a/Source/D2Client/UI/ui.cpp	2026-12-02 10:13:12.738720030 -0800
++++ b/Source/D2Client/UI/ui.cpp	2026-12-02 10:13:07.572980437 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -925,8 +925,8 @@ diff -ruN a/Source/D2Client/UI/ui.cpp b/Source/D2Client/UI/ui.cpp
  #pragma comment(linker, "/alternatename:?gaHelpButtonHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D6300")
  
 diff -ruN a/Source/D2Client/UNIT/Item.cpp b/Source/D2Client/UNIT/Item.cpp
---- a/Source/D2Client/UNIT/Item.cpp	2026-12-01 13:41:42.350445589 -0800
-+++ b/Source/D2Client/UNIT/Item.cpp	2026-12-01 13:41:42.518750397 -0800
+--- a/Source/D2Client/UNIT/Item.cpp	2026-12-02 10:13:12.739721684 -0800
++++ b/Source/D2Client/UNIT/Item.cpp	2026-12-02 10:13:07.573885602 -0800
 @@ -3523,7 +3523,7 @@
  extern "C" struct d2data_00727A4C_t gData_00727A4C; // 0x00727A4C
  extern "C" struct d2data_007279EC_t gData_007279EC; // 0x007279EC
@@ -937,8 +937,8 @@ diff -ruN a/Source/D2Client/UNIT/Item.cpp b/Source/D2Client/UNIT/Item.cpp
  extern int gaCursorKind[2] = { 0, 2 }; // 0x00727A40
  
 diff -ruN a/Source/D2Client/UNIT/Monster.cpp b/Source/D2Client/UNIT/Monster.cpp
---- a/Source/D2Client/UNIT/Monster.cpp	2026-12-01 13:41:42.350382978 -0800
-+++ b/Source/D2Client/UNIT/Monster.cpp	2026-12-01 13:41:42.516829315 -0800
+--- a/Source/D2Client/UNIT/Monster.cpp	2026-12-02 10:13:12.676845591 -0800
++++ b/Source/D2Client/UNIT/Monster.cpp	2026-12-02 10:13:07.574714852 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -956,8 +956,8 @@ diff -ruN a/Source/D2Client/UNIT/Monster.cpp b/Source/D2Client/UNIT/Monster.cpp
  struct D2PoolSystemStrc;
  struct D2R01LightStrc;
 diff -ruN a/Source/D2Client/Unknown_0044B400.cpp b/Source/D2Client/Unknown_0044B400.cpp
---- a/Source/D2Client/Unknown_0044B400.cpp	2026-12-01 13:41:42.351296608 -0800
-+++ b/Source/D2Client/Unknown_0044B400.cpp	2026-12-01 13:41:42.477210166 -0800
+--- a/Source/D2Client/Unknown_0044B400.cpp	2026-12-02 10:13:12.609317348 -0800
++++ b/Source/D2Client/Unknown_0044B400.cpp	2026-12-02 10:13:07.575247144 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -974,8 +974,8 @@ diff -ruN a/Source/D2Client/Unknown_0044B400.cpp b/Source/D2Client/Unknown_0044B
  }; // 0x0070EE0C
  #pragma comment(linker, "/alternatename:?gtClientInterface@@3UD2ClientInterfaceStrc@@A=_gData_0070EE0C")
 diff -ruN a/Source/D2Client/Unknown_00451E70.cpp b/Source/D2Client/Unknown_00451E70.cpp
---- a/Source/D2Client/Unknown_00451E70.cpp	2026-12-01 13:41:42.351052955 -0800
-+++ b/Source/D2Client/Unknown_00451E70.cpp	2026-12-01 13:41:42.475114927 -0800
+--- a/Source/D2Client/Unknown_00451E70.cpp	2026-12-02 10:13:12.741846022 -0800
++++ b/Source/D2Client/Unknown_00451E70.cpp	2026-12-02 10:13:07.575483996 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -999,8 +999,8 @@ diff -ruN a/Source/D2Client/Unknown_00451E70.cpp b/Source/D2Client/Unknown_00451
  
  
 diff -ruN a/Source/D2Client/Unknown_00460420.cpp b/Source/D2Client/Unknown_00460420.cpp
---- a/Source/D2Client/Unknown_00460420.cpp	2026-12-01 13:41:42.351340479 -0800
-+++ b/Source/D2Client/Unknown_00460420.cpp	2026-12-01 13:41:42.475774688 -0800
+--- a/Source/D2Client/Unknown_00460420.cpp	2026-12-02 10:13:12.609868815 -0800
++++ b/Source/D2Client/Unknown_00460420.cpp	2026-12-02 10:13:07.575748842 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -1033,8 +1033,8 @@ diff -ruN a/Source/D2Client/Unknown_00460420.cpp b/Source/D2Client/Unknown_00460
 +    { 3, 13, (void*)(D2_UINTPTR)&SCMD_ConfirmOkCancelPopup }
  }; // 0x00711D70
 diff -ruN a/Source/D2Client/Unknown_00482C70.cpp b/Source/D2Client/Unknown_00482C70.cpp
---- a/Source/D2Client/Unknown_00482C70.cpp	2026-12-01 13:41:42.351390614 -0800
-+++ b/Source/D2Client/Unknown_00482C70.cpp	2026-12-01 13:41:42.478554238 -0800
+--- a/Source/D2Client/Unknown_00482C70.cpp	2026-12-02 10:13:12.610673498 -0800
++++ b/Source/D2Client/Unknown_00482C70.cpp	2026-12-02 10:13:07.575998801 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -1052,8 +1052,8 @@ diff -ruN a/Source/D2Client/Unknown_00482C70.cpp b/Source/D2Client/Unknown_00482
  struct D2CelFileStrc;
  
 diff -ruN a/Source/D2Client/Unknown_004A43E0.cpp b/Source/D2Client/Unknown_004A43E0.cpp
---- a/Source/D2Client/Unknown_004A43E0.cpp	2026-12-01 13:41:42.351130904 -0800
-+++ b/Source/D2Client/Unknown_004A43E0.cpp	2026-12-01 13:41:42.470194274 -0800
+--- a/Source/D2Client/Unknown_004A43E0.cpp	2026-12-02 10:13:12.743653058 -0800
++++ b/Source/D2Client/Unknown_004A43E0.cpp	2026-12-02 10:13:07.576374190 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -1118,16 +1118,16 @@ diff -ruN a/Source/D2Client/Unknown_004A43E0.cpp b/Source/D2Client/Unknown_004A4
  }; // 0x007246D8
  #pragma comment(linker, "/alternatename:?gaKeyConfigButtons@@3PAUD2KeyConfigButtonStrc@@A=_gData_007246D8")
 diff -ruN a/Source/D2Client/Unknown_004A6460.cpp b/Source/D2Client/Unknown_004A6460.cpp
---- a/Source/D2Client/Unknown_004A6460.cpp	2026-12-01 13:41:42.351153923 -0800
-+++ b/Source/D2Client/Unknown_004A6460.cpp	2026-12-01 13:41:42.471929814 -0800
+--- a/Source/D2Client/Unknown_004A6460.cpp	2026-12-02 10:13:12.611189456 -0800
++++ b/Source/D2Client/Unknown_004A6460.cpp	2026-12-02 10:13:12.434229282 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
 +#endif
- #ifndef D2_INTPTR
- #define D2_INTPTR int
- #endif
-@@ -46,7 +49,7 @@
+ #include "D2StateIds.h"
+ #include "D2Client.h"
+ #include "D2ClientFuncs.h"
+@@ -43,7 +46,7 @@
  #include "D2HellApi.h"
  #include "D2LangDecls.h"
  
@@ -1137,8 +1137,8 @@ diff -ruN a/Source/D2Client/Unknown_004A6460.cpp b/Source/D2Client/Unknown_004A6
  struct D2MsgHandlerEntryStrc;
  
 diff -ruN a/Source/D2Common/D2Common.h b/Source/D2Common/D2Common.h
---- a/Source/D2Common/D2Common.h	2026-12-01 13:41:42.353755580 -0800
-+++ b/Source/D2Common/D2Common.h	2026-12-01 13:41:42.403030262 -0800
+--- a/Source/D2Common/D2Common.h	2026-12-02 10:13:12.614798563 -0800
++++ b/Source/D2Common/D2Common.h	2026-12-02 10:13:07.577278665 -0800
 @@ -1,5 +1,8 @@
  #pragma once
  
@@ -1158,8 +1158,8 @@ diff -ruN a/Source/D2Common/D2Common.h b/Source/D2Common/D2Common.h
  #define OPSTAT_COUNT 3
  #define PATHTYPE_BLESSEDHAMMER 14
 diff -ruN a/Source/D2Common/DRLG/OutDesr.cpp b/Source/D2Common/DRLG/OutDesr.cpp
---- a/Source/D2Common/DRLG/OutDesr.cpp	2026-12-01 13:41:42.352296775 -0800
-+++ b/Source/D2Common/DRLG/OutDesr.cpp	2026-12-01 13:41:42.421828767 -0800
+--- a/Source/D2Common/DRLG/OutDesr.cpp	2026-12-02 10:13:12.679799030 -0800
++++ b/Source/D2Common/DRLG/OutDesr.cpp	2026-12-02 10:13:07.577859552 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -1177,8 +1177,8 @@ diff -ruN a/Source/D2Common/DRLG/OutDesr.cpp b/Source/D2Common/DRLG/OutDesr.cpp
  M303_OFFSET_CHECK(M303_check_pOutdoors, D2DrlgLevelStrc, pOutdoors, 0x14);
  
 diff -ruN a/Source/D2Common/DRLG/OutPlace.cpp b/Source/D2Common/DRLG/OutPlace.cpp
---- a/Source/D2Common/DRLG/OutPlace.cpp	2026-12-01 13:41:42.352216538 -0800
-+++ b/Source/D2Common/DRLG/OutPlace.cpp	2026-12-01 13:41:42.423941196 -0800
+--- a/Source/D2Common/DRLG/OutPlace.cpp	2026-12-02 10:12:18.835292295 -0800
++++ b/Source/D2Common/DRLG/OutPlace.cpp	2026-12-02 10:13:07.578539724 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -1204,8 +1204,8 @@ diff -ruN a/Source/D2Common/DRLG/OutPlace.cpp b/Source/D2Common/DRLG/OutPlace.cp
  }; // 0x006F0750
  #pragma comment(linker, "/alternatename:?gAct1WildernessDrlgLink@@3PAUD2DrlgLinkStrc@@A=_gData_006F0750")
 diff -ruN a/Source/D2Common/SKILLS/Skills.cpp b/Source/D2Common/SKILLS/Skills.cpp
---- a/Source/D2Common/SKILLS/Skills.cpp	2026-12-01 13:41:42.353077558 -0800
-+++ b/Source/D2Common/SKILLS/Skills.cpp	2026-12-01 13:41:42.419673330 -0800
+--- a/Source/D2Common/SKILLS/Skills.cpp	2026-12-02 10:13:12.622089291 -0800
++++ b/Source/D2Common/SKILLS/Skills.cpp	2026-12-02 10:13:07.579025287 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -1222,8 +1222,8 @@ diff -ruN a/Source/D2Common/SKILLS/Skills.cpp b/Source/D2Common/SKILLS/Skills.cp
  
  extern int gnSkillsCalcFunctions = 7; // 0x007457AC
 diff -ruN a/Source/D2Common/Stats/StatsEx.cpp b/Source/D2Common/Stats/StatsEx.cpp
---- a/Source/D2Common/Stats/StatsEx.cpp	2026-12-01 13:41:42.353134000 -0800
-+++ b/Source/D2Common/Stats/StatsEx.cpp	2026-12-01 13:41:42.409698389 -0800
+--- a/Source/D2Common/Stats/StatsEx.cpp	2026-12-02 10:13:12.622561337 -0800
++++ b/Source/D2Common/Stats/StatsEx.cpp	2026-12-02 10:13:07.579743519 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -1241,8 +1241,8 @@ diff -ruN a/Source/D2Common/Stats/StatsEx.cpp b/Source/D2Common/Stats/StatsEx.cp
  extern int gnItemsCalcFunctions = 4; // 0x0074465C
  #include "D2CommonApi.h"
 diff -ruN a/Source/D2Common/UNITS/Missile.cpp b/Source/D2Common/UNITS/Missile.cpp
---- a/Source/D2Common/UNITS/Missile.cpp	2026-12-01 13:41:42.353225992 -0800
-+++ b/Source/D2Common/UNITS/Missile.cpp	2026-12-01 13:41:42.405365004 -0800
+--- a/Source/D2Common/UNITS/Missile.cpp	2026-12-02 10:13:12.682207220 -0800
++++ b/Source/D2Common/UNITS/Missile.cpp	2026-12-02 10:13:07.580245474 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -1259,8 +1259,8 @@ diff -ruN a/Source/D2Common/UNITS/Missile.cpp b/Source/D2Common/UNITS/Missile.cp
  
  extern int gnMissileCalcFunctionCount = 4; // 0x00745848
 diff -ruN a/Source/D2Game/GAME/Game.cpp b/Source/D2Game/GAME/Game.cpp
---- a/Source/D2Game/GAME/Game.cpp	2026-12-01 13:41:42.354697509 -0800
-+++ b/Source/D2Game/GAME/Game.cpp	2026-12-01 13:41:42.461299766 -0800
+--- a/Source/D2Game/GAME/Game.cpp	2026-12-02 10:13:12.754301425 -0800
++++ b/Source/D2Game/GAME/Game.cpp	2026-12-02 10:13:07.580769110 -0800
 @@ -4290,31 +4290,31 @@
  extern int gnTargetFrameRate = 25; // 0x00731014
  
@@ -1319,8 +1319,8 @@ diff -ruN a/Source/D2Game/GAME/Game.cpp b/Source/D2Game/GAME/Game.cpp
  
  extern int gbCheckHeartbeat = 1; // 0x00730FFC
 diff -ruN a/Source/D2Game/MISSILES/MissMode.cpp b/Source/D2Game/MISSILES/MissMode.cpp
---- a/Source/D2Game/MISSILES/MissMode.cpp	2026-12-01 13:41:42.355053536 -0800
-+++ b/Source/D2Game/MISSILES/MissMode.cpp	2026-12-01 13:41:42.439756568 -0800
+--- a/Source/D2Game/MISSILES/MissMode.cpp	2026-12-02 10:13:12.756244290 -0800
++++ b/Source/D2Game/MISSILES/MissMode.cpp	2026-12-02 10:13:07.581543157 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -1350,8 +1350,8 @@ diff -ruN a/Source/D2Game/MISSILES/MissMode.cpp b/Source/D2Game/MISSILES/MissMod
  
  extern const int gnSrvDo15_YPositions[64] = {
 diff -ruN a/Source/D2Game/MONSTER/MonsterMode.cpp b/Source/D2Game/MONSTER/MonsterMode.cpp
---- a/Source/D2Game/MONSTER/MonsterMode.cpp	2026-12-01 13:41:42.355201038 -0800
-+++ b/Source/D2Game/MONSTER/MonsterMode.cpp	2026-12-01 13:41:42.463641568 -0800
+--- a/Source/D2Game/MONSTER/MonsterMode.cpp	2026-12-02 10:13:12.757993389 -0800
++++ b/Source/D2Game/MONSTER/MonsterMode.cpp	2026-12-02 10:13:07.582466324 -0800
 @@ -2383,33 +2383,33 @@
  }; // 0x0073C578
  
@@ -1408,8 +1408,8 @@ diff -ruN a/Source/D2Game/MONSTER/MonsterMode.cpp b/Source/D2Game/MONSTER/Monste
  extern const D2MonModeInfoTableStrc gtMonsterModeEventPolicies[16] = {
      { 0, 1 },
 diff -ruN a/Source/D2Game/MONSTER/MonsterUnique.cpp b/Source/D2Game/MONSTER/MonsterUnique.cpp
---- a/Source/D2Game/MONSTER/MonsterUnique.cpp	2026-12-01 13:41:42.355252992 -0800
-+++ b/Source/D2Game/MONSTER/MonsterUnique.cpp	2026-12-01 13:41:42.466685038 -0800
+--- a/Source/D2Game/MONSTER/MonsterUnique.cpp	2026-12-02 10:13:12.758909293 -0800
++++ b/Source/D2Game/MONSTER/MonsterUnique.cpp	2026-12-02 10:13:07.583038533 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -1429,8 +1429,8 @@ diff -ruN a/Source/D2Game/MONSTER/MonsterUnique.cpp b/Source/D2Game/MONSTER/Mons
  
  extern const int gnBugLightningYOffsets[4] = { -1, 0, 1 }; // 0x006E2198
 diff -ruN a/Source/D2Game/Quests/QUESTS.CPP b/Source/D2Game/Quests/QUESTS.CPP
---- a/Source/D2Game/Quests/QUESTS.CPP	2026-12-01 13:41:42.355787694 -0800
-+++ b/Source/D2Game/Quests/QUESTS.CPP	2026-12-01 13:41:42.444268568 -0800
+--- a/Source/D2Game/Quests/QUESTS.CPP	2026-12-02 10:13:12.781984301 -0800
++++ b/Source/D2Game/Quests/QUESTS.CPP	2026-12-02 10:13:07.583733568 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -1520,8 +1520,8 @@ diff -ruN a/Source/D2Game/Quests/QUESTS.CPP b/Source/D2Game/Quests/QUESTS.CPP
  
  extern int gnQuestInitTableCount = 37; // 0x00731888
 diff -ruN a/Source/D2Game/SKILLS/Skills.cpp b/Source/D2Game/SKILLS/Skills.cpp
---- a/Source/D2Game/SKILLS/Skills.cpp	2026-12-01 13:41:42.357014852 -0800
-+++ b/Source/D2Game/SKILLS/Skills.cpp	2026-12-01 13:41:42.454149524 -0800
+--- a/Source/D2Game/SKILLS/Skills.cpp	2026-12-02 10:13:12.766788718 -0800
++++ b/Source/D2Game/SKILLS/Skills.cpp	2026-12-02 10:13:07.584377956 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -1599,8 +1599,8 @@ diff -ruN a/Source/D2Game/SKILLS/Skills.cpp b/Source/D2Game/SKILLS/Skills.cpp
  }; // 0x007325B0
  #pragma comment(linker, "/alternatename:?gpfnSkillEventCallbacks@@3QBQ6IHPAUD2GameStrc@@HPAUD2UnitStrc@@1PAUD2DamageStrc@@HH@ZB=_gData_007325B0")
 diff -ruN a/Source/D2Game/Unknown_00555C90.cpp b/Source/D2Game/Unknown_00555C90.cpp
---- a/Source/D2Game/Unknown_00555C90.cpp	2026-12-01 13:41:42.357465746 -0800
-+++ b/Source/D2Game/Unknown_00555C90.cpp	2026-12-01 13:41:42.432749146 -0800
+--- a/Source/D2Game/Unknown_00555C90.cpp	2026-12-02 10:13:12.691908015 -0800
++++ b/Source/D2Game/Unknown_00555C90.cpp	2026-12-02 10:13:07.585011440 -0800
 @@ -1,4 +1,7 @@
 -#define FIELD_OFFSET(s, m) ((unsigned int)&(((s*)0)->m))
 +#ifndef D2_UINTPTR
@@ -1611,8 +1611,8 @@ diff -ruN a/Source/D2Game/Unknown_00555C90.cpp b/Source/D2Game/Unknown_00555C90.
  struct FieldRecord;
  struct ThreeFieldRecord;
 diff -ruN a/Source/D2Launch/Src/MainMenus.cpp b/Source/D2Launch/Src/MainMenus.cpp
---- a/Source/D2Launch/Src/MainMenus.cpp	2026-12-01 13:41:42.358757769 -0800
-+++ b/Source/D2Launch/Src/MainMenus.cpp	2026-12-01 13:41:42.400176562 -0800
+--- a/Source/D2Launch/Src/MainMenus.cpp	2026-12-02 10:13:12.715431399 -0800
++++ b/Source/D2Launch/Src/MainMenus.cpp	2026-12-02 10:13:07.585504659 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_UINTPTR
 +#define D2_UINTPTR unsigned int
@@ -2120,8 +2120,8 @@ diff -ruN a/Source/D2Launch/Src/MainMenus.cpp b/Source/D2Launch/Src/MainMenus.cp
  
  extern int gnTextMode = -1; // 0x00708D0C
 diff -ruN a/Source/Fog/Unknown_00401010.cpp b/Source/Fog/Unknown_00401010.cpp
---- a/Source/Fog/Unknown_00401010.cpp	2026-12-01 13:41:42.360829397 -0800
-+++ b/Source/Fog/Unknown_00401010.cpp	2026-12-01 13:41:42.533721558 -0800
+--- a/Source/Fog/Unknown_00401010.cpp	2026-12-02 10:12:18.981298669 -0800
++++ b/Source/Fog/Unknown_00401010.cpp	2026-12-02 10:13:07.586718212 -0800
 @@ -1,3 +1,6 @@
 +#ifndef D2_INTPTR
 +#define D2_INTPTR int
@@ -2136,8 +2136,8 @@ diff -ruN a/Source/Fog/Unknown_00401010.cpp b/Source/Fog/Unknown_00401010.cpp
 -extern void* ghProcess = (void*)0xFFFFFFFF; // 0x0074C6F0
 +extern void* ghProcess = (void*)(D2_INTPTR)-1; // 0x0074C6F0
 diff -ruN a/Source/Include/D2Check.h b/Source/Include/D2Check.h
---- a/Source/Include/D2Check.h	2026-12-01 13:41:42.369845211 -0800
-+++ b/Source/Include/D2Check.h	2026-12-01 13:41:42.530075526 -0800
+--- a/Source/Include/D2Check.h	2026-12-02 10:13:12.693515840 -0800
++++ b/Source/Include/D2Check.h	2026-12-02 10:13:07.586878754 -0800
 @@ -1,8 +1,11 @@
  // Layout checks for the shared structs: a wrong size or offset makes the array size negative and stops the compile.
  #pragma once
@@ -2152,8 +2152,8 @@ diff -ruN a/Source/Include/D2Check.h b/Source/Include/D2Check.h
 -#define D2_CHECK_OFFSET(T, m, n) typedef char D2OffsetCheck_##T##_##m[((unsigned int)&((T*)0)->m == (n)) ? 1 : D2_LAYOUT_CHECK_FAIL]
 +#define D2_CHECK_OFFSET(T, m, n) typedef char D2OffsetCheck_##T##_##m[((D2_UINTPTR)&((T*)0)->m == (n)) ? 1 : D2_LAYOUT_CHECK_FAIL]
 diff -ruN a/Source/Include/D2Structs.h b/Source/Include/D2Structs.h
---- a/Source/Include/D2Structs.h	2026-12-01 13:41:42.369886788 -0800
-+++ b/Source/Include/D2Structs.h	2026-12-01 13:41:42.528217131 -0800
+--- a/Source/Include/D2Structs.h	2026-12-02 10:13:12.693728017 -0800
++++ b/Source/Include/D2Structs.h	2026-12-02 10:13:07.587117338 -0800
 @@ -1,6 +1,9 @@
  // Shared layouts of the game's core structures (names after D2MOO, MIT; see NOTICE-D2MOO).
  // Offsets are 1.14d's. A field the game uses in more than one way is a union; unknown bytes are unused0xNN, alignment gaps pad0xNN.
@@ -2174,8 +2174,8 @@ diff -ruN a/Source/Include/D2Structs.h b/Source/Include/D2Structs.h
  D2_CHECK_SIZE(D2SeedStrc, 0x08);
  D2_CHECK_SIZE(D2StatStrc, 0x08);
 diff -ruN a/Source/Storm/Storm.h b/Source/Storm/Storm.h
---- a/Source/Storm/Storm.h	2026-12-01 13:41:42.372956849 -0800
-+++ b/Source/Storm/Storm.h	2026-12-01 13:41:42.429300513 -0800
+--- a/Source/Storm/Storm.h	2026-12-02 10:13:12.710591516 -0800
++++ b/Source/Storm/Storm.h	2026-12-02 10:13:07.587352851 -0800
 @@ -143,7 +143,7 @@
  // Storm's assertion in a release build: the condition is not checked, the compiler is told it holds
  #define SASSERT(expr) __assume(expr)

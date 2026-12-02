@@ -503,7 +503,7 @@ void __fastcall UNITMODE_InteractWithUnit(unsigned short nType, int nUnitId)
 }
 
 // 0x00480B40
-void __fastcall UNITMODE_SendUnitActionPacket(int nHeader, int nUnused, int nArg1, int nArg2, int nUnused2)
+void __fastcall UNITMODE_SendUnitActionPacket(int nHeader, D2UnitStrc* pUnit, int nArg1, int nArg2, int nUnused2)
 {
     if (nHeader == 0x13)
     {

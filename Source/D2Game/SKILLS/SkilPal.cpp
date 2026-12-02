@@ -359,7 +359,7 @@ int __fastcall SKILLS_SrvDo150_Smite(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
             D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, STATE_HOLYSHIELD);
             if (pStatList)
             {
-                const int nHolyShieldId = (int)STATLIST_GetSkillId(pStatList);
+                const int nHolyShieldId = STATLIST_GetSkillId(pStatList);
                 const int nHolyShieldLevel = STATLIST_GetSkillLevel(pStatList);
                 nMinDamage += SKILLS_GetMinPhysDamage(pUnit, nHolyShieldId, nHolyShieldLevel, 1);
                 nMaxDamage += SKILLS_GetMaxPhysDamage(pUnit, nHolyShieldId, nHolyShieldLevel, 1);

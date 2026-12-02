@@ -3395,7 +3395,7 @@ int __stdcall SrvCreateNewEmptyGame(char* szGameName, const char* szPassword, co
     GAME_InitGameSeed(pGame);
     EVENT_AllocEventQueue(pGame);
     ARENA_AllocArena(pGame, 0, nFlags, 0);
-    CLIENTS_SetGameData((D2ClientStrc*)pGame);
+    CLIENTS_SetGameData(pGame);
     PARTY_AllocPartyControl(pGame);
     MONSTERREGION_InitializeForGame(pGame);
     pGame->dwObjSeed = OBJRGN_AllocObjectControl(pGame);
@@ -3477,7 +3477,7 @@ void __fastcall sSrvSendGameInit(int nClientId, char* szGameName, unsigned char 
     GAME_InitGameSeed(pGame);
     EVENT_AllocEventQueue(pGame);
     ARENA_AllocArena(pGame, nArena, nFlags, nArenaTemplate);
-    CLIENTS_SetGameData((D2ClientStrc*)pGame);
+    CLIENTS_SetGameData(pGame);
 
     D2ClientStrc* pClient = ClientAddToGame(pGame, nClientId, nCharTemplate, szClientName, "", 0, nLocale, nUnused3, nUnused4);
     SERVER_SetClientGameGUID(nClientId, hGame);

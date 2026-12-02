@@ -82,7 +82,7 @@ D2UnitStrc* __fastcall SUNIT_GetServerUnit(D2GameStrc* ptGame, int nUnitType, in
 
 
 
-int __fastcall SUNITNPC_RollTraderItems(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int); // 0x00579030
+int __fastcall SUNITNPC_RollTraderItems(D2GameStrc*,D2UnitStrc*,int,int); // 0x00579030
 
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480
 
@@ -497,7 +497,7 @@ D2NpcRecordStrc* __fastcall SUNITPROXY_GetNpcRecordFromUnit(D2GameStrc* pGame, D
 }
 
 // 0x00536850
-void __fastcall SUNITPROXY_InitializeNpcEventChain(D2GameStrc* pGame, int nUnused, D2UnitStrc* pUnit)
+void __fastcall SUNITPROXY_InitializeNpcEventChain(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nLevel)
 {
     int i = 0;
     D2NpcControlStrc* pNpcControl = pGame->pNpcControl;
@@ -510,7 +510,7 @@ void __fastcall SUNITPROXY_InitializeNpcEventChain(D2GameStrc* pGame, int nUnuse
             D2NpcEventStrc* pEvent = (D2NpcEventStrc*)FOG_AllocPool(pGame->pMemoryPool, sizeof(D2NpcEventStrc), ".\\UNIT\\sunitproxy.cpp", 611, 0);
             pEvent->pNext = pRecord->pEvent;
             pEvent->field_C = 0;
-            pEvent->pUnit = pUnit;
+            pEvent->nLevel = nLevel;
             pEvent->nParam = 1;
             pEvent->nAction = 4;
             pRecord->pEvent = pEvent;
@@ -556,7 +556,7 @@ void __fastcall SUNITPROXY_ProcessNpcEvents(D2GameStrc* game,D2UnitStrc* npc)
    if(event==record->pEvent){record->pEvent=event->pNext;FOG_FreePool(game->pMemoryPool,event,".\\UNIT\\sunitproxy.cpp",0x3ea,0);event=record->pEvent;prev=0;}
    else{prev->pNext=event->pNext;FOG_FreePool(game->pMemoryPool,event,".\\UNIT\\sunitproxy.cpp",0x3f1,0);event=prev->pNext;}
   }else {
-   if(!SUNITNPC_RollTraderItems(game,npc,event->pUnit,event->nAction)){prev=event;event=event->pNext;continue;}
+   if(!SUNITNPC_RollTraderItems(game,npc,event->nLevel,event->nAction)){prev=event;event=event->pNext;continue;}
    if(event==record->pEvent){record->pEvent=event->pNext;FOG_FreePool(game->pMemoryPool,event,".\\UNIT\\sunitproxy.cpp",0x403,0);event=record->pEvent;prev=0;}
    else{prev->pNext=event->pNext;FOG_FreePool(game->pMemoryPool,event,".\\UNIT\\sunitproxy.cpp",0x40a,0);event=prev->pNext;}
   }

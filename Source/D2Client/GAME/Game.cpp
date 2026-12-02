@@ -1100,7 +1100,7 @@ int __cdecl FOG_CreateNewPoolSystem(D2PoolSystemStrc** ppPoolSystem, const char*
 
 
 
-void __fastcall GAME_DrawGameView(void* pArg);                                                                   // 0x0044C990
+void __fastcall GAME_DrawGameView(int bNoCursor);                                                                   // 0x0044C990
 
 
 
@@ -3146,9 +3146,9 @@ void __fastcall GAME_SetPlayCinematic(int nValue)
 }
 
 // 0x0044D540
-int __cdecl GAME_GetComInterface()
+D2ComInterfaceStrc* __cdecl GAME_GetComInterface()
 {
-    return gdwGlobal_007A05F4;
+    return gpComInterface;
 }
 
 // 0x0044D550
@@ -4001,7 +4001,7 @@ void __fastcall GAME_ShowLoadingMessage(int nIndex)
 }
 
 // 0x0044E400
-int __stdcall GAME_LoadingTimerCallback(void* pArg)
+int __stdcall GAME_LoadingTimerCallback(int nUnused)
 {
     int bResult = 0;
     if (GAME_IsTimerExpired(&gtLoadingTimer))

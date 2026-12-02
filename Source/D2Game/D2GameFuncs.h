@@ -149,7 +149,7 @@ int __cdecl CLIENTS_GetExpansionClientCount(); // 0x005377B0
 D2ClientStrc* __fastcall CLIENTS_GetClientFromClientId(D2GameStrc* ptGame, int nClientId); // 0x00537810
 D2UnitStrc* __stdcall CLIENTS_GetPlayerFromClient(D2ClientStrc* ptClient, int bIgnoreDeath); // 0x00537860
 void __fastcall CLIENTS_SetPlayerInClient(D2ClientStrc* ptClient, D2UnitStrc* pUnit); // 0x005378E0
-void __fastcall CLIENTS_SetGameData(D2ClientStrc* pClient); // 0x005379A0
+void __fastcall CLIENTS_SetGameData(D2GameStrc* pGame); // 0x005379A0
 void __fastcall CLIENTS_FreeClientsFromGame(D2GameStrc* pGame); // 0x00537AC0
 void __fastcall CLIENTS_RefreshUnitsUpdateList(D2ClientStrc* ptClient, unsigned int nUpdateSize); // 0x00537FD0
 void __fastcall CLIENTS_SynchronizePlayer(D2GameStrc* pGame, D2ClientStrc* pClient); // 0x005380D0
