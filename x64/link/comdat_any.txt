@@ -1,0 +1,279 @@
+# Symbols whose copies compile to identical code in every object that defines them (tools/dup_report.py).
+# tools/comdat_any.py marks their COMDATs select-any, so the link keeps one. Regenerated after each sync.
+??0BigNum@@QEAA@XZ
+??0D2ChatStormBaseArrayAStrc@@QEAA@XZ
+??0D2ChatStormBaseArrayBStrc@@QEAA@XZ
+??0D2ChatStormLinkAStrc@@QEAA@XZ
+??0D2ChatStormLinkBStrc@@QEAA@XZ
+??0D2ChatStormListCStrc@@QEAA@XZ
+??0D2ChatStormListDStrc@@QEAA@XZ
+??0D2ChatStormListEStrc@@QEAA@XZ
+??0D2Warden47F930Strc@@QEAA@XZ
+??0HANDLER@@QEAA@XZ
+??0Library@NWardenClient@@QEAA@XZ
+??0Unicode@@QEAA@G@Z
+??0sub_00417780@@QEAA@XZ
+??0sub_00417850@@QEAA@XZ
+??0sub_004178B0@@QEAA@XZ
+??0sub_00417940@@QEAA@XZ
+??0sub_00417990@@QEAA@XZ
+??0sub_00418760@@QEAA@XZ
+??0sub_00418770@@QEAA@XZ
+??0sub_00418A40@@QEAA@XZ
+??0sub_00418DE0@@QEAA@XZ
+??0sub_00418DF0@@QEAA@XZ
+??0sub_00418E00@@QEAA@XZ
+??0sub_00418E50@@QEAA@XZ
+??0sub_00418FF0@@QEAA@XZ
+??0sub_00419060@@QEAA@XZ
+??0sub_0041C4F0@@QEAA@XZ
+??0sub_0041C720@@QEAA@XZ
+??0sub_004204A0@@QEAA@XZ
+??0sub_00420700@@QEAA@XZ
+??0sub_004207D0@@QEAA@XZ
+??0sub_00426CA0@@QEAA@XZ
+??0sub_00426D70@@QEAA@XZ
+??1BigNum@@QEAA@XZ
+??1D2Storm4167B0Strc@@QEAA@XZ
+??1D2Storm4168F0Strc@@QEAA@XZ
+??1sub_0040F7D0@@QEAA@XZ
+??1sub_00417810@@QEAA@XZ
+??1sub_00417860@@QEAA@XZ
+??1sub_004178C0@@QEAA@XZ
+??1sub_00417900@@QEAA@XZ
+??1sub_00417950@@QEAA@XZ
+??1sub_004179B0@@QEAA@XZ
+??1sub_004183F0@@QEAA@XZ
+??1sub_00418430@@QEAA@XZ
+??1sub_00418780@@QEAA@XZ
+??1sub_004187C0@@QEAA@XZ
+??1sub_00418800@@QEAA@XZ
+??1sub_00418840@@QEAA@XZ
+??1sub_00418880@@QEAA@XZ
+??1sub_004188C0@@QEAA@XZ
+??1sub_00418BA0@@QEAA@XZ
+??1sub_00418BE0@@QEAA@XZ
+??1sub_00418C20@@QEAA@XZ
+??1sub_00418E10@@QEAA@XZ
+??1sub_0041C3D0@@QEAA@XZ
+??1sub_0041C500@@QEAA@XZ
+??1sub_0041C730@@QEAA@XZ
+??1sub_0041C800@@QEAA@XZ
+??1sub_00420430@@QEAA@XZ
+??1sub_004204B0@@QEAA@XZ
+??1sub_00420710@@QEAA@XZ
+??1sub_004207E0@@QEAA@XZ
+??1sub_00426960@@QEAA@XZ
+??1sub_00426A80@@QEAA@XZ
+??1sub_00426CB0@@QEAA@XZ
+??1sub_00426D80@@QEAA@XZ
+?ACT1Q1_Callback10_PlayerLeavesGame@@YAXPEAUD2QuestDataStrc@@PEAUD2QuestArgStrc@@@Z
+?ACT3Q5_Callback10_PlayerLeavesGame@@YAXPEAUD2QuestDataStrc@@PEAUD2QuestArgStrc@@@Z
+?ACT3Q7_StatusFilterCallback@@YA_NPEAUD2QuestDataStrc@@PEAUD2UnitStrc@@PEAUD2BitBufferStrc@@2PEAE@Z
+?ACT4Q3_Callback10_PlayerLeavesGame@@YAXPEAUD2QuestDataStrc@@PEAUD2QuestArgStrc@@@Z
+?AIGENERAL_GetAiControlFromUnit@@YAPEAUD2AiControlStrc@@PEAUD2UnitStrc@@@Z
+?AUTOMAP_IsDebugDirectorySizeValid@@YAEI@Z
+?BNDOWNLOAD_IsReady@@YAHXZ
+?CLIENTS_GetUnitX@@YAHPEAUD2UnitStrc@@@Z
+?CLIENTS_GetUnitY@@YAHPEAUD2UnitStrc@@@Z
+?COMCALLBACK_NibbleToHex@@YAII@Z
+?CUNIT_ValidateMonsterId@@YAHH@Z
+?CaptureFrames@D2ThreadContextStrc@@QEAAHKPEAUD2StackFrameStrc@@H@Z
+?CelSkipRleLines@@YAPEBDPEBDH@Z
+?DATATBLS_ApplyRatio@@YAHHHH@Z
+?DATATBLS_GetMonStatsTxtRecord@@YAPEAUD2MonStatsTxt@@H@Z
+?DRLGOUTDOORS_TestGridCellSpawnValid@@YAHPEAUD2DrlgLevelStrc@@HH@Z
+?DRLGOUTWILD_InitAct1OutdoorLevel@@YAXPEAUD2DrlgLevelStrc@@@Z
+?DRLGPRESET_GetLinkRawNext@@YAPEADPEAUD2StormLinkStrc@@@Z
+?ERRORMANAGER_UnlockSymbols@@YAXXZ
+?GAME_GetUnitClassId@@YAHPEAUD2UnitStrc@@@Z
+?GFX_GetCompInventory@@YAPEAUD2InventoryStrc@@PEAUD2UnitStrc@@PEAH@Z
+?IGNORELIST_ClearStringTable@D2CommonStormHashTableAStrc@@QEAAXXZ
+?IGNORELIST_DestroyStringEntryNode@D2CommonStringEntryNodeStrc@@QEAAXXZ
+?IGNORELIST_GetMappingSlotArrayCount@D2ChatStormBaseArrayBStrc@@QEAAIXZ
+?IGNORELIST_GetStringEntryKey@D2ChatStormNodeStrc@@QEAAPEADXZ
+?IGNORELIST_GetStringListHead@D2ChatStormListAStrc@@QEAAPEADXZ
+?IGNORELIST_GetStringSlotArrayCount@D2ChatStormBaseArrayAStrc@@QEAAIXZ
+?IGNORELIST_GetStringTableHead@D2ChatStormHashTableStrc@@QEAAPEADXZ
+?IGNORELIST_InitMappingListTerminator@D2ChatStormListBStrc@@QEAAXXZ
+?IGNORELIST_InitStringListTerminator@D2ChatStormListAStrc@@QEAAXXZ
+?IGNORELIST_IsLinkLinked@D2ChatStormLinkStrc@@QEAA_NXZ
+?IGNORELIST_ResetStringList@D2ChatStormListAStrc@@QEAAXXZ
+?ITEMS_CheckUnitFlagEx@@YAHPEAUD2UnitStrc@@I@Z
+?ITEMS_Nop@@YAXXZ
+?ITEMS_RollLimitedRandomNumber@@YAIPEATD2SeedStrc@@H@Z
+?ITEM_GetTargetPosition@@YAHPEAUD2UnitStrc@@PEAH1@Z
+?MISSILES_ToWord@@YAGG@Z
+?MISSMODE_UnitFindCallback_CanCollideWithPlayerOrMonster@@YAHPEAUD2UnitStrc@@PEAX@Z
+?MONSTERMODE_GetHpPercent128@@YAEPEAUD2UnitStrc@@@Z
+?MONSTERMODE_GetTargetTimerPtr@@YAPEAHPEAUD2Field14Strc@@@Z
+?MONSTERUNIQUE_TestMonModeFlag@@YAHHH@Z
+?OBJECTS_InitFunction70_Unused@@YAXXZ
+?PATH_NormalizeStep@@YAXPEAH0@Z
+?PLRMODE_ModeCheck_Death@@YAHPEAUD2GameStrc@@PEAUD2UnitStrc@@HH@Z
+?PLRTRADE_FindTerminator@@YAHPEBDH@Z
+?QUESTS_GetPlayerQuestRecord@@YAPEAUD2BitBufferStrc@@PEAUD2GameStrc@@PEAUD2UnitStrc@@@Z
+?SBigIsPrime@@YAHPEAUD2StormBigStrc@@@Z
+?SBigSub@@YAXPEAUD2StormBigStrc@@00@Z
+?SEED_RollLimitedRandomNumber@@YAIPEATD2SeedStrc@@H@Z
+?SEED_RollRandomNumber@@YA_KPEATD2SeedStrc@@@Z
+?SKILLS_GetFirstSkillFromSkillList@@YAPEAUD2SkillStrc@@PEAUD2SkillListStrc@@@Z
+?SKILLS_Return0@@YAHH@Z
+?SKILL_ComputePeriodicRate@@YAHPEAUD2GameStrc@@PEAUD2UnitStrc@@PEAUD2SkillsTxt@@HH@Z
+?STATLIST_GetTotalStatValue@@YAHPEAUD2StatListStrc@@HG@Z
+?STATLIST_HasSkillDesc@@YAHH@Z
+?SUNITPROXY_AllocNpcInventory@@YAXPEAUD2GameStrc@@PEAUD2NpcRecordStrc@@PEAUD2UnitStrc@@@Z
+?TileAlloc@@YAPEAUD2CmpTileStrc@@XZ
+?TileAllocSubTile@@YAPEAUD2TileListHeaderStrc@@XZ
+?TileProjectBuildFindTable@@YAPEAUD2TileLibraryHashStrc@@PEAUD2TileLibraryHeaderStrc@@@Z
+?WARDENCLIENT_SwapBytes@@YAXPEAE0@Z
+?isNewline@Unicode@@QEBAHXZ
+?sub_00405A50_Nop@@YAXXZ
+?sub_00405A60_Nop@@YAXXZ
+?sub_00416750_Nop@@YAXXZ
+?sub_00416760_Nop@@YAXXZ
+?sub_004167A0_LinkNext@@YAPEADPEAUD2StormLinkStrc@@@Z
+?sub_004167F0_LinkNext@@YAPEADPEAUD2StormLinkStrc@@@Z
+?sub_00416820_LinkNext@@YAPEADPEAUD2StormLinkStrc@@@Z
+?sub_00416830_LinkNext@@YAPEADPEAUD2StormLinkStrc@@@Z
+?sub_00416840_LinkRawNext@@YAPEADPEAUD2StormLinkStrc@@@Z
+?sub_00416850_LinkNext@@YAPEADPEAUD2StormLinkStrc@@@Z
+?sub_00416860_LinkPrev@@YAPEADPEAUD2StormLinkStrc@@@Z
+?sub_00416880_LinkRawNext@@YAPEADPEAUD2StormLinkStrc@@@Z
+?sub_004169F0_InitTerminator@@YAXPEAUD2StormListStrc@@@Z
+?sub_00416A00_InitTerminator@@YAXPEAUD2StormListStrc@@@Z
+?sub_00416A10_InitTerminator@@YAXPEAUD2StormListStrc@@@Z
+?sub_00416A20_InitTerminator@@YAXPEAUD2StormListStrc@@@Z
+?sub_00416A30_InitTerminator@@YAXPEAUD2StormListStrc@@@Z
+?sub_00416A90_TestField150@@YAHPEAUD2Storm416A90Strc@@@Z
+?sub_00416AB0_TestField14C@@YAHPEAUD2Storm416A90Strc@@@Z
+?sub_0051D690_Init@D2StormArray408Strc@@QEAAPEAU1@XZ
+?sub_00601DC0_IsOpen@R00601DC0@@QEAA_NXZ
+?sub_0060E1A0_Next@D2ChatStormLinkStrc@@QEAAPEADXZ
+?sub_0060E240_Next@D2ChatStormLinkStrc@@QEAAPEADXZ
+?sub_0060E280_AddLinkOffset@@YAPEADPEADH@Z
+?sub_0060E360_AddLinkOffset@@YAPEADPEADH@Z
+?sub_0060E3B0_Unlink@D2ChatStormLinkStrc@@QEAAXXZ
+?sub_0060E400_Unlink@D2ChatStormLinkStrc@@QEAAXXZ
+?sub_0060E690_Unlink@D2ChatStormLinkStrc@@QEAAXXZ
+?sub_0060E760_Unlink@D2ChatStormLinkStrc@@QEAAXXZ
+?toUpper@Unicode@@QEBA?AU1@XZ
+ITEMS_GetAmmoTypeFromItemType
+MISSILES_GetMonLvlTxtRecord
+SKILLS_GetSkillsTxtParam7
+# Copies that differ from the definition Iblis Codex places (build/units.json): dropped in these files.
+drop Source/D2Game/Unknown_005947E0.cpp ?ACT1Q5_ActiveFilterCallback@@YA_NPEAUD2QuestDataStrc@@HPEAUD2UnitStrc@@PEAUD2BitBufferStrc@@1@Z
+drop Source/Fog/Src/ErrorManager.cpp ?AddFile@Report@crashy@@QEAA_NPEBD_N@Z
+drop Source/D2Common/DRLG/Outdoors_00674040.cpp ?DRLGOUTDOORS_TestGridCellSpawnValid@@YAHPEAUD2DrlgLevelStrc@@HH@Z
+drop Source/Fog/Unknown_00404AB0.cpp ?ERRORMANAGER_EnumModulesPsapi@@YA_NPEAX@Z
+drop Source/Fog/Unknown_004047D0.cpp ?ERRORMANAGER_FindCodeView@@YA_NPEBUD2ImageDosHeaderStrc@@PEBUD2ImageDebugDirStrc@@PEAUD2CrashModuleStrc@@K@Z
+drop Source/Fog/Unknown_004049A0.cpp ?ERRORMANAGER_FindCodeView@@YA_NPEBUD2ImageDosHeaderStrc@@PEBUD2ImageDebugDirStrc@@PEAUD2CrashModuleStrc@@K@Z
+drop Source/Fog/Unknown_004049A0.cpp ?ERRORMANAGER_GetDebugDirectory@@YA_NPEBUD2ImageOptionalHeaderStrc@@PEAK1@Z
+drop Source/Fog/Unknown_004047D0.cpp ?ERRORMANAGER_GetImageKind@@YAHPEBUD2ImageOptionalHeaderStrc@@@Z
+drop Source/Fog/Unknown_004049A0.cpp ?ERRORMANAGER_GetImageKind@@YAHPEBUD2ImageOptionalHeaderStrc@@@Z
+drop Source/Fog/Unknown_004047D0.cpp ?ERRORMANAGER_IsDosHeaderValid@@YA_NPEBUD2ImageDosHeaderStrc@@@Z
+drop Source/Fog/Unknown_004049A0.cpp ?ERRORMANAGER_IsDosHeaderValid@@YA_NPEBUD2ImageDosHeaderStrc@@@Z
+drop Source/Fog/Unknown_004049A0.cpp ?ERRORMANAGER_ReadRsds@@YA_NPEBUD2CvRsdsStrc@@PEAUD2CrashModuleStrc@@@Z
+drop Source/D2CMP/SRC/FastCmp.cpp ?EqualsNoCase@D2CmpStringStrc@@QEAAHPEBU1@@Z
+drop Source/D2Common/ITEMS/Items.cpp ?GAME_GetUnitTypeOrInvalid@@YAHPEAUD2UnitStrc@@@Z
+drop Source/D2Common/SKILLS/Skills.cpp ?GAME_GetUnitTypeOrInvalid@@YAHPEAUD2UnitStrc@@@Z
+drop Source/D2Common/ITEMS/Items.cpp ?INVENTORY_RemoveItem@@YAHPEAUD2UnitStrc@@@Z
+drop Source/D2Game/OBJECTS/ObjMode.cpp ?ITEMS_RollLimitedRandomNumber@@YAIPEATD2SeedStrc@@H@Z
+drop Source/D2Client/Unknown_0049AF60.cpp ?PARTY_DrawRosterButtonHints@@YAXXZ
+drop Source/D2Client/Unknown_0049AF60.cpp ?PARTY_DrawRosterHoverHints@@YAXXZ
+drop Source/D2Client/UI/Party.cpp ?PARTY_OnRosterClick@@YAXPEAUSMSGHANDLER_PARAMS@@@Z
+drop Source/D2Client/UI/npcmenu.cpp ?SEED_RollLimitedRandomNumber@@YAIPEATD2SeedStrc@@H@Z
+drop Source/D2Client/Unknown_0046ACE0.cpp ?SEED_RollLimitedRandomNumber@@YAIPEATD2SeedStrc@@H@Z
+drop Source/D2Client/Unknown_004E40A0.cpp ?SEED_RollLimitedRandomNumber@@YAIPEATD2SeedStrc@@H@Z
+drop Source/D2Common/DRLG/OutPlace.cpp ?SEED_RollLimitedRandomNumber@@YAIPEATD2SeedStrc@@H@Z
+drop Source/D2Common/DRLG/Outdoors.cpp ?SEED_RollLimitedRandomNumber@@YAIPEATD2SeedStrc@@H@Z
+drop Source/D2Common/DRLG/Preset.cpp ?SEED_RollLimitedRandomNumber@@YAIPEATD2SeedStrc@@H@Z
+drop Source/D2Game/Ai/AiTatics.cpp ?SEED_RollLimitedRandomNumber@@YAIPEATD2SeedStrc@@H@Z
+drop Source/D2Client/Unknown_004BC500.cpp ?SEED_RollRandomNumber@@YA_KPEATD2SeedStrc@@@Z
+drop Source/D2Client/GAME/Game.cpp ?SFileGetLocale@@YAGXZ
+drop Source/D2Client/UI/SkillDesc_004E1FF0.cpp ?SKILLDESC_DrawPhysWeaponElemDamage@@YAXPEAUD2UnitStrc@@PEAUD2SkillStrc@@PEAUD2SkillsTxt@@HHHH@Z
+drop Source/D2Common/DRLG/Preset.cpp ?SKILLDESC_ValidateMonsterId@@YAHH@Z
+drop Source/D2Common/DRLG/RoomTile.cpp ?SKILLDESC_ValidateMonsterId@@YAHH@Z
+drop Source/D2Client/Unknown_0045FB80.cpp ?SKILLTREE_DrawTabHint@@YAXXZ
+drop Source/D2Client/Unknown_0045FB80.cpp ?SKILLTREE_OnLButtonDown@@YAXPEAUSMSGHANDLER_PARAMS@@@Z
+drop Source/D2Client/Unknown_0045FB80.cpp ?SKILLTREE_OnLButtonUp@@YAXPEAUSMSGHANDLER_PARAMS@@@Z
+drop Source/Storm/Unknown_0041E9C0.cpp ?Square@@YAXPEAUBigBuffer@@0PEAUBigStack@@@Z
+drop Source/Storm/SOURCE/SBig.cpp ?Sub@@YAXAEAUBigBuffer@@AEBU1@1@Z
+drop Source/D2Client/UI/inv_0048DD90.cpp ?gbStashButtonDown@@3HA
+drop Source/D2CMP/Unknown_006008D0.cpp ?gpTileRecords@@3PEAUD2TileRecordStrc@@EA
+drop Source/D2Client/UI/chat.cpp ?isWhitespace@Unicode@@QEBAHXZ
+drop Source/D2Lang/Unknown_00526490.cpp ?isWhitespace@Unicode@@QEBAHXZ
+# Copies that differ with none Codex places: each file keeps its own (local to its object).
+local Source/D2Hell/Unknown_00517623.cpp ??0D2ListStrc@@QEAA@XZ
+local Source/D2Hell/Unknown_005176D3.cpp ??0D2ListStrc@@QEAA@XZ
+local Source/D2Client/WARDEN/WardenClient.cpp ??0WardenModule@@QEAA@XZ
+local Source/D2Client/GAME/Game.cpp ??1D2CommonMappingEntryNodeStrc@@QEAA@XZ
+local Source/D2Common/Chat/Ignorelist.cpp ??1D2CommonMappingEntryNodeStrc@@QEAA@XZ
+local Source/Storm/SOURCE/SFILE.CPP ??1D2CommonMappingEntryNodeStrc@@QEAA@XZ
+local Source/D2Client/GAME/Game.cpp ??1D2CommonStormSlotListAStrc@@QEAA@XZ
+local Source/D2Common/Chat/Ignorelist.cpp ??1D2CommonStormSlotListAStrc@@QEAA@XZ
+local Source/Storm/SOURCE/SFILE.CPP ??1D2CommonStormSlotListAStrc@@QEAA@XZ
+local Source/D2Client/GAME/Game.cpp ??1D2CommonStormSlotListBStrc@@QEAA@XZ
+local Source/D2Common/Chat/Ignorelist.cpp ??1D2CommonStormSlotListBStrc@@QEAA@XZ
+local Source/Storm/SOURCE/SFILE.CPP ??1D2CommonStormSlotListBStrc@@QEAA@XZ
+local Source/D2Client/GAME/Game.cpp ??3@YAXPEAX@Z
+local Source/Main/Unknown_004053F0.cpp ??3@YAXPEAX@Z
+local Source/Storm/SOURCE/SBig.cpp ??3@YAXPEAX@Z
+local Source/Fog/Unknown_004047D0.cpp ?ERRORMANAGER_VisitModule@D2ModuleStrc@@QEAA_NPEAXPEB_WH@Z
+local Source/Fog/Unknown_004049A0.cpp ?ERRORMANAGER_VisitModule@D2ModuleStrc@@QEAA_NPEAXPEB_WH@Z
+local Source/D2BNClient/Unknown_0051A470.cpp ?sub_M106_Emit_0051DC70@@YAJPEAJ@Z
+local Source/D2Game/PLAYER/PlrTrade.cpp ?sub_M106_Emit_0051DC70@@YAJPEAJ@Z
+local Source/D2Launch/Src/CharSel_0042FFE0.cpp ?sub_M106_Emit_0051DC70@@YAJPEAJ@Z
+local Source/D2Glide/Src/glSubtileCache.cpp ?sub_M117_Emit_0050F150@@YAPEAUD2GlideFloorCacheEntryStrc@@PEAUD2GlideTileCacheStrc@@PEAUD2GlideFloorCacheStrc@@PEAU1@@Z
+export Source/D2Common/DRLG/Outdoors.cpp ?DRLGOUTDOORS_TestGridCellSpawnValid@@YAHPEAUD2DrlgLevelStrc@@HH@Z
+export Source/Fog/Unknown_00402820.cpp ?ERRORMANAGER_FindCodeView@@YA_NPEBUD2ImageDosHeaderStrc@@PEBUD2ImageDebugDirStrc@@PEAUD2CrashModuleStrc@@K@Z
+export Source/Fog/Unknown_00402820.cpp ?ERRORMANAGER_GetDebugDirectory@@YA_NPEAK0PEBUD2ImageOptionalHeaderStrc@@@Z
+export Source/Fog/Unknown_004047D0.cpp ?ERRORMANAGER_GetDebugDirectory@@YA_NPEBUD2ImageOptionalHeaderStrc@@PEAK1@Z
+export Source/Fog/Unknown_00402820.cpp ?ERRORMANAGER_GetImageKind@@YAHPEBUD2ImageOptionalHeaderStrc@@@Z
+export Source/Fog/Unknown_00402820.cpp ?ERRORMANAGER_IsDosHeaderValid@@YA_NPEBUD2ImageDosHeaderStrc@@@Z
+export Source/Fog/Unknown_00402820.cpp ?ERRORMANAGER_ReadNb10@@YA_NPEAUD2CrashModuleStrc@@PEBUD2CvNb10Strc@@@Z
+export Source/Fog/Unknown_00402820.cpp ?ERRORMANAGER_ReadRsds@@YA_NPEBUD2CvRsdsStrc@@PEAUD2CrashModuleStrc@@@Z
+export Source/D2Common/DRLG/Outdoors.cpp ?ITEMS_RollLimitedRandomNumber@@YAIPEATD2SeedStrc@@H@Z
+export Source/D2Client/Unknown_004DF4B0.cpp ?SEED_RollLimitedRandomNumber@@YAHPEATD2SeedStrc@@H@Z
+export Source/D2Client/UI/QuestLog.cpp ?SEED_RollLimitedRandomNumber@@YAIPEATD2SeedStrc@@H@Z
+export Source/D2Client/Unknown_004E4670.cpp ?SKILLDESC_GetSetBonusCount@@YAHI@Z
+export Source/D2Client/Unknown_004AA9C0.cpp ?SKILLTREE_GetSkillColumnX@@YAHE@Z
+export Source/D2Game/UNIT/sunitproxy.cpp ?SUNITPROXY_RemoveInventoryItems@@YAXPEAUD2GameStrc@@PEAUD2InventoryStrc@@@Z
+export Source/Storm/SOURCE/SBig.cpp ?SetOne@@YAXAEAUBigBuffer@@@Z
+export Source/Storm/SOURCE/SBig.cpp ?SetZero@@YAXAEAUBigBuffer@@@Z
+export Source/Storm/SOURCE/SBig_00423100.cpp ?Sub@@YAXAEAUBigBuffer@@AEBU1@1@Z
+export Source/D2CMP/SRC/SubTile.cpp ?SubTileConvertPixels24To8@@YAPEAEPEAEHUD2RgbKeyStrc@@P6AEEEE@Z@Z
+export Source/D2Common/INVENTORY/Inventory.cpp ?gaTxtComponentItemTypeMap@@3PAUD2InventoryComponentItemTypeStrc@@A
+export Source/D2Client/UI/inv.cpp ?gbCubeItemClicked@@3HA
+export Source/D2Launch/Src/CharSel.cpp ?gbFlag_00779C6C@@3HA
+export Source/D2Client/UI/inv.cpp ?gbHoverInBodyLoc@@3HA
+export Source/D2Client/UI/inv.cpp ?gbInvGoldButtonDown@@3HA
+export Source/D2Client/UI/inv.cpp ?gbNpcTradeClicked@@3HA
+export Source/D2Client/UI/inv.cpp ?gbPanelButtonClicked@@3HA
+export Source/D2Client/GAME/RosterPets.cpp ?gbRedraw@@3HA
+export Source/D2Client/UI/inv.cpp ?gbStashButtonClicked@@3HA
+export Source/D2Client/UI/inv.cpp ?gbStashButtonDown@@3HA
+export Source/D2Client/UI/inv.cpp ?gbStashGoldButtonDown@@3HA
+export Source/D2Client/WARDEN/WardenClient.cpp ?gbTextHandlersRegistered@@3HA
+export Source/D2Client/UI/inv.cpp ?gbTradeAcceptButtonDown@@3HA
+export Source/D2Client/UI/inv.cpp ?gbTradeCancelButtonDown@@3HA
+export Source/D2Client/UI/inv_0048DD90.cpp ?gbWeaponSwitch@@3HA
+export Source/D2Multi/Src/ChatDlg.cpp ?gdwGlobal_0077BBF8@@3HA
+export Source/D2Client/UI/Party.cpp ?gnBoxColor@@3EA
+export Source/D2Launch/Src/CharSel.cpp ?gnCharEntryCount@@3HA
+export Source/D2Multi/Src/ChatDlg.cpp ?gnLoopValueOut_0077BC14@@3HA
+export Source/D2Launch/Src/CharSel.cpp ?gnSelected@@3HA
+export Source/D2Client/UI/inv.cpp ?gnSelectedTab@@3EA
+export Source/D2Launch/Src/CharSel.cpp ?gnSelectionB@@3HA
+export Source/D2Launch/Src/CharSel.cpp ?gnTopRow@@3HA
+export Source/D2Client/UI/text.cpp ?gnWaypointSelected@@3HA
+export Source/D2BNClient/CACHE.CPP ?gpCacheCryptTable@@3PEAIEA
+export Source/D2BNClient/grid.cpp ?gpClhFileData@@3PEAXEA
+export Source/D2Launch/Src/CharSel.cpp ?gpControl_00779DD0@@3PEAUD2WinControlStrc@@EA
+export Source/D2Launch/Src/CharSel.cpp ?gpCurrentCharEntry@@3PEAUD2LaunchCharEntryStrc@@EA
+export Source/D2DDraw/Src/ddSmack.cpp ?gpDDrawSmackBuffer@@3PEAXEA
+export Source/D2Client/UI/dialog.cpp ?gpDialogList@@3PEAUD2ClientDialogStrc@@EA
+export Source/D2Client/UI/inv.cpp ?gpLastHoverItem@@3PEAUD2UnitStrc@@EA
+export Source/D2CMP/SRC/TileProjects.cpp ?gpTileRecords@@3PEAUD2TileRecordStrc@@EA
+export Source/D2Launch/Src/MainMenus.cpp ?s_bGatewayFlag_00779954@@3HA
+export Source/D2Multi/Src/ComCallback.cpp ?s_pNamedValues_00798F38@@3PEAUD2NamedValueStrc@@EA

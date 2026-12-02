@@ -23,7 +23,7 @@ replay tests' expected outputs from stock 1.14d.
 - **Codex stays strictly the 1.14d source reconstruction.** Nothing 64-bit goes into it. This repository holds a
   synced, untouched copy of Codex's source and, on top of it, the 64-bit port's changes as a patch layer.
 
-See [docs/PLAN.md](docs/PLAN.md) for the steps.
+See [docs/PLAN.md](docs/PLAN.md) for the steps. Building and the state of the x64 link: [docs/X64_LINK.md](docs/X64_LINK.md).
 
 ## Source
 

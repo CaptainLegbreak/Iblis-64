@@ -1,0 +1,1112 @@
+diff -ruN a/Source/D2BNClient/BnDownload.cpp b/Source/D2BNClient/BnDownload.cpp
+--- a/Source/D2BNClient/BnDownload.cpp	2026-12-01 15:45:25.039598370 -0800
++++ b/Source/D2BNClient/BnDownload.cpp	2026-12-01 15:45:24.754257876 -0800
+@@ -2704,7 +2704,11 @@
+     { 3, 8, 0xE, 0, 7, 9, 0xF, 0xC, 1, 6, 0xD, 2, 5, 0xA, 0xB, 4 },
+     { 3, 0xA, 0xC, 4, 0xD, 0xB, 9, 0xE, 0xF, 6, 1, 7, 2, 0, 5, 8 }
+ }; // 0x006DFF20
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaSubstitutionBox@@3PAY0BA@EA=gData_006DFF20")
++#else
+ #pragma comment(linker, "/alternatename:?gaSubstitutionBox@@3PAY0BA@EA=_gData_006DFF20")
++#endif
+ 
+ extern "C" const unsigned char gData_006E0100[256] = {
+     0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+@@ -2724,4 +2728,8 @@
+     0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+     0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
+ }; // 0x006E0100
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaCdKeyCharMap@@3PAEA=gData_006E0100")
++#else
+ #pragma comment(linker, "/alternatename:?gaCdKeyCharMap@@3PAEA=_gData_006E0100")
++#endif
+diff -ruN a/Source/D2BNClient/Unknown_00518C00.cpp b/Source/D2BNClient/Unknown_00518C00.cpp
+--- a/Source/D2BNClient/Unknown_00518C00.cpp	2026-12-01 15:45:25.041788665 -0800
++++ b/Source/D2BNClient/Unknown_00518C00.cpp	2026-12-01 15:45:24.755058920 -0800
+@@ -207,7 +207,11 @@
+     &CACHE_WriteCachedFile,
+     { 0 }
+ };
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gtBnClientInterface@@3UBnClientInterface@@A=gData_0072FAA0")
++#else
+ #pragma comment(linker, "/alternatename:?gtBnClientInterface@@3UBnClientInterface@@A=_gData_0072FAA0")
++#endif
+ 
+ // 0x0051CA10
+ int __cdecl sub_0051CA10_Return14()
+diff -ruN a/Source/D2BNClient/Unknown_00521BF0.cpp b/Source/D2BNClient/Unknown_00521BF0.cpp
+--- a/Source/D2BNClient/Unknown_00521BF0.cpp	2026-12-01 15:45:25.041939895 -0800
++++ b/Source/D2BNClient/Unknown_00521BF0.cpp	2026-12-01 15:45:24.755809869 -0800
+@@ -788,8 +788,16 @@
+ int __cdecl sub_005210E0_AlwaysOne(void); // 0x005210E0
+ 
+ extern "C" const char gData_006DEF80[4] = ""; // 0x006DEF80
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:szEmpty_006DEF80=gData_006DEF80")
++#else
+ #pragma comment(linker, "/alternatename:_szEmpty_006DEF80=_gData_006DEF80")
++#endif
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:gabSha1Pad00=gData_006DEF80")
++#else
+ #pragma comment(linker, "/alternatename:_gabSha1Pad00=_gData_006DEF80")
++#endif
+ 
+ D2BnPacketHandler gapfnPacketHandlers[94] = { // 0x0072FFB0
+     (D2BnPacketHandler)&sub_00520C40_AlwaysOne,
+diff -ruN a/Source/D2CMP/SRC/Codec.cpp b/Source/D2CMP/SRC/Codec.cpp
+--- a/Source/D2CMP/SRC/Codec.cpp	2026-12-01 15:45:25.118462375 -0800
++++ b/Source/D2CMP/SRC/Codec.cpp	2026-12-01 15:45:24.803315780 -0800
+@@ -898,4 +898,8 @@
+     0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFE, 0x00, 0x00, 0x00, 0xFC, 0x00, 0x00, 0x00, 0xF8,
+     0x00, 0x00, 0x00, 0xF0, 0x00, 0x00, 0x00, 0xE0, 0x00, 0x00, 0x00, 0xC0, 0x00, 0x00, 0x00, 0x80
+ };
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gadwDccSignExtend@@3QBIB=gData_006E60B8")
++#else
+ #pragma comment(linker, "/alternatename:?gadwDccSignExtend@@3QBIB=_gData_006E60B8")
++#endif
+diff -ruN a/Source/D2Client/ENGINE/Cursor.cpp b/Source/D2Client/ENGINE/Cursor.cpp
+--- a/Source/D2Client/ENGINE/Cursor.cpp	2026-12-01 15:45:25.065710037 -0800
++++ b/Source/D2Client/ENGINE/Cursor.cpp	2026-12-01 15:45:24.798126809 -0800
+@@ -726,7 +726,11 @@
+     (const void*)"protate",
+     { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01 }
+ }; // 0x00712020
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaPanelAnim@@3PAUD2PanelAnimEntryStrc@@A=gData_00712020")
++#else
+ #pragma comment(linker, "/alternatename:?gaPanelAnim@@3PAUD2PanelAnimEntryStrc@@A=_gData_00712020")
++#endif
+ 
+ extern "C" struct d2data_007120C8_t gData_007120C8 = {
+     { 0x00 },
+@@ -763,7 +767,11 @@
+ extern "C" struct d2data_00712010_t gData_00712010 = {
+     { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01 }
+ }; // 0x00712010
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaCursorAnim@@3PAUD2CursorAnimStrc@@A=gData_00712010")
++#else
+ #pragma comment(linker, "/alternatename:?gaCursorAnim@@3PAUD2CursorAnimStrc@@A=_gData_00712010")
++#endif
+ 
+ extern int gnCursorAnimCount = 7; // 0x007120D4
+ 
+diff -ruN a/Source/D2Client/GAME/Game.cpp b/Source/D2Client/GAME/Game.cpp
+--- a/Source/D2Client/GAME/Game.cpp	2026-12-01 15:45:25.092002028 -0800
++++ b/Source/D2Client/GAME/Game.cpp	2026-12-01 15:45:24.802524781 -0800
+@@ -5371,7 +5371,11 @@
+     (const void*)"Unable to start LNG manager.",
+     (const void*)"Stupid Lng.cpp error."
+ }; // 0x006D5EE0
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:gszLngFileName=gData_006D5EE0")
++#else
+ #pragma comment(linker, "/alternatename:_gszLngFileName=_gData_006D5EE0")
++#endif
+ 
+ extern int gbInitHandlersResult = 1; // 0x0070F414
+ 
+diff -ruN a/Source/D2Client/UI/QuestLog.cpp b/Source/D2Client/UI/QuestLog.cpp
+--- a/Source/D2Client/UI/QuestLog.cpp	2026-12-01 15:45:24.892764666 -0800
++++ b/Source/D2Client/UI/QuestLog.cpp	2026-12-01 15:45:24.791290710 -0800
+@@ -2484,7 +2484,11 @@
+         0x8D, 0x0E, 0x8F, 0x0E, 0x8D, 0x0E, 0x8E, 0x0E, 0xA4, 0x02
+     }
+ }; // 0x00723C64
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gtQuestTextsFallenAngel@@3UD2QuestTextsStrc@@A=gData_00723C64")
++#else
+ #pragma comment(linker, "/alternatename:?gtQuestTextsFallenAngel@@3UD2QuestTextsStrc@@A=_gData_00723C64")
++#endif
+ 
+ extern "C" struct d2data_00723CA4_t gData_00723CA4 = {
+     {
+@@ -2512,7 +2516,11 @@
+         0x8D, 0x0E, 0x8F, 0x0E, 0x8D, 0x0E, 0x8E, 0x0E, 0x8D, 0x0E
+     }
+ }; // 0x00723D24
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gtQuestTextsSiege@@3UD2QuestTextsStrc@@A=gData_00723D24")
++#else
+ #pragma comment(linker, "/alternatename:?gtQuestTextsSiege@@3UD2QuestTextsStrc@@A=_gData_00723D24")
++#endif
+ 
+ extern "C" struct d2data_00723D64_t gData_00723D64 = {
+     {
+@@ -2582,7 +2590,11 @@
+ extern "C" struct d2data_00723EA8_t gData_00723EA8 = {
+     { 0x1A, 0x00, 0x00, 0x00, 0x79 }
+ }; // 0x00723EA8
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaQuestPos@@3PAUD2QuestPosStrc@@A=gData_00723EA8")
++#else
+ #pragma comment(linker, "/alternatename:?gaQuestPos@@3PAUD2QuestPosStrc@@A=_gData_00723EA8")
++#endif
+ 
+ extern int gnQuestTextTop = 270; // 0x00724210
+ 
+diff -ruN a/Source/D2Client/UI/chat.cpp b/Source/D2Client/UI/chat.cpp
+--- a/Source/D2Client/UI/chat.cpp	2026-12-01 15:45:25.068980864 -0800
++++ b/Source/D2Client/UI/chat.cpp	2026-12-01 15:45:24.795173081 -0800
+@@ -1962,7 +1962,11 @@
+     { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02 },
+     (const void*)(D2_UINTPTR)&CHAT_CloseChatOnPanelClickMsg
+ }; // 0x00712F4C
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaChatHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_00712F4C")
++#else
+ #pragma comment(linker, "/alternatename:?gaChatHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_00712F4C")
++#endif
+ 
+ extern "C" struct d2data_00712FA8_t gData_00712FA8 = {
+     { 0x00, 0x00, 0x00, 0x00, 0x82, 0x02 },
+@@ -1980,7 +1984,11 @@
+     { 0x00, 0x00, 0x00, 0x00, 0x83, 0x02 },
+     (const void*)(D2_UINTPTR)&CHAT_SetMsgHandled
+ }; // 0x00712FA8
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaChatInputHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_00712FA8")
++#else
+ #pragma comment(linker, "/alternatename:?gaChatInputHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_00712FA8")
++#endif
+ 
+ extern unsigned short gwBlinkDelay = 0x1F4; // 0x00713000
+ 
+@@ -1999,7 +2007,11 @@
+ extern "C" const char gszNameAccountFormat[12] = "%s (*%s)"; // 0x006D72C0
+ 
+ extern "C" char gData_00712FFC[4] = " "; // 0x00712FFC
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:gszTokenSeparator=gData_00712FFC")
++#else
+ #pragma comment(linker, "/alternatename:_gszTokenSeparator=_gData_00712FFC")
++#endif
+ 
+ extern "C" const char gszBattleNetPrefix[14] = "<BattleNet>: "; // 0x006D72B0
+ 
+diff -ruN a/Source/D2Client/UI/dialog.cpp b/Source/D2Client/UI/dialog.cpp
+--- a/Source/D2Client/UI/dialog.cpp	2026-12-01 15:45:25.069302098 -0800
++++ b/Source/D2Client/UI/dialog.cpp	2026-12-01 15:45:24.792060100 -0800
+@@ -1130,7 +1130,11 @@
+ extern "C" struct d2data_007273F0_t gData_007273F0 = {
+     { 0x03 }
+ }; // 0x007273F0
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaDialogHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_007273F0")
++#else
+ #pragma comment(linker, "/alternatename:?gaDialogHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_007273F0")
++#endif
+ 
+ extern int gnGlobal_007273F4 = 27; // 0x007273F4
+ 
+diff -ruN a/Source/D2Client/UI/npcmenu.cpp b/Source/D2Client/UI/npcmenu.cpp
+--- a/Source/D2Client/UI/npcmenu.cpp	2026-12-01 15:45:25.093063238 -0800
++++ b/Source/D2Client/UI/npcmenu.cpp	2026-12-01 15:45:24.797160584 -0800
+@@ -4064,7 +4064,11 @@
+ extern "C" struct d2data_0072739C_t gData_0072739C = {
+     { 0x7B, 0x00, 0x7E, 0x00, 0x09, 0x01, 0x00, 0x00, 0x7D, 0x00, 0x7E }
+ }; // 0x0072739C
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaStringMap@@3PAUD2StringMapStrc@@A=gData_0072739C")
++#else
+ #pragma comment(linker, "/alternatename:?gaStringMap@@3PAUD2StringMapStrc@@A=_gData_0072739C")
++#endif
+ 
+ extern int gnNpcIndexCount = 48; // 0x00725A74
+ 
+diff -ruN a/Source/D2Client/UI/text.cpp b/Source/D2Client/UI/text.cpp
+--- a/Source/D2Client/UI/text.cpp	2026-12-01 15:45:25.093920651 -0800
++++ b/Source/D2Client/UI/text.cpp	2026-12-01 15:45:24.793859370 -0800
+@@ -3912,7 +3912,11 @@
+         0x05, 0x12, 0x3F, 0x04, 0x0B, 0x12, 0x3F, 0x04
+     }
+ }; // 0x00723750
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaMonStringSounds@@3PAUD2StringSoundStrc@@A=gData_00723750")
++#else
+ #pragma comment(linker, "/alternatename:?gaMonStringSounds@@3PAUD2StringSoundStrc@@A=_gData_00723750")
++#endif
+ 
+ extern int gaHoverDirs[8] = { 1, 1, -1, 1, 1, -1, -1, -1 }; // 0x00722654
+ 
+diff -ruN a/Source/D2Client/UI/ui.cpp b/Source/D2Client/UI/ui.cpp
+--- a/Source/D2Client/UI/ui.cpp	2026-12-01 15:45:25.071291734 -0800
++++ b/Source/D2Client/UI/ui.cpp	2026-12-01 15:45:24.789809934 -0800
+@@ -3739,7 +3739,11 @@
+     { 0, 516, (void*)(D2_UINTPTR)&INV_GridClickMsg },
+     { 0, 512, (void*)(D2_UINTPTR)&INV_UpdateInventoryHover }
+ }; // 0x006D5F58
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaInventoryHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D5F58")
++#else
+ #pragma comment(linker, "/alternatename:?gaInventoryHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D5F58")
++#endif
+ 
+ extern const D2PanelHotkeysStrc gtNpcShopHotkeys = { 4, -1, 5, -1, -1, -1, 7, -1, (D2MsgHandlerEntryStrc *)&gaNpcShopHandlers }; // 0x006D5F88
+ 
+@@ -3747,31 +3751,55 @@
+     { 0, 513, (void*)(D2_UINTPTR)&SKILLTREE_OnLButtonDown },
+     { 0, 514, (void*)(D2_UINTPTR)&sub_004ABC30 }
+ }; // 0x006D5FAC
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaSkillTreeHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D5FAC")
++#else
+ #pragma comment(linker, "/alternatename:?gaSkillTreeHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D5FAC")
++#endif
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D5FC4[1] = { { 0, 513, (void*)(D2_UINTPTR)&SPELLSEL_SkillSelectClickMsg } }; // 0x006D5FC4
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaMiniSkillHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D5FC4")
++#else
+ #pragma comment(linker, "/alternatename:?gaMiniSkillHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D5FC4")
++#endif
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D5FD0[2] = {
+     { 0, 513, (void*)(D2_UINTPTR)&TEXT_OnLButtonDown },
+     { 0, 514, (void*)(D2_UINTPTR)&TEXT_OnLButtonUp }
+ }; // 0x006D5FD0
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaStatScreenHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D5FD0")
++#else
+ #pragma comment(linker, "/alternatename:?gaStatScreenHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D5FD0")
++#endif
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D5FE8[2] = {
+     { 0, 513, (void*)(D2_UINTPTR)&sub_004A66E0 },
+     { 0, 514, (void*)(D2_UINTPTR)&TEXT_StatButtonUpMsg }
+ }; // 0x006D5FE8
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaNewStatsHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D5FE8")
++#else
+ #pragma comment(linker, "/alternatename:?gaNewStatsHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D5FE8")
++#endif
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D6000[1] = { { 3, 122, (void*)(D2_UINTPTR)&HIREABLES_PetIconClickMsg } }; // 0x006D6000
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaPetIconHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D6000")
++#else
+ #pragma comment(linker, "/alternatename:?gaPetIconHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D6000")
++#endif
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D600C[2] = {
+     { 0, 513, (void*)(D2_UINTPTR)&sub_004A6790 },
+     { 0, 514, (void*)(D2_UINTPTR)&TEXT_SkillButtonUpMsg }
+ }; // 0x006D600C
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaNewSkillsHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D600C")
++#else
+ #pragma comment(linker, "/alternatename:?gaNewSkillsHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D600C")
++#endif
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D6030[7] = {
+     { 0, 513, (void*)(D2_UINTPTR)&ESCMENU_OptionMouseDown },
+@@ -3782,7 +3810,11 @@
+     { 3, 39, (void*)(D2_UINTPTR)&ESCMENU_OptionKeyRight },
+     { 3, 13, (void*)(D2_UINTPTR)&ESCMENU_OptionActivate }
+ }; // 0x006D6030
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaEscMenuHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D6030")
++#else
+ #pragma comment(linker, "/alternatename:?gaEscMenuHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D6030")
++#endif
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D615C[4] = {
+     { 0, 516, (void*)(D2_UINTPTR)&TEXT_QuestButtonDownMsg },
+@@ -3790,7 +3822,11 @@
+     { 0, 513, (void*)(D2_UINTPTR)&TEXT_QuestButtonDownMsg },
+     { 0, 514, (void*)(D2_UINTPTR)&TEXT_QuestButtonUpMsg }
+ }; // 0x006D615C
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaQuestLogHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D615C")
++#else
+ #pragma comment(linker, "/alternatename:?gaQuestLogHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D615C")
++#endif
+ 
+ extern const D2PanelHotkeysStrc gtQuestScreenHotkeys = { 5, -1, 6, -1, -1, -1, -1, -1, (D2MsgHandlerEntryStrc *)&gaQuestScreenHandlers }; // 0x006D618C
+ 
+@@ -3798,7 +3834,11 @@
+     { 0, 513, (void*)(D2_UINTPTR)&TEXT_PanelClickMsg },
+     { 0, 516, (void*)(D2_UINTPTR)&TEXT_PanelClickMsg }
+ }; // 0x006D61B0
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaIniScrollHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D61B0")
++#else
+ #pragma comment(linker, "/alternatename:?gaIniScrollHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D61B0")
++#endif
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D61C8[5] = {
+     { 0, 513, (void*)(D2_UINTPTR)&TEXT_WaypointMouseDown },
+@@ -3807,13 +3847,21 @@
+     { 0, 517, (void*)(D2_UINTPTR)&TEXT_OnWaypointMouseUp },
+     { 0, 258, (void*)(D2_UINTPTR)&TEXT_WaypointKeyMsg }
+ }; // 0x006D61C8
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaWaypointHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D61C8")
++#else
+ #pragma comment(linker, "/alternatename:?gaWaypointHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D61C8")
++#endif
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D621C[2] = {
+     { 0, 513, (void*)(D2_UINTPTR)&TEXT_OnRosterMouseDown },
+     { 0, 514, (void*)(D2_UINTPTR)&sub_0049BDD0 }
+ }; // 0x006D621C
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaPartyScreenHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D621C")
++#else
+ #pragma comment(linker, "/alternatename:?gaPartyScreenHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D621C")
++#endif
+ 
+ extern const D2PanelHotkeysStrc gtMpTradeHotkeys = { 5, 7, 6, 10, 11, -1, 12, -1, (D2MsgHandlerEntryStrc *)&gaMpTradeHandlers }; // 0x006D6234
+ 
+@@ -3828,20 +3876,32 @@
+     { 0, 512, (void*)(D2_UINTPTR)&HIREABLES_HirelingIconHoverMsg },
+     { 0, 516, (void*)(D2_UINTPTR)&HIREABLES_HirelingIconClickMsg }
+ }; // 0x006D6318
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaHireIconHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D6318")
++#else
+ #pragma comment(linker, "/alternatename:?gaHireIconHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D6318")
++#endif
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D633C[3] = {
+     { 0, 513, (void*)(D2_UINTPTR)&INV_MercPanelClickMsg },
+     { 0, 514, (void*)(D2_UINTPTR)&INV_MercInvClickMsg },
+     { 0, 512, (void*)(D2_UINTPTR)&INV_MercPanelHoverMsg }
+ }; // 0x006D633C
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaMercInvHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D633C")
++#else
+ #pragma comment(linker, "/alternatename:?gaMercInvHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D633C")
++#endif
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D6360[2] = {
+     { 0, 513, (void*)(D2_UINTPTR)&INV_CloseRecipeScrollClickMsg },
+     { 0, 512, (void*)(D2_UINTPTR)&sub_0048BDF0_Nop }
+ }; // 0x006D6360
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaRecipeScrollHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D6360")
++#else
+ #pragma comment(linker, "/alternatename:?gaRecipeScrollHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D6360")
++#endif
+ 
+ extern D2MsgHandlerEntryStrc gaNpcShopHandlers[8] = {
+     { 0, 516, (void*)(D2_UINTPTR)&INV_InventoryClickMsg },
+@@ -3924,7 +3984,11 @@
+ }; // 0x006D6378
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D6024[1] = { { 0, 522, (void*)(D2_UINTPTR)&TEXT_KeyConfigWheelMsg } }; // 0x006D6024
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaKeyConfigWheelHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D6024")
++#else
+ #pragma comment(linker, "/alternatename:?gaKeyConfigWheelHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D6024")
++#endif
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D6084[5] = {
+     { 3, 38, (void*)(D2_UINTPTR)&AUTOMAP_DecreaseBaseY },
+@@ -3933,7 +3997,11 @@
+     { 3, 37, (void*)(D2_UINTPTR)&AUTOMAP_DecreaseBaseX },
+     { 3, 35, (void*)(D2_UINTPTR)&sub_00457510_Nop }
+ }; // 0x006D6084
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaAutomapHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D6084")
++#else
+ #pragma comment(linker, "/alternatename:?gaAutomapHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D6084")
++#endif
+ 
+ extern "C" const D2MsgHandlerEntryStrc gData_006D60C0[13] = {
+     { 0, 513, (void*)(D2_UINTPTR)&ROSTERPETS_HandlePanelButtonDown },
+@@ -3950,7 +4018,11 @@
+     { 3, 27, (void*)(D2_UINTPTR)&TEXT_CancelKeyConfigMsg },
+     { 3, 32, (void*)(D2_UINTPTR)&TEXT_CancelKeyConfigMsg }
+ }; // 0x006D60C0
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaKeyConfigHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D60C0")
++#else
+ #pragma comment(linker, "/alternatename:?gaKeyConfigHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D60C0")
++#endif
+ 
+ extern "C" const struct d2data_006D6204_t gData_006D6204 = {
+     { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02 },
+@@ -3984,7 +4056,11 @@
+     { 0x00, 0x00, 0x00, 0x00, 0x04, 0x02 },
+     (const void*)(D2_UINTPTR)&PANEL_BeltClickMsg
+ }; // 0x006D5F28
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaGameUIHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D5F28")
++#else
+ #pragma comment(linker, "/alternatename:?gaGameUIHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D5F28")
++#endif
+ 
+ extern "C" const struct d2data_006D6300_t gData_006D6300 = {
+     { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02 },
+@@ -3992,7 +4068,11 @@
+     { 0x00, 0x00, 0x00, 0x00, 0x02, 0x02 },
+     (const void*)(D2_UINTPTR)&HIREABLES_ButtonUpMsg
+ }; // 0x006D6300
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaHelpButtonHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D6300")
++#else
+ #pragma comment(linker, "/alternatename:?gaHelpButtonHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D6300")
++#endif
+ 
+ extern "C" const char gszUiCpp[12] = ".\\UI\\ui.cpp"; // 0x006D6458
+ 
+diff -ruN a/Source/D2Client/UNIT/Monster.cpp b/Source/D2Client/UNIT/Monster.cpp
+--- a/Source/D2Client/UNIT/Monster.cpp	2026-12-01 15:45:25.094649642 -0800
++++ b/Source/D2Client/UNIT/Monster.cpp	2026-12-01 15:45:24.800412410 -0800
+@@ -3080,6 +3080,10 @@
+     { 11, 1 },
+     { 11, 1 }
+ }; // 0x006DA4D8
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaMonCmdRecords@@3PAUD2MonCmdRecordStrc@@A=gData_006DA4D8")
++#else
+ #pragma comment(linker, "/alternatename:?gaMonCmdRecords@@3PAUD2MonCmdRecordStrc@@A=_gData_006DA4D8")
++#endif
+ 
+ extern "C" const char gszMonsterSourceFile[19] = ".\\UNIT\\Monster.cpp"; // 0x006DA5C8
+diff -ruN a/Source/D2Client/UNIT/Object.cpp b/Source/D2Client/UNIT/Object.cpp
+--- a/Source/D2Client/UNIT/Object.cpp	2026-12-01 15:45:24.898765422 -0800
++++ b/Source/D2Client/UNIT/Object.cpp	2026-12-01 15:45:24.799090155 -0800
+@@ -1371,7 +1371,11 @@
+     { 0, (void (__fastcall *)(D2UnitStrc *, D2UnitStrc *, D2ShrinesTxt *))&OBJECT_SpawnExplosivePotions, -1, -1, 2668 },
+     { 0, (void (__fastcall *)(D2UnitStrc *, D2UnitStrc *, D2ShrinesTxt *))&OBJECT_SpawnPoisonPotions, -1, -1, 2670 }
+ }; // 0x006DA8C0
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaShrineHandlers@@3PAUD2ShrineHandlerStrc@@A=gData_006DA8C0")
++#else
+ #pragma comment(linker, "/alternatename:?gaShrineHandlers@@3PAUD2ShrineHandlerStrc@@A=_gData_006DA8C0")
++#endif
+ 
+ extern "C" struct d2data_00727708_t gData_00727708 = {
+     (const void*)"English",
+diff -ruN a/Source/D2Client/Unknown_0044B400.cpp b/Source/D2Client/Unknown_0044B400.cpp
+--- a/Source/D2Client/Unknown_0044B400.cpp	2026-12-01 15:45:25.072821000 -0800
++++ b/Source/D2Client/Unknown_0044B400.cpp	2026-12-01 15:45:24.784471127 -0800
+@@ -269,4 +269,8 @@
+ extern "C" struct d2data_0070EE0C_t gData_0070EE0C = {
+     (const void*)(D2_UINTPTR)&WINMAIN_RunLauncher
+ }; // 0x0070EE0C
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gtClientInterface@@3UD2ClientInterfaceStrc@@A=gData_0070EE0C")
++#else
+ #pragma comment(linker, "/alternatename:?gtClientInterface@@3UD2ClientInterfaceStrc@@A=_gData_0070EE0C")
++#endif
+diff -ruN a/Source/D2Client/Unknown_0047CC90.cpp b/Source/D2Client/Unknown_0047CC90.cpp
+--- a/Source/D2Client/Unknown_0047CC90.cpp	2026-12-01 15:45:25.010018657 -0800
++++ b/Source/D2Client/Unknown_0047CC90.cpp	2026-12-01 15:45:24.785749792 -0800
+@@ -2308,7 +2308,11 @@
+         0x01
+     }
+ }; // 0x00713058
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaEscMenuUIState@@3PAUD2EscMenuUIStateStrc@@A=gData_00713058")
++#else
+ #pragma comment(linker, "/alternatename:?gaEscMenuUIState@@3PAUD2EscMenuUIStateStrc@@A=_gData_00713058")
++#endif
+ 
+ extern "C" struct d2data_00713008_t gData_00713008 = {
+     (const void*)"English",
+diff -ruN a/Source/D2Client/Unknown_00482C70.cpp b/Source/D2Client/Unknown_00482C70.cpp
+--- a/Source/D2Client/Unknown_00482C70.cpp	2026-12-01 15:45:25.073375069 -0800
++++ b/Source/D2Client/Unknown_00482C70.cpp	2026-12-01 15:45:24.786714151 -0800
+@@ -1481,4 +1481,8 @@
+     (const void*)"D2X_OUT_%s.BIK",
+     { 0x01, 0x01 }
+ }; // 0x00721D98
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaAuxLevelEntries@@3PAUD2AuxLevelEntryStrc@@A=gData_00721D98")
++#else
+ #pragma comment(linker, "/alternatename:?gaAuxLevelEntries@@3PAUD2AuxLevelEntryStrc@@A=_gData_00721D98")
++#endif
+diff -ruN a/Source/D2Client/Unknown_004A43E0.cpp b/Source/D2Client/Unknown_004A43E0.cpp
+--- a/Source/D2Client/Unknown_004A43E0.cpp	2026-12-01 15:45:25.073774257 -0800
++++ b/Source/D2Client/Unknown_004A43E0.cpp	2026-12-01 15:45:24.778397042 -0800
+@@ -2009,6 +2009,10 @@
+     (const void*)(D2_UINTPTR)&TEXT_AcceptKeyConfig,
+     { 0x02 }
+ }; // 0x007246D8
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaKeyConfigButtons@@3PAUD2KeyConfigButtonStrc@@A=gData_007246D8")
++#else
+ #pragma comment(linker, "/alternatename:?gaKeyConfigButtons@@3PAUD2KeyConfigButtonStrc@@A=_gData_007246D8")
++#endif
+ 
+ extern D2ClientListEntryStrc* gpListEntries = (D2ClientListEntryStrc*)&gaKeyConfigEntries; // 0x00724264
+diff -ruN a/Source/D2Client/Unknown_004A6460.cpp b/Source/D2Client/Unknown_004A6460.cpp
+--- a/Source/D2Client/Unknown_004A6460.cpp	2026-12-01 15:45:25.074124868 -0800
++++ b/Source/D2Client/Unknown_004A6460.cpp	2026-12-01 15:45:24.779663305 -0800
+@@ -2239,7 +2239,11 @@
+     { 154, 115, 159, 128, 159, 140 },
+     { 154, 130, 159, 143, 159, 155 }
+ }; // 0x006DA430
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaHoverBoxes@@3PAUD2HoverBoxStrc@@A=gData_006DA430")
++#else
+ #pragma comment(linker, "/alternatename:?gaHoverBoxes@@3PAUD2HoverBoxStrc@@A=_gData_006DA430")
++#endif
+ 
+ extern D2CharTextStrc gaCharTexts[15] = {
+     { 11, 44, 52, 0xFD9, 6 },
+diff -ruN a/Source/D2Client/Unknown_004AA9C0.cpp b/Source/D2Client/Unknown_004AA9C0.cpp
+--- a/Source/D2Client/Unknown_004AA9C0.cpp	2026-12-01 15:45:24.901093445 -0800
++++ b/Source/D2Client/Unknown_004AA9C0.cpp	2026-12-01 15:45:24.783854846 -0800
+@@ -1074,7 +1074,11 @@
+         0x5F, 0x62, 0x61, 0x63, 0x6B
+     }
+ }; // 0x00724BF0
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaPanelCels@@3PAUD2UiCelFileStrc@@A=gData_00724BF0")
++#else
+ #pragma comment(linker, "/alternatename:?gaPanelCels@@3PAUD2UiCelFileStrc@@A=_gData_00724BF0")
++#endif
+ 
+ extern int gnSkillPage = 1; // 0x00724BEC
+ 
+diff -ruN a/Source/D2Client/Unknown_004DF770.cpp b/Source/D2Client/Unknown_004DF770.cpp
+--- a/Source/D2Client/Unknown_004DF770.cpp	2026-12-01 15:45:24.902243026 -0800
++++ b/Source/D2Client/Unknown_004DF770.cpp	2026-12-01 15:45:24.782767873 -0800
+@@ -1440,7 +1440,11 @@
+     (const void*)"English with Korean Chat",
+     (const void*)"Unknown"
+ }; // 0x0072B0E0
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaStringSounds@@3PAUD2StringSoundStrc@@A=gData_0072B0E0")
++#else
+ #pragma comment(linker, "/alternatename:?gaStringSounds@@3PAUD2StringSoundStrc@@A=_gData_0072B0E0")
++#endif
+ 
+ extern "C" struct d2data_0072CDC8_t gData_0072CDC8 = {
+     (const void*)"14"
+diff -ruN a/Source/D2Client/WARDEN/WardenClient.cpp b/Source/D2Client/WARDEN/WardenClient.cpp
+--- a/Source/D2Client/WARDEN/WardenClient.cpp	2026-12-01 15:45:24.902810201 -0800
++++ b/Source/D2Client/WARDEN/WardenClient.cpp	2026-12-01 15:45:24.787667273 -0800
+@@ -1253,7 +1253,11 @@
+     },
+     (const void*)&gabBuiltinModule
+ }; // 0x006D8778
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:gabBuiltinModuleRc4Key=gData_006D8778")
++#else
+ #pragma comment(linker, "/alternatename:_gabBuiltinModuleRc4Key=_gData_006D8778")
++#endif
+ 
+ extern "C" const unsigned char gabExponent[4] = { 1, 0, 1 }; // 0x006D8D14
+ 
+diff -ruN a/Source/D2Common/Chat/Ignorelist.cpp b/Source/D2Common/Chat/Ignorelist.cpp
+--- a/Source/D2Common/Chat/Ignorelist.cpp	2026-12-01 15:45:25.016094473 -0800
++++ b/Source/D2Common/Chat/Ignorelist.cpp	2026-12-01 15:45:24.761502490 -0800
+@@ -2628,7 +2628,11 @@
+     (const void*)&gData_006F28F8,
+     { 0x00 }
+ }; // 0x0074364C
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:gszTypeNameStringEntryNode_0074364C=gData_0074364C")
++#else
+ #pragma comment(linker, "/alternatename:_gszTypeNameStringEntryNode_0074364C=_gData_0074364C")
++#endif
+ 
+ extern "C" struct d2data_0074366C_t gData_0074366C = {
+     {
+@@ -2640,7 +2644,11 @@
+     (const void*)&gData_006F28F8,
+     { 0x00 }
+ }; // 0x0074366C
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:gszTypeNameStringEntryList_0074366C=gData_0074366C")
++#else
+ #pragma comment(linker, "/alternatename:_gszTypeNameStringEntryList_0074366C=_gData_0074366C")
++#endif
+ 
+ extern "C" const char gszTypeNameMappingEntryList[56] = ".?AV?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@"; // 0x007436AC
+ 
+@@ -2654,7 +2662,11 @@
+     (const void*)&gData_006F28F8,
+     { 0x00 }
+ }; // 0x0074362C
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:gszTypeNameMappingEntryNode_0074362C=gData_0074362C")
++#else
+ #pragma comment(linker, "/alternatename:_gszTypeNameMappingEntryNode_0074362C=_gData_0074362C")
++#endif
+ 
+ extern "C" struct d2data_007437BC_t gData_007437BC = {
+     { 0x00 }
+diff -ruN a/Source/D2Common/DATATBLS/LvlTbls.cpp b/Source/D2Common/DATATBLS/LvlTbls.cpp
+--- a/Source/D2Common/DATATBLS/LvlTbls.cpp	2026-12-01 15:45:24.904389898 -0800
++++ b/Source/D2Common/DATATBLS/LvlTbls.cpp	2026-12-01 15:45:24.762468567 -0800
+@@ -1267,7 +1267,11 @@
+         0x35, 0x20, 0x4C, 0x61, 0x76, 0x61
+     }
+ }; // 0x006E7D50
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gszAutomapLevelNames@@3QAY0BA@$$CBDA=gData_006E7D50")
++#else
+ #pragma comment(linker, "/alternatename:?gszAutomapLevelNames@@3QAY0BA@$$CBDA=_gData_006E7D50")
++#endif
+ 
+ extern "C" const struct d2data_006E7F90_t gData_006E7F90 = {
+     {
+@@ -1283,7 +1287,11 @@
+         0x66, 0x64, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x66, 0x69
+     }
+ }; // 0x006E7F90
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gszAutomapTileNames@@3QAY07$$CBDA=gData_006E7F90")
++#else
+ #pragma comment(linker, "/alternatename:?gszAutomapTileNames@@3QAY07$$CBDA=_gData_006E7F90")
++#endif
+ 
+ extern D2SeedStrc* gpAutomapSeed = (D2SeedStrc*)&gData_0096C8C8; // 0x00744504
+ 
+diff -ruN a/Source/D2Common/DRLG/OutPlace.cpp b/Source/D2Common/DRLG/OutPlace.cpp
+--- a/Source/D2Common/DRLG/OutPlace.cpp	2026-12-01 15:45:25.075116789 -0800
++++ b/Source/D2Common/DRLG/OutPlace.cpp	2026-12-01 15:45:24.763682057 -0800
+@@ -1304,7 +1304,11 @@
+         0x02
+     }
+ }; // 0x006F1258
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaAct1OutdoorRandFlags@@3QBUD2UnkOutdoorStrc3@@B=gData_006F1258")
++#else
+ #pragma comment(linker, "/alternatename:?gaAct1OutdoorRandFlags@@3QBUD2UnkOutdoorStrc3@@B=_gData_006F1258")
++#endif
+ 
+ extern "C" const struct d2data_006F13BC_t gData_006F13BC = {
+     {
+@@ -1356,7 +1360,11 @@
+     { (void*)(D2_UINTPTR)&DRLGOUTPLACE_TryNextSideOffset, 17, 1, -1 },
+     { 0, 0, -1, -1 }
+ }; // 0x006F0750
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gAct1WildernessDrlgLink@@3PAUD2DrlgLinkStrc@@A=gData_006F0750")
++#else
+ #pragma comment(linker, "/alternatename:?gAct1WildernessDrlgLink@@3PAUD2DrlgLinkStrc@@A=_gData_006F0750")
++#endif
+ 
+ extern const int gnAct1WildernessLinkTable[64] = {
+     1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
+@@ -1373,7 +1381,11 @@
+     { (int (__fastcall *)(D2DrlgLevelLinkDataStrc *))&DRLGOUTPLACE_TryNextSideOffset, 5, 3, -1 },
+     { 0, 0, -1, -1 }
+ }; // 0x006F0840
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gAct1MonasteryDrlgLink@@3PAUD2DrlgLinkStrc@@A=gData_006F0840")
++#else
+ #pragma comment(linker, "/alternatename:?gAct1MonasteryDrlgLink@@3PAUD2DrlgLinkStrc@@A=_gData_006F0840")
++#endif
+ 
+ extern "C" const D2DrlgLinkStrc gData_006F0930[15] = {
+     { (int (__fastcall *)(D2DrlgLevelLinkDataStrc *))&DRLGOUTPLACE_PlaceAtLevelDefOffset, 40, -1, -1 },
+@@ -1384,20 +1396,32 @@
+     { (int (__fastcall *)(D2DrlgLevelLinkDataStrc *))&DRLGOUTPLACE_TryNextCenteredSide, 45, 4, -1 },
+     { 0, 0, -1, -1 }
+ }; // 0x006F0930
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gAct2OutdoorDrlgLink@@3PAUD2DrlgLinkStrc@@A=gData_006F0930")
++#else
+ #pragma comment(linker, "/alternatename:?gAct2OutdoorDrlgLink@@3PAUD2DrlgLinkStrc@@A=_gData_006F0930")
++#endif
+ 
+ extern "C" const D2DrlgLinkStrc gData_006F0A20[15] = {
+     { (int (__fastcall *)(D2DrlgLevelLinkDataStrc *))&DRLGOUTPLACE_PlaceAtLevelDefOffset, 46, -1, -1 },
+     { 0, 0, -1, -1 }
+ }; // 0x006F0A20
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gAct2CanyonDrlgLink@@3PAUD2DrlgLinkStrc@@A=gData_006F0A20")
++#else
+ #pragma comment(linker, "/alternatename:?gAct2CanyonDrlgLink@@3PAUD2DrlgLinkStrc@@A=_gData_006F0A20")
++#endif
+ 
+ extern "C" const D2DrlgLinkStrc gData_006F0B10[15] = {
+     { (int (__fastcall *)(D2DrlgLevelLinkDataStrc *))&DRLGOUTPLACE_PlaceAtLevelDefOffset, 134, -1, -1 },
+     { (int (__fastcall *)(D2DrlgLevelLinkDataStrc *))&DRLGOUTPLACE_PlaceAtLevelDefOffset, 136, -1, -1 },
+     { 0, 0, -1, -1 }
+ }; // 0x006F0B10
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gAct5UbersDrlgLink@@3PAUD2DrlgLinkStrc@@A=gData_006F0B10")
++#else
+ #pragma comment(linker, "/alternatename:?gAct5UbersDrlgLink@@3PAUD2DrlgLinkStrc@@A=_gData_006F0B10")
++#endif
+ 
+ extern "C" const D2DrlgLinkStrc gData_006F0C00[15] = {
+     { (int (__fastcall *)(D2DrlgLevelLinkDataStrc *))&DRLGOUTPLACE_PlaceAtLevelDefOffset, 103, -1, -1 },
+@@ -1406,13 +1430,21 @@
+     { (int (__fastcall *)(D2DrlgLevelLinkDataStrc *))&DRLGOUTPLACE_TryNextSideOffset, 106, 2, -1 },
+     { 0, 0, -1, -1 }
+ }; // 0x006F0C00
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gAct4OutdoorDrlgLink@@3PAUD2DrlgLinkStrc@@A=gData_006F0C00")
++#else
+ #pragma comment(linker, "/alternatename:?gAct4OutdoorDrlgLink@@3PAUD2DrlgLinkStrc@@A=_gData_006F0C00")
++#endif
+ 
+ extern "C" const D2DrlgLinkStrc gData_006F0CF0[15] = {
+     { (int (__fastcall *)(D2DrlgLevelLinkDataStrc *))&DRLGOUTPLACE_PlaceAtLevelDefOffset, 108, -1, -1 },
+     { 0, 0, -1, -1 }
+ }; // 0x006F0CF0
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gAct4ChaosSanctumDrlgLink@@3PAUD2DrlgLinkStrc@@A=gData_006F0CF0")
++#else
+ #pragma comment(linker, "/alternatename:?gAct4ChaosSanctumDrlgLink@@3PAUD2DrlgLinkStrc@@A=_gData_006F0CF0")
++#endif
+ 
+ extern "C" const D2DrlgLinkStrc gData_006F0DE0[15] = {
+     { (int (__fastcall *)(D2DrlgLevelLinkDataStrc *))&DRLGOUTPLACE_PlaceAtLevelDefOffset, 109, -1, -1 },
+@@ -1421,13 +1453,21 @@
+     { (int (__fastcall *)(D2DrlgLevelLinkDataStrc *))&DRLGOUTROOM_LinkLevelsByOffsetCoords, 112, 2, -1 },
+     { 0, 0, -1, -1 }
+ }; // 0x006F0DE0
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gAct5OutdoorDrlgLink@@3PAUD2DrlgLinkStrc@@A=gData_006F0DE0")
++#else
+ #pragma comment(linker, "/alternatename:?gAct5OutdoorDrlgLink@@3PAUD2DrlgLinkStrc@@A=_gData_006F0DE0")
++#endif
+ 
+ extern "C" const D2DrlgLinkStrc gData_006F0ED0[15] = {
+     { (int (__fastcall *)(D2DrlgLevelLinkDataStrc *))&DRLGOUTROOM_LinkLevelsByLevelDef, 117, -1, -1 },
+     { 0, 0, -1, -1 }
+ }; // 0x006F0ED0
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gAct5TundraDrlgLink@@3PAUD2DrlgLinkStrc@@A=gData_006F0ED0")
++#else
+ #pragma comment(linker, "/alternatename:?gAct5TundraDrlgLink@@3PAUD2DrlgLinkStrc@@A=_gData_006F0ED0")
++#endif
+ 
+ extern "C" const struct d2data_006F0FC0_t gData_006F0FC0 = {
+     { 0xFF, 0xFF, 0xFF, 0xFF, 0x01, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF }
+diff -ruN a/Source/D2Common/Unknown_0064FAD0.cpp b/Source/D2Common/Unknown_0064FAD0.cpp
+--- a/Source/D2Common/Unknown_0064FAD0.cpp	2026-12-01 14:38:53.121192566 -0800
++++ b/Source/D2Common/Unknown_0064FAD0.cpp	2026-12-01 15:45:24.759931045 -0800
+@@ -305,12 +305,20 @@
+ extern "C" const struct d2data_006EB7C8_t gData_006EB7C8 = {
+     { 0x00 }
+ }; // 0x006EB7C8
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gnPathResetPrecisionX@@3HA=gData_006EB7C8")
++#else
+ #pragma comment(linker, "/alternatename:?gnPathResetPrecisionX@@3HA=_gData_006EB7C8")
++#endif
+ 
+ extern "C" const struct d2data_006EB7CC_t gData_006EB7CC = {
+     { 0x00 }
+ }; // 0x006EB7CC
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gnPathResetPrecisionY@@3HA=gData_006EB7CC")
++#else
+ #pragma comment(linker, "/alternatename:?gnPathResetPrecisionY@@3HA=_gData_006EB7CC")
++#endif
+ 
+ extern "C" const struct d2data_006EB7D0_t gData_006EB7D0 = {
+     { 0x00 }
+@@ -319,7 +327,11 @@
+ extern "C" const struct d2data_006EB7D4_t gData_006EB7D4 = {
+     { 0x00 }
+ }; // 0x006EB7D4
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gtPathZeroVelocity@@3UD2CoordStrc@@B=gData_006EB7D4")
++#else
+ #pragma comment(linker, "/alternatename:?gtPathZeroVelocity@@3UD2CoordStrc@@B=_gData_006EB7D4")
++#endif
+ 
+ extern "C" const struct d2data_006EB7DC_t gData_006EB7DC = {
+     { 0x00 }
+diff -ruN a/Source/D2Direct3D/Unknown_006B7FD0.cpp b/Source/D2Direct3D/Unknown_006B7FD0.cpp
+--- a/Source/D2Direct3D/Unknown_006B7FD0.cpp	2026-12-01 15:45:25.046980148 -0800
++++ b/Source/D2Direct3D/Unknown_006B7FD0.cpp	2026-12-01 15:45:24.758886404 -0800
+@@ -333,7 +333,11 @@
+ }
+ 
+ extern "C" const char gData_006FC310[32] = "Vertex buffer unlock failed!"; // 0x006FC310
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gUnlockFailure@@3QBDB=gData_006FC310")
++#else
+ #pragma comment(linker, "/alternatename:?gUnlockFailure@@3QBDB=_gData_006FC310")
++#endif
+ 
+ extern const char gLockFailure[28] = "Vertex buffer lock failed!"; // 0x006FC330
+ 
+diff -ruN a/Source/D2Game/MONSTER/MonsterSpawn.cpp b/Source/D2Game/MONSTER/MonsterSpawn.cpp
+--- a/Source/D2Game/MONSTER/MonsterSpawn.cpp	2026-12-01 15:45:25.026436170 -0800
++++ b/Source/D2Game/MONSTER/MonsterSpawn.cpp	2026-12-01 15:45:24.772303832 -0800
+@@ -1226,4 +1226,8 @@
+     { 0, 3 },
+     { -3 }
+ }; // 0x006E2D50
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?g_006E2D50_offsets@@3PAUD2CoordStrc@@A=gData_006E2D50")
++#else
+ #pragma comment(linker, "/alternatename:?g_006E2D50_offsets@@3PAUD2CoordStrc@@A=_gData_006E2D50")
++#endif
+diff -ruN a/Source/D2Game/SKILLS/SkillAss.cpp b/Source/D2Game/SKILLS/SkillAss.cpp
+--- a/Source/D2Game/SKILLS/SkillAss.cpp	2026-12-01 15:45:25.102778846 -0800
++++ b/Source/D2Game/SKILLS/SkillAss.cpp	2026-12-01 15:45:24.769235468 -0800
+@@ -3860,4 +3860,8 @@
+ }; // 0x00741B14
+ 
+ extern "C" const int gData_006E1274 = 191; // 0x006E1274
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gnSkillSrvDoFnCount@@3HB=gData_006E1274")
++#else
+ #pragma comment(linker, "/alternatename:?gnSkillSrvDoFnCount@@3HB=_gData_006E1274")
++#endif
+diff -ruN a/Source/D2Game/SKILLS/Skills.cpp b/Source/D2Game/SKILLS/Skills.cpp
+--- a/Source/D2Game/SKILLS/Skills.cpp	2026-12-01 15:45:25.103954557 -0800
++++ b/Source/D2Game/SKILLS/Skills.cpp	2026-12-01 15:45:24.771423549 -0800
+@@ -4553,7 +4553,11 @@
+     (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc31_Reanimate,
+     { 0x00 }
+ }; // 0x007325B0
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gpfnSkillEventCallbacks@@3QBQ6AHPEAUD2GameStrc@@HPEAUD2UnitStrc@@1PEAUD2DamageStrc@@HH@ZB=gData_007325B0")
++#else
+ #pragma comment(linker, "/alternatename:?gpfnSkillEventCallbacks@@3QBQ6IHPAUD2GameStrc@@HPAUD2UnitStrc@@1PAUD2DamageStrc@@HH@ZB=_gData_007325B0")
++#endif
+ 
+ extern const int gnRandomElemTypes[4] = { 1, 2, 4, 5 }; // 0x006E1278
+ 
+diff -ruN a/Source/D2Game/Unknown_0054DAC0.cpp b/Source/D2Game/Unknown_0054DAC0.cpp
+--- a/Source/D2Game/Unknown_0054DAC0.cpp	2026-12-01 15:45:25.035010820 -0800
++++ b/Source/D2Game/Unknown_0054DAC0.cpp	2026-12-01 15:45:24.767261716 -0800
+@@ -983,4 +983,8 @@
+ extern "C" struct d2data_00731B30_t gData_00731B30 = {
+     { 0x00, 0x01 }
+ }; // 0x00731B30
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaWanderingRanges@@3PAUD2WanderingRange@@A=gData_00731B30")
++#else
+ #pragma comment(linker, "/alternatename:?gaWanderingRanges@@3PAUD2WanderingRange@@A=_gData_00731B30")
++#endif
+diff -ruN a/Source/D2Gfx/SRC/Window.cpp b/Source/D2Gfx/SRC/Window.cpp
+--- a/Source/D2Gfx/SRC/Window.cpp	2026-12-01 15:45:25.048202704 -0800
++++ b/Source/D2Gfx/SRC/Window.cpp	2026-12-01 15:45:24.777039543 -0800
+@@ -2680,7 +2680,11 @@
+     &CMNSUBTILE_DrawBlendVisTile,
+     &CMNSUBTILE_DrawLitBlendVisTile
+ };
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gabGraphicsHelpers@@3QBEB=gData_0072DA60")
++#else
+ #pragma comment(linker, "/alternatename:?gabGraphicsHelpers@@3QBEB=_gData_0072DA60")
++#endif
+ 
+ int gfFixedAspectRatio = 1; // 0x0072DA7C
+ 
+diff -ruN a/Source/D2Hell/SRC/CRC.cpp b/Source/D2Hell/SRC/CRC.cpp
+--- a/Source/D2Hell/SRC/CRC.cpp	2026-12-01 14:38:53.435559596 -0800
++++ b/Source/D2Hell/SRC/CRC.cpp	2026-12-01 15:45:24.803854638 -0800
+@@ -286,4 +286,8 @@
+     0x93281503, 0x11D08CF8, 0xA000AB89, 0x294105C9, 0x4417C144, 0x11CF33AD, 0x00006F81, 0x6E1520C0,
+     0x4417C142, 0x11CF33AD, 0x00006F81, 0x6E1520C0
+ };
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:gCrc32Table_006FD3E8=gData_006FD3E8")
++#else
+ #pragma comment(linker, "/alternatename:_gCrc32Table_006FD3E8=_gData_006FD3E8")
++#endif
+diff -ruN a/Source/D2Hell/SRC/Fault.cpp b/Source/D2Hell/SRC/Fault.cpp
+--- a/Source/D2Hell/SRC/Fault.cpp	2026-12-01 15:45:25.049633138 -0800
++++ b/Source/D2Hell/SRC/Fault.cpp	2026-12-01 15:45:24.804449777 -0800
+@@ -1033,7 +1033,11 @@
+ #pragma pack(pop)
+ 
+ extern "C" const char* const gData_006CC848 = "Diablo 2.EXE"; // 0x006CC848
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gpszModuleName@@3QEBDEB=gData_006CC848")
++#else
+ #pragma comment(linker, "/alternatename:?gpszModuleName@@3QBDB=_gData_006CC848")
++#endif
+ 
+ extern "C" const struct d2data_006DEBE8_t gData_006DEBE8 = { // 0x006DEBE8
+     {
+@@ -1048,7 +1052,11 @@
+     sgszAssertFormatString,
+     "D2Hell Fault.cpp error."
+ };
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?sgszAssertFormatString@@3QBDB=gData_006DEBE8")
++#else
+ #pragma comment(linker, "/alternatename:?sgszAssertFormatString@@3QBDB=_gData_006DEBE8")
++#endif
+ 
+ extern const char* gpReference = "Blizzard Entertainment, Inc."; // 0x0072F9F0
+ 
+diff -ruN a/Source/D2Launch/Src/CharSel.cpp b/Source/D2Launch/Src/CharSel.cpp
+--- a/Source/D2Launch/Src/CharSel.cpp	2026-12-01 15:45:24.985304978 -0800
++++ b/Source/D2Launch/Src/CharSel.cpp	2026-12-01 15:45:24.757904381 -0800
+@@ -2865,7 +2865,11 @@
+ }; // 0x006D3A00
+ 
+ extern "C" const char* const gData_006D3A08[2] = { (const char* const)"palette\\sky\\pal.dat", (const char* const)"palette\\sky\\pal.pl2" }; // 0x006D3A08
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:gapszSkyPalette=gData_006D3A08")
++#else
+ #pragma comment(linker, "/alternatename:_gapszSkyPalette=_gData_006D3A08")
++#endif
+ 
+ extern "C" struct d2data_0070CBC4_t gData_0070CBC4 = {
+     (const void*)"English",
+diff -ruN a/Source/D2Launch/Unknown_0042E590.cpp b/Source/D2Launch/Unknown_0042E590.cpp
+--- a/Source/D2Launch/Unknown_0042E590.cpp	2026-12-01 14:38:53.102029169 -0800
++++ b/Source/D2Launch/Unknown_0042E590.cpp	2026-12-01 15:45:24.756265587 -0800
+@@ -20,4 +20,8 @@
+ int __fastcall MAINMENUS_RunFrontEnd(D2ConfigStrc* pArg); // 0x004359D0
+ 
+ extern "C" int (__fastcall* gData_0070896C[1])(D2ConfigStrc* pConfig) = { &MAINMENUS_RunFrontEnd }; // 0x0070896C
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaTable_0070896C@@3PADA=gData_0070896C")
++#else
+ #pragma comment(linker, "/alternatename:?gaTable_0070896C@@3PADA=_gData_0070896C")
++#endif
+diff -ruN a/Source/D2Multi/Src/ChatDlg.cpp b/Source/D2Multi/Src/ChatDlg.cpp
+--- a/Source/D2Multi/Src/ChatDlg.cpp	2026-12-01 15:45:24.987884693 -0800
++++ b/Source/D2Multi/Src/ChatDlg.cpp	2026-12-01 15:45:24.775243287 -0800
+@@ -6190,7 +6190,11 @@
+ };
+ 
+ extern "C" const char* gData_0070CD54[3] = { "profile\\sex", "profile\\location", "profile\\description" }; // 0x0070CD54
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gKey_0070CD54@@3DA=gData_0070CD54")
++#else
+ #pragma comment(linker, "/alternatename:?gKey_0070CD54@@3DA=_gData_0070CD54")
++#endif
+ 
+ unsigned short gwRequestId = 1; // 0x0070CD60
+ 
+@@ -6445,7 +6449,11 @@
+     &gData_0070CD84,
+     { 0 }
+ };
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gtChannelNameEditInit@@3UD2WinControlInitStrc@@A=gData_0070D990")
++#else
+ #pragma comment(linker, "/alternatename:?gtChannelNameEditInit@@3UD2WinControlInitStrc@@A=_gData_0070D990")
++#endif
+ 
+ extern "C" struct d2data_0070D9F0_t gData_0070D9F0 = { // 0x0070D9F0
+     { 0x04, 0x00, 0x00, 0x00, 0xB0, 0x01, 0x00, 0x00, 0x8D, 0x01, 0x00, 0x00, 0x41, 0x01, 0x00, 0x00, 0xC8 },
+@@ -6455,7 +6463,11 @@
+     &gData_0070CD84,
+     { 0x05, 0x00, 0x00, 0x00 }
+ };
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gtChannelListInit@@3UD2WinControlInitStrc@@A=gData_0070D9F0")
++#else
+ #pragma comment(linker, "/alternatename:?gtChannelListInit@@3UD2WinControlInitStrc@@A=_gData_0070D9F0")
++#endif
+ 
+ D2WinControlInitStrc gtChannelOkButtonInit = { 6, 671, 433, 96, 32, 13, 5102, &gpBnetCancelButtonBlankCelFileB, (D2_INTPTR)&CHATDLG_UseEditText }; // 0x0070DA20
+ 
+@@ -6566,7 +6578,11 @@
+     &CHATDLG_ShowExpansionLadder,
+     { 0 }
+ };
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gtControlInit_0070DF90@@3UD2WinControlInitStrc@@A=gData_0070DF90")
++#else
+ #pragma comment(linker, "/alternatename:?gtControlInit_0070DF90@@3UD2WinControlInitStrc@@A=_gData_0070DF90")
++#endif
+ 
+ extern "C" struct d2data_0070E110_t gData_0070E110 = { // 0x0070E110
+     {
+@@ -6687,7 +6703,11 @@
+     &CHATDLG_OnIdle,
+     { 0 }
+ };
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gtControlInit_0070E110@@3UD2WinControlInitStrc@@A=gData_0070E110")
++#else
+ #pragma comment(linker, "/alternatename:?gtControlInit_0070E110@@3UD2WinControlInitStrc@@A=_gData_0070E110")
++#endif
+ 
+ D2WinControlInitStrc gtProfileEditBckgInit = { 2, 415, 447, 373, 373, 0, 0, &gpPlayerProfileBckgCelFileB }; // 0x0070E680
+ 
+diff -ruN a/Source/D2Multi/Unknown_0043CBE0.cpp b/Source/D2Multi/Unknown_0043CBE0.cpp
+--- a/Source/D2Multi/Unknown_0043CBE0.cpp	2026-12-01 14:38:53.291165647 -0800
++++ b/Source/D2Multi/Unknown_0043CBE0.cpp	2026-12-01 15:45:24.772660312 -0800
+@@ -33,4 +33,8 @@
+ };
+ 
+ extern "C" int (__fastcall* gData_0070CD14[1])(D2ConfigStrc* pInfo) = { &CHATDLG_StartChat }; // 0x0070CD14
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gtInterface@@3UD2ModuleInterfaceStrc@@A=gData_0070CD14")
++#else
+ #pragma comment(linker, "/alternatename:?gtInterface@@3UD2ModuleInterfaceStrc@@A=_gData_0070CD14")
++#endif
+diff -ruN a/Source/D2Win/Src/D2WinFont.cpp b/Source/D2Win/Src/D2WinFont.cpp
+--- a/Source/D2Win/Src/D2WinFont.cpp	2026-12-01 15:45:24.934590483 -0800
++++ b/Source/D2Win/Src/D2WinFont.cpp	2026-12-01 15:45:24.766318020 -0800
+@@ -1482,7 +1482,11 @@
+     "ReallyTheLastSucker",
+     "FontInGameChat"
+ };
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gaFontNames@@3PAPEBDA=gData_006DC980")
++#else
+ #pragma comment(linker, "/alternatename:?gaFontNames@@3PAPBDA=_gData_006DC980")
++#endif
+ 
+ extern const unsigned int gaFontCharValidBits[8] = { // 0x006DC9B8
+     0x00000000, 0xFFFFFFFF, 0xFFFFFFFF, 0x7FFFFFFF, 0x00060000, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF
+diff -ruN a/Source/D2Win/Src/D2WinTextBox.cpp b/Source/D2Win/Src/D2WinTextBox.cpp
+--- a/Source/D2Win/Src/D2WinTextBox.cpp	2026-12-01 15:45:24.935553068 -0800
++++ b/Source/D2Win/Src/D2WinTextBox.cpp	2026-12-01 15:45:24.765293147 -0800
+@@ -1563,7 +1563,11 @@
+     "pal.dat",
+     "pal.pl2"
+ };
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:gszPalDat=gData_006DC7FC")
++#else
+ #pragma comment(linker, "/alternatename:_gszPalDat=_gData_006DC7FC")
++#endif
+ 
+ extern "C" const char* gData_0072DE54[15] = { // 0x0072DE54
+     "English",
+diff -ruN a/Source/Fog/Src/BitManip/BitManip.cpp b/Source/Fog/Src/BitManip/BitManip.cpp
+--- a/Source/Fog/Src/BitManip/BitManip.cpp	2026-12-01 15:45:24.935971571 -0800
++++ b/Source/Fog/Src/BitManip/BitManip.cpp	2026-12-01 15:45:24.807660554 -0800
+@@ -712,7 +712,11 @@
+ };
+ 
+ extern "C" unsigned char gData_00708018[260] = { 0x44, 0x32 }; // 0x00708018
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gszLogPrefix@@3PADA=gData_00708018")
++#else
+ #pragma comment(linker, "/alternatename:?gszLogPrefix@@3PADA=_gData_00708018")
++#endif
+ 
+ unsigned short gawStringCrcTable[256] = { // 0x00708140
+     0x0000, 0x1021, 0x2042, 0x3063, 0x4084, 0x50A5, 0x60C6, 0x70E7, 0x8108, 0x9129, 0xA14A, 0xB16B, 0xC18C, 0xD1AD, 0xE1CE, 0xF1EF,
+diff -ruN a/Source/Fog/Src/ErrorManager.cpp b/Source/Fog/Src/ErrorManager.cpp
+--- a/Source/Fog/Src/ErrorManager.cpp	2026-12-01 15:45:25.059286730 -0800
++++ b/Source/Fog/Src/ErrorManager.cpp	2026-12-01 15:45:24.806414321 -0800
+@@ -4234,7 +4234,11 @@
+         0xFF, 0x0F, 0x00, 0x00, 0xFF, 0x1F, 0x00, 0x00, 0xFF, 0x3F, 0x00, 0x00, 0xFF, 0x7F
+     }
+ }; // 0x007077C0
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gadwHuffmanMask@@3PAIA=gData_007077C0")
++#else
+ #pragma comment(linker, "/alternatename:?gadwHuffmanMask@@3PAIA=_gData_007077C0")
++#endif
+ 
+ extern const char* const gaszLanguageNames[15] = { (const char* const)"English", (const char* const)"Spanish", (const char* const)"German", (const char* const)"French", (const char* const)"Portuguese", (const char* const)"Italian", (const char* const)"Japanese", (const char* const)"Korean", (const char* const)"Simplified Chinese", (const char* const)"Traditional Chinese", (const char* const)"Polish", (const char* const)"Russian", (const char* const)"English with Korean Chat", (const char* const)"Unknown", (const char* const)"14" }; // 0x00706618
+ 
+diff -ruN a/Source/Fog/Src/Excel/Excel.cpp b/Source/Fog/Src/Excel/Excel.cpp
+--- a/Source/Fog/Src/Excel/Excel.cpp	2026-12-01 15:45:24.936738188 -0800
++++ b/Source/Fog/Src/Excel/Excel.cpp	2026-12-01 15:45:24.807125913 -0800
+@@ -727,4 +727,8 @@
+ }
+ 
+ extern "C" D2TxtLinkNodeStrc* const gData_0074C3D8 = (D2TxtLinkNodeStrc* const)"?\?\?"; // 0x0074C3D8
++#ifdef _WIN64
++#pragma comment(linker, "/alternatename:?gpszFallback@@3QEAUD2TxtLinkNodeStrc@@EA=gData_0074C3D8")
++#else
+ #pragma comment(linker, "/alternatename:?gpszFallback@@3QAUD2TxtLinkNodeStrc@@A=_gData_0074C3D8")
++#endif
