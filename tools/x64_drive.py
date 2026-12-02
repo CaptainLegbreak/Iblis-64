@@ -6,6 +6,9 @@
 GAMEDIR holds the user's own MPQs (nothing from it is committed); build/Game.exe is copied in as Game64.exe. Steps:
 wait:SECONDS  click:X,Y  key:KEYSYM  type:TEXT  shot:NAME (screenshot to /tmp/drive_NAME.png). The Wine log
 (WINEDEBUG, default -all,+seh; set WD to change it) goes to /tmp/drive.log; the faults it lists are counted at the end.
+GAME_ARGS sets the game's arguments (default -w); EXE runs another exe in GAMEDIR (e.g. a stock Game.exe, for
+comparison shots); DPY and SIZE pick the Xvfb display and its size (default :77, 1024x768), e.g. DPY=:80
+SIZE=2560x1600 for a 1920x1080 window. Clicks are in screen coordinates.
 Needs python-xlib and ImageMagick's import.
 """
 import os, subprocess, sys, time, shutil
@@ -14,13 +17,14 @@ from Xlib.ext import xtest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAMEDIR = sys.argv[1]
 shutil.copy(os.path.join(ROOT, 'build', 'Game.exe'), os.path.join(GAMEDIR, 'Game64.exe'))
-if not subprocess.run(['pgrep', '-f', 'Xvfb :77'], capture_output=True).stdout:
-    subprocess.Popen(['Xvfb', ':77', '-screen', '0', '1024x768x24'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+DPY, SIZE = os.environ.get('DPY', ':77'), os.environ.get('SIZE', '1024x768')
+if not subprocess.run(['pgrep', '-f', 'Xvfb %s ' % DPY], capture_output=True).stdout:
+    subprocess.Popen(['Xvfb', DPY, '-screen', '0', SIZE + 'x24'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)
-env = dict(os.environ, DISPLAY=':77', WINEDEBUG=os.environ.get('WD','-all,+seh'))
+env = dict(os.environ, DISPLAY=DPY, WINEDEBUG=os.environ.get('WD','-all,+seh'))
 log = open('/tmp/drive.log', 'w')
-p = subprocess.Popen(['wine', 'Game64.exe', '-w'], cwd=GAMEDIR, env=env, stdout=log, stderr=subprocess.STDOUT)
-d = display.Display(':77')
+p = subprocess.Popen(['wine', os.environ.get('EXE', 'Game64.exe')] + os.environ.get('GAME_ARGS', '-w').split(), cwd=GAMEDIR, env=env, stdout=log, stderr=subprocess.STDOUT)
+d = display.Display(DPY)
 def key(name):
     c = d.keysym_to_keycode(XK.string_to_keysym(name))
     xtest.fake_input(d, X.KeyPress, c); d.sync(); time.sleep(0.08)
