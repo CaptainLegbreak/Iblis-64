@@ -19,18 +19,10 @@ extern "C" void* __imp_InterlockedDecrement = (void*)&iblis_InterlockedDecrement
 extern "C" void* __imp_InterlockedExchange = (void*)&iblis_InterlockedExchange;
 extern "C" void* __imp_InterlockedCompareExchange = (void*)&iblis_InterlockedCompareExchange;
 
-// Bink, Smacker and the Intel JPEG Library ship as 32-bit DLLs only. Until PLAN step 5 replaces them (docs/PLAN.md),
-// opening a movie fails (BinkOpen and SmackOpen give 0) and a screenshot's JPEG encoder reports an error. The rest
-// are never reached once opening has failed, and return 0. x64's caller cleans up the stack, so one function of no
-// arguments stands in for any of them.
+// Smacker ships as a 32-bit DLL only (Bink and the Intel JPEG Library are x64/video). Until it is replaced
+// (docs/X64_VIDEO.md), opening a Smacker file fails (SmackOpen gives 0); the rest are never reached once opening has
+// failed, and return 0. x64's caller cleans up the stack, so one function of no arguments stands in for any of them.
 extern "C" __int64 __cdecl iblis_video_unavailable() { return 0; }
-extern "C" __int64 __cdecl iblis_jpeg_unavailable() { return -1; }  // not IJL_OK (0)
 #define IBLIS_VIDEO(name) extern "C" void* __imp_##name = (void*)&iblis_video_unavailable;
-IBLIS_VIDEO(BinkOpen) IBLIS_VIDEO(BinkClose) IBLIS_VIDEO(BinkCopyToBuffer) IBLIS_VIDEO(BinkDDSurfaceType)
-IBLIS_VIDEO(BinkDoFrame) IBLIS_VIDEO(BinkNextFrame) IBLIS_VIDEO(BinkOpenDirectSound) IBLIS_VIDEO(BinkSetSoundSystem)
-IBLIS_VIDEO(BinkWait)
 IBLIS_VIDEO(SmackOpen) IBLIS_VIDEO(SmackClose) IBLIS_VIDEO(SmackDoFrame) IBLIS_VIDEO(SmackNextFrame)
 IBLIS_VIDEO(SmackToBuffer) IBLIS_VIDEO(SmackWait)
-extern "C" void* __imp_ijlInit = (void*)&iblis_jpeg_unavailable;
-extern "C" void* __imp_ijlWrite = (void*)&iblis_jpeg_unavailable;
-extern "C" void* __imp_ijlFree = (void*)&iblis_jpeg_unavailable;

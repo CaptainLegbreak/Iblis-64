@@ -15,7 +15,7 @@ is the order of work for this repository.
 | 4 | **Inline assembly** (15 lines in 7 files, none of it gameplay) as intrinsics or C++, as patches. | x64 compiles with no assembly. **Done** (0004). |
 | 4a | **The x64 link.** The game as one x64 program: CMake build of x64/tree, Iblis-Engine's link lists made to speak x64 (names, the x64 call check), shims for imports x64 has no library for. | Game.exe links with no unresolved or duplicate symbol. **Done** (0017, 0018, x64/link): docs/X64_LINK.md. |
 | 4b | **The first x64 run.** The linked Game.exe started in windowed GDI mode under Wine, faults fixed as patches. | The main menu draws. **Done** (0019–0021): docs/X64_RUN.md. |
-| 5 | **Libraries that are 32-bit only**, replaced behind the seams 1.14d already has: video (binkw32, SmackW32), graphics (Glide/D2DX, DirectDraw), sound. | The game starts, plays its movies and draws on x64. |
+| 5 | **Libraries that are 32-bit only**, replaced behind the seams 1.14d already has: video (binkw32, SmackW32), graphics (Glide/D2DX, DirectDraw), sound. | The game starts, plays its movies and draws on x64. **Bink and IJL done** (x64/video, docs/X64_VIDEO.md): the movies decode frame-exact with FFmpeg and copy pixel-exact with binkw32; screenshots write through WIC. Left: Smacker (the Battle.net ad banner), Glide. |
 | 6 | **Replays.** Every replay case runs on the x64 build against stock 1.14d's outputs. | All identical. |
 | 7 | **Saves and multiplayer across builds.** A 64-bit client joins a 32-bit host and the reverse; saves load both ways. | Both directions play. |
 
