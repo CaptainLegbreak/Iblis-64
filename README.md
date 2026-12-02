@@ -4,16 +4,16 @@ The raw 64-bit port of Diablo II 1.14d: the game code reconstructed in
 [Iblis-Codex](https://github.com/CaptainLegbreak/Iblis-Codex), built for x64 with nothing added. Same game, same
 rules, same results as stock 1.14d, as a 64-bit program.
 
-It is one of three separate builds:
+This repository holds two builds of the same game source:
 
-| Build | Repository | What it is |
+| Build | Where | What it is |
 |---|---|---|
-| 32-bit port | Iblis-Engine | 1.14d's code as a 32-bit Game.exe, 1:1 with stock. The reference. |
-| **Raw 64-bit port** | **Iblis-64** (this) | The same game code for x64, nothing added. |
-| Iblis Engine | (its own, later) | The engine the Iblis mods run on: platform layer, new renderer, options, mod support. |
+| **Raw 64-bit port** | `x64/`, `-A x64` | The game code for x64, nothing added: Source/ plus the patch layer in `x64/patches/`. |
+| 32-bit 1:1 port | `x86/build.cmake`, `-A Win32` | Source/ unpatched as a 32-bit Game.exe, 1:1 with stock 1.14d. The reference. |
 
-None of them waits on or can break another. They share the game source (from Codex, through a sync tool) and the
-replay tests' expected outputs from stock 1.14d.
+[Iblis-Engine](https://github.com/CaptainLegbreak/Iblis-Engine), the engine the Iblis mods run on (platform layer,
+new renderer, resolutions, options, mod support), is based on this repository and pulls from it. Both builds here
+share the game source (from Codex, through a sync tool) and the replay tests' expected outputs from stock 1.14d.
 
 ## Rules
 
@@ -23,7 +23,9 @@ replay tests' expected outputs from stock 1.14d.
 - **Codex stays strictly the 1.14d source reconstruction.** Nothing 64-bit goes into it. This repository holds a
   synced, untouched copy of Codex's source and, on top of it, the 64-bit port's changes as a patch layer.
 
-See [docs/PLAN.md](docs/PLAN.md) for the steps. Building and the state of the x64 link: [docs/X64_LINK.md](docs/X64_LINK.md).
+See [docs/PLAN.md](docs/PLAN.md) for the steps. Building and the state of the x64 link: [docs/X64_LINK.md](docs/X64_LINK.md);
+the 32-bit port: [docs/PORT_LINK.md](docs/PORT_LINK.md) and [docs/PORT_RUN.md](docs/PORT_RUN.md); the replay tests:
+[docs/REPLAY.md](docs/REPLAY.md) and [docs/X64_REPLAY.md](docs/X64_REPLAY.md).
 
 ## Source
 
@@ -38,5 +40,5 @@ The 64-bit changes are the ordered patches in `x64/patches/` (see [docs/X64_PATC
 
 ## Licence
 
-GPLv3, as Iblis-Engine. See [LICENSE](LICENSE). Third-party notices: NOTICE-D2MOO.txt, NOTICE-IBLIS-CODEX.txt
+GPLv3. See [LICENSE](LICENSE). Third-party notices: NOTICE-D2MOO.txt, NOTICE-IBLIS-CODEX.txt
 (the Codex version synced, MIT at that commit), NOTICE-ZLIB.txt.

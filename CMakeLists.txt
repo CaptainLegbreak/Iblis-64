@@ -1,16 +1,29 @@
-# Iblis 64: the 1.14d game built for x64 from x64/tree (Source/ with x64/patches applied by tools/x64_apply.py).
+# Iblis 64: Diablo II 1.14d from Iblis Codex's source, as two builds of the same Source/.
 #
+# The x64 build (this file): x64/tree, which is Source/ with x64/patches applied by tools/x64_apply.py.
 #   python3 tools/x64_apply.py
 #   cmake -G "Visual Studio 17 2022" -A x64 -S . -B build
 #   cmake --build build --config Release
+#   State of the link: docs/X64_LINK.md.
 #
-# Needs Visual Studio 2022 (v143) for x64, and nothing else: no game files, no Iblis Codex.
-# State of the link: docs/X64_LINK.md.
+# The 32-bit 1:1 port (x86/build.cmake): Source/ unpatched, linked in 1.14d's layout.
+#   cmake -G "Visual Studio 17 2022" -A Win32 -S . -B build32
+#   cmake --build build32 --config Release
+#   State of the port: docs/PORT_LINK.md.
+#
+# Each needs Visual Studio 2022 (v143) for its target, and nothing else: no game files, no Iblis Codex.
 cmake_minimum_required(VERSION 3.21)
 project(Iblis64 C CXX)
 
-if(NOT MSVC OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
-  message(FATAL_ERROR "Iblis 64 builds with 64-bit MSVC (Visual Studio 2022, -A x64).")
+if(NOT MSVC)
+  message(FATAL_ERROR "Iblis 64 builds with MSVC (Visual Studio 2022): -A x64, or -A Win32 for the 32-bit port.")
+endif()
+if(CMAKE_SIZEOF_VOID_P EQUAL 4)
+  include(x86/build.cmake)
+  return()
+endif()
+if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
+  message(FATAL_ERROR "Iblis 64 builds for x64 (-A x64) or 32-bit x86 (-A Win32).")
 endif()
 
 set(IBLIS_TREE "${CMAKE_SOURCE_DIR}/x64/tree")
