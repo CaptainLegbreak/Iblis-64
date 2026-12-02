@@ -1,0 +1,335 @@
+diff -ruN a/Source/D2Client/CORE/WINMAIN.CPP b/Source/D2Client/CORE/WINMAIN.CPP
+--- a/Source/D2Client/CORE/WINMAIN.CPP	2026-12-01 19:56:53.526011769 -0800
++++ b/Source/D2Client/CORE/WINMAIN.CPP	2026-12-01 19:46:28.743575586 -0800
+@@ -1788,7 +1788,7 @@
+ 
+ extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void* hModule, char* szFileName, unsigned long nSize); // 0x006CC1BC
+ 
+-typedef long (__stdcall* WNDPROC)(void* hWnd, unsigned int uMsg, unsigned int wParam, long lParam);
++typedef D2_LONGPTR (__stdcall* WNDPROC)(void* hWnd, unsigned int uMsg, D2_UINTPTR wParam, D2_LONGPTR lParam);
+ 
+ int __stdcall D2Win_10014_SetWndProc(WNDPROC wndProc); // 0x004F8FC0
+ 
+diff -ruN a/Source/D2Client/D2Client.h b/Source/D2Client/D2Client.h
+--- a/Source/D2Client/D2Client.h	2026-12-01 19:56:53.646600228 -0800
++++ b/Source/D2Client/D2Client.h	2026-12-01 19:46:28.740970624 -0800
+@@ -134,7 +134,7 @@
+ char* __stdcall ITEMS_GetVarInvGfxString(D2UnitStrc* pItem, int nId); // 0x0062E920
+ extern "C" SelectionState* gVar_007C0E54; // 0x007C0E54
+ extern "C" __declspec(dllimport) int __stdcall FreeLibrary(void* hModule); // 0x006CC14C
+-extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hWnd, unsigned int uMsg, int wParam, int lParam); // 0x006CC49C
++extern "C" __declspec(dllimport) D2_INTPTR __stdcall SendMessageA(void* hWnd, unsigned int uMsg, D2_INTPTR wParam, D2_INTPTR lParam); // 0x006CC49C
+ extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned int nCodePage, unsigned long dwFlags, const wchar_t* wszSource, int nSource, char* szDest, int nDest, const char* szDefaultChar, int* pbUsedDefaultChar); // 0x006CC194
+ extern "C" __declspec(dllimport) int __stdcall WriteFile(void* hFile, const void* pBuffer, unsigned long nToWrite, unsigned long* pnWritten, void* pOverlapped); // 0x006CC1A8
+ extern "C" __declspec(dllimport) short __stdcall GetAsyncKeyState(int vKey); // 0x006CC460
+diff -ruN a/Source/D2Client/GAME/Game.cpp b/Source/D2Client/GAME/Game.cpp
+--- a/Source/D2Client/GAME/Game.cpp	2026-12-01 19:56:53.650229003 -0800
++++ b/Source/D2Client/GAME/Game.cpp	2026-12-01 19:46:28.742700600 -0800
+@@ -1304,7 +1304,7 @@
+ 
+ int __stdcall WINMAIN_ProcessCommandLine(void* pArg); // 0x0044B6B0
+ 
+-int __stdcall SCMD_WindowProc(void* hWnd, unsigned int uMessage, unsigned int wParam, int lParam); // 0x00451B30
++D2_INTPTR __stdcall SCMD_WindowProc(void* hWnd, unsigned int uMessage, D2_UINTPTR wParam, D2_INTPTR lParam); // 0x00451B30
+ 
+ extern "C" int __cdecl GAME_ShutdownIfActive(); // 0x0044BB80
+ 
+diff -ruN a/Source/D2Client/GAME/Record.cpp b/Source/D2Client/GAME/Record.cpp
+--- a/Source/D2Client/GAME/Record.cpp	2026-12-01 14:38:53.372096925 -0800
++++ b/Source/D2Client/GAME/Record.cpp	2026-12-01 19:46:28.743212360 -0800
+@@ -206,7 +206,7 @@
+ int __fastcall RECORD_DispatchRecordedMessage(D2MsgRecordStrc* pMsg)
+ {
+     int bUseResult = 0;
+-    int lResult = 0;
++    D2_INTPTR lResult = 0;
+     D2_ASSERT(pMsg->nTick == GAME_GetTickCounter(), 0x12A);
+     return SMsgDispatchMessage(WINDOW_GetWindow(), pMsg->uMessage, pMsg->wParam, pMsg->lParam, &bUseResult, &lResult);
+ }
+diff -ruN a/Source/D2Client/GAME/SCmd.cpp b/Source/D2Client/GAME/SCmd.cpp
+--- a/Source/D2Client/GAME/SCmd.cpp	2026-12-01 19:56:53.651390544 -0800
++++ b/Source/D2Client/GAME/SCmd.cpp	2026-12-01 19:46:28.740544187 -0800
+@@ -131,7 +131,7 @@
+ 
+ extern "C" __declspec(dllimport) void __stdcall PostQuitMessage(int nExitCode); // 0x006CC4A4
+ 
+-extern "C" __declspec(dllimport) int __stdcall DefWindowProcA(void* hWnd, unsigned int uMsg, int wParam, int lParam); // 0x006CC488
++extern "C" __declspec(dllimport) D2_INTPTR __stdcall DefWindowProcA(void* hWnd, unsigned int uMsg, D2_INTPTR wParam, D2_INTPTR lParam); // 0x006CC488
+ 
+ extern "C" __declspec(dllimport) int __stdcall PeekMessageA(D2WinMsgStrc* pMsg, void* hWnd, unsigned int nMin, unsigned int nMax, unsigned int nRemove); // 0x006CC480
+ 
+diff -ruN a/Source/D2Client/Unknown_00451E70.cpp b/Source/D2Client/Unknown_00451E70.cpp
+--- a/Source/D2Client/Unknown_00451E70.cpp	2026-12-01 19:56:53.567287173 -0800
++++ b/Source/D2Client/Unknown_00451E70.cpp	2026-12-01 19:46:28.743015653 -0800
+@@ -83,7 +83,7 @@
+ 
+ extern "C" __declspec(dllimport) void __stdcall PostQuitMessage(int nExitCode); // 0x006CC4A4
+ 
+-extern "C" __declspec(dllimport) int __stdcall DefWindowProcA(void* hWnd, unsigned int uMsg, int wParam, int lParam); // 0x006CC488
++extern "C" __declspec(dllimport) D2_INTPTR __stdcall DefWindowProcA(void* hWnd, unsigned int uMsg, D2_INTPTR wParam, D2_INTPTR lParam); // 0x006CC488
+ 
+ extern "C" __declspec(dllimport) int __stdcall PeekMessageA(D2WinMsgStrc* pMsg, void* hWnd, unsigned int nMin, unsigned int nMax, unsigned int nRemove); // 0x006CC480
+ 
+@@ -149,10 +149,10 @@
+ }
+ 
+ // 0x00451B30
+-int __stdcall SCMD_WindowProc(void* hWnd, unsigned int uMessage, unsigned int wParam, int lParam)
++D2_INTPTR __stdcall SCMD_WindowProc(void* hWnd, unsigned int uMessage, D2_UINTPTR wParam, D2_INTPTR lParam)
+ {
+     int bUseResult = 0;
+-    int lResult = 0;
++    D2_INTPTR lResult = 0;
+     RECORD_RecordInputMessage(uMessage, wParam, lParam);
+     if (!RECORD_IsReplayActive() || uMessage == 0x10)
+     {
+diff -ruN a/Source/D2Direct3D/Src/d3dCore.cpp b/Source/D2Direct3D/Src/d3dCore.cpp
+--- a/Source/D2Direct3D/Src/d3dCore.cpp	2026-12-01 19:56:53.672229495 -0800
++++ b/Source/D2Direct3D/Src/d3dCore.cpp	2026-12-01 19:48:00.655920237 -0800
+@@ -695,13 +695,13 @@
+ 
+ typedef void* HGDIOBJ;
+ 
+-typedef long LRESULT;
++typedef D2_LONGPTR LRESULT;
+ 
+ typedef long HRESULT;
+ 
+-typedef unsigned int WPARAM;
++typedef D2_UINTPTR WPARAM;
+ 
+-typedef long LPARAM;
++typedef D2_LONGPTR LPARAM;
+ 
+ typedef unsigned short ATOM;
+ 
+diff -ruN a/Source/D2Gfx/SRC/Window.cpp b/Source/D2Gfx/SRC/Window.cpp
+--- a/Source/D2Gfx/SRC/Window.cpp	2026-12-01 19:56:53.634017531 -0800
++++ b/Source/D2Gfx/SRC/Window.cpp	2026-12-01 19:46:28.743826497 -0800
+@@ -186,7 +186,7 @@
+ 
+ int gnDisplayType; // 0x007C8CB0
+ 
+-typedef long (__stdcall* WNDPROC)(void*, unsigned int, unsigned int, long);
++typedef D2_LONGPTR (__stdcall* WNDPROC)(void*, unsigned int, D2_UINTPTR, D2_LONGPTR);
+ 
+ extern "C" __declspec(dllimport) void* __stdcall LoadImageA(void*, const char*, unsigned int, int, int, unsigned int); // 0x006CC4D4
+ 
+diff -ruN a/Source/D2Multi/Src/ComCallback.cpp b/Source/D2Multi/Src/ComCallback.cpp
+--- a/Source/D2Multi/Src/ComCallback.cpp	2026-12-01 19:56:53.443640640 -0800
++++ b/Source/D2Multi/Src/ComCallback.cpp	2026-12-01 19:46:28.739680442 -0800
+@@ -396,7 +396,7 @@
+ 
+ typedef void (__stdcall* SMSGHANDLER)(SMSGHANDLER_PARAMS* pMsg);
+ 
+-extern "C" __declspec(dllimport) int __stdcall DefWindowProcA(void* hWnd, unsigned int uMsg, unsigned int wParam, int lParam); // 0x006CC488
++extern "C" __declspec(dllimport) D2_INTPTR __stdcall DefWindowProcA(void* hWnd, unsigned int uMsg, D2_UINTPTR wParam, D2_INTPTR lParam); // 0x006CC488
+ 
+ extern "C" int __cdecl SStrPrintf(char* szBuffer, unsigned int nSize, const char* szFormat, ...); // 0x00413A40
+ 
+@@ -404,7 +404,7 @@
+ 
+ int __stdcall SRegSaveValue(const char* szKeyName, const char* szValueName, unsigned int nFlags, unsigned long nValue); // 0x004150E0
+ 
+-int __stdcall SMsgDispatchMessage(void* hWnd, unsigned int uMessage, unsigned int wParam, int lParam, int* pUseResult, int* pResult); // 0x00420B00
++int __stdcall SMsgDispatchMessage(void* hWnd, unsigned int uMessage, D2_UINTPTR wParam, D2_INTPTR lParam, int* pUseResult, D2_INTPTR* pResult); // 0x00420B00
+ 
+ 
+ unsigned int __stdcall D2COMP_GetFlags(D2CompositeUnitStrc* pComposite); // 0x00505330
+diff -ruN a/Source/D2Win/Src/D2WinMain.cpp b/Source/D2Win/Src/D2WinMain.cpp
+--- a/Source/D2Win/Src/D2WinMain.cpp	2026-12-01 19:56:53.685218347 -0800
++++ b/Source/D2Win/Src/D2WinMain.cpp	2026-12-01 19:46:28.743416210 -0800
+@@ -38,7 +38,7 @@
+ #include "D2LangDecls.h"
+ #include "D2GfxDecls.h"
+ 
+-typedef long (__stdcall* WNDPROC)(void* hWnd, unsigned int uMsg, unsigned int wParam, long lParam);
++typedef D2_LONGPTR (__stdcall* WNDPROC)(void* hWnd, unsigned int uMsg, D2_UINTPTR wParam, D2_LONGPTR lParam);
+ 
+ #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
+ 
+@@ -217,7 +217,7 @@
+ 
+ extern "C" __declspec(dllimport) int __stdcall GetMessageA(tagMSG* pMsg, void* hWnd, unsigned int uMsgFilterMin, unsigned int uMsgFilterMax); // 0x006CC484
+ 
+-extern "C" __declspec(dllimport) long __stdcall DefWindowProcA(void* hWnd, unsigned int uMsg, unsigned int wParam, long lParam); // 0x006CC488
++extern "C" __declspec(dllimport) D2_LONGPTR __stdcall DefWindowProcA(void* hWnd, unsigned int uMsg, D2_UINTPTR wParam, D2_LONGPTR lParam); // 0x006CC488
+ 
+ extern "C" __declspec(dllimport) void __stdcall PostQuitMessage(int nExitCode); // 0x006CC4A4
+ 
+@@ -1057,7 +1057,7 @@
+ }
+ 
+ // 0x004F9A80
+-long __stdcall D2Win_MAINWINDOW_WndProc(void* hWnd, unsigned int uMsg, unsigned int wParam, long lParam)
++D2_LONGPTR __stdcall D2Win_MAINWINDOW_WndProc(void* hWnd, unsigned int uMsg, D2_UINTPTR wParam, D2_LONGPTR lParam)
+ {
+     if (!gbSpriteCacheInitialized)
+     {
+@@ -1070,7 +1070,7 @@
+     }
+ 
+     int bUseResult = 0;
+-    int lResult = 0;
++    D2_INTPTR lResult = 0;
+     if (uMsg == 0x10)
+     {
+         gbCloseRequested = 1;
+diff -ruN a/Source/Include/D2Check.h b/Source/Include/D2Check.h
+--- a/Source/Include/D2Check.h	2026-12-01 19:56:53.583757950 -0800
++++ b/Source/Include/D2Check.h	2026-12-01 19:46:28.736818522 -0800
+@@ -4,6 +4,12 @@
+ #ifndef D2_UINTPTR
+ #define D2_UINTPTR unsigned int
+ #endif
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_LONGPTR
++#define D2_LONGPTR long
++#endif
+ #ifndef D2_LAYOUT_CHECK_FAIL
+ #define D2_LAYOUT_CHECK_FAIL -1
+ #endif
+diff -ruN a/Source/Include/D2ClientDecls.h b/Source/Include/D2ClientDecls.h
+--- a/Source/Include/D2ClientDecls.h	2026-12-01 19:56:53.686560847 -0800
++++ b/Source/Include/D2ClientDecls.h	2026-12-01 19:56:53.166811428 -0800
+@@ -1,4 +1,13 @@
+ #pragma once
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
++#ifndef D2_LONGPTR
++#define D2_LONGPTR long
++#endif
+ // D2Client's exports that the other modules call; included only by the units that use it.
+ 
+ #ifndef D2_INTPTR
+@@ -94,7 +103,7 @@
+ int __cdecl RECORD_IsRecordingEnabled(); // 0x00451910
+ int __cdecl RECORD_IsPlaybackEnabled(); // 0x00451980
+ void __cdecl RECORD_ReplayRecords(); // 0x004519C0
+-int __stdcall SCMD_WindowProc(void* hWnd, unsigned int uMessage, unsigned int wParam, int lParam); // 0x00451B30
++D2_INTPTR __stdcall SCMD_WindowProc(void* hWnd, unsigned int uMessage, D2_UINTPTR wParam, D2_INTPTR lParam); // 0x00451B30
+ void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
+ void __fastcall AUTOMAP_UnregisterHandlerTable(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451E10
+ D2CelFileStrc* __fastcall GAME_LoadUiCelFile(const char* szFile); // 0x004520C0
+diff -ruN a/Source/Include/D2StormTypes.h b/Source/Include/D2StormTypes.h
+--- a/Source/Include/D2StormTypes.h	2026-12-01 19:56:53.689918956 -0800
++++ b/Source/Include/D2StormTypes.h	2026-12-01 19:46:28.737553805 -0800
+@@ -145,7 +145,7 @@
+     unsigned int uMessage; // 0x04
+     union
+     {
+-        unsigned int wParam; // 0x08
++        D2_UINTPTR wParam; // 0x08 (x64: WPARAM's width)
+         struct
+         {
+             unsigned short wParamLow; // 0x08
+@@ -154,7 +154,7 @@
+     };
+     union
+     {
+-        unsigned int lParam; // 0x0C
++        D2_UINTPTR lParam; // 0x0C (x64: LPARAM's width)
+         struct
+         {
+             unsigned short nXpos; // 0x0C
+@@ -164,7 +164,7 @@
+     unsigned int dwCommandSource; // 0x10
+     unsigned int dwArg; // 0x14
+     int bReturn; // 0x18
+-    int lResult; // 0x1C
++    D2_INTPTR lResult; // 0x1C (x64: LRESULT's width)
+ };
+ 
+ D2_CHECK_MEM_SIZE(SMSGHANDLER_PARAMS, 0x20);
+diff -ruN a/Source/Include/D2Win32Types.h b/Source/Include/D2Win32Types.h
+--- a/Source/Include/D2Win32Types.h	2026-12-01 19:56:53.698676292 -0800
++++ b/Source/Include/D2Win32Types.h	2026-12-01 19:56:53.165606337 -0800
+@@ -1,4 +1,13 @@
+ #pragma once
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
++#ifndef D2_LONGPTR
++#define D2_LONGPTR long
++#endif
+ // Win32: the window, message, palette and time records the game modules declare for themselves.
+ 
+ #include "D2Win32Base.h"
+@@ -42,7 +51,7 @@
+ struct WNDCLASSA
+ {
+     unsigned int style; // 0x00
+-    long (__stdcall* lpfnWndProc)(void*, unsigned int, unsigned int, long); // 0x04
++    D2_LONGPTR (__stdcall* lpfnWndProc)(void*, unsigned int, D2_UINTPTR, D2_LONGPTR); // 0x04
+     int cbClsExtra; // 0x08
+     int cbWndExtra; // 0x0C
+     void* hInstance; // 0x10
+diff -ruN a/Source/Include/StormApi.h b/Source/Include/StormApi.h
+--- a/Source/Include/StormApi.h	2026-12-01 19:56:53.430049239 -0800
++++ b/Source/Include/StormApi.h	2026-12-01 19:56:53.167130415 -0800
+@@ -1,4 +1,13 @@
+ #pragma once
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
++#ifndef D2_UINTPTR
++#define D2_UINTPTR unsigned int
++#endif
++#ifndef D2_LONGPTR
++#define D2_LONGPTR long
++#endif
+ // Storm's exports that the other modules call: strings, the registry and the message dispatcher.
+ 
+ #ifndef D2_INTPTR
+@@ -18,7 +27,7 @@
+ int __stdcall SRegSaveValue(const char* szKeyName, const char* szValueName, unsigned int nFlags, unsigned long dwValue); // 0x004150E0
+ int __stdcall SRegLoadString(const char* szKeyName, const char* szValueName, unsigned int nFlags, char* szBuffer, unsigned long nBufferSize); // 0x00414E50
+ int __stdcall SRegSaveString(const char* szKeyName, const char* szValueName, unsigned int nFlags, const char* szString); // 0x00415070
+-int __stdcall SMsgDispatchMessage(void* hWnd, unsigned int uMsg, unsigned int wParam, int lParam, int* pbUseResult, int* plResult); // 0x00420B00
++int __stdcall SMsgDispatchMessage(void* hWnd, unsigned int uMsg, D2_UINTPTR wParam, D2_INTPTR lParam, int* pbUseResult, D2_INTPTR* plResult); // 0x00420B00
+ int __stdcall SMsgBreakHandlerChain(SMSGHANDLER_PARAMS* pMsg); // 0x00420290
+ int __stdcall SFileUnloadFile(void* pBuffer); // 0x00416710
+ int __stdcall SFileLoadFileEx(void* hMpq, const char* szFileName, void** ppBuffer, int* pnSize, int nExtraBytes, int nFlags, void* pOverlapped); // 0x0041B680
+diff -ruN a/Source/Storm/SOURCE/SMSG.CPP b/Source/Storm/SOURCE/SMSG.CPP
+--- a/Source/Storm/SOURCE/SMSG.CPP	2026-12-01 19:56:53.488622664 -0800
++++ b/Source/Storm/SOURCE/SMSG.CPP	2026-12-01 19:46:28.741585009 -0800
+@@ -36,7 +36,7 @@
+ 
+ typedef int (__stdcall* SMSGIDLEPROC)(int nCount);
+ 
+-extern "C" __declspec(dllimport) int __stdcall DefWindowProcA(void* hWnd, unsigned int uMsg, unsigned int wParam, int lParam); // 0x006CC488
++extern "C" __declspec(dllimport) D2_INTPTR __stdcall DefWindowProcA(void* hWnd, unsigned int uMsg, D2_UINTPTR wParam, D2_INTPTR lParam); // 0x006CC488
+ extern "C" __declspec(dllimport) int __stdcall DispatchMessageA(const D2WinMsgStrc* pMsg);                  // 0x006CC478
+ extern "C" __declspec(dllimport) int __stdcall GetMessageA(D2WinMsgStrc* pMsg, void* hWnd, unsigned int nMin, unsigned int nMax); // 0x006CC484
+ extern "C" __declspec(dllimport) int __stdcall PeekMessageA(D2WinMsgStrc* pMsg, void* hWnd, unsigned int nMin, unsigned int nMax, unsigned int nRemove); // 0x006CC480
+@@ -345,7 +345,7 @@
+ }
+ 
+ // 0x00420B00
+-int __stdcall SMsgDispatchMessage(void* hWnd, unsigned int uMsg, unsigned int wParam, int lParam, int* pbUseResult, int* plResult)
++int __stdcall SMsgDispatchMessage(void* hWnd, unsigned int uMsg, D2_UINTPTR wParam, D2_INTPTR lParam, int* pbUseResult, D2_INTPTR* plResult)
+ {
+     if (pbUseResult)
+     {
+@@ -456,10 +456,10 @@
+ }
+ 
+ // 0x00420CF0
+-int __stdcall DispatcherWindowProc(void* hWnd, unsigned int uMsg, unsigned int wParam, int lParam)
++D2_INTPTR __stdcall DispatcherWindowProc(void* hWnd, unsigned int uMsg, D2_UINTPTR wParam, D2_INTPTR lParam)
+ {
+     int bUseResult = 0;
+-    int lResult = 0;
++    D2_INTPTR lResult = 0;
+     if (SMsgDispatchMessage(hWnd, uMsg, wParam, lParam, &bUseResult, &lResult) && bUseResult)
+         return lResult;
+     return DefWindowProcA(hWnd, uMsg, wParam, lParam);
