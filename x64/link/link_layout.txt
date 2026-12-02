@@ -369,7 +369,7 @@ Source/D2Client/GAME/View.cpp ?gnViewEffectFadeOut@@3HA 007B8D1C
 Source/D2Client/GAME/View.cpp ?gnViewEffectHold@@3HA 007B8D18
 Source/D2Client/GAME/View.cpp ?gnViewShiftX@@3HA 007B9538
 Source/D2Client/GAME/View.cpp ?gnViewShiftY@@3HA 007B8D20
-Source/D2Client/GAME/View.cpp ?gpBeltItemB@@3HA 007BEFAC
+Source/D2Client/GAME/View.cpp ?gpBeltItemB@@3_JA 007BEFAC
 Source/D2Client/GAME/View.cpp ?gpCloudCel@@3PEAUD2CelFileStrc@@EA 007B9558
 Source/D2Client/GAME/View.cpp ?gpLerpTable16@@3PEAXEA 007B9540
 Source/D2Client/GAME/View.cpp ?gpLerpTable32@@3PEAXEA 007B9544
@@ -507,7 +507,7 @@ Source/D2Client/UI/automap.cpp ?gpAutomapCellBlocks@@3PEAUD2AutomapCellBlockStrc
 Source/D2Client/UI/automap.cpp ?gpAutomapContext@@3PEAUD2AutomapLayerStrc@@EA 007A5164
 Source/D2Client/UI/automap.cpp ?gpAutomapNodes@@3PEAUD2AutomapLayerStrc@@EA 007A5160
 Source/D2Client/UI/automap.cpp ?gpAutomapSaveBuffer@@3PEAXEA 007A5154
-Source/D2Client/UI/automap.cpp ?gpFreeBlockSweep@@3HA 007788C8
+Source/D2Client/UI/automap.cpp ?gpFreeBlockSweep@@3_JA 007788C8
 Source/D2Client/UI/automap.cpp ?gpPendingWarden@@3PEAVWardenModule@@EA 007BC994
 Source/D2Client/UI/automap.cpp ?gpSlotHolder@@3PEAVWardenModule@@EA 007BC990
 Source/D2Client/UI/automap.cpp ?gszRealm@@3PADA 007A0500
@@ -766,7 +766,7 @@ Source/D2Client/UNIT/Item.cpp ?gwLeftHandWeaponClass@@3FA 007C78AC
 Source/D2Client/UNIT/Item.cpp ?gwRightHandWeaponClass@@3FA 007C78A8
 Source/D2Client/UNIT/MonUnique.cpp ?gwszNameSeparator@@3PAUUnicode@@A 007C0C58
 Source/D2Client/UNIT/Monster.cpp ?gnDialogCount@@3HA 007C0E5C
-Source/D2Client/UNIT/Monster.cpp ?gpEventUnit@@3HA 007C0C5C
+Source/D2Client/UNIT/Monster.cpp ?gpEventUnit@@3_JA 007C0C5C
 Source/D2Client/UNIT/Object.cpp ?gaAutomapCellTable@@3PAHA 007A3150
 Source/D2Client/UNIT/Object.cpp ?gnAutomapOffsetY@@3HA 007A519C
 Source/D2Client/UNIT/Object.cpp ?gnAutomapScale@@3HA 00711254
@@ -1214,7 +1214,7 @@ Source/D2Game/GAME/Game.cpp ?gdwLastClientsUpdateTick@@3KA 00883D5C
 Source/D2Game/GAME/Game.cpp ?gdwPlayerPos@@3KA 00883D4C
 Source/D2Game/GAME/Game.cpp ?gnAct@@3HA 00883D44
 Source/D2Game/GAME/Game.cpp ?gnFrameRate@@3HA 00731010
-Source/D2Game/GAME/Game.cpp ?gnGamesGUIDs@@3PAHA 00882D38
+Source/D2Game/GAME/Game.cpp ?gnGamesGUIDs@@3PA_JA 00882D38
 Source/D2Game/GAME/Game.cpp ?gnGlobal_00883D3C@@3HA 00883D3C
 Source/D2Game/GAME/Game.cpp ?gnGlobal_00883D40@@3HA 00883D40
 Source/D2Game/GAME/Game.cpp ?gnInitSeed@@3HA 00731004
@@ -1395,7 +1395,7 @@ Source/D2Glide/Src/glCore.cpp ?gnFloorCacheSize@@3PADA 007C90C8
 Source/D2Glide/Src/glCore.cpp ?gnGlideAlphaCombineMode@@3HA 0087EFDC
 Source/D2Glide/Src/glCore.cpp ?gnGlideColorCombineState@@3HA 0087EFD8
 Source/D2Glide/Src/glCore.cpp ?gnGlideGammaTableSize@@3HA 0087EFD4
-Source/D2Glide/Src/glCore.cpp ?gnGlideHandle_0087EB94@@3HA 0087EB94
+Source/D2Glide/Src/glCore.cpp ?gnGlideHandle_0087EB94@@3_JA 0087EB94
 Source/D2Glide/Src/glCore.cpp ?gnGlideNumBoards@@3HA 0087EFC4
 Source/D2Glide/Src/glCore.cpp ?gnGlideRefresh640@@3HA 0087EFAC
 Source/D2Glide/Src/glCore.cpp ?gnGlideRefresh800@@3HA 0087EFB0
@@ -1804,7 +1804,7 @@ Source/D2Multi/Src/ChatDlg.cpp ?gnHistoryCount@@3HA 0077BD50
 Source/D2Multi/Src/ChatDlg.cpp ?gnHistoryIndex@@3HA 0070CD74
 Source/D2Multi/Src/ChatDlg.cpp ?gnLadderMaxEntries@@3HA 0077AD70
 Source/D2Multi/Src/ChatDlg.cpp ?gnLadderPageSize@@3HA 0077B0A0
-Source/D2Multi/Src/ChatDlg.cpp ?gnLoopValueOut_0077BC14@@3HA 0077BC14
+Source/D2Multi/Src/ChatDlg.cpp ?gnLoopValueOut_0077BC14@@3_JA 0077BC14
 Source/D2Multi/Src/ChatDlg.cpp ?gnPendingId@@3HA 0070EBD8
 Source/D2Multi/Src/ChatDlg.cpp ?gnPendingValueA@@3HA 00798CE4
 Source/D2Multi/Src/ChatDlg.cpp ?gnPendingValueB@@3HA 00798CE8
@@ -1915,7 +1915,7 @@ Source/D2Multi/Src/ChatDlg.cpp ?gpScrollBarCelFile@@3PEAUD2CelFileStrc@@EA 0077B
 Source/D2Multi/Src/ChatDlg.cpp ?gpSelectAuraCelFile@@3PEAUD2CelFileStrc@@EA 0077BCBC
 Source/D2Multi/Src/ChatDlg.cpp ?gpSorceressTabCelFile@@3PEAUD2CelFileStrc@@EA 0077BC80
 Source/D2Multi/Src/ChatDlg.cpp ?gpSquelchAuraCelFile@@3PEAUD2CelFileStrc@@EA 0077BCB8
-Source/D2Multi/Src/ChatDlg.cpp ?gpWaitText@@3HA 0077BD9C
+Source/D2Multi/Src/ChatDlg.cpp ?gpWaitText@@3_JA 0077BD9C
 Source/D2Multi/Src/ChatDlg.cpp ?gpWaitingRoomBkgdCelFile@@3PEAUD2CelFileStrc@@EA 0077BC08
 Source/D2Multi/Src/ChatDlg.cpp ?gpYesNoButtonBlankCelFile@@3PEAUD2CelFileStrc@@EA 0077BD30
 Source/D2Multi/Src/ChatDlg.cpp ?gpfnLaunchCallback@@3P6AHH@ZEA 0077BDA4
@@ -5560,8 +5560,8 @@ d2va_0075AFA0 0075AFA0
 ?gnFlag1@@3HA 007784C0
 ?gnFlag0@@3KA 007784C4
 ?gabFreeBlockDirty@@3PAHA 007784C8
-?gpFreeBlockSweep@@3HA 007788C8
 ?gpFreeBlockSweep@@3PEAUD2SMemHeapStrc@@EA 007788C8
+?gpFreeBlockSweep@@3_JA 007788C8
 d2va_007788C8 007788C8
 ?gnFlag3@@3HA 007788CC
 ?gbHeapInitialized@@3HA 007788D0
@@ -5923,7 +5923,7 @@ d2va_0077BBF8 0077BBF8
 ?gpMediumButtonBlank2CelFile@@3PEAUD2CelFileStrc@@EA 0077BC10
 ?gpBnetCursorOHandCelFile@@3PEAUD2CelFileStrc@@EA 0077BC14
 d2va_0077BC14 0077BC14
-?gnLoopValueIn_0077BC18@@3HA 0077BC18
+?gnLoopValueIn_0077BC18@@3_JA 0077BC18
 ?gpCursorLRotateCelFile@@3PEAUD2CelFileStrc@@EA 0077BC18
 d2va_0077BC18 0077BC18
 ?gpScrollBarCelFile@@3PEAUD2CelFileStrc@@EA 0077BC1C
@@ -6005,7 +6005,7 @@ gData_0077BD84 0077BD84
 ?gpChatEditBox_0077BD94@@3PEAUD2WinEditBoxStrc@@EA 0077BD94
 d2va_0077BD94 0077BD94
 ?gpControl_0077BD98@@3PEAUD2WinControlStrc@@EA 0077BD98
-?gpWaitText@@3HA 0077BD9C
+?gpWaitText@@3_JA 0077BD9C
 ?gpWaitText_0077BD9C@@3PEAUD2WinControlStrc@@EA 0077BD9C
 d2va_0077BD9C 0077BD9C
 ?gpfnLaunchCallback@@3P6AHH@ZEA 0077BDA4
@@ -6158,7 +6158,7 @@ gnSubsystemActive 007A0458
 ?gnClientState@@3HA 007A0480
 d2va_007A0480 007A0480
 ?gpfnClientCallback@@3P6AXPEAX@ZEA 007A0484
-?gdwGlobal_007A0488@@3HA 007A0488
+?gdwGlobal_007A0488@@3_JA 007A0488
 ?gpMemPool@@3PEAUD2PoolSystemStrc@@EA 007A0488
 d2va_007A0488 007A0488
 ?gdwTickCount@@3IA 007A048C
@@ -6200,7 +6200,7 @@ d2va_007A0524 007A0524
 ?gnLoadingIndex@@3HA 007A05D4
 ?gszGameName@@3PADA 007A05DC
 ?gnThreadId@@3KA 007A05F0
-?gdwGlobal_007A05F4@@3HA 007A05F4
+?gdwGlobal_007A05F4@@3_JA 007A05F4
 ?gpComInterface@@3PEAUD2ComInterfaceStrc@@EA 007A05F4
 d2va_007A05F4 007A05F4
 ?gdwGameStartTick@@3HA 007A05F8
@@ -6273,11 +6273,11 @@ d2va_007A2778 007A2778
 ?gnPanelOffsetY@@3HA 007A285C
 ?gnPanelFlag@@3HA 007A2864
 ?gbLoadingScreenActive@@3HA 007A2868
-?gdwGlobal_007A2878@@3HA 007A2878
+?gdwGlobal_007A2878@@3_JA 007A2878
 ?gpPentspinCel@@3PEAUD2CelFileStrc@@EA 007A2878
 d2va_007A2878 007A2878
 ?gpBuySellButton@@3PEAUD2CelFileStrc@@EA 007A287C
-?gdwGlobal_007A2880@@3HA 007A2880
+?gdwGlobal_007A2880@@3_JA 007A2880
 ?gpFocus16Cel@@3PEAUD2CelFileStrc@@EA 007A2880
 d2va_007A2880 007A2880
 ?gdwGlobal_007A2884@@3HA 007A2884
@@ -6500,8 +6500,8 @@ d2va_007B9530 007B9530
 ?gpPalShiftList@@3PEAUD2PalShiftNodeStrc@@EA 007B957C
 ?gabGlobalPalShifts@@3PAY0BAA@EA 007B9580
 ?gbGlobalPalShifts@@3HA 007BB380
-?gpBloodRemap@@3HA 007BB384
 ?gpBloodRemap@@3PEAXEA 007BB384
+?gpBloodRemap@@3_JA 007BB384
 d2va_007BB384 007BB384
 ?gdwGlobal_007BB388@@3HA 007BB388
 ?gdwGlobal_007BB38C@@3HA 007BB38C
@@ -6558,7 +6558,7 @@ d2va_007BC850 007BC850
 ?gpSlotHolder@@3PEAVWardenModule@@EA 007BC990
 ?gpPendingWarden@@3PEAVWardenModule@@EA 007BC994
 ?gpService@@3PEAUD2ClientServiceStrc@@EA 007BC998
-?gdwGlobal_007BC99C@@3HA 007BC99C
+?gdwGlobal_007BC99C@@3_JA 007BC99C
 ?gpSongTable@@3PEAHEA 007BC99C
 d2va_007BC99C 007BC99C
 ?sgptSoundEnvironTable@@3PEAUD2SoundEnvironTxtStrc@@EA 007BC9A8
@@ -6748,7 +6748,7 @@ d2va_007BEF30 007BEF30
 ?gbRightSkillButtonDown@@3HA 007BEF88
 ?gbBeltRowsShown@@3HA 007BEFA0
 ?gpBeltItemA@@3PEAUD2UnitStrc@@EA 007BEFA8
-?gpBeltItemB@@3HA 007BEFAC
+?gpBeltItemB@@3_JA 007BEFAC
 ?gpBeltItemB_007BEFAC@@3PEAUD2UnitStrc@@EA 007BEFAC
 d2va_007BEFAC 007BEFAC
 ?gabBeltHotkey@@3PAEA 007BEFB0
@@ -6769,7 +6769,7 @@ d2va_007BEFE0 007BEFE0
 ?gpPanelQuadCel@@3PEAXEA 007BF018
 ?gpPartyButtonsCel@@3PEAXEA 007BF01C
 ?gpPartyBoxesCel@@3PEAXEA 007BF020
-?gdwGlobal_007BF024@@3HA 007BF024
+?gdwGlobal_007BF024@@3_JA 007BF024
 ?gpInvGoldBtnCel@@3PEAXEA 007BF024
 d2va_007BF024 007BF024
 ?gpPartyBarCel@@3PEAXEA 007BF028
@@ -6813,7 +6813,7 @@ d2va_007BF1D0 007BF1D0
 ?gnTextBoxY@@3HA 007BF1D4
 ?gnGlobal_007BF1E0@@3HA 007BF1E0
 ?gtTextState@@3UD2ClientTextStateStrc@@A 007BF1E4
-?gdwGlobal_007BF250@@3HA 007BF250
+?gdwGlobal_007BF250@@3_JA 007BF250
 ?gpTextHeader@@3PEAUD2TextHeaderStrc@@EA 007BF250
 d2va_007BF250 007BF250
 ?gbTextDataOpen@@3HA 007BF254
@@ -6877,7 +6877,7 @@ gbSkillPointsHighlight 007C0C3C
 ?gbColor@@3EA 007C0C50
 ?gdwSkillTreeClickTick@@3KA 007C0C54
 ?gwszNameSeparator@@3PAUUnicode@@A 007C0C58
-?gpEventUnit@@3HA 007C0C5C
+?gpEventUnit@@3_JA 007C0C5C
 ?gpEventUnit_007C0C5C@@3PEAUD2UnitStrc@@EA 007C0C5C
 d2va_007C0C5C 007C0C5C
 ?gnHireMercIndex@@3HA 007C0C60
@@ -6887,7 +6887,7 @@ d2va_007C0C5C 007C0C5C
 d2va_007C0DF5 007C0DF5
 ?gdwTradeThrottleTick@@3KA 007C0E48
 ?gnSelectionFrame@@3HA 007C0E50
-?gdwGlobal_007C0E54@@3HA 007C0E54
+?gdwGlobal_007C0E54@@3_JA 007C0E54
 d2va_007C0E54 007C0E54
 ?gnDialogCount@@3HA 007C0E5C
 ?gnTradePartnerUnitId@@3HA 007C0E60
@@ -6989,7 +6989,7 @@ d2va_007C9138 007C9138
 ?gnRenderHeight@@3HA 007C913C
 d2va_007C913C 007C913C
 ?ghRenderWindow@@3PEAXEA 007C9140
-?gnValue_007C9140@@3HA 007C9140
+?gnValue_007C9140@@3_JA 007C9140
 d2va_007C9140 007C9140
 ?gbRenderPaused@@3HA 007C9144
 ?gpGfxSettings@@3PEAUD2GfxSettingsStrc@@EA 007C9148
@@ -7002,7 +7002,7 @@ d2va_007C914C 007C914C
 ?gpGfxPaletteView@@3PEAUD2PaletteTableStrc@@EA 007C9150
 ?gpShadowTable_007C9150@@3PEAHEA 007C9150
 d2va_007C9150 007C9150
-?gnValue_007C9154@@3HA 007C9154
+?gnValue_007C9154@@3_JA 007C9154
 ?gpBuffer_007C9154@@3PEAEEA 007C9154
 ?gpPixels_007C9154@@3PEAEEA 007C9154
 ?gpScreenBuffer_007C9154@@3PEAEEA 007C9154
@@ -7144,7 +7144,7 @@ d2va_00841B74 00841B74
 ?gaItems@@3PAUD2CompItemStrc@@A 0087D838
 ?gaItemWeaponClass@@3PAHA 0087E430
 ?gabEmblemColor2@@3PAEA 0087E82C
-?gdwGlobal_0087E838@@3HA 0087E838
+?gdwGlobal_0087E838@@3_JA 0087E838
 ?gpCompositeUnitList@@3PEAUD2CompositeUnitStrc@@EA 0087E838
 d2va_0087E838 0087E838
 ?gdwNextFrameTick@@3IA 0087E840
@@ -7214,7 +7214,7 @@ d2va_0087EB44 0087EB44
 ?gpfnGrChromakeyMode@@3P6AXH@ZEA 0087EB8C
 ?gpfnGrBufferSwap@@3P6AXH@ZEA 0087EB90
 ?gnGlideHandle@@3PEAXEA 0087EB94
-?gnGlideHandle_0087EB94@@3HA 0087EB94
+?gnGlideHandle_0087EB94@@3_JA 0087EB94
 d2va_0087EB94 0087EB94
 ?gpfnGrTexSource@@3P6AXHHHPEAUD2GrTexInfoStrc@@@ZEA 0087EB98
 ?gpfnGrVertexLayout@@3P6AXHHH@ZEA 0087EB9C
@@ -7452,7 +7452,7 @@ gnFlag_00882528 00882528
 ?gnGidFileSize@@3IA 00882740
 ?gnClhFileSize@@3IA 00882748
 ?gpKeyFile3Data@@3PEAXEA 0088274C
-?gdwGlobal_00882750@@3HA 00882750
+?gdwGlobal_00882750@@3_JA 00882750
 d2va_00882750 00882750
 ?gnKeyFile3Size@@3IA 00882754
 ?gatBnHashCtx@@3PAUD2BnHashCtxStrc@@A 00882760
@@ -7488,7 +7488,7 @@ d2va_00882D00 00882D00
 ?gGameListLock@@3UD2CriticalSectionStrc@@A 00882D18
 ?gpGame@@3PEAUD2GameStrc@@EA 00882D34
 ?ghGameArray@@3PAPEAXA 00882D38
-?gnGamesGUIDs@@3PAHA 00882D38
+?gnGamesGUIDs@@3PA_JA 00882D38
 d2va_00882D38 00882D38
 ?gpGameDataTbl@@3PEAUD2GameDataTableStrc@@EA 00883D38
 ?gnGlobal_00883D3C@@3HA 00883D3C
