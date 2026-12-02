@@ -1,0 +1,526 @@
+--- a/Source/D2Client/ENGINE/Cursor.cpp
++++ b/Source/D2Client/ENGINE/Cursor.cpp
+@@ -688,7 +688,9 @@
+ #endif
+ extern "C" struct d2data_007120C8_t gData_007120C8; // 0x007120C8
+ extern "C" struct d2data_007120EC_t gData_007120EC; // 0x007120EC
++#ifndef _WIN64
+ extern "C" struct d2data_00712010_t gData_00712010; // 0x00712010
++#endif
+ extern "C" struct d2data_007120D8_t gData_007120D8; // 0x007120D8
+ extern "C" struct d2data_00711FB0_t gData_00711FB0; // 0x00711FB0
+ 
+@@ -780,9 +782,23 @@
+     }
+ }; // 0x007120EC
+ 
++#ifndef _WIN64
+ extern "C" struct d2data_00712010_t gData_00712010 = {
+     { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01 }
+ }; // 0x00712010
++#endif
++#ifdef _WIN64
++// x64: gaCursorAnim's records (D2CursorAnimStrc), from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" D2CursorAnimStrc gData_00712010[7] = {
++    { 0x0, 0x0, 0x1, 0x0, (decltype(+(((D2CursorAnimStrc*)0)->pData)))0x1, (decltype(+(((D2CursorAnimStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CURSOR_DrawDefaultCursor, (decltype(+(((D2CursorAnimStrc*)0)->szName)))(const void*)"Gaunt" },
++    { 0x1, 0x0, 0x8, 0x0, (decltype(+(((D2CursorAnimStrc*)0)->pData)))0x1, (decltype(+(((D2CursorAnimStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CURSOR_DrawDefaultCursor, (decltype(+(((D2CursorAnimStrc*)0)->szName)))(const void*)"grasp" },
++    { 0x1, 0x0, 0x8, 0x40, (decltype(+(((D2CursorAnimStrc*)0)->pData)))0x1, (decltype(+(((D2CursorAnimStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CURSOR_DrawDefaultCursor, (decltype(+(((D2CursorAnimStrc*)0)->szName)))(const void*)"ohand" },
++    { 0x1, 0x1, 0x8, 0x20, (decltype(+(((D2CursorAnimStrc*)0)->pData)))0x1, (decltype(+(((D2CursorAnimStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CURSOR_DrawDefaultCursor, (decltype(+(((D2CursorAnimStrc*)0)->szName)))(const void*)"orotate" },
++    { 0x1, 0x1, 0x8, 0x40, (decltype(+(((D2CursorAnimStrc*)0)->pData)))0x1, (decltype(+(((D2CursorAnimStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CURSOR_DrawDefaultCursor, (decltype(+(((D2CursorAnimStrc*)0)->szName)))(const void*)"ppress" },
++    { 0x1, 0x1, 0x8, 0x40, (decltype(+(((D2CursorAnimStrc*)0)->pData)))0x1, (decltype(+(((D2CursorAnimStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CURSOR_DrawDefaultCursor, (decltype(+(((D2CursorAnimStrc*)0)->szName)))(const void*)"protate" },
++    { 0x0, 0x0, 0x1, 0x0, (decltype(+(((D2CursorAnimStrc*)0)->pData)))0x0, (decltype(+(((D2CursorAnimStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CURSOR_DrawCursorCel, (decltype(+(((D2CursorAnimStrc*)0)->szName)))(const void*)"buysell" }
++}; // 0x00712010
++#endif
+ #ifdef _WIN64
+ #pragma comment(linker, "/alternatename:?gaCursorAnim@@3PAUD2CursorAnimStrc@@A=gData_00712010")
+ #else
+--- a/Source/D2Client/UI/chat.cpp
++++ b/Source/D2Client/UI/chat.cpp
+@@ -1948,10 +1948,15 @@
+ };
+ #pragma pack(pop)
+ 
++#ifndef _WIN64
+ extern "C" struct d2data_00712F4C_t gData_00712F4C; // 0x00712F4C
++#endif
++#ifndef _WIN64
+ extern "C" struct d2data_00712FA8_t gData_00712FA8; // 0x00712FA8
++#endif
+ extern "C" char gData_00712FFC[4]; // 0x00712FFC
+ 
++#ifndef _WIN64
+ extern "C" struct d2data_00712F4C_t gData_00712F4C = {
+     { 0x00, 0x00, 0x00, 0x00, 0x02, 0x01 },
+     (const void*)(D2_UINTPTR)&CHAT_OnChatChar,
+@@ -1962,12 +1967,23 @@
+     { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02 },
+     (const void*)(D2_UINTPTR)&CHAT_CloseChatOnPanelClickMsg
+ }; // 0x00712F4C
++#endif
++#ifdef _WIN64
++// x64: gaChatHandlers's records (D2MsgHandlerEntryStrc), from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" D2MsgHandlerEntryStrc gData_00712F4C[4] = {
++    { 0x0, 0x102, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CHAT_OnChatChar },
++    { 0x3, 0x26, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CHAT_HandleChatKeyDown },
++    { 0x3, 0x28, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CHAT_HandleChatKeyDown },
++    { 0x0, 0x201, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CHAT_CloseChatOnPanelClickMsg }
++}; // 0x00712F4C
++#endif
+ #ifdef _WIN64
+ #pragma comment(linker, "/alternatename:?gaChatHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_00712F4C")
+ #else
+ #pragma comment(linker, "/alternatename:?gaChatHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_00712F4C")
+ #endif
+ 
++#ifndef _WIN64
+ extern "C" struct d2data_00712FA8_t gData_00712FA8 = {
+     { 0x00, 0x00, 0x00, 0x00, 0x82, 0x02 },
+     (const void*)(D2_UINTPTR)&CHAT_ImeNotifyMsg,
+@@ -1984,6 +2000,19 @@
+     { 0x00, 0x00, 0x00, 0x00, 0x83, 0x02 },
+     (const void*)(D2_UINTPTR)&CHAT_SetMsgHandled
+ }; // 0x00712FA8
++#endif
++#ifdef _WIN64
++// x64: gaChatInputHandlers's records (D2MsgHandlerEntryStrc), from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" D2MsgHandlerEntryStrc gData_00712FA8[7] = {
++    { 0x0, 0x282, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CHAT_ImeNotifyMsg },
++    { 0x0, 0x10F, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CHAT_OnImeComposition },
++    { 0x0, 0x10D, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CHAT_HandleImeStartComposition },
++    { 0x0, 0x10E, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CHAT_ResetImeCompositionMsg },
++    { 0x0, 0x284, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CHAT_SetMsgHandled },
++    { 0x0, 0x285, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CHAT_SetMsgHandled },
++    { 0x0, 0x283, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&CHAT_SetMsgHandled }
++}; // 0x00712FA8
++#endif
+ #ifdef _WIN64
+ #pragma comment(linker, "/alternatename:?gaChatInputHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_00712FA8")
+ #else
+--- a/Source/D2Client/UI/dialog.cpp
++++ b/Source/D2Client/UI/dialog.cpp
+@@ -1116,7 +1116,9 @@
+ #pragma pack(pop)
+ 
+ extern "C" char gszData_00727498[20]; // 0x00727498
++#ifndef _WIN64
+ extern "C" struct d2data_007273F0_t gData_007273F0; // 0x007273F0
++#endif
+ extern "C" struct d2data_007273F8_t gData_007273F8; // 0x007273F8
+ extern "C" struct d2data_00727404_t gData_00727404; // 0x00727404
+ extern "C" struct d2data_007273A8_t gData_007273A8; // 0x007273A8
+@@ -1127,9 +1129,30 @@
+ 
+ extern D2MsgHandlerEntryStrc gaDialogWheelHandlers[1] = { { 0, 522, (void*)(D2_UINTPTR)&DIALOG_WheelMsg } }; // 0x007273E4
+ 
++#ifndef _WIN64
+ extern "C" struct d2data_007273F0_t gData_007273F0 = {
+     { 0x03 }
+ }; // 0x007273F0
++#endif
++#ifdef _WIN64
++// x64: gaDialogHandlers's records (D2MsgHandlerEntryStrc), from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" D2MsgHandlerEntryStrc gData_007273F0[14] = {
++    { 0x3, 0x0, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_KeyMsg },
++    { 0x3, 0x0, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_KeyMsg },
++    { 0x0, 0x202, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_LButtonUpMsg },
++    { 0x0, 0x201, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_LButtonDownMsg },
++    { 0x0, 0x205, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_LButtonUpMsg },
++    { 0x0, 0x204, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_LButtonDownMsg },
++    { 0x3, 0x26, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_SelectPreviousAltMsg },
++    { 0x3, 0x28, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_SelectNextAltMsg },
++    { 0x3, 0x27, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_SelectPreviousMsg },
++    { 0x3, 0x25, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_SelectNextMsg },
++    { 0x3, 0xD, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_EnterMsg },
++    { 0x3, 0x1B, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&ROSTERPETS_HandleDialogEscape },
++    { 0x0, 0x102, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_KeyDownMsg },
++    { 0x0, 0x200, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_MouseMoveMsg }
++}; // 0x007273F0
++#endif
+ #ifdef _WIN64
+ #pragma comment(linker, "/alternatename:?gaDialogHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_007273F0")
+ #else
+--- a/Source/D2Client/UI/ui.cpp
++++ b/Source/D2Client/UI/ui.cpp
+@@ -3692,10 +3692,18 @@
+ extern "C" const D2MsgHandlerEntryStrc gData_006D6024[1]; // 0x006D6024
+ extern "C" const D2MsgHandlerEntryStrc gData_006D6084[5]; // 0x006D6084
+ extern "C" const D2MsgHandlerEntryStrc gData_006D60C0[13]; // 0x006D60C0
++#ifndef _WIN64
+ extern "C" const struct d2data_006D6204_t gData_006D6204; // 0x006D6204
++#endif
++#ifndef _WIN64
+ extern "C" const struct d2data_006D62C4_t gData_006D62C4; // 0x006D62C4
++#endif
++#ifndef _WIN64
+ extern "C" const struct d2data_006D5F28_t gData_006D5F28; // 0x006D5F28
++#endif
++#ifndef _WIN64
+ extern "C" const struct d2data_006D6300_t gData_006D6300; // 0x006D6300
++#endif
+ extern "C" struct d2data_0070FAA0_t gData_0070FAA0; // 0x0070FAA0
+ extern "C" struct d2data_0070FB38_t gData_0070FB38; // 0x0070FB38
+ extern "C" struct d2data_0070FBD0_t gData_0070FBD0; // 0x0070FBD0
+@@ -4024,14 +4032,24 @@
+ #pragma comment(linker, "/alternatename:?gaKeyConfigHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D60C0")
+ #endif
+ 
++#ifndef _WIN64
+ extern "C" const struct d2data_006D6204_t gData_006D6204 = {
+     { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02 },
+     (const void*)(D2_UINTPTR)&MINIPANEL_SlotsClick,
+     { 0x00, 0x00, 0x00, 0x00, 0x02, 0x02 },
+     (const void*)(D2_UINTPTR)&MINIPANEL_SlotsClickMsg
+ }; // 0x006D6204
++#endif
++#ifdef _WIN64
++// x64: gaMiniPanelHandlers's records (D2MsgHandlerEntryStrc), from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" D2MsgHandlerEntryStrc gData_006D6204[2] = {
++    { 0x0, 0x201, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&MINIPANEL_SlotsClick },
++    { 0x0, 0x202, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&MINIPANEL_SlotsClickMsg }
++}; // 0x006D6204
++#endif
+ #pragma comment(linker, "/alternatename:?gtMiniPanelHandlers_006D6204@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D6204")
+ 
++#ifndef _WIN64
+ extern "C" const struct d2data_006D62C4_t gData_006D62C4 = {
+     { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02 },
+     (const void*)(D2_UINTPTR)&ROSTERPETS_HandleHelpButtonDown,
+@@ -4044,8 +4062,20 @@
+     { 0x00, 0x00, 0x00, 0x00, 0x02, 0x01 },
+     (const void*)(D2_UINTPTR)&sub_00494FB0_Nop
+ }; // 0x006D62C4
++#endif
++#ifdef _WIN64
++// x64: gaHelpScreenHandlers's records (D2MsgHandlerEntryStrc), from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" D2MsgHandlerEntryStrc gData_006D62C4[5] = {
++    { 0x0, 0x201, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&ROSTERPETS_HandleHelpButtonDown },
++    { 0x0, 0x202, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&INV_HelpCloseButtonMsg },
++    { 0x3, 0x20, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&INV_OnKeyCloseHelp },
++    { 0x3, 0x1B, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&INV_OnKeyCloseHelp },
++    { 0x0, 0x102, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&sub_00494FB0_Nop }
++}; // 0x006D62C4
++#endif
+ #pragma comment(linker, "/alternatename:?gtUIVar33Handlers_006D62C4@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D62C4")
+ 
++#ifndef _WIN64
+ extern "C" const struct d2data_006D5F28_t gData_006D5F28 = {
+     { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02 },
+     (const void*)(D2_UINTPTR)&PANEL_OnMouseClick,
+@@ -4056,18 +4086,37 @@
+     { 0x00, 0x00, 0x00, 0x00, 0x04, 0x02 },
+     (const void*)(D2_UINTPTR)&PANEL_BeltClickMsg
+ }; // 0x006D5F28
++#endif
++#ifdef _WIN64
++// x64: gaGameUIHandlers's records (D2MsgHandlerEntryStrc), from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" D2MsgHandlerEntryStrc gData_006D5F28[4] = {
++    { 0x0, 0x201, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&PANEL_OnMouseClick },
++    { 0x0, 0x202, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&PANEL_BeltMouseReleaseMsg },
++    { 0x0, 0x200, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&PANEL_BeltMouseMove },
++    { 0x0, 0x204, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&PANEL_BeltClickMsg }
++}; // 0x006D5F28
++#endif
+ #ifdef _WIN64
+ #pragma comment(linker, "/alternatename:?gaGameUIHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D5F28")
+ #else
+ #pragma comment(linker, "/alternatename:?gaGameUIHandlers@@3PAUD2MsgHandlerEntryStrc@@A=_gData_006D5F28")
+ #endif
+ 
++#ifndef _WIN64
+ extern "C" const struct d2data_006D6300_t gData_006D6300 = {
+     { 0x00, 0x00, 0x00, 0x00, 0x01, 0x02 },
+     (const void*)(D2_UINTPTR)&HIREABLES_ButtonDownMsg,
+     { 0x00, 0x00, 0x00, 0x00, 0x02, 0x02 },
+     (const void*)(D2_UINTPTR)&HIREABLES_ButtonUpMsg
+ }; // 0x006D6300
++#endif
++#ifdef _WIN64
++// x64: gaHelpButtonHandlers's records (D2MsgHandlerEntryStrc), from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" D2MsgHandlerEntryStrc gData_006D6300[2] = {
++    { 0x0, 0x201, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&HIREABLES_ButtonDownMsg },
++    { 0x0, 0x202, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&HIREABLES_ButtonUpMsg }
++}; // 0x006D6300
++#endif
+ #ifdef _WIN64
+ #pragma comment(linker, "/alternatename:?gaHelpButtonHandlers@@3PAUD2MsgHandlerEntryStrc@@A=gData_006D6300")
+ #else
+--- a/Source/D2Client/Unknown_00482C70.cpp
++++ b/Source/D2Client/Unknown_00482C70.cpp
+@@ -1454,7 +1454,9 @@
+ };
+ #pragma pack(pop)
+ 
++#ifndef _WIN64
+ extern "C" struct d2data_00721D98_t gData_00721D98; // 0x00721D98
++#endif
+ 
+ extern "C" const char gszRes640x146[8] = "640x146"; // 0x006D4214
+ 
+@@ -1462,6 +1464,7 @@
+ 
+ extern int gnAuxLevelEntries = 8; // 0x00721D94
+ 
++#ifndef _WIN64
+ extern "C" struct d2data_00721D98_t gData_00721D98 = {
+     { 0x00 },
+     (const void*)"d2_promo.bik",
+@@ -1481,6 +1484,20 @@
+     (const void*)"D2X_OUT_%s.BIK",
+     { 0x01, 0x01 }
+ }; // 0x00721D98
++#endif
++#ifdef _WIN64
++// x64: gaAuxLevelEntries's records (D2AuxLevelEntryStrc), from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" D2AuxLevelEntryStrc gData_00721D98[8] = {
++    { 0x0, (decltype(+(((D2AuxLevelEntryStrc*)0)->szFile)))(const void*)"d2_promo.bik", 0x0, 0x0, { 0x0, 0x0 } },
++    { 0x1, (decltype(+(((D2AuxLevelEntryStrc*)0)->szFile)))(const void*)"d2intro%s.bik", 0x1, 0x1, { 0x0, 0x0 } },
++    { 0x2, (decltype(+(((D2AuxLevelEntryStrc*)0)->szFile)))(const void*)"ACT02START%s.BIK", 0x1, 0x1, { 0x0, 0x0 } },
++    { 0x3, (decltype(+(((D2AuxLevelEntryStrc*)0)->szFile)))(const void*)"ACT03START%s.BIK", 0x1, 0x1, { 0x0, 0x0 } },
++    { 0x4, (decltype(+(((D2AuxLevelEntryStrc*)0)->szFile)))(const void*)"ACT04START%s.BIK", 0x1, 0x1, { 0x0, 0x0 } },
++    { 0x5, (decltype(+(((D2AuxLevelEntryStrc*)0)->szFile)))(const void*)"ACT04END%s.BIK", 0x1, 0x1, { 0x0, 0x0 } },
++    { 0x6, (decltype(+(((D2AuxLevelEntryStrc*)0)->szFile)))(const void*)"D2X_INTRO_%s.BIK", 0x1, 0x1, { 0x0, 0x0 } },
++    { 0x7, (decltype(+(((D2AuxLevelEntryStrc*)0)->szFile)))(const void*)"D2X_OUT_%s.BIK", 0x1, 0x1, { 0x0, 0x0 } }
++}; // 0x00721D98
++#endif
+ #ifdef _WIN64
+ #pragma comment(linker, "/alternatename:?gaAuxLevelEntries@@3PAUD2AuxLevelEntryStrc@@A=gData_00721D98")
+ #else
+--- a/Source/D2Client/Unknown_004A43E0.cpp
++++ b/Source/D2Client/Unknown_004A43E0.cpp
+@@ -1854,7 +1854,9 @@
+ };
+ #pragma pack(pop)
+ 
++#ifndef _WIN64
+ extern "C" struct d2data_007246D8_t gData_007246D8; // 0x007246D8
++#endif
+ 
+ extern int gnKeyConfigColumn = 1; // 0x007246D4
+ 
+@@ -1994,6 +1996,7 @@
+ 
+ extern D2MsgHandlerEntryStrc gaKeyCaptureWheelHandlers[1] = { { 0, 522, (void*)(D2_UINTPTR)&TEXT_WheelMsgHandler } }; // 0x0072478C
+ 
++#ifndef _WIN64
+ extern "C" struct d2data_007246D8_t gData_007246D8 = {
+     { 0x86, 0x0F },
+     (const void*)(D2_UINTPTR)&TEXT_CancelKeyConfig,
+@@ -2009,6 +2012,15 @@
+     (const void*)(D2_UINTPTR)&TEXT_AcceptKeyConfig,
+     { 0x02 }
+ }; // 0x007246D8
++#endif
++#ifdef _WIN64
++// x64: gaKeyConfigButtons's records (D2KeyConfigButtonStrc), from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" D2KeyConfigButtonStrc gData_007246D8[3] = {
++    { 0xF86, (decltype(+(((D2KeyConfigButtonStrc*)0)->pfnClick)))(const void*)(D2_UINTPTR)&TEXT_CancelKeyConfig, 0x1, 0x0, 0x0, 0x0, 0x0 },
++    { 0xF84, (decltype(+(((D2KeyConfigButtonStrc*)0)->pfnClick)))(const void*)(D2_UINTPTR)&TEXT_ResetKeyConfigDefaults, 0x3, 0x0, 0x0, 0x0, 0x0 },
++    { 0xF85, (decltype(+(((D2KeyConfigButtonStrc*)0)->pfnClick)))(const void*)(D2_UINTPTR)&TEXT_AcceptKeyConfig, 0x2, 0x0, 0x0, 0x0, 0x0 }
++}; // 0x007246D8
++#endif
+ #ifdef _WIN64
+ #pragma comment(linker, "/alternatename:?gaKeyConfigButtons@@3PAUD2KeyConfigButtonStrc@@A=gData_007246D8")
+ #else
+--- a/Source/D2Client/Unknown_004AA9C0.cpp
++++ b/Source/D2Client/Unknown_004AA9C0.cpp
+@@ -1038,7 +1038,9 @@
+ };
+ #pragma pack(pop)
+ 
++#ifndef _WIN64
+ extern "C" struct d2data_00724BF0_t gData_00724BF0; // 0x00724BF0
++#endif
+ extern "C" struct d2data_00724BB0_t gData_00724BB0; // 0x00724BB0
+ 
+ extern int gnTabSelection = 1; // 0x00724CE0
+@@ -1055,6 +1057,7 @@
+ 
+ extern int gData_00724D38 = -305; // 0x00724D38
+ 
++#ifndef _WIN64
+ extern "C" struct d2data_00724BF0_t gData_00724BF0 = {
+     {
+         0x00, 0x00, 0x00, 0x00, 0x53, 0x70, 0x65, 0x6C, 0x6C, 0x73, 0x5C, 0x73, 0x6B, 0x6C, 0x74, 0x72,
+@@ -1074,6 +1077,19 @@
+         0x5F, 0x62, 0x61, 0x63, 0x6B
+     }
+ }; // 0x00724BF0
++#endif
++#ifdef _WIN64
++// x64: gaPanelCels's records (D2UiCelFileStrc), from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" D2UiCelFileStrc gData_00724BF0[7] = {
++    { (decltype(+(((D2UiCelFileStrc*)0)->pCelFile)))0x0, { 0x53, 0x70, 0x65, 0x6C, 0x6C, 0x73, 0x5C, 0x73, 0x6B, 0x6C, 0x74, 0x72, 0x65, 0x65, 0x5F, 0x61, 0x5F, 0x62, 0x61, 0x63, 0x6B, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 } },
++    { (decltype(+(((D2UiCelFileStrc*)0)->pCelFile)))0x0, { 0x53, 0x70, 0x65, 0x6C, 0x6C, 0x73, 0x5C, 0x73, 0x6B, 0x6C, 0x74, 0x72, 0x65, 0x65, 0x5F, 0x73, 0x5F, 0x62, 0x61, 0x63, 0x6B, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 } },
++    { (decltype(+(((D2UiCelFileStrc*)0)->pCelFile)))0x0, { 0x53, 0x70, 0x65, 0x6C, 0x6C, 0x73, 0x5C, 0x73, 0x6B, 0x6C, 0x74, 0x72, 0x65, 0x65, 0x5F, 0x6E, 0x5F, 0x62, 0x61, 0x63, 0x6B, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 } },
++    { (decltype(+(((D2UiCelFileStrc*)0)->pCelFile)))0x0, { 0x53, 0x70, 0x65, 0x6C, 0x6C, 0x73, 0x5C, 0x73, 0x6B, 0x6C, 0x74, 0x72, 0x65, 0x65, 0x5F, 0x70, 0x5F, 0x62, 0x61, 0x63, 0x6B, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 } },
++    { (decltype(+(((D2UiCelFileStrc*)0)->pCelFile)))0x0, { 0x53, 0x70, 0x65, 0x6C, 0x6C, 0x73, 0x5C, 0x73, 0x6B, 0x6C, 0x74, 0x72, 0x65, 0x65, 0x5F, 0x62, 0x5F, 0x62, 0x61, 0x63, 0x6B, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 } },
++    { (decltype(+(((D2UiCelFileStrc*)0)->pCelFile)))0x0, { 0x53, 0x70, 0x65, 0x6C, 0x6C, 0x73, 0x5C, 0x73, 0x6B, 0x6C, 0x74, 0x72, 0x65, 0x65, 0x5F, 0x64, 0x5F, 0x62, 0x61, 0x63, 0x6B, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 } },
++    { (decltype(+(((D2UiCelFileStrc*)0)->pCelFile)))0x0, { 0x53, 0x70, 0x65, 0x6C, 0x6C, 0x73, 0x5C, 0x73, 0x6B, 0x6C, 0x74, 0x72, 0x65, 0x65, 0x5F, 0x69, 0x5F, 0x62, 0x61, 0x63, 0x6B, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 } }
++}; // 0x00724BF0
++#endif
+ #ifdef _WIN64
+ #pragma comment(linker, "/alternatename:?gaPanelCels@@3PAUD2UiCelFileStrc@@A=gData_00724BF0")
+ #else
+--- a/Source/D2Game/SKILLS/Skills.cpp
++++ b/Source/D2Game/SKILLS/Skills.cpp
+@@ -4485,7 +4485,9 @@
+ #pragma pack(pop)
+ 
+ extern "C" struct d2data_00732100_t gData_00732100; // 0x00732100
++#ifndef _WIN64
+ extern "C" struct d2data_007325B0_t gData_007325B0; // 0x007325B0
++#endif
+ 
+ extern "C" struct d2data_00732100_t gData_00732100 = {
+     (const void*)"English",
+@@ -4518,6 +4520,7 @@
+ 
+ extern const int gnMissilePatternSignX[4] = { -1, 1, 1, -1 }; // 0x006E1510
+ 
++#ifndef _WIN64
+ extern "C" struct d2data_007325B0_t gData_007325B0 = {
+     { 0x00 },
+     (const void*)(D2_UINTPTR)&SKILLS_EventFunc01_ChillingArmor,
+@@ -4553,6 +4556,62 @@
+     (const void*)(D2_UINTPTR)&SKILLITEM_EventFunc31_Reanimate,
+     { 0x00 }
+ }; // 0x007325B0
++#endif
++#ifdef _WIN64
++// x64: gpfnSkillEventCallbacks's records (pointers, 8 bytes), from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" const D2UnitEventCallbackFunction gData_007325B0[50] = {
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLS_EventFunc01_ChillingArmor,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLS_EventFunc02_FrozenArmor,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLS_EventFunc03_ShiverArmor,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLS_EventFunc04_ReflectPhysicalDamage,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLS_EventFunc05_LifeTap,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc06_AttackerTakesDamage,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc07_Knockback,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc08_Howl,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc09_Stupidity,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc10_AttackerTakesLightDamage,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc11_ApplyFireDamage,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc12_ApplyColdDamage,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc13_DamageToMana,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc14_Freeze,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc15_OpenWounds,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc16_CrushingBlow,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc17_ManaAfterKill,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc18_HealAfterDemonKill,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc19_Slow,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc20_SkillOnAttackHitKill,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc21_SkillOnGetHit,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLS_EventFunc22_AbsorbPhysicalDamage,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&D2GAME_EventFunc23,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLS_EventFunc24_EnergyShield,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLS_EventFunc25_AbsorbElementalDamage,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLS_EventFunc26_ShareDamageWithOwner,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLS_EventFunc27_Slow,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc28_HealAfterKill,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc29_RestInPeace,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc30_SkillOnDeathLevelup,
++    (const D2UnitEventCallbackFunction)(const void*)(D2_UINTPTR)&SKILLITEM_EventFunc31_Reanimate,
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)0x0,
++    (const D2UnitEventCallbackFunction)0x0
++}; // 0x007325B0
++#endif
+ #ifdef _WIN64
+ #pragma comment(linker, "/alternatename:?gpfnSkillEventCallbacks@@3QBQ6AHPEAUD2GameStrc@@HPEAUD2UnitStrc@@1PEAUD2DamageStrc@@HH@ZB=gData_007325B0")
+ #else
+--- a/Source/D2Multi/Src/ChatDlg.cpp
++++ b/Source/D2Multi/Src/ChatDlg.cpp
+@@ -6441,6 +6441,7 @@
+ 
+ D2WinControlInitStrc gtControlInit_0070D960 = { 4, 427, 187, 150, 12, 0, 0, 0, 0, 0, (D2_INTPTR)&gData_0070CD9C }; // 0x0070D960
+ 
++#ifndef _WIN64
+ extern "C" struct d2data_0070D990_t gData_0070D990 = { // 0x0070D990
+     { 0x01, 0x00, 0x00, 0x00, 0xB0, 0x01, 0x00, 0x00, 0xA2, 0x00, 0x00, 0x00, 0x9B, 0x00, 0x00, 0x00, 0x14 },
+     &CHATDLG_UseEditText,
+@@ -6449,12 +6450,18 @@
+     &gData_0070CD84,
+     { 0 }
+ };
++#endif
++#ifdef _WIN64
++// x64: gtChannelNameEditInit's records (D2WinControlInitStrc), from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" D2WinControlInitStrc gData_0070D990 = { 0x1, 0x1B0, 0xA2, 0x9B, 0x14, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))0x0, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))&CHATDLG_UseEditText, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))&gData_0070CD84, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } }; // 0x0070D990
++#endif
+ #ifdef _WIN64
+ #pragma comment(linker, "/alternatename:?gtChannelNameEditInit@@3UD2WinControlInitStrc@@A=gData_0070D990")
+ #else
+ #pragma comment(linker, "/alternatename:?gtChannelNameEditInit@@3UD2WinControlInitStrc@@A=_gData_0070D990")
+ #endif
+ 
++#ifndef _WIN64
+ extern "C" struct d2data_0070D9F0_t gData_0070D9F0 = { // 0x0070D9F0
+     { 0x04, 0x00, 0x00, 0x00, 0xB0, 0x01, 0x00, 0x00, 0x8D, 0x01, 0x00, 0x00, 0x41, 0x01, 0x00, 0x00, 0xC8 },
+     &gpBnetJoinGameScrollBarsCelFile,
+@@ -6463,6 +6470,11 @@
+     &gData_0070CD84,
+     { 0x05, 0x00, 0x00, 0x00 }
+ };
++#endif
++#ifdef _WIN64
++// x64: gtChannelListInit's records (D2WinControlInitStrc), from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" D2WinControlInitStrc gData_0070D9F0 = { 0x4, 0x1B0, 0x18D, 0x141, 0xC8, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpBnetJoinGameScrollBarsCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((void (__cdecl*)(void))&CHATDLG_ListClick), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))&gData_0070CDD0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))&gData_0070CD84, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x5 } }; // 0x0070D9F0
++#endif
+ #ifdef _WIN64
+ #pragma comment(linker, "/alternatename:?gtChannelListInit@@3UD2WinControlInitStrc@@A=gData_0070D9F0")
+ #else
+@@ -6527,6 +6539,7 @@
+ 
+ D2WinControlInitStrc gtMaxPlayersBoxImageInit = { 2, 647, 311, 33, 26, 0, 0, &gpGreyLevelBoxCelFile }; // 0x0070DF60
+ 
++#ifndef _WIN64
+ extern "C" struct d2data_0070DF90_t gData_0070DF90 = { // 0x0070DF90
+     { 0x06, 0x00, 0x00, 0x00, 0xA9, 0x02, 0x00, 0x00, 0x37, 0x01, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x1A },
+     &gpNumberGreyArrowsCelFile,
+@@ -6578,12 +6591,18 @@
+     &CHATDLG_ShowExpansionLadder,
+     { 0 }
+ };
++#endif
++#ifdef _WIN64
++// x64: gtControlInit_0070DF90's records (D2WinControlInitStrc), from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" D2WinControlInitStrc gData_0070DF90 = { 0x6, 0x2A9, 0x137, 0xF, 0x1A, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpNumberGreyArrowsCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } }; // 0x0070DF90
++#endif
+ #ifdef _WIN64
+ #pragma comment(linker, "/alternatename:?gtControlInit_0070DF90@@3UD2WinControlInitStrc@@A=gData_0070DF90")
+ #else
+ #pragma comment(linker, "/alternatename:?gtControlInit_0070DF90@@3UD2WinControlInitStrc@@A=_gData_0070DF90")
+ #endif
+ 
++#ifndef _WIN64
+ extern "C" struct d2data_0070E110_t gData_0070E110 = { // 0x0070E110
+     {
+         0x06, 0x00, 0x00, 0x00, 0xB1, 0x01, 0x00, 0x00, 0xB1, 0x01, 0x00, 0x00, 0x60, 0x00, 0x00, 0x00,
+@@ -6703,6 +6722,11 @@
+     &CHATDLG_OnIdle,
+     { 0 }
+ };
++#endif
++#ifdef _WIN64
++// x64: gtControlInit_0070E110's records (D2WinControlInitStrc), from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" D2WinControlInitStrc gData_0070E110 = { 0x6, 0x1B1, 0x1B1, 0x60, 0x20, 0x0, 0x13EF, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpBnetCancelButtonBlankCelFileB, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))&CHATDLG_OnReset, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } }; // 0x0070E110
++#endif
+ #ifdef _WIN64
+ #pragma comment(linker, "/alternatename:?gtControlInit_0070E110@@3UD2WinControlInitStrc@@A=gData_0070E110")
+ #else

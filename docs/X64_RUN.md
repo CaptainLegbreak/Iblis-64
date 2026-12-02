@@ -1,7 +1,7 @@
 # The first x64 run
 
-The x64 Game.exe (built as in docs/X64_LINK.md) reaches the 1.14d main menu in windowed GDI mode (`-w`) under
-Wine, with every MPQ loaded and the menu's sprites, fonts and blended buttons drawn. Movies play in the D3D
+The x64 Game.exe (built as in docs/X64_LINK.md) runs in windowed GDI mode (`-w`) under Wine from the 1.14d main
+menu into a single-player game in the Rogue Encampment ("How far it gets" below), with every MPQ loaded. Movies play in the D3D
 renderer (docs/X64_VIDEO.md); `-w` is GDI, which has no movie path in 1.14d.
 
     tools/x64_run.sh GAMEDIR SECONDS
@@ -26,6 +26,16 @@ script logs every exception (`WINEDEBUG=+seh`) and takes a screenshot of the vir
 | D2Common `DATATBLS_LoadGambleTxt` halt | `FOG_AddLinkCode` read its code from the stack after its first argument, so the items linker held garbage codes. | 0026 |
 | D2CMP `GfxHashRemove` | The sprite cache passed its record to the release callback through a 32-bit key. | 0026 |
 | D2Client launch states, `CURSOR_InitCursor` | Generated data read as pointer tables kept x86's 4-byte slots. | 0026 |
+| D2Client UI and chat handlers, D2Game skill callbacks | The remaining generated pointer tables (the audit below). | 0027 |
+| D2Client `SKILLS_InitGfxCaches` exit | `MEMORYSTATUS` read with 32-bit fields: the game saw too little memory and exited. | 0028 |
+| D2Game `sSrvSendGameInit` | The game table's lock and hash mask were read at x86 offsets of the Storm template; `SGAMEDATA` was smaller than `D2GameStrc`, so its clear overran. | 0028 |
+| D2Client `CHAT_HandleBnetChatMessage` | `gpClientConfig` was 0: `GAME_InitGameState` cleared x86's 0x80-byte block of client globals, which on x64 holds other globals. | 0028 |
+| D2Common `STATLIST_GetStatWithChildLists` | Stat lists were allocated with 1.14d's 0x3C bytes; the next allocation overlapped them. | 0028 |
+| D2Common `DRLGWARP_GetLevelEntryRoom` | DrlgWarp's own view of the level read the tile list at x86 offsets: no entry room. | 0028 |
+| D2Client `GFXUTIL_ResolveUnitCelContext` | A unit's gfx entry came back through the `int` half of a union. | 0028 |
+| D2Client floor drawing | The floor view is also read as a grid-light record whose seed slot was 4 bytes; the tile-record view read flags at x86 offsets. | 0028 |
+| D2CMP `CelGetHandle`, `CelDrawRleShadow` | The skill icon cel file and the shadow table crossed `int` declarations. | 0028 |
+| Chat log | Every frame printed an empty `<BattleNet>:` line: the client's view of the Battle.net function table had 4-byte unused slots, so it called the wrong function. | 0028 |
 
 The run at the menu shows one exception, a debug print (`DBG_PRINTEXCEPTION_C`), and no faults in the game's code.
 Until 0023, Wine also reported handled faults inside user32 for `WM_NCCREATE` and similar messages: the game's
@@ -35,12 +45,23 @@ window procedures took `wParam` and `lParam` as 32-bit integers, which cut the p
 ## How far it gets
 
 `tools/x64_drive.py GAMEDIR STEP...` plays clicks and keys into the windowed game (XTEST) and takes screenshots. With
-0001–0026: main menu → Single Player → character selection (the saves load and draw) → OK → the client loads its
-data tables and starts `GAME_RunGameSession` (cursor, handlers, the local game), then the session's message loop
-ends and the program exits cleanly, with no fault and no halt. That exit is the next thing to find.
+0001–0028: main menu → Single Player → character selection → OK → the Rogue Encampment, drawn (floor, walls, units,
+shadows, rain, the control panel) and playable: a click walks the barbarian. The run logs no fault.
 
-One class of fault is not finished: **generated data blobs** (`struct d2data_<ADDR>_t gData_<ADDR>`), 1.14d's bytes in
-x86 order, which typed declarations read through `/alternatename`. Where the type holds pointers, x64's 8-byte
-pointers no longer line up with the blob's 4-byte slots. 61 blobs mix byte runs and pointers; two are converted
-(0026). `tools/x64_blob.py` re-lays one as typed x64 records; an audit should list every blob whose aliased type has
-pointer members and convert them all.
+What is still wrong or unchecked there:
+
+- The life and mana globes draw empty.
+- **Link aliases with an `int` on one side and a pointer on the other.** `x64/link/link_aliases.cpp` binds 1.14d's
+  declarations to their definitions by name; 60 of those pairs pass a value as `int` on one side and as a pointer
+  on the other (a return or a parameter). Where a pointer crosses the `int` side it is cut to 32 bits. 0028 fixed
+  the four that faulted (and edited their four alias lines by hand, to the new x64 names); the rest need the same
+  look (most are debug stubs or ids that never hold a pointer).
+- **Local partial views** (`char unk0x..[N]` then a field) of shared records. The ones with a twin in `Include/`
+  were compared with the compiler's layouts and fixed; views without a twin (D2Sound's roster control and sound
+  owner, and others) still use x86 offsets until they are checked.
+- Smacker is still a stub (docs/X64_VIDEO.md).
+
+**Generated data blobs** (`struct d2data_<ADDR>_t gData_<ADDR>`, 1.14d's bytes in x86 order read through typed
+`/alternatename` views): 119 have typed views; 52 hold pointers. The ones read as records with pointers are now typed
+x64 definitions (0026, 0027); the rest were already typed, are pure pointer arrays, or hold no pointers.
+`python3 tools/x64_blob.py VIEW[:COUNT]...` converts one more.
