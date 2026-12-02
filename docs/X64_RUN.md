@@ -36,6 +36,7 @@ script logs every exception (`WINEDEBUG=+seh`) and takes a screenshot of the vir
 | D2Client floor drawing | The floor view is also read as a grid-light record whose seed slot was 4 bytes; the tile-record view read flags at x86 offsets. | 0028 |
 | D2CMP `CelGetHandle`, `CelDrawRleShadow` | The skill icon cel file and the shadow table crossed `int` declarations. | 0028 |
 | Chat log | Every frame printed an empty `<BattleNet>:` line: the client's view of the Battle.net function table had 4-byte unused slots, so it called the wrong function. | 0028 |
+| Life and mana globes drawn empty | The row-limited cel draw passed the draw-mode lookup's scratch value as the row count: argument order (x86 pushes right to left). | 0029 |
 
 The run at the menu shows one exception, a debug print (`DBG_PRINTEXCEPTION_C`), and no faults in the game's code.
 Until 0023, Wine also reported handled faults inside user32 for `WM_NCCREATE` and similar messages: the game's
@@ -45,12 +46,13 @@ window procedures took `wParam` and `lParam` as 32-bit integers, which cut the p
 ## How far it gets
 
 `tools/x64_drive.py GAMEDIR STEP...` plays clicks and keys into the windowed game (XTEST) and takes screenshots. With
-0001–0028: main menu → Single Player → character selection → OK → the Rogue Encampment, drawn (floor, walls, units,
-shadows, rain, the control panel) and playable: a click walks the barbarian. The run logs no fault.
+0001–0029: main menu → Single Player → character selection → OK → the Rogue Encampment, drawn (floor, walls, units,
+shadows, rain, the control panel and its globes) and playable: a click walks the barbarian. The run logs no fault.
+Stock 1.14d run the same way (same MPQs, same save, `-w`) draws the same control panel, globes and skill icons; the
+town's layout differs between the two runs only because each game rolls its own seed.
 
 What is still wrong or unchecked there:
 
-- The life and mana globes draw empty.
 - **Link aliases with an `int` on one side and a pointer on the other.** `x64/link/link_aliases.cpp` binds 1.14d's
   declarations to their definitions by name; 60 of those pairs pass a value as `int` on one side and as a pointer
   on the other (a return or a parameter). Where a pointer crosses the `int` side it is cut to 32 bits. 0028 fixed
