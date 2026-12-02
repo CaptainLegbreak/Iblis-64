@@ -1,0 +1,203 @@
+diff -ruN a/Source/D2Client/CORE/WINMAIN.CPP b/Source/D2Client/CORE/WINMAIN.CPP
+--- a/Source/D2Client/CORE/WINMAIN.CPP	2026-12-02 01:05:27.579331720 -0800
++++ b/Source/D2Client/CORE/WINMAIN.CPP	2026-12-02 00:43:46.575994255 -0800
+@@ -1687,9 +1687,13 @@
+ 
+ struct D2CmdLineArgStrc;
+ 
+-struct D2CmdLineArgStrc
++struct D2CmdLineArgStrc // Storm's OptionInfoStrc (SCMD.CPP), as D2SCmdParamsStrc
+ {
++#ifdef _WIN64
++    char unk0x00[0x20];
++#else
+     char unk0x00[0x18];
++#endif
+     const char* szValue;
+ };
+ 
+diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
+--- a/Source/D2Client/UI/inv.cpp	2026-12-02 01:05:27.615743003 -0800
++++ b/Source/D2Client/UI/inv.cpp	2026-12-02 00:53:21.775027622 -0800
+@@ -1558,9 +1558,13 @@
+     }
+ }
+ 
+-struct D2ClientInterfaceStrc
++struct D2ClientInterfaceStrc // D2ComInterfaceStrc (D2ComInterface.h), a table of function pointers
+ {
++#ifdef _WIN64
++    char unk0x00[0xB8]; // x64: pfnGetVersion is the 24th pointer
++#else
+     char unk0x00[0x5C];
++#endif
+     int (__cdecl* pfnGetVersion)();
+ };
+ 
+diff -ruN a/Source/D2Game/Ai/AiThink4.cpp b/Source/D2Game/Ai/AiThink4.cpp
+--- a/Source/D2Game/Ai/AiThink4.cpp	2026-12-02 01:05:27.543876958 -0800
++++ b/Source/D2Game/Ai/AiThink4.cpp	2026-12-02 01:01:00.496158359 -0800
+@@ -6697,6 +6697,11 @@
+ }
+ 
+ // 0x005EAD50
++#ifdef _WIN64
++typedef char D2ShadowArgViewCheck[((D2_UINTPTR)&((D2Unk005EAD50ArgStrc*)0)->pLimits == (D2_UINTPTR)&((D2AiTickParamStrc*)0)->pMonstatsTxt
++    && (D2_UINTPTR)&((D2Unk005EAD50CounterStrc*)0)->nFrame == (D2_UINTPTR)&((D2AiControlStrc*)0)->dwAiParam
++    && (D2_UINTPTR)&((D2Unk005EAD50LimitsStrc*)0)->nMin == 0x82) ? 1 : -1];
++#endif
+ int __fastcall AITHINK_ShadowWarriorCheckUseSkill(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2SkillStrc* pSkill, int nSkillId, int nUnused, D2Unk005EAD50ArgStrc* pArg)
+ {
+     if (pSkill && pTarget && pArg)
+diff -ruN a/Source/D2Game/ITEMS/ItemMode.cpp b/Source/D2Game/ITEMS/ItemMode.cpp
+--- a/Source/D2Game/ITEMS/ItemMode.cpp	2026-12-02 01:05:27.310728085 -0800
++++ b/Source/D2Game/ITEMS/ItemMode.cpp	2026-12-02 00:50:29.409063025 -0800
+@@ -462,6 +462,36 @@
+ int __fastcall GAME_GetUnitGUID(D2UnitStrc* pUnit); // 0x00451F50
+ 
+ 
++#ifdef _WIN64
++// x64: these views of D2StaticPathStrc and D2UnitStrc take the records' x64 offsets (checked below).
++struct StaticPath
++{
++    unsigned char pad00[16];
++    int x;
++    int y;
++};
++
++struct Unit
++{
++    int type;
++    int classId;
++    unsigned char pad08[8];
++    int id;
++    int mode;
++    unsigned char pad18[40];
++    StaticPath* path;
++    unsigned char pad48[72];
++    void* inventory;
++    unsigned char pad98[140];
++    unsigned int flags;
++};
++typedef char D2ItemModeUnitViewCheck[((D2_UINTPTR)&((Unit*)0)->id == (D2_UINTPTR)&((D2UnitStrc*)0)->dwUnitId
++    && (D2_UINTPTR)&((Unit*)0)->mode == (D2_UINTPTR)&((D2UnitStrc*)0)->dwAnimMode
++    && (D2_UINTPTR)&((Unit*)0)->path == (D2_UINTPTR)&((D2UnitStrc*)0)->pStaticPath
++    && (D2_UINTPTR)&((Unit*)0)->inventory == (D2_UINTPTR)&((D2UnitStrc*)0)->pInventory
++    && (D2_UINTPTR)&((Unit*)0)->flags == (D2_UINTPTR)&((D2UnitStrc*)0)->dwFlags
++    && (D2_UINTPTR)&((StaticPath*)0)->x == (D2_UINTPTR)&((D2StaticPathStrc*)0)->nXPos) ? 1 : -1];
++#else
+ struct StaticPath
+ {
+     unsigned char pad00[12];
+@@ -483,12 +513,20 @@
+     unsigned char pad64[96];
+     unsigned int flags;
+ };
++#endif
+ 
+-struct Game
++struct Game // the game record (D2GameStrc) as these functions read it
+ {
++#ifdef _WIN64
++    unsigned char pad00[148]; // x64: bExpansion's offset in Include's D2GameStrc
++#else
+     unsigned char pad00[112];
++#endif
+     int expansion;
+ };
++#ifdef _WIN64
++typedef char D2ItemModeGameViewCheck[((D2_UINTPTR)&((Game*)0)->expansion == (D2_UINTPTR)&((D2GameStrc*)0)->bExpansion) ? 1 : -1];
++#endif
+ 
+ extern "C" void __fastcall D2GAME_UpdateClientItem(void*, Unit*, Unit*, unsigned int); // 0x0053D010
+ 
+diff -ruN a/Source/D2Launch/Src/CharSel.cpp b/Source/D2Launch/Src/CharSel.cpp
+--- a/Source/D2Launch/Src/CharSel.cpp	2026-12-02 01:05:27.602622166 -0800
++++ b/Source/D2Launch/Src/CharSel.cpp	2026-12-02 00:49:56.542823686 -0800
+@@ -443,7 +443,11 @@
+     int nState;                                             // 0x019
+     char unk0x01D[0x1F3];
+     char nMode;                                             // 0x210
++#ifdef _WIN64
++    char unk0x211[0x198]; // x64: D2ConfigStrc's two pointers (0x211, 0x225) are 8 bytes, so what follows moves 8
++#else
+     char unk0x211[0x190];
++#endif
+     unsigned char aFlags[16];                               // 0x3A1
+     unsigned char aColors[16];                              // 0x3B1
+     char nLevel;                                            // 0x3C1
+diff -ruN a/Source/Include/D2AiCallbackArgs.h b/Source/Include/D2AiCallbackArgs.h
+--- a/Source/Include/D2AiCallbackArgs.h	2026-12-01 14:38:53.380048412 -0800
++++ b/Source/Include/D2AiCallbackArgs.h	2026-12-02 01:01:00.494550622 -0800
+@@ -188,9 +188,15 @@
+     int nCounter;
+ };
+ 
++// x64: the three views below stand for D2AiControlStrc, D2MonStatsTxt and D2AiTickParamStrc (AiThink4.cpp checks
++// them), whose pointers move the viewed fields.
+ struct D2Unk005EAD50CounterStrc
+ {
++#ifdef _WIN64
++    char unused0x00[0x1C];
++#else
+     char unused0x00[0x14];
++#endif
+     int nFrame;
+     int nValue;
+     int nBase;
+@@ -206,6 +212,10 @@
+ struct D2Unk005EAD50ArgStrc
+ {
+     D2Unk005EAD50CounterStrc* pCounter;
++#ifdef _WIN64
++    char unused0x04[0x20];
++#else
+     char unused0x04[0x18];
++#endif
+     D2Unk005EAD50LimitsStrc* pLimits;
+ };
+diff -ruN a/Source/Include/D2SCmdArgs.h b/Source/Include/D2SCmdArgs.h
+--- a/Source/Include/D2SCmdArgs.h	2026-12-01 14:38:53.419486085 -0800
++++ b/Source/Include/D2SCmdArgs.h	2026-12-02 00:43:41.933734447 -0800
+@@ -12,6 +12,10 @@
+ 
+ struct D2SCmdParamsStrc
+ {
++#ifdef _WIN64
++    char unk0x00[0x20]; // x64: Storm's OptionInfoStrc puts its value after the pointer-wide name and target
++#else
+     char unk0x00[0x18]; // 0x00: the option's flags, id, name, target and two parameters (Storm's OptionInfoStrc)
++#endif
+     const char* szValue; // 0x18
+ };
+diff -ruN a/Source/Storm/SOURCE/SCMD.CPP b/Source/Storm/SOURCE/SCMD.CPP
+--- a/Source/Storm/SOURCE/SCMD.CPP	2026-12-02 01:05:27.365698131 -0800
++++ b/Source/Storm/SOURCE/SCMD.CPP	2026-12-02 00:43:41.933141660 -0800
+@@ -105,7 +105,15 @@
+     void* pTarget;
+     int nParam24;
+     int nParam28;
++#ifdef _WIN64
++    union // x64: the option's string (CMDDEF's szValue) is pointer-wide; x86 copies it through the int
++    {
++        int nValue;
++        char* szValue;
++    };
++#else
+     int nValue;
++#endif
+ };
+ 
+ struct CMDDEF : TSLinkedNode<CMDDEF>
+@@ -514,7 +522,11 @@
+         info.pTarget = pOption->pTarget;
+         info.nParam24 = pOption->nParam24;
+         info.nParam28 = pOption->nParam28;
++#ifdef _WIN64
++        info.szValue = pOption->szValue;
++#else
+         info.nValue = pOption->nValue;
++#endif
+         if (!pOption->pfnCallback(&info, szString))
+             return 0;
+     }

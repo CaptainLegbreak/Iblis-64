@@ -56,9 +56,9 @@ What is still wrong or unchecked there:
 - **Link aliases with an `int` on one side and a pointer on the other** are reviewed (docs/X64_ALIASES.md). The 10
   where a pointer really crossed the `int` were fixed in 0028, 0030 and 0031. The other 50 carry integers, are never
   read, or (Warden) can't run on x64.
-- **Local partial views** (`char unk0x..[N]` then a field) of shared records. The ones with a twin in `Include/`
-  were compared with the compiler's layouts and fixed; views without a twin (D2Sound's roster control and sound
-  owner, and others) still use x86 offsets until they are checked.
+- **Local partial views** (`char unk0x..[N]` then a field) of shared records are reviewed (docs/X64_VIEWS.md,
+  `tools/x64_views.py`): the ones with a twin in `Include/` were fixed in 0028 and 0030, the others in 0032; the
+  Battle.net-only views wait until Battle.net is looked at.
 - Smacker is still a stub (docs/X64_VIDEO.md).
 
 **Generated data blobs** (`struct d2data_<ADDR>_t gData_<ADDR>`, 1.14d's bytes in x86 order read through typed
