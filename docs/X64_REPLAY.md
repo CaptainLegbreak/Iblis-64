@@ -1,13 +1,13 @@
 # Replays on x64 (PLAN step 6)
 
-The judge for this port (CLAUDE.md): Iblis-Engine's replay cases, run once against **stock 1.14d** and once against
-the **x64 build**, must print the same lines. Iblis-Engine's docs/REPLAY.md describes the cases and the two runners.
+The judge for this port (CLAUDE.md): the replay cases of the 32-bit port's harness (x86/tools/replay), run once against **stock 1.14d** and once against
+the **x64 build**, must print the same lines. docs/REPLAY.md describes the cases and the two runners.
 
-- **Stock 1.14d:** Iblis-Engine's 32-bit `replay_oracle.exe`. It maps the user's own Game.exe into its process and
+- **Stock 1.14d:** the 32-bit build's `replay_oracle.exe` (x86/build.cmake with `-DIBLIS_REPLAY=ON`). It maps the user's own Game.exe into its process and
   calls the game's functions at their 1.14d addresses.
 - **x64:** `build/replay_engine.exe` (CMake target `replay_engine`, on by default). It links the x64 game as `Game`
   links it (every module whole, the link lists, the patches) and calls the same functions by name.
-  `tools/replay/` holds Iblis-Engine's case code (`cases.cpp`, `entry_points.h`, `engine.cpp`, `compare.py`) with
+  `tools/replay/` holds the harness's case code (`cases.cpp`, `entry_points.h`, `engine.cpp`, `compare.py`) with
   two changes: the include paths point at the patched tree, and the `crt` and `eax` cases are left out (they
   measure the 2005 x86 runtime and the x86 `eax` register, which x64 doesn't have). `engine_crash.cpp` reports a
   crash with x64 unwinding.
@@ -16,7 +16,8 @@ the **x64 build**, must print the same lines. Iblis-Engine's docs/REPLAY.md desc
 
     tools/x64_replay.sh ORACLE_EXE GAMEDIR OUTDIR [CASE...]
 
-`ORACLE_EXE` is Iblis-Engine's `replay_oracle.exe`. `GAMEDIR` holds the user's 1.14d Game.exe and MPQs (d2data,
+`ORACLE_EXE` is the 32-bit build's `replay_oracle.exe`. `RUNNER` picks the runner to check: the x64 build's by
+default, or the 32-bit port's `replay_engine.exe`, which also runs `crt` and `eax`. `GAMEDIR` holds the user's 1.14d Game.exe and MPQs (d2data,
 d2exp, d2sfx, Patch_D2). Each case writes `o_CASE.txt` (stock) and `e_CASE.txt` (x64) in `OUTDIR`, and
 `tools/replay/compare.py` names the first differing line. The script exits 1 if any case differs.
 
