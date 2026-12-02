@@ -1,0 +1,15 @@
+diff -ruN a/Source/Fog/Src/ErrorManager.cpp b/Source/Fog/Src/ErrorManager.cpp
+--- a/Source/Fog/Src/ErrorManager.cpp	2026-12-01 18:36:49.563831628 -0800
++++ b/Source/Fog/Src/ErrorManager.cpp	2026-12-01 18:36:49.166878767 -0800
+@@ -3838,7 +3838,11 @@
+     void* pMemory = VirtualAlloc(0, pPool->nChunkSize, 0x1000, 4);
+     if (pBlock && pMemory)
+     {
++#ifdef _WIN64
++        memset(&pBlock->nUsed, 0, (char*)(&pBlock->pNext + 1) - (char*)&pBlock->nUsed); // x64: the padding after nUsed too
++#else
+         memset(&pBlock->nUsed, 0, sizeof(pBlock->nUsed) + sizeof(pBlock->pPrev) + sizeof(pBlock->pNext));
++#endif
+         pBlock->pUsedBits = (unsigned int*)(pBlock + 1);
+         memset(pBlock->pUsedBits, 0, nBitsSize);
+         pBlock->pMemory = pMemory;

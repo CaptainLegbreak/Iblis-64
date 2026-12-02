@@ -1,0 +1,153 @@
+diff -ruN a/Source/D2CMP/SRC/CelCmp.cpp b/Source/D2CMP/SRC/CelCmp.cpp
+--- a/Source/D2CMP/SRC/CelCmp.cpp	2026-12-01 18:41:00.190266699 -0800
++++ b/Source/D2CMP/SRC/CelCmp.cpp	2026-12-01 18:40:51.465131943 -0800
+@@ -344,7 +344,7 @@
+ 
+ extern const CELFILECONVERTFN gpfCelFileConvert[]; // 0x006E3690
+ 
+-typedef void(__fastcall* CELDRAWFN)(D2CelStrc* pCel, unsigned char* pDst, int nX, int nArg4, int nArg5, int nPitch, int nSkipRows, int nRows, int nArg9, int nArg10, int nArg13);
++typedef void(__fastcall* CELDRAWFN)(D2CelStrc* pCel, unsigned char* pDst, int nX, int nArg4, int nArg5, int nPitch, int nSkipRows, int nRows, D2_INTPTR nArg9, D2_INTPTR nArg10, D2_INTPTR nArg13);
+ 
+ extern const CELDRAWFN gpfnCelDraw[]; // 0x006E3688
+ 
+@@ -1519,7 +1519,7 @@
+ }
+ 
+ // 0x006014C0
+-void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, int nArg10, D2_INTPTR nArg11)
++void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, D2_INTPTR nArg10, D2_INTPTR nArg11)
+ {
+     D2CelFileStrc* pCelFile = (D2CelFileStrc*)pContext->pCelFile;
+     if (pCelFile)
+@@ -1620,7 +1620,7 @@
+ }
+ 
+ // 0x00601650
+-void __stdcall CelDrawEx(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nClipTop, int nClipRows, int nArg13)
++void __stdcall CelDrawEx(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, D2_INTPTR nArg10, int nClipTop, int nClipRows, D2_INTPTR nArg13)
+ {
+     D2CelFileStrc* pCelFile = (D2CelFileStrc*)pContext->pCelFile;
+     if (pCelFile)
+diff -ruN a/Source/D2CMP/SRC/SpriteCache.cpp b/Source/D2CMP/SRC/SpriteCache.cpp
+--- a/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-01 18:41:00.222293323 -0800
++++ b/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-01 18:40:51.464760882 -0800
+@@ -142,7 +142,7 @@
+ 
+ extern const CELFILECELLOPFN gpfnCelFileCellOp[]; // 0x006E3698
+ 
+-typedef void(__fastcall* CELDRAWFN)(D2CelStrc* pCel, unsigned char* pDst, int nX, int nArg4, int nArg5, int nPitch, int nSkipRows, int nRows, int nArg9, int nArg10, int nArg13);
++typedef void(__fastcall* CELDRAWFN)(D2CelStrc* pCel, unsigned char* pDst, int nX, int nArg4, int nArg5, int nPitch, int nSkipRows, int nRows, D2_INTPTR nArg9, D2_INTPTR nArg10, D2_INTPTR nArg13);
+ 
+ extern const CELDRAWFN gpfnCelDraw[]; // 0x006E3688
+ 
+diff -ruN a/Source/D2DDraw/D2DDraw.h b/Source/D2DDraw/D2DDraw.h
+--- a/Source/D2DDraw/D2DDraw.h	2026-12-01 18:41:00.081413932 -0800
++++ b/Source/D2DDraw/D2DDraw.h	2026-12-01 18:40:51.462452647 -0800
+@@ -27,7 +27,7 @@
+ int __fastcall FOG_Free(void* pFree, const char* szFile, int nLine, int n0); // 0x0040B3C0
+ unsigned char __stdcall GetClosestColor(const unsigned char* pPalette, unsigned int nCount, int nC0, int nC1, int nC2); // 0x00605210
+ void __fastcall DDCORE_DDrawLogError(const char* szWhere, int hResult); // 0x005103B0
+-void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, int nArg10, D2_INTPTR nArg11); // 0x006014C0
++void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, D2_INTPTR nArg10, D2_INTPTR nArg11); // 0x006014C0
+ void* __fastcall FOG_Alloc(int nSize, const char* szFile, int nLine, int n0); // 0x0040B380
+ 
+ #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
+diff -ruN a/Source/D2DDraw/Unknown_00511DF0.cpp b/Source/D2DDraw/Unknown_00511DF0.cpp
+--- a/Source/D2DDraw/Unknown_00511DF0.cpp	2026-12-01 18:41:00.081941444 -0800
++++ b/Source/D2DDraw/Unknown_00511DF0.cpp	2026-12-01 18:40:51.465676682 -0800
+@@ -130,7 +130,7 @@
+ 
+     const int nGamma = (unsigned char)dwGamma;
+     unsigned char* pGammaTable = 0;
+-    const int nCaps = DDCORE_GetDrawModePalette(nDrawMode, (int*)&dwGamma);
++    const D2_INTPTR nCaps = DDCORE_GetDrawModePalette(nDrawMode, (int*)&dwGamma);
+     if (nGamma != 0xFF)
+         pGammaTable = gpGfxPaletteView->pShadowLightGammaPalettes[nGamma >> 3];
+     if (nDrawMode == 7)
+@@ -172,7 +172,7 @@
+         unsigned char* pGammaTable = 0;
+         unsigned char* pPaletteTable = 0;
+         int nType;
+-        const int nCaps = DDCORE_GetDrawModePalette(nDrawMode, &nType);
++        const D2_INTPTR nCaps = DDCORE_GetDrawModePalette(nDrawMode, &nType);
+         const int nGamma = (unsigned char)dwGamma;
+         if (nGamma != 0xFF)
+             pGammaTable = gpGfxPaletteView->pShadowLightGammaPalettes[nGamma >> 3];
+diff -ruN a/Source/D2Gdi/D2Gdi.h b/Source/D2Gdi/D2Gdi.h
+--- a/Source/D2Gdi/D2Gdi.h	2026-12-01 18:41:00.261918015 -0800
++++ b/Source/D2Gdi/D2Gdi.h	2026-12-01 18:40:51.462677885 -0800
+@@ -39,7 +39,7 @@
+ int __stdcall D2CMPSpriteValidate(D2GfxDataStrc* context, int async, int flags); // 0x006001F0
+ void __cdecl GDICORE_CreateGraphicFont(); // 0x006C8930
+ void __fastcall GDICORE_SetResolution(int nArg); // 0x006C82D0
+-void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, int nArg10, D2_INTPTR nArg11); // 0x006014C0
++void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, D2_INTPTR nArg10, D2_INTPTR nArg11); // 0x006014C0
+ #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
+ #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
+ struct D2BitmapInfoStrc
+diff -ruN a/Source/D2Gdi/Src/gdiCore.cpp b/Source/D2Gdi/Src/gdiCore.cpp
+--- a/Source/D2Gdi/Src/gdiCore.cpp	2026-12-01 18:41:00.262174553 -0800
++++ b/Source/D2Gdi/Src/gdiCore.cpp	2026-12-01 18:40:51.465473473 -0800
+@@ -119,7 +119,7 @@
+ int __stdcall CelGetOffsetY(D2CelStrc* pCel);                                                               // 0x00601950
+ 
+ 
+-void __stdcall CelDrawEx(D2GfxDataStrc* pContext, int nX, int nY, int nOriginX, int nModeWidth, unsigned char* pBuffer, int nHeight, int nWidth, int nArg9, int nCaps, int nSkipTop, int nDrawHeight, int nArg13); // 0x00601650
++void __stdcall CelDrawEx(D2GfxDataStrc* pContext, int nX, int nY, int nOriginX, int nModeWidth, unsigned char* pBuffer, int nHeight, int nWidth, D2_INTPTR nArg9, D2_INTPTR nCaps, int nSkipTop, int nDrawHeight, D2_INTPTR nArg13); // 0x00601650
+ 
+ void __stdcall CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, unsigned char* pShadowTable, int nArg10); // 0x00601730
+ 
+@@ -727,7 +727,7 @@
+ 
+     const int nGamma = (unsigned char)dwGamma;
+     unsigned char* pGammaTable = 0;
+-    const int nCaps = GDICORE_GetSetting(nDrawMode, (int*)&dwGamma);
++    const D2_INTPTR nCaps = GDICORE_GetSetting(nDrawMode, (int*)&dwGamma);
+     if (nGamma != 0xFF)
+         pGammaTable = gpGfxPaletteView->pShadowLightGammaPalettes[nGamma >> 3];
+     if (nDrawMode == 7)
+@@ -752,7 +752,7 @@
+         unsigned char* pGammaTable = 0;
+         unsigned char* pPaletteTable = 0;
+         int nType;
+-        const int nCaps = GDICORE_GetSetting(nDrawMode, &nType);
++        const D2_INTPTR nCaps = GDICORE_GetSetting(nDrawMode, &nType);
+         const int nGamma = (unsigned char)dwGamma;
+         if (nGamma != 0xFF)
+             pGammaTable = gpGfxPaletteView->pShadowLightGammaPalettes[nGamma >> 3];
+diff -ruN a/Source/D2Glide/D2Glide.h b/Source/D2Glide/D2Glide.h
+--- a/Source/D2Glide/D2Glide.h	2026-12-01 18:41:00.085859930 -0800
++++ b/Source/D2Glide/D2Glide.h	2026-12-01 18:40:51.462147944 -0800
+@@ -69,7 +69,7 @@
+ void __cdecl sub_00509AA0_GlideSuspend(); // 0x00509AA0
+ void __fastcall GLVERTEX_SetVertexAmbientColor(D2GlideSpriteVertexStrc* pVertex, unsigned char nShade); // 0x0050DBE0
+ void __fastcall GLIDE_BindTileTexture(D2GlideTileStrc* pTile); // 0x0050FBD0
+-void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, int nArg10, D2_INTPTR nArg11); // 0x006014C0
++void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, D2_INTPTR nArg10, D2_INTPTR nArg11); // 0x006014C0
+ void* __fastcall FOG_Alloc(int nSize, const char* szFile, int nLine, int n0); // 0x0040B380
+ 
+ #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
+diff -ruN a/Source/Include/D2CMPApi.h b/Source/Include/D2CMPApi.h
+--- a/Source/Include/D2CMPApi.h	2026-12-01 14:38:53.406875353 -0800
++++ b/Source/Include/D2CMPApi.h	2026-12-01 18:40:51.463429430 -0800
+@@ -26,7 +26,7 @@
+ void __cdecl D2CMP_LoadItemPalShifts(); // 0x00600B80
+ int __fastcall DATATBLS_CallFree(void* pMemory); // 0x00600C60
+ void __stdcall CelFileNormalize(D2CelFileStrc* pFile, D2CelFileStrc** ppOutFile, const char* szFile, int nLine, int nSpecVersion, int nUnused); // 0x00601340
+-void __stdcall CelDrawEx(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nClipTop, int nClipRows, int nArg13); // 0x00601650
++void __stdcall CelDrawEx(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, D2_INTPTR nArg10, int nClipTop, int nClipRows, D2_INTPTR nArg13); // 0x00601650
+ void __stdcall CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY, int nClipLeft, int nClipRight, unsigned char* pBuffer, int nHeightLimit, int nPitch, int nTable, int nColor); // 0x00601730
+ D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pCelContext); // 0x00601840
+ int __stdcall CelGetWidth(D2CelStrc* pCel); // 0x006018C0
+diff -ruN a/Source/Include/D2CMPDecls.h b/Source/Include/D2CMPDecls.h
+--- a/Source/Include/D2CMPDecls.h	2026-12-01 18:41:00.107620924 -0800
++++ b/Source/Include/D2CMPDecls.h	2026-12-01 18:40:51.461710244 -0800
+@@ -38,7 +38,7 @@
+ void __stdcall D2CMPPalShiftSetAct(int nMode); // 0x00600C00
+ int __stdcall CelGameDirToFileDir(int nDirection, unsigned int nDirections); // 0x00600C90
+ int __stdcall D2CMPSpriteCanConvertDirections(int nDirections, int nNewDirections); // 0x00600D30
+-void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, int nArg10, D2_INTPTR nArg11); // 0x006014C0
++void __stdcall CelDraw(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, D2_INTPTR nArg9, D2_INTPTR nArg10, D2_INTPTR nArg11); // 0x006014C0
+ void __stdcall TileLibraryAddProject(D2TileLibraryHeaderStrc** ptTileLibrary, const char* szFilePath); // 0x00604A40
+ int __stdcall TileLibraryGetTiles(D2TileLibraryHashStrc** ppProjects, int nOrientation, int nMainIndex, int nSubIndex, D2TileLibraryEntryStrc** ppTiles, int nMaxTiles); // 0x00604AE0
+ int __fastcall FASTCMP_LoadPcxPalette(const char* szFileName); // 0x00605340

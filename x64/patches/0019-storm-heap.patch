@@ -1,0 +1,195 @@
+diff -ruN a/Source/Include/D2StormTypes.h b/Source/Include/D2StormTypes.h
+--- a/Source/Include/D2StormTypes.h	2026-12-01 18:28:59.792963120 -0800
++++ b/Source/Include/D2StormTypes.h	2026-12-01 18:07:21.634502120 -0800
+@@ -36,7 +36,11 @@
+     union
+     {
+         D2SMemBlockSigStrc tSig; // 0x04
++#ifdef _WIN64
++        unsigned int nNextFree; // 0x04: x64: the next free block, as its offset from the heap (0: none); SMEM.CPP
++#else
+         D2SMemBlockStrc* pNextFree; // 0x04
++#endif
+     };
+ };
+ 
+@@ -63,7 +67,11 @@
+     unsigned int nCommitted; // 0x2C
+     unsigned int nReserved; // 0x30
+     unsigned int nLargeBytes; // 0x34
++#ifdef _WIN64
++    unsigned int apFree[9]; // 0x38: x64: offsets from the heap, as the blocks' links are (SMEM.CPP)
++#else
+     D2SMemBlockStrc* apFree[9]; // 0x38
++#endif
+     int nLine; // 0x5C
+     char szFile[4]; // 0x60
+ };
+diff -ruN a/Source/Storm/SOURCE/SMEM.CPP b/Source/Storm/SOURCE/SMEM.CPP
+--- a/Source/Storm/SOURCE/SMEM.CPP	2026-12-01 18:28:59.669204858 -0800
++++ b/Source/Storm/SOURCE/SMEM.CPP	2026-12-01 18:28:59.492618252 -0800
+@@ -31,6 +31,21 @@
+ }
+ #endif
+ 
++// x64: a block header stays 8 bytes, as 1.14d's, so a free block's link to the next one is kept in its 4 bytes as
++// an offset from the heap (a heap is one reservation of at most 512 MB), and so are the free-list heads. On 32 bits
++// a link is the pointer.
++#ifdef _WIN64
++typedef unsigned int SMEMLINK;
++#define SMEM_BLOCK_AT(pHeap, nLink) ((nLink) ? (D2SMemBlockStrc*)((char*)(pHeap) + (nLink)) : (D2SMemBlockStrc*)0)
++#define SMEM_LINK_TO(pHeap, pBlock) ((pBlock) ? (unsigned int)((char*)(pBlock) - (char*)(pHeap)) : 0u)
++#define SMEM_NEXT(pBlock) ((pBlock)->nNextFree)
++#else
++typedef D2SMemBlockStrc* SMEMLINK;
++#define SMEM_BLOCK_AT(pHeap, nLink) (nLink)
++#define SMEM_LINK_TO(pHeap, pBlock) (pBlock)
++#define SMEM_NEXT(pBlock) ((pBlock)->pNextFree)
++#endif
++
+ enum D2SMemBlockFlags
+ {
+     SMEM_BLOCK_SENTINEL = 0x01,
+@@ -218,9 +233,17 @@
+     if (!VirtualAlloc(pHeap, nCommit, 0x1000, 4))
+         FatalMemoryError(8, szFile, nLine);
+     nNameSize = (szFile ? SStrLen(szFile) : 0) + 1;
++#ifdef _WIN64
++    // x64: the header is the x64 D2SMemHeapStrc up to its name, and the first block starts 8-aligned (1.14d's 0x63
++    // is the 32-bit offset of szFile, 0x60, plus 3, then 4-aligned)
++    nHeaderSize = nNameSize + (unsigned int)(D2_UINTPTR)&((D2SMemHeapStrc*)0)->szFile + 3;
++    if (nHeaderSize & 7)
++        nHeaderSize += 8 - (nHeaderSize & 7);
++#else
+     nHeaderSize = nNameSize + 0x63;
+     if (nHeaderSize & 3)
+         nHeaderSize += 4 - (nHeaderSize & 3);
++#endif
+     pHeap->dwId = dwId;
+     pHeap->pNext = gapFreeBlocks_007768B8[nLockIndex];
+     _ReadWriteBarrier();
+@@ -335,22 +358,22 @@
+     pBlock->nPadding = 0;
+     if (pHeap->pEnd == pNext)
+     {
+-        pBlock->pNextFree = 0;
++        SMEM_NEXT(pBlock) = 0;
+         pHeap->pEnd = pBlock;
+     }
+     else
+     {
+         pNext->flags |= SMEM_BLOCK_PREVFREE;
+         unsigned int nIndex = GetFreeListIndex(pBlock->bytes);
+-        pBlock->pNextFree = pHeap->apFree[nIndex];
+-        pHeap->apFree[nIndex] = pBlock;
++        SMEM_NEXT(pBlock) = pHeap->apFree[nIndex];
++        pHeap->apFree[nIndex] = SMEM_LINK_TO(pHeap, pBlock);
+         if ((pBlock->flags & SMEM_BLOCK_PREVFREE) || (pNext->flags & SMEM_BLOCK_FREE))
+             pHeap->nFragments += 1;
+     }
+     if (!pHeap->nBlocks)
+     {
+         pHeap->pEnd = pHeap->pFirst;
+-        D2SMemBlockStrc** ppFree = pHeap->apFree;
++        SMEMLINK* ppFree = pHeap->apFree;
+         ppFree[0] = 0;
+         ppFree[1] = 0;
+         ppFree[2] = 0;
+@@ -423,8 +446,8 @@
+         pFree->nPadding = 0;
+         pFree->flags = SMEM_BLOCK_FREE;
+         unsigned int nIndex = GetFreeListIndex(pFree->bytes);
+-        pFree->pNextFree = pHeap->apFree[nIndex];
+-        pHeap->apFree[nIndex] = pFree;
++        SMEM_NEXT(pFree) = pHeap->apFree[nIndex];
++        pHeap->apFree[nIndex] = SMEM_LINK_TO(pHeap, pFree);
+         return;
+     }
+     pNext->flags &= ~SMEM_BLOCK_PREVFREE;
+@@ -738,8 +761,8 @@
+     unsigned int nIndex = nShifted < 8 ? nShifted : 8;
+     if (pHeap->nFragments >= 4 && !pHeap->apFree[nIndex])
+         RebuildFreeLists(pHeap);
+-    D2SMemBlockStrc** ppBest = 0;
+-    D2SMemBlockStrc** ppLink;
++    SMEMLINK* ppBest = 0;
++    SMEMLINK* ppLink;
+     D2SMemBlockStrc* pFree;
+     unsigned int nBestDiff = 0x7FFFFFFF;
+     if (!pHeap->apFree[nIndex])
+@@ -753,12 +776,12 @@
+             ++ppLink;
+             ++i;
+         } while (!*ppLink);
+-        pFree = *ppLink;
++        pFree = SMEM_BLOCK_AT(pHeap, *ppLink);
+     }
+     else
+     {
+         ppLink = &pHeap->apFree[nIndex];
+-        pFree = *ppLink;
++        pFree = SMEM_BLOCK_AT(pHeap, *ppLink);
+     }
+     if (pFree)
+     {
+@@ -774,17 +797,17 @@
+                     break;
+                 nThreshold += 4;
+             }
+-            ppLink = &(*ppLink)->pNextFree;
+-            pFree = *ppLink;
++            ppLink = &SMEM_NEXT(SMEM_BLOCK_AT(pHeap, *ppLink));
++            pFree = SMEM_BLOCK_AT(pHeap, *ppLink);
+         } while (pFree);
+     }
+     int bPrevFree = 0;
+     D2SMemBlockStrc* pResult;
+     if (ppBest)
+     {
+-        pResult = *ppBest;
++        pResult = SMEM_BLOCK_AT(pHeap, *ppBest);
+         bPrevFree = ((pResult->flags) & SMEM_BLOCK_PREVFREE) != 0;
+-        *ppBest = pResult->pNextFree;
++        *ppBest = SMEM_NEXT(pResult);
+         D2SMemBlockStrc* pNext = (D2SMemBlockStrc*)((char*)pResult + pResult->bytes);
+         if (pHeap->nFragments && (bPrevFree || (pNext != pHeap->pEnd && (pNext->flags & SMEM_BLOCK_FREE))))
+             pHeap->nFragments -= 1;
+@@ -1073,7 +1096,7 @@
+ // 0x00411DC0
+ static void RebuildFreeLists(D2SMemHeapStrc* pHeap)
+ {
+-    D2SMemBlockStrc** apTail[9];
++    SMEMLINK* apTail[9];
+     apTail[0] = &pHeap->apFree[0];
+     apTail[1] = &pHeap->apFree[1];
+     apTail[2] = &pHeap->apFree[2];
+@@ -1088,7 +1111,7 @@
+     {
+         if (!(pBlock->flags & SMEM_BLOCK_FREE))
+             continue;
+-        pBlock->pNextFree = 0;
++        SMEM_NEXT(pBlock) = 0;
+         if (pPrev)
+         {
+             unsigned short wPrevSize = pPrev->bytes;
+@@ -1104,16 +1127,16 @@
+                 }
+             }
+             unsigned int nIndex = GetFreeListIndex(nPrevSize);
+-            *apTail[nIndex] = pPrev;
+-            apTail[nIndex] = &pPrev->pNextFree;
++            *apTail[nIndex] = SMEM_LINK_TO(pHeap, pPrev);
++            apTail[nIndex] = &SMEM_NEXT(pPrev);
+         }
+         pPrev = pBlock;
+     }
+     if (pPrev)
+     {
+         unsigned int nIndex = GetFreeListIndex(pPrev->bytes);
+-        *apTail[nIndex] = pPrev;
+-        apTail[nIndex] = &pPrev->pNextFree;
++        *apTail[nIndex] = SMEM_LINK_TO(pHeap, pPrev);
++        apTail[nIndex] = &SMEM_NEXT(pPrev);
+     }
+     *apTail[0] = 0;
+     *apTail[1] = 0;
