@@ -323,6 +323,8 @@ def code_references(obj_path):
     return out
 
 _STRUCTS = None
+STRUCT_ROOT = "Source"                          # where struct definitions are read (tools/abi64.py: x64/tree)
+PTR = 4                                         # a pointer's size in a struct (tools/abi64.py: 8)
 _PRIM = {"char": 1, "bool": 1, "short": 2, "wchar_t": 2, "int": 4, "long": 4, "float": 4, "double": 8,
          "__int64": 8, "BYTE": 1, "WORD": 2, "DWORD": 4, "BOOL": 4, "UINT": 4, "ULONG": 4, "LONG": 4}
 
@@ -332,7 +334,7 @@ def _struct_index():
     global _STRUCTS
     if _STRUCTS is None:
         _STRUCTS = {}
-        for dp, _, fs in os.walk("Source"):
+        for dp, _, fs in os.walk(STRUCT_ROOT):
             for f in fs:
                 if not f.endswith((".h", ".cpp", ".H", ".CPP")):
                     continue
@@ -395,7 +397,7 @@ def _fields(body):
             n *= int(a)
         decl = re.sub(r"\[\w+\]", "", decl)
         if "*" in decl:
-            out.append((4 * n, 4))
+            out.append((PTR * n, PTR))
             continue
         words = [w for w in re.sub(r"\b(const|volatile|unsigned|signed|struct|union)\b", " ", decl).split()]
         if len(words) < 2:

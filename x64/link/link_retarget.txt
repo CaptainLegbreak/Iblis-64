@@ -6,6 +6,12 @@
 ?gaTexturePools@@3PAUD2TexturePoolStrc@@A iblis_bss_00970E90 0x1C
 ?gapTextures@@3PAPEAUD2D3DTextureStrc@@A ?gSmallPool@@3UBufferPool@@A 0x18
 ?gatReplyEntries@@3PAUD2LaunchReplyEntryStrc@@A iblis_bss_0077BDC4 0x5
+?gdwBitMask5@@3HB ?gdwBitMasks@@3QBIB 0x14
+?gdwBitMask7@@3IB ?gdwBitMasks@@3QBIB 0x1C
+?gdwTitleMaskA@@3IB ?gdwBitMasks@@3QBIB 0x18
+?gnFlagClear0@@3HB ?gdwInvBitMasks@@3QBIB 0x10
+?gnFlagClear1@@3HB ?gdwInvBitMasks@@3QBIB 0x14
+?gnFlagSet0_006CE278@@3HB ?gdwBitMasks@@3QBIB 0x10
 ?gnGlobal_007BCA34@@3HA ?gtTradePage2Grid@@3UD2InventoryGridInfoStrc@@A 0x4
 ?gnGlobal_007BCA38@@3HA ?gtTradePage2Grid@@3UD2InventoryGridInfoStrc@@A 0x8
 ?gnGlobal_007BCA3C@@3HA ?gtTradePage2Grid@@3UD2InventoryGridInfoStrc@@A 0xC

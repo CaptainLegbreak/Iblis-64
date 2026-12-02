@@ -60,29 +60,47 @@ What is different on x64:
 
 ## Result
 
-Measured 2026-12-01, Source/ at Codex 3cdf1e5, patches 0001–0017, `link` 14.44 x64:
+Measured 2026-12-01, Source/ at Codex 3cdf1e5, patches 0001–0018, `link` 14.44 x64: **Game.exe links** (PE32+,
+5.9 MB), no unresolved symbol, no symbol defined twice.
 
 | | Unresolved symbols | Defined twice |
 |---|---:|---:|
 | no lists | 1,205 | 262 lines |
 | copies folded, statics exported, the source's pragmas renamed | 1,092 | 3 |
-| with the aliases, retargets and shims | **87** | **0** |
+| with the aliases, retargets and shims (before patch 0018) | 87 | 0 |
+| patch 0018, the aliases regenerated | **0** | **0** |
 
-The aliases: 935 (83 used for their address only), 53 C runtime routines and imports, 35 sinks only Codex's emit
-helpers call bound to a trap, 13 retargets, 16 zero-initialised globals no source defines.
+The lists: 1,020 aliases (119 for an address only), 54 C runtime routines and imports, 18 references only dead
+code makes bound to a trap (`iblis_unreachable_emit`), 19 retargets, 16 zero-initialised globals no source defines.
 
-Left (87) are the references the x64 call check refuses: 99 pairs, where 1.14d's source calls a function through a
-declaration that differs from its definition in a way x64 can't take:
+### What the x64 check found (patch 0018)
 
-| Why | Pairs |
-|---|---:|
-| an argument the definition reads 64 bits wide (a pointer), the caller passes as an `int` | 64 |
-| a return the caller reads 64 bits wide, the definition sets 32 | 16 |
-| a struct by value on one side, not the other | 8 |
-| an argument the definition reads that the caller doesn't pass | 5 |
-| a struct return through a hidden pointer on one side only | 5 |
-| the caller reads a value the definition doesn't set | 1 |
+The 99 pairs the check refused on the first link were places where 1.14d's source reaches a function or a global
+through a declaration of another width. On 32 bits that is harmless (an `int` and a pointer are both 4 bytes). On
+x64 it truncates a pointer or reads half of one. Patch 0018 fixes them in the patch layer:
 
-plus a few that aren't calls (constants declared in one file and defined in none, `SubTileConvertPixels24To8`
-declared with other types). They are fixed in the patch layer: the caller's declaration given the definition's
-widths (next step).
+- **Arguments passed as `int` where the definition reads a pointer** (about 70 declarations, `tools/x64_widen.py`):
+  the caller's declarations take `D2_INTPTR`/`D2_UINTPTR` there. That is `int` on 32 bits, so the 2005 build means
+  the same. Every declaration of the function in the unit's reach is changed, so no unit sees two overloads.
+- **Globals declared `int` in one file and a pointer in another** (20 globals: the UI cel files, the COM interface,
+  the memory pool, D2Gdi's window and surface, the game-handle table): `tools/x64_widen.py --data` gives every
+  declaration and the definition the pointer-wide type, so the storage is 8 bytes.
+- **Functions that return a pointer as `int`** (the UI cel getters, `GAME_GetComInterface`, `GAME_GetExeInfo`,
+  the D3D cache initialisers that do address arithmetic in `unsigned int`, `GFXUTIL_GetBodyLocItemShift` with
+  `ITEMS_GetColor`'s result, and a few that return a value a caller reads as a pointer) return `D2_INTPTR`.
+- **Calls whose arguments x86 placed by register and x64 places by position** (thiscall views of fastcall
+  functions: `BNDOWNLOAD_InitCipherKeys`, `GfxHashFreeEntry`, `SKILLS_SpawnOffsetMissile`; an 8-byte struct
+  passed as two ints, `UNITS_InitializeStaticPath`; two unions passed as four words,
+  `PATH_ComputeDirectionFromPreciseCoords`; the start point named first by the callers and third by the definition,
+  `PATH_SimplifyToLines`): under `_WIN64` an inline forwarder calls the definition as it is declared.
+- **One 1.14d `memset` over a run of globals** (`TEXT_LoadTextSettings` clears the 0x9F bytes from
+  `gpListDialog` to the end of `gtTextState`): on x64 each of those globals is cleared.
+
+The check counts only calls and jumps as going through a file's declaration of a function. Where a file only takes
+the function's address (a callback), the call goes through the pointer's type, not that declaration.
+
+### Not checked yet
+
+The link proves the names bind and the calls agree on widths; it doesn't run anything. A first run under wine
+reaches Storm's heap (`AllocBlock`) and faults reading a 64-bit pointer with garbage in its upper half: the next
+step is running it.

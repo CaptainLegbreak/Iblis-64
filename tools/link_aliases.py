@@ -215,6 +215,7 @@ def main():
             map_addr.setdefault(n, a)
     engine_defined = set().union(*defined_ids.values()) if defined_ids else set()
     import bisect
+    refused = []
     storage = {}                                 # block start -> size, for the blocks a reference needs
     retarget = {}                                # reference -> (target symbol, offset)
     want = collections.defaultdict(set)          # reference symbol -> definition symbols it means
@@ -247,6 +248,14 @@ def main():
             # file's name for the same global), the reference binds to it, as in Codex's link
             have = sorted({n for n in names_at.get(va, ()) if n in engine_defined and n != it["symbol"]})
             if len(have) == 1:
+                rl = LR.SOURCE.lines.get(it["unit"], {}).get(it["identifier"]) or \
+                    LR.SOURCE.lines.get(it["unit"], {}).get(LR.bare(it["identifier"]))
+                bad = abi64.compatible(abi64.sig_of(it["symbol"], rl), abi64.sig_of(have[0], None))
+                if bad.startswith("data:"):
+                    refused.append(dict(reference=it["symbol"], definition=have[0], address=it.get("address"),
+                                        unit=it["unit"], reason=bad, category=it["category"]))
+                    why["abi: data"] += 1
+                    continue
                 retarget[it["symbol"]] = (have[0], 0)
                 why["same_address_in_map"] += 1
                 continue
@@ -266,7 +275,7 @@ def main():
                 c0, size, kind = contrib[j]
                 owner = sorted({n for n in names_at.get(c0, ()) if n in engine_defined})
                 if va > c0 and len(owner) == 1:
-                    if sizes64.get(owner[0]) != size:
+                    if not (abi64.same_layout(owner[0]) and va - c0 < sizes64.get(owner[0], 0)):
                         # x64: the global's x64 layout isn't 1.14d's (a pointer in it): the offset means another field
                         why["x64: inside a global of another size"] += 1
                         continue
@@ -286,7 +295,7 @@ def main():
                 va0 = map_addr.get(owner)
                 j = bisect.bisect_right(cstarts, va0) - 1 if va0 is not None else -1
                 size86 = contrib[j][1] if j >= 0 and contrib[j][0] == va0 else None
-                if size86 is None or sizes64.get(owner) != size86:
+                if not (abi64.same_layout(owner) and int(k, 16) < sizes64.get(owner, 0)):
                     why["x64: inside a global of another size"] += 1
                     continue
                 retarget[it["symbol"]] = (owner, int(k, 16))   # a place inside a global the source defines
@@ -332,12 +341,21 @@ def main():
                 objects[rel[len("x64/tree/"):] if rel.startswith("x64/tree/") else rel] = os.path.join(dp, f)
     called = {}                                   # source path -> symbols its code refers to
 
+    used = {}                                     # source path -> symbols its code refers to at all
+
     def from_code(sym):
-        """Whether any file that asks for sym does so from code (a call, or its address taken in code)."""
+        """Whether any file that asks for sym goes through its own declaration of it: for a function, a call or a
+        jump (x64: an address taken is called through its pointer's type, tools/abi64.py); for data, any use in
+        code."""
+        data = sym.startswith("?") and re.match(r"^\?[A-Za-z_0-9]+(?:@[A-Za-z_0-9]+)*@@[23]", sym) or \
+            (not sym.startswith("?") and abi64.sig_of(sym, LR.SOURCE.lines.get(next(iter(units_of[sym])), {}).get(
+                LR.ident(sym) or sym)).kind == "data")
         for unit in units_of[sym]:
-            if unit not in called:
-                called[unit] = abi.code_references(objects[unit]) if unit in objects else None
-            if called[unit] is None or sym in called[unit]:
+            table = used if data else called
+            if unit not in table:
+                table[unit] = (abi.code_references if data else abi64.called_references)(objects[unit]) \
+                    if unit in objects else None
+            if table[unit] is None or sym in table[unit]:
                 return True
         return False
     defined_in = {}                               # symbol -> the object that defines it (filled on first use)
@@ -352,7 +370,7 @@ def main():
                     defined_in.setdefault(s, path)
             defined_in.setdefault("", None)
         return defined_in.get(sym)
-    aliases = {}; refused = []; why_address_only = [0]
+    aliases = {}; why_address_only = [0]
     for ref, defs in sorted(want.items()):
         if len(defs) != 1:
             why["bound_differently_by_file"] += 1

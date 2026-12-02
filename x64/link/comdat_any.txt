@@ -103,6 +103,7 @@
 ?ITEMS_Nop@@YAXXZ
 ?ITEMS_RollLimitedRandomNumber@@YAIPEATD2SeedStrc@@H@Z
 ?ITEM_GetTargetPosition@@YAHPEAUD2UnitStrc@@PEAH1@Z
+?ITEM_GetTargetPosition@@YA_JPEAUD2UnitStrc@@PEAH1@Z
 ?MISSILES_ToWord@@YAGG@Z
 ?MISSMODE_UnitFindCallback_CanCollideWithPlayerOrMonster@@YAHPEAUD2UnitStrc@@PEAX@Z
 ?MONSTERMODE_GetHpPercent128@@YAEPEAUD2UnitStrc@@@Z
@@ -277,3 +278,4 @@ export Source/D2Client/UI/inv.cpp ?gpLastHoverItem@@3PEAUD2UnitStrc@@EA
 export Source/D2CMP/SRC/TileProjects.cpp ?gpTileRecords@@3PEAUD2TileRecordStrc@@EA
 export Source/D2Launch/Src/MainMenus.cpp ?s_bGatewayFlag_00779954@@3HA
 export Source/D2Multi/Src/ComCallback.cpp ?s_pNamedValues_00798F38@@3PEAUD2NamedValueStrc@@EA
+export Source/D2Multi/Src/ChatDlg.cpp ?gnLoopValueOut_0077BC14@@3_JA
