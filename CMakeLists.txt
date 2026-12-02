@@ -155,3 +155,6 @@ if(IBLIS_REPLAY)
   target_link_libraries(replay_engine PRIVATE IblisVideo kernel32 user32 gdi32 advapi32 shell32 ole32 oleaut32 comctl32
     comdlg32 winmm wsock32 ws2_32 wintrust version imm32 ddraw dsound dxguid psapi crypt32 legacy_stdio_definitions)
 endif()
+
+# A project built on this repo (Iblis Engine) adds its own build pieces (its platform layer, its libraries) here.
+include(${CMAKE_SOURCE_DIR}/engine/engine.cmake OPTIONAL)
