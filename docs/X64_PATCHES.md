@@ -28,6 +28,7 @@ build needs changed in the game source lives here, as ordered patches over the s
 | 0019-storm-heap | Storm's small-block heap (`SMEM.CPP`) under `_WIN64`: a free block's next link and the heap's nine free-list heads are 4-byte offsets from the heap (`SMEMLINK`, `SMEM_BLOCK_AT`, `SMEM_LINK_TO`), since a block's link shares its 4 bytes with the block's data; the heap header's size comes from the x64 structure (the name after `szFile`, rounded to 8) instead of 1.14d's 0x63. |
 | 0020-fog-pools | Fog's pool blocks (`ErrorManager.cpp`): a new block's counters and links are cleared from `nUsed` to the end of `pNext`, which on x64 takes in the 4 padding bytes after `nUsed` (the summed `sizeof`s left the top half of `pNext` unset). |
 | 0021-celdraw-tables | The sprite drawers' table pointers: `CelDraw` argument 10, `CelDrawEx` arguments 9, 10 and 13, and the `CELDRAWFN` table entries are `D2_INTPTR`, and the GDI and DirectDraw callers keep the blend table from `GDICORE_GetSetting` / `DDCORE_GetDrawModePalette` at that width. 9 files. |
+| 0022-win32-msg | The Win32 records the modules declare for themselves, at x64's size where Windows writes them: `D2WinMsgStrc` and `tagMSG` (GetMessage and PeekMessage write 48 bytes; the 28-byte records overran the stack when a message was waiting) and `D2SystemInfoStrc`'s processor mask (`DWORD_PTR`). |
 
 Every macro defaults to the 2005 type (`int`, `unsigned int`, `long`, `unsigned long`), so the patched tree still
 means the same on 32 bits; the x64 build defines them 64 bits wide:

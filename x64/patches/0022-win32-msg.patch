@@ -1,0 +1,62 @@
+diff -ruN a/Source/Include/D2Win32Message.h b/Source/Include/D2Win32Message.h
+--- a/Source/Include/D2Win32Message.h	2026-12-01 14:38:53.418438829 -0800
++++ b/Source/Include/D2Win32Message.h	2026-12-01 19:26:43.729127361 -0800
+@@ -8,9 +8,20 @@
+ {
+     void* hWnd; // 0x00
+     unsigned int uMessage; // 0x04
++#ifdef _WIN64
++    // x64: MSG's layout (48 bytes), which GetMessage and PeekMessage write in full: WPARAM and LPARAM are 64-bit,
++    // and lPrivate follows the point
++    unsigned __int64 wParam;
++    __int64 lParam;
++    unsigned int dwTime;
++    int nPointX;
++    int nPointY;
++    unsigned int lPrivate;
++#else
+     unsigned int wParam; // 0x08
+     int lParam; // 0x0C
+     unsigned int dwTime; // 0x10
+     int nPointX; // 0x14
+     int nPointY; // 0x18
++#endif
+ };
+diff -ruN a/Source/Include/D2Win32SystemInfo.h b/Source/Include/D2Win32SystemInfo.h
+--- a/Source/Include/D2Win32SystemInfo.h	2026-12-01 14:38:53.410367177 -0800
++++ b/Source/Include/D2Win32SystemInfo.h	2026-12-01 19:26:43.730076103 -0800
+@@ -10,7 +10,11 @@
+     unsigned long dwPageSize; // 0x04
+     void* lpMinimumApplicationAddress; // 0x08
+     void* lpMaximumApplicationAddress; // 0x0C
++#ifdef _WIN64
++    unsigned __int64 dwActiveProcessorMask; // x64: DWORD_PTR, as GetSystemInfo writes it
++#else
+     unsigned long dwActiveProcessorMask; // 0x10
++#endif
+     unsigned long dwNumberOfProcessors; // 0x14
+     unsigned long dwProcessorType; // 0x18
+     unsigned long dwAllocationGranularity; // 0x1C
+diff -ruN a/Source/Include/D2Win32Types.h b/Source/Include/D2Win32Types.h
+--- a/Source/Include/D2Win32Types.h	2026-12-01 14:38:53.381090580 -0800
++++ b/Source/Include/D2Win32Types.h	2026-12-01 19:26:43.729706884 -0800
+@@ -24,10 +24,19 @@
+ {
+     void* hwnd; // 0x00
+     unsigned int message; // 0x04
++#ifdef _WIN64
++    // x64: MSG's layout (48 bytes), which GetMessage and PeekMessage write in full
++    unsigned __int64 wParam;
++    __int64 lParam;
++    unsigned long time;
++    tagPOINT pt;
++    unsigned long lPrivate;
++#else
+     unsigned int wParam; // 0x08
+     long lParam; // 0x0C
+     unsigned long time; // 0x10
+     tagPOINT pt; // 0x14
++#endif
+ };
+ 
+ struct WNDCLASSA

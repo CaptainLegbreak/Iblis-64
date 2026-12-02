@@ -83,6 +83,14 @@ endforeach()
 set(IBLIS_RUNTIME2005_SOURCES ${IBLIS_TREE}/Source/Runtime/runtime2005.cpp ${IBLIS_TREE}/Source/Runtime/runtime2005_c.c)
 set_source_files_properties(${IBLIS_RUNTIME2005_SOURCES} PROPERTIES COMPILE_OPTIONS "/O2;/GS-")
 
+# The movie player behind 1.14d's binkw32, smackw32 and ijl11 imports, which have no x64 DLLs (docs/X64_VIDEO.md).
+# Modern code with its own options: the game's 2005 options and the link lists don't apply to it.
+add_library(IblisVideo STATIC ${CMAKE_SOURCE_DIR}/x64/video/BinkDecoder.cpp ${CMAKE_SOURCE_DIR}/x64/video/BinkApi.cpp
+  ${CMAKE_SOURCE_DIR}/x64/video/JpegApi.cpp)
+target_compile_options(IblisVideo PRIVATE /O2 /EHsc /W3)
+target_compile_definitions(IblisVideo PRIVATE _CRT_SECURE_NO_WARNINGS)
+target_link_libraries(IblisVideo PUBLIC winmm windowscodecs ole32 oleaut32)
+
 # Source/Main/link_aliases.cpp is Iblis-Engine's (x86 symbol names); the x64 link uses x64/link/link_aliases.cpp,
 # written by tools/link_aliases.py for the x64 names.
 add_executable(Game WIN32 ${IBLIS_Main_SOURCES} ${CMAKE_SOURCE_DIR}/x64/link/link_aliases.cpp ${CMAKE_SOURCE_DIR}/x64/link/shims.cpp
@@ -104,5 +112,6 @@ endif()
 
 # /OPT:NOREF,NOICF: every global stays, and none folds into another, as Iblis-Engine links.
 target_link_options(Game PRIVATE /MANIFEST:NO /OPT:NOREF /OPT:NOICF /MAP)
+target_link_libraries(Game PRIVATE IblisVideo)
 target_link_libraries(Game PRIVATE kernel32 user32 gdi32 advapi32 shell32 ole32 oleaut32 comctl32 comdlg32
   winmm wsock32 ws2_32 wintrust version imm32 ddraw dsound dxguid psapi crypt32 legacy_stdio_definitions)
