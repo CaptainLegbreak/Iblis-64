@@ -54,10 +54,11 @@ town's layout differs between the two runs only because each game rolls its own 
 What is still wrong or unchecked there:
 
 - **Link aliases with an `int` on one side and a pointer on the other.** `x64/link/link_aliases.cpp` binds 1.14d's
-  declarations to their definitions by name; 60 of those pairs pass a value as `int` on one side and as a pointer
-  on the other (a return or a parameter). Where a pointer crosses the `int` side it is cut to 32 bits. 0028 fixed
-  the four that faulted (and edited their four alias lines by hand, to the new x64 names); the rest need the same
-  look (most are debug stubs or ids that never hold a pointer).
+  declarations to their definitions by name; 57 of those pairs still pass a value as `int` on one side and as a
+  pointer on the other (a return or a parameter), listed by `tools/x64_alias_args.py width`. Where a pointer
+  crosses the `int` side it is cut to 32 bits. 0028 fixed the four that faulted (and edited their four alias lines
+  by hand, to the new x64 names); the replays (docs/X64_REPLAY.md) pass with the rest, most of which are debug
+  stubs or ids that never hold a pointer.
 - **Local partial views** (`char unk0x..[N]` then a field) of shared records. The ones with a twin in `Include/`
   were compared with the compiler's layouts and fixed; views without a twin (D2Sound's roster control and sound
   owner, and others) still use x86 offsets until they are checked.

@@ -115,3 +115,30 @@ target_link_options(Game PRIVATE /MANIFEST:NO /OPT:NOREF /OPT:NOICF /MAP)
 target_link_libraries(Game PRIVATE IblisVideo)
 target_link_libraries(Game PRIVATE kernel32 user32 gdi32 advapi32 shell32 ole32 oleaut32 comctl32 comdlg32
   winmm wsock32 ws2_32 wintrust version imm32 ddraw dsound dxguid psapi crypt32 legacy_stdio_definitions)
+
+# The x64 replay runner (docs/X64_REPLAY.md): Iblis-Engine's replay cases run against the x64 game, linked as Game
+# links, with a console main in place of the game's start. Its outputs are compared with stock 1.14d's (the
+# 32-bit oracle's) by tools/replay/compare.py.
+option(IBLIS_REPLAY "Build the x64 replay runner (docs/X64_REPLAY.md)" ON)
+if(IBLIS_REPLAY)
+  add_executable(replay_engine ${CMAKE_SOURCE_DIR}/tools/replay/engine.cpp ${CMAKE_SOURCE_DIR}/tools/replay/engine_crash.cpp
+    ${CMAKE_SOURCE_DIR}/tools/replay/cases.cpp
+    ${IBLIS_Main_SOURCES} ${CMAKE_SOURCE_DIR}/x64/link/link_aliases.cpp ${CMAKE_SOURCE_DIR}/x64/link/shims.cpp
+    ${IBLIS_RUNTIME2005_SOURCES})
+  target_compile_options(replay_engine PRIVATE ${IBLIS_COMMON_OPTIONS})
+  target_compile_definitions(replay_engine PRIVATE ${IBLIS_COMMON_DEFINITIONS})
+  target_include_directories(replay_engine PRIVATE ${IBLIS_TREE}/Source/Main ${IBLIS_TREE}/Source/Include ${IBLIS_TREE})
+  target_link_libraries(replay_engine PRIVATE ${IBLIS_LIBRARIES})
+  foreach(_lib IN LISTS IBLIS_LIBRARIES)
+    target_link_options(replay_engine PRIVATE "/WHOLEARCHIVE:${_lib}.lib")
+  endforeach()
+  if(Python3_Interpreter_FOUND)
+    add_custom_command(TARGET replay_engine PRE_LINK
+      COMMAND Python3::Interpreter ${CMAKE_SOURCE_DIR}/tools/comdat_any.py ${CMAKE_SOURCE_DIR}/x64/link/comdat_any.txt
+              ${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/replay_engine.dir
+      VERBATIM)
+  endif()
+  target_link_options(replay_engine PRIVATE /SUBSYSTEM:CONSOLE /MANIFEST:NO /OPT:NOREF /OPT:NOICF /MAP)
+  target_link_libraries(replay_engine PRIVATE IblisVideo kernel32 user32 gdi32 advapi32 shell32 ole32 oleaut32 comctl32
+    comdlg32 winmm wsock32 ws2_32 wintrust version imm32 ddraw dsound dxguid psapi crypt32 legacy_stdio_definitions)
+endif()

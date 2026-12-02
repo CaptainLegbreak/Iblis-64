@@ -1,0 +1,157 @@
+diff -ruN a/Source/D2Client/Unknown_004BBE10.cpp b/Source/D2Client/Unknown_004BBE10.cpp
+--- a/Source/D2Client/Unknown_004BBE10.cpp	2026-12-02 00:11:04.274048349 -0800
++++ b/Source/D2Client/Unknown_004BBE10.cpp	2026-12-02 00:08:34.657830243 -0800
+@@ -119,9 +119,18 @@
+ 
+ void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
+ 
++// The spinner (SpinnerImplementation above) as its click handler reads it. x64: the class's layout (vtable pointer,
++// pack 2), so each field here stays the class field it stands for; checked below.
++#ifdef _WIN64
++#pragma pack(push, 2)
++#endif
+ struct D2ButtonPairStrc
+ {
++#ifdef _WIN64
++    char unk_00[0x18];
++#else
+     char unk_00[0x10];
++#endif
+     int nFirstX;
+     int nFirstY;
+     int nSecondX;
+@@ -139,6 +148,13 @@
+     int unk_48;
+     int bInvoking;
+ };
++#ifdef _WIN64
++#pragma pack(pop)
++typedef char D2ButtonPairViewCheck[((D2_UINTPTR)&((D2ButtonPairStrc*)0)->nFirstX == (D2_UINTPTR)&((SpinnerImplementation*)0)->nUpX
++    && (D2_UINTPTR)&((D2ButtonPairStrc*)0)->bSecond == (D2_UINTPTR)&((SpinnerImplementation*)0)->bDownPressed
++    && (D2_UINTPTR)&((D2ButtonPairStrc*)0)->pCallback == (D2_UINTPTR)&((SpinnerImplementation*)0)->pfUnk0x3C
++    && (D2_UINTPTR)&((D2ButtonPairStrc*)0)->bInvoking == (D2_UINTPTR)&((SpinnerImplementation*)0)->unk0x4C) ? 1 : -1];
++#endif
+ 
+ extern "C" void _ReadWriteBarrier(void);
+ 
+@@ -389,6 +405,14 @@
+     }
+     return 0;
+ }
++#ifdef _WIN64
++// x86 reaches EDITBOX_HandleSpinnerPress as this virtual method (this in ecx, the message on the stack, edx unused);
++// x64 passes the message second, so the method forwards it.
++int SpinnerImplementation::OnLButtonDown(SMSGHANDLER_PARAMS* pMsg)
++{
++    return EDITBOX_HandleSpinnerPress((D2ButtonPairStrc*)this, 0, pMsg);
++}
++#endif
+ 
+ // 0x004BC160
+ int SpinnerImplementation::OnLButtonUp(SMSGHANDLER_PARAMS* pMsg)
+diff -ruN a/Source/D2Game/GAME/Clients.cpp b/Source/D2Game/GAME/Clients.cpp
+--- a/Source/D2Game/GAME/Clients.cpp	2026-12-02 00:11:04.545518955 -0800
++++ b/Source/D2Game/GAME/Clients.cpp	2026-12-01 23:59:40.089023945 -0800
+@@ -358,6 +358,19 @@
+ // 0x005379A0
+ void __fastcall CLIENTS_SetGameData(D2ClientStrc* pClient)
+ {
++#ifdef _WIN64
++    // The game record reached through the client record (Game.cpp passes its game): x86's client offsets 0x88,
++    // 0x8C and 0x20 are the game's pClientList, nClients and pClientInfo. On x64 the two records' offsets differ,
++    // so the game's fields are written by name.
++    D2GameStrc* pGame = (D2GameStrc*)pClient;
++    pGame->nClients = 0;
++    pGame->pClientList = 0;
++    if (gpD2EventCallbackTable && gpD2EventCallbackTable->pfGetValue)
++    {
++        pGame->pClientInfo = (D2ClientInfoStrc*)(D2_INTPTR)gpD2EventCallbackTable->pfGetValue();
++    }
++    return;
++#endif
+     pClient->nValue_08C = 0;
+     pClient->nValue_088 = 0;
+     if (gpD2EventCallbackTable && gpD2EventCallbackTable->pfGetValue)
+diff -ruN a/Source/D2Game/MISSILES/MissMode.cpp b/Source/D2Game/MISSILES/MissMode.cpp
+--- a/Source/D2Game/MISSILES/MissMode.cpp	2026-12-02 00:11:04.357558261 -0800
++++ b/Source/D2Game/MISSILES/MissMode.cpp	2026-12-02 00:05:16.295731213 -0800
+@@ -194,7 +194,17 @@
+ extern MISSILESRVDMGFN gpfnMissileSrvDmgFunctions[]; // 0x0073C960
+ 
+ 
++#ifdef _WIN64
++// x86 reaches the __stdcall function through this __fastcall declaration: pGame and pOwner go to ecx and edx, which
++// it never reads, and the stack holds its three arguments. x64 passes every argument in order, so forward them here.
++void __stdcall MISSMODE_FillDamageParams(D2UnitStrc* pMissile, D2UnitStrc* pTarget, D2DamageStrc* pDamage);
++static inline void MISSMODE_FillDamageParams(D2GameStrc*, D2UnitStrc*, D2UnitStrc* pMissile, D2UnitStrc* pUnit, D2DamageStrc* pDamage)
++{
++    MISSMODE_FillDamageParams(pMissile, pUnit, pDamage);
++}
++#else
+ void __fastcall MISSMODE_FillDamageParams(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pMissile, D2UnitStrc* pUnit, D2DamageStrc* pDamage); // 0x005A89A0
++#endif
+ 
+ void __stdcall STATLIST_SetState(D2StatListStrc* pStatList, int nState); // 0x006252D0
+ 
+diff -ruN a/Source/D2Game/PLAYER/PlrSave.cpp b/Source/D2Game/PLAYER/PlrSave.cpp
+--- a/Source/D2Game/PLAYER/PlrSave.cpp	2026-12-02 00:11:04.472907933 -0800
++++ b/Source/D2Game/PLAYER/PlrSave.cpp	2026-12-02 00:02:45.618588871 -0800
+@@ -503,7 +503,17 @@
+ static unsigned short PLRSAVE_CountInventoryItems(D2InventoryStrc* pInventory); // 0x00531750
+ 
+ 
++#ifdef _WIN64
++// x86 reaches the __stdcall function through this __fastcall declaration: pGame and pPlayer go to ecx and edx, which
++// it never reads, and the stack holds its six arguments. x64 passes every argument in order, so forward them here.
++int __stdcall D2GAME_SAVE_SerializeItem(D2UnitStrc* pItem, unsigned char* pBitstream, unsigned int nBitstreamSize, int bUseTradeInventory, int nUnused, int bSizing);
++static inline int D2GAME_SAVE_SerializeItem(D2GameStrc*, D2UnitStrc*, D2UnitStrc* pItem, unsigned char* pBitstream, unsigned int nSize, int bUseTradeInventory, int nUnused, int bSizing)
++{
++    return D2GAME_SAVE_SerializeItem(pItem, pBitstream, nSize, bUseTradeInventory, nUnused, bSizing);
++}
++#else
+ int __fastcall D2GAME_SAVE_SerializeItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pItem, unsigned char* pBitstream, unsigned int nSize, int bUseTradeInventory, int nUnused, int bSizing); // 0x005316D0
++#endif
+ 
+ static void __stdcall PLRSAVE_SaveToLocalFile(int bInteractsWithPlayer, unsigned int dwArg, D2GameStrc* pGame, D2UnitStrc* pPlayer, const char* szName);
+ 
+diff -ruN a/Source/D2Game/PLAYER/PlrSave2.cpp b/Source/D2Game/PLAYER/PlrSave2.cpp
+--- a/Source/D2Game/PLAYER/PlrSave2.cpp	2026-12-02 00:11:04.473351062 -0800
++++ b/Source/D2Game/PLAYER/PlrSave2.cpp	2026-12-02 00:02:45.619312277 -0800
+@@ -804,7 +804,17 @@
+     return 0;
+ }
+ 
++#ifdef _WIN64
++// x86 reaches the __stdcall function through this __fastcall declaration: pGame and pPlayer go to ecx and edx, which
++// it never reads, and the stack holds its six arguments. x64 passes every argument in order, so forward them here.
++int __stdcall D2GAME_SAVE_SerializeItem(D2UnitStrc* pItem, unsigned char* pBitstream, unsigned int nBitstreamSize, int bUseTradeInventory, int nUnused, int bSizing);
++static inline int D2GAME_SAVE_SerializeItem(D2GameStrc*, D2UnitStrc*, D2UnitStrc* pItem, unsigned char* pBitstream, unsigned int nSize, int bUseTradeInventory, int nUnused, int bSizing)
++{
++    return D2GAME_SAVE_SerializeItem(pItem, pBitstream, nSize, bUseTradeInventory, nUnused, bSizing);
++}
++#else
+ int __fastcall D2GAME_SAVE_SerializeItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pItem, unsigned char* pBitstream, unsigned int nSize, int bUseTradeInventory, int nUnused, int bSizing); // 0x005316D0
++#endif
+ 
+ // 0x00569A00
+ int __fastcall PLRSAVE2_WriteIronGolemSection(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned char** ppSection, const unsigned char* pEnd, int nUnused, int bSizing)
+diff -ruN a/Source/D2Game/UNIT/sunitproxy.cpp b/Source/D2Game/UNIT/sunitproxy.cpp
+--- a/Source/D2Game/UNIT/sunitproxy.cpp	2026-12-02 00:11:04.177159605 -0800
++++ b/Source/D2Game/UNIT/sunitproxy.cpp	2026-12-01 23:52:15.905920770 -0800
+@@ -121,7 +121,16 @@
+ 
+ #define UNIT_MONSTER 1
+ 
++#ifdef _WIN64
++// x64: the record's fields by 1.14d offset, at their x64 offsets (the cursor stays the record + 0x2C, undone here).
++#define NPCREC_X64_OFFSET(m) ((D2_UINTPTR)&((D2NpcRecordStrc*)0)->m)
++#define NPCREC_X64(offset) ((offset) == 0x10 ? NPCREC_X64_OFFSET(pMercData) : (offset) == 0x14 ? NPCREC_X64_OFFSET(pEvent) \
++    : (offset) == 0x18 ? NPCREC_X64_OFFSET(pVendorChain) : (offset) == 0x2C ? NPCREC_X64_OFFSET(pItemCache) \
++    : (offset) == 0x34 ? NPCREC_X64_OFFSET(pPermCache) : (D2_UINTPTR)-1)
++#define NPCREC_FIELD(type, cursor, offset) (*(type*)((cursor) - 0x2C + NPCREC_X64(offset)))
++#else
+ #define NPCREC_FIELD(type, cursor, offset) (*(type*)((cursor) + (offset) - 0x2C))
++#endif
+ 
+ extern "C" const char szSUnitProxyCppFile[]; // 0x006E0A30
+ 
