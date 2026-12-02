@@ -55,8 +55,8 @@ What is different on x64:
 `x64/link/shims.cpp` fills the import slots no x64 library has:
 
 - Kernel32's `Interlocked*`: intrinsics on x64, not imports.
-- Bink, Smacker and the Intel JPEG Library: 32-bit DLLs only. Until PLAN step 5 replaces them (docs/PLAN.md), opening a movie fails
-  and a screenshot's JPEG encoder reports an error.
+- Smacker: a 32-bit DLL only; opening a Smacker file fails until it is replaced. Bink and the Intel JPEG Library are
+  replaced in `x64/video` (docs/X64_VIDEO.md).
 
 ## Result
 

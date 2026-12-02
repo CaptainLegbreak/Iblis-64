@@ -1365,7 +1365,7 @@ Source/D2Gfx/SRC/Window.cpp ?gnYBufferPitch@@3HA 007D557C
 Source/D2Gfx/SRC/Window.cpp ?gpGraphicsInterface@@3PEAUD2GraphicsInterfaceStrc@@EA 007C8CC0
 Source/D2Gfx/SRC/Window.cpp ?gpPaletteTables@@3PEAPEAEEA 007D5578
 Source/D2Gfx/SRC/Window.cpp ?gpScreenBuffer@@3PEAEEA 007D5448
-Source/D2Gfx/SRC/Window.cpp ?gpfnGfxWndProc@@3P6AJPEAXIIJ@ZEA 007C8CAC
+Source/D2Gfx/SRC/Window.cpp ?gpfnGfxWndProc@@3P6A_JPEAXI_K_J@ZEA 007C8CAC
 Source/D2Gfx/SRC/Window.cpp ?gszWindowClass@@3PEBDEB 007C9344
 Source/D2Gfx/SRC/Window.cpp ?gszWindowClassName@@3PEBDEB 007C9158
 Source/D2Gfx/SRC/Window.cpp ?gszWindowTitle@@3PEBDEB 007C9348
@@ -2171,7 +2171,7 @@ Source/D2Win/Src/D2WinMain.cpp ?gpDeadControlList@@3PEAUD2WinControlStrc@@EA 007
 Source/D2Win/Src/D2WinMain.cpp ?gpEscapeButton@@3PEAXEA 007D55D0
 Source/D2Win/Src/D2WinMain.cpp ?gpFocusedEditBox@@3PEAUD2WinEditBoxStrc@@EA 007D55CC
 Source/D2Win/Src/D2WinMain.cpp ?gpNextFocusedEditBox@@3PEAUD2WinEditBoxStrc@@EA 007D55C8
-Source/D2Win/Src/D2WinMain.cpp ?gpfnWndProc@@3P6AJPEAXIIJ@ZEA 007D55D8
+Source/D2Win/Src/D2WinMain.cpp ?gpfnWndProc@@3P6A_JPEAXI_K_J@ZEA 007D55D8
 Source/D2Win/Src/D2WinMain.cpp ?gtMousePosition@@3UtagPOINT@@A 007D55A4
 Source/D2Win/Src/D2WinMain.cpp ?gtSavedWindowRect@@3UtagRECT@@A 007D5580
 Source/D2Win/Src/D2WinMain.cpp ?gtWindowRect@@3UtagRECT@@A 007C9160
@@ -6963,7 +6963,7 @@ gnGlobal_007C89E4 007C89E4
 ?gbHasClassSkill@@3HA 007C8CA0
 ?gbSkillRefreshInit@@3DA 007C8CA4
 ?ghInstance@@3PEAXEA 007C8CA8
-?gpfnGfxWndProc@@3P6AJPEAXIIJ@ZEA 007C8CAC
+?gpfnGfxWndProc@@3P6A_JPEAXI_K_J@ZEA 007C8CAC
 ?gnDisplayType@@3HA 007C8CB0
 ?gbIsWindowed@@3HA 007C8CB4
 ?gnResolutionMode@@3HA 007C8CB8
@@ -7063,7 +7063,7 @@ d2va_007D55A4 007D55A4
 ?gpFocusedEditBox@@3PEAUD2WinEditBoxStrc@@EA 007D55CC
 ?gpEscapeButton@@3PEAXEA 007D55D0
 ?gpActiveControlList@@3PEAUD2WinControlStrc@@EA 007D55D4
-?gpfnWndProc@@3P6AJPEAXIIJ@ZEA 007D55D8
+?gpfnWndProc@@3P6A_JPEAXI_K_J@ZEA 007D55D8
 ?gbSpriteCacheInitialized@@3HA 007D55DC
 ?gbIsMouseButtonPressed@@3HA 007D55E0
 ?gfCtrlKeyDown@@3HA 007D55E4
