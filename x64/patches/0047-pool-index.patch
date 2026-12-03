@@ -1,0 +1,27 @@
+diff -ruN a/Source/Fog/Src/ErrorManager.cpp b/Source/Fog/Src/ErrorManager.cpp
+--- a/Source/Fog/Src/ErrorManager.cpp	2026-12-03 11:16:19.825811090 -0800
++++ b/Source/Fog/Src/ErrorManager.cpp	2026-12-03 11:16:19.309743098 -0800
+@@ -3707,7 +3707,11 @@
+     if (pBlock && *ppMemory >= pBlock->pMemory)
+     {
+         D2MemPoolRecStrc* pPool = pBlock->pPool;
+-        const int nIndex = ((char*)*ppMemory - (char*)pBlock->pMemory) / pPool->nBlockSize;
++        // x64: the nearest pool chunk below a large allocation can be gigabytes away, and that distance doesn't fit an
++        // int: the index came out small or negative, and the large block was freed as a slot of the chunk (a stray
++        // bit cleared, or a read far outside it). Past the chunk is large, as 1.14d means.
++        const D2_INTPTR nOffset = (char*)*ppMemory - (char*)pBlock->pMemory;
++        const int nIndex = nOffset >= (D2_INTPTR)pPool->nBlockSize * pPool->nBlocksPerChunk ? pPool->nBlocksPerChunk : (int)(nOffset / pPool->nBlockSize);
+         if (nIndex >= pPool->nBlocksPerChunk)
+         {
+             ERRORMANAGER_PoolFreeLarge(pSystem, *ppMemory, szFile, nLine);
+@@ -3992,7 +3996,9 @@
+         return pNew;
+     }
+     D2MemPoolRecStrc* pBlockPool = pBlock->pPool;
+-    const int nIndex = ((char*)pMemory - (char*)pBlock->pMemory) / pBlockPool->nBlockSize;
++    // x64: as in ERRORMANAGER_PoolFree, the distance to the chunk can be past an int.
++    const D2_INTPTR nOffset = (char*)pMemory - (char*)pBlock->pMemory;
++    const int nIndex = nOffset >= (D2_INTPTR)pBlockPool->nBlockSize * pBlockPool->nBlocksPerChunk ? pBlockPool->nBlocksPerChunk : (int)(nOffset / pBlockPool->nBlockSize);
+     if (nIndex >= pBlockPool->nBlocksPerChunk)
+     {
+         void* pNew = ERRORMANAGER_PoolReallocLarge(pSystem, pMemory, nSize, szFile, nLine);
