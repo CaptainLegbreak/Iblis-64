@@ -1,0 +1,55 @@
+diff -ruN a/Source/D2Gfx/SRC/Window.cpp b/Source/D2Gfx/SRC/Window.cpp
+--- a/Source/D2Gfx/SRC/Window.cpp	2026-12-02 21:43:55.438433134 -0800
++++ b/Source/D2Gfx/SRC/Window.cpp	2026-12-02 21:43:55.005545480 -0800
+@@ -528,6 +528,38 @@
+ {
+ }
+ 
++#ifdef _WIN64
++// x64: an exception in a window procedure doesn't reach the unhandled-exception filter. Windows calls the procedure
++// from a kernel callback, and on 64-bit Windows a fault there ends the process silently (32-bit 1.14d under WOW64
++// reached Fog's crash handler). The game's procedure runs inside this guard, which hands a fault to the filter
++// Fog installed, so a crash in input handling (a key, a click) writes its BlizzardError report like any other.
++struct _EXCEPTION_POINTERS;
++typedef long (__stdcall* IBLIS_TOPFILTER)(_EXCEPTION_POINTERS*);
++extern "C" __declspec(dllimport) IBLIS_TOPFILTER __stdcall SetUnhandledExceptionFilter(IBLIS_TOPFILTER pfFilter);
++extern "C" __declspec(noreturn) void __cdecl exit(int nCode);
++extern "C" void* __cdecl _exception_info(void);   // excpt.h's GetExceptionInformation()
++static WNDPROC gpfnGuardedWndProc;
++
++static long WINDOW_PassToTopFilter(_EXCEPTION_POINTERS* pInfo)
++{
++    const IBLIS_TOPFILTER pfFilter = SetUnhandledExceptionFilter(0);
++    SetUnhandledExceptionFilter(pfFilter);
++    return pfFilter ? pfFilter(pInfo) : 0;   // EXCEPTION_CONTINUE_SEARCH with no filter
++}
++
++static D2_LONGPTR __stdcall WINDOW_GuardedWndProc(void* hWnd, unsigned int nMessage, D2_UINTPTR wParam, D2_LONGPTR lParam)
++{
++    __try
++    {
++        return gpfnGuardedWndProc(hWnd, nMessage, wParam, lParam);
++    }
++    __except (WINDOW_PassToTopFilter((_EXCEPTION_POINTERS*)_exception_info()))
++    {
++        exit(-1);
++    }
++}
++#endif
++
+ // 0x004F52E0
+ int __stdcall D2GFX_Initialize(void* hInstance, WNDPROC pfWndProc, int nRenderMode, int bWindowed)
+ {
+@@ -535,7 +567,12 @@
+     gpfnGfxWndProc = pfWndProc;
+     WNDCLASSA windowClass;
+     windowClass.style = nRenderMode == 5 ? 0x20 : 0;
++#ifdef _WIN64
++    gpfnGuardedWndProc = pfWndProc;
++    windowClass.lpfnWndProc = WINDOW_GuardedWndProc;
++#else
+     windowClass.lpfnWndProc = pfWndProc;
++#endif
+     windowClass.cbClsExtra = 0;
+     windowClass.cbWndExtra = 0;
+     windowClass.hInstance = hInstance;
