@@ -30,6 +30,6 @@ struct D2ClientListEntryStrc
 {
     int nId;
     unsigned short nString;
-    unsigned char unk0x06[4];
+    unsigned char unused0x06[4];
 };
 #pragma pack(pop)

@@ -1,6 +1,6 @@
 diff -ruN a/Source/D2Client/CORE/WINMAIN.CPP b/Source/D2Client/CORE/WINMAIN.CPP
---- a/Source/D2Client/CORE/WINMAIN.CPP	2026-12-02 01:05:27.579331720 -0800
-+++ b/Source/D2Client/CORE/WINMAIN.CPP	2026-12-02 00:43:46.575994255 -0800
+--- a/Source/D2Client/CORE/WINMAIN.CPP	2026-12-02 15:02:41.264256738 -0800
++++ b/Source/D2Client/CORE/WINMAIN.CPP	2026-12-02 15:02:35.220182316 -0800
 @@ -1687,9 +1687,13 @@
  
  struct D2CmdLineArgStrc;
@@ -16,27 +16,9 @@ diff -ruN a/Source/D2Client/CORE/WINMAIN.CPP b/Source/D2Client/CORE/WINMAIN.CPP
      const char* szValue;
  };
  
-diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
---- a/Source/D2Client/UI/inv.cpp	2026-12-02 01:05:27.615743003 -0800
-+++ b/Source/D2Client/UI/inv.cpp	2026-12-02 00:53:21.775027622 -0800
-@@ -1558,9 +1558,13 @@
-     }
- }
- 
--struct D2ClientInterfaceStrc
-+struct D2ClientInterfaceStrc // D2ComInterfaceStrc (D2ComInterface.h), a table of function pointers
- {
-+#ifdef _WIN64
-+    char unk0x00[0xB8]; // x64: pfnGetVersion is the 24th pointer
-+#else
-     char unk0x00[0x5C];
-+#endif
-     int (__cdecl* pfnGetVersion)();
- };
- 
 diff -ruN a/Source/D2Game/Ai/AiThink4.cpp b/Source/D2Game/Ai/AiThink4.cpp
---- a/Source/D2Game/Ai/AiThink4.cpp	2026-12-02 01:05:27.543876958 -0800
-+++ b/Source/D2Game/Ai/AiThink4.cpp	2026-12-02 01:01:00.496158359 -0800
+--- a/Source/D2Game/Ai/AiThink4.cpp	2026-12-02 15:02:41.223656602 -0800
++++ b/Source/D2Game/Ai/AiThink4.cpp	2026-12-02 15:02:35.220969097 -0800
 @@ -6697,6 +6697,11 @@
  }
  
@@ -50,8 +32,8 @@ diff -ruN a/Source/D2Game/Ai/AiThink4.cpp b/Source/D2Game/Ai/AiThink4.cpp
  {
      if (pSkill && pTarget && pArg)
 diff -ruN a/Source/D2Game/ITEMS/ItemMode.cpp b/Source/D2Game/ITEMS/ItemMode.cpp
---- a/Source/D2Game/ITEMS/ItemMode.cpp	2026-12-02 01:05:27.310728085 -0800
-+++ b/Source/D2Game/ITEMS/ItemMode.cpp	2026-12-02 00:50:29.409063025 -0800
+--- a/Source/D2Game/ITEMS/ItemMode.cpp	2026-12-02 15:02:40.891481429 -0800
++++ b/Source/D2Game/ITEMS/ItemMode.cpp	2026-12-02 15:02:35.222274835 -0800
 @@ -462,6 +462,36 @@
  int __fastcall GAME_GetUnitGUID(D2UnitStrc* pUnit); // 0x00451F50
  
@@ -112,8 +94,8 @@ diff -ruN a/Source/D2Game/ITEMS/ItemMode.cpp b/Source/D2Game/ITEMS/ItemMode.cpp
  extern "C" void __fastcall D2GAME_UpdateClientItem(void*, Unit*, Unit*, unsigned int); // 0x0053D010
  
 diff -ruN a/Source/D2Launch/Src/CharSel.cpp b/Source/D2Launch/Src/CharSel.cpp
---- a/Source/D2Launch/Src/CharSel.cpp	2026-12-02 01:05:27.602622166 -0800
-+++ b/Source/D2Launch/Src/CharSel.cpp	2026-12-02 00:49:56.542823686 -0800
+--- a/Source/D2Launch/Src/CharSel.cpp	2026-12-02 15:02:41.282701885 -0800
++++ b/Source/D2Launch/Src/CharSel.cpp	2026-12-02 15:02:35.222987339 -0800
 @@ -443,7 +443,11 @@
      int nState;                                             // 0x019
      char unk0x01D[0x1F3];
@@ -127,8 +109,8 @@ diff -ruN a/Source/D2Launch/Src/CharSel.cpp b/Source/D2Launch/Src/CharSel.cpp
      unsigned char aColors[16];                              // 0x3B1
      char nLevel;                                            // 0x3C1
 diff -ruN a/Source/Include/D2AiCallbackArgs.h b/Source/Include/D2AiCallbackArgs.h
---- a/Source/Include/D2AiCallbackArgs.h	2026-12-01 14:38:53.380048412 -0800
-+++ b/Source/Include/D2AiCallbackArgs.h	2026-12-02 01:01:00.494550622 -0800
+--- a/Source/Include/D2AiCallbackArgs.h	2026-12-02 15:02:27.842176144 -0800
++++ b/Source/Include/D2AiCallbackArgs.h	2026-12-02 15:02:35.223389001 -0800
 @@ -188,9 +188,15 @@
      int nCounter;
  };
@@ -157,22 +139,22 @@ diff -ruN a/Source/Include/D2AiCallbackArgs.h b/Source/Include/D2AiCallbackArgs.
      D2Unk005EAD50LimitsStrc* pLimits;
  };
 diff -ruN a/Source/Include/D2SCmdArgs.h b/Source/Include/D2SCmdArgs.h
---- a/Source/Include/D2SCmdArgs.h	2026-12-01 14:38:53.419486085 -0800
-+++ b/Source/Include/D2SCmdArgs.h	2026-12-02 00:43:41.933734447 -0800
+--- a/Source/Include/D2SCmdArgs.h	2026-12-02 15:02:27.914140088 -0800
++++ b/Source/Include/D2SCmdArgs.h	2026-12-02 15:02:40.708750159 -0800
 @@ -12,6 +12,10 @@
  
  struct D2SCmdParamsStrc
  {
 +#ifdef _WIN64
-+    char unk0x00[0x20]; // x64: Storm's OptionInfoStrc puts its value after the pointer-wide name and target
++    char aOptionInfo[0x20]; // x64: Storm's OptionInfoStrc puts its value after the pointer-wide name and target
 +#else
-     char unk0x00[0x18]; // 0x00: the option's flags, id, name, target and two parameters (Storm's OptionInfoStrc)
+     char aOptionInfo[0x18]; // 0x00: the option's flags, id, name, target and two parameters (Storm's OptionInfoStrc)
 +#endif
      const char* szValue; // 0x18
  };
 diff -ruN a/Source/Storm/SOURCE/SCMD.CPP b/Source/Storm/SOURCE/SCMD.CPP
---- a/Source/Storm/SOURCE/SCMD.CPP	2026-12-02 01:05:27.365698131 -0800
-+++ b/Source/Storm/SOURCE/SCMD.CPP	2026-12-02 00:43:41.933141660 -0800
+--- a/Source/Storm/SOURCE/SCMD.CPP	2026-12-02 15:02:40.972161821 -0800
++++ b/Source/Storm/SOURCE/SCMD.CPP	2026-12-02 15:02:35.223611760 -0800
 @@ -105,7 +105,15 @@
      void* pTarget;
      int nParam24;

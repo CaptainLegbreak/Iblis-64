@@ -141,7 +141,7 @@ void __fastcall SOUNDINST_ArmHint(int nKey, int nGroup, int nOffset, unsigned in
 D2TextBoxStrc* __stdcall CHAT_GetUsedFromHoverMsg(D2HoverTextStrc* pHoverMsg); // 0x00661200
 
 
-void __stdcall TEXT_FreeTextHeader(int nHandle); // 0x006612A0
+void __stdcall TEXT_FreeTextHeader(D2TextHeaderStrc* pTextHeader); // 0x006612A0
 
 unsigned long gdwTextEndTick; // 0x007BF1AC
 
@@ -218,7 +218,7 @@ static bool TEXT_ConvertHoverText(int nLangId, Unicode* wszText, const char* szT
 static void __stdcall TEXT_SetHoverText(int nLangId, const char* szText, D2UnitStrc* pUnit); // 0x0049F410
 
 
-D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int nArg8, int nArgC, int nArg10, int nArg14,
+D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int (__cdecl* pfnDefault)(), int (__cdecl* pfnOutside)(), int nArg10, int nArg14,
     int nArg18, int nArg1C, int nArg20, int nArg24, int nArg28); // 0x004B7EB0
 
 
@@ -2493,9 +2493,9 @@ void __fastcall TEXT_ClearHoverText(D2PacketSize06Strc* pPacket)
 }
 
 // 0x0049F900
-int __cdecl DLIGHTMAP_GetTextHeader()
+D2TextHeaderStrc* __cdecl DLIGHTMAP_GetTextHeader()
 {
-    return gdwGlobal_007BF250;
+    return gpTextHeader;
 }
 
 // 0x0049F910
@@ -2802,7 +2802,7 @@ void TEXT_OpenMessageLogDialog()
     {
         return;
     }
-    gpListDialog = DIALOG_CreateDialog(5, 0x1E, (int)TEXT_CloseMessageLogCallback, 0, 0, 0, 0,
+    gpListDialog = DIALOG_CreateDialog(5, 0x1E, TEXT_CloseMessageLogCallback, 0, 0, 0, 0,
         gnScreenWidth - 0x14, gnScreenHeight - 0x82, 0, 0);
     ROSTER_SetCtrlState(gpListDialog, 1);
     DIALOG_AddTextLine(gpListDialog, D2LANG_GetStringFromTblIndex(0xFC3), 0x15, 0, 4, 1, 0, 0);
@@ -3007,10 +3007,10 @@ inline D2TextBoxStrc* __fastcall TEXT_CreateTextBox(const Unicode* wszText, int 
 // 0x004A0680
 void __cdecl TEXT_FreeTextResources()
 {
-    if (gdwGlobal_007BF250)
+    if (gpTextHeader)
     {
-        TEXT_FreeTextHeader(gdwGlobal_007BF250);
-        gdwGlobal_007BF250 = 0;
+        TEXT_FreeTextHeader(gpTextHeader);
+        gpTextHeader = 0;
     }
     if (gpTextBox)
     {

@@ -3,7 +3,7 @@
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-typedef int (__fastcall* D2CltUnitEventFn)(int nType, D2UnitStrc* pUnit, int nArg1, int nArg2, int nParam1, int nParam2);
+typedef int (__fastcall* D2CltUnitEventFn)(int nType, D2UnitStrc* pUnit, D2UnitStrc* pOther, int nArg2, int nParam1, int nParam2);
 
 // 0x004DC0C0
 void __fastcall CUNITEVENT_FreeCltUnitEvents(D2UnitStrc* pUnit)
@@ -87,7 +87,7 @@ void __fastcall CUNITEVENT_RemoveCltUnitEvents(D2UnitStrc* pUnit, int nParam4, i
 }
 
 // 0x004DC210
-int __fastcall CUNITEVENT_RunCltUnitEvents(int nType, D2UnitStrc* pUnit, int nArg1, int nArg2)
+int __fastcall CUNITEVENT_RunCltUnitEvents(int nType, D2UnitStrc* pUnit, D2UnitStrc* pOther, int nArg2)
 {
     if (!pUnit)
     {
@@ -101,7 +101,7 @@ int __fastcall CUNITEVENT_RunCltUnitEvents(int nType, D2UnitStrc* pUnit, int nAr
         D2CltUnitEventStrc* pNext = pEvent->pNext;
         if (pEvent->nType == nType)
         {
-            nResult = ((D2CltUnitEventFn)pEvent->nParam3)(nType, pUnit, nArg1, nArg2, pEvent->nParam1, pEvent->nParam2);
+            nResult = ((D2CltUnitEventFn)pEvent->nParam3)(nType, pUnit, pOther, nArg2, pEvent->nParam1, pEvent->nParam2);
         }
         pEvent = pNext;
     }

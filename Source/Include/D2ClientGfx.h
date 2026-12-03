@@ -63,7 +63,7 @@ struct D2GfxLayerHeaderStrc
     unsigned char nLayers; // 0x00
     unsigned char unused0x01; // 0x01
     unsigned char nArg; // 0x02
-    char unk0x03[5]; // 0x03
+    char unused0x03[5]; // 0x03
     int nLeft; // 0x08
     int nRight; // 0x0C
     int nTop; // 0x10

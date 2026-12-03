@@ -1018,7 +1018,8 @@ struct D2UnkMonCreateStrc3
     int nSpawnType;
 };
 
-struct D2UnkPalSkillStrc2
+// The argument block the Redemption aura callback gets (pAuraCallback->pArgs): the skill, its level and a counter.
+struct D2RedemptionAuraArgStrc
 {
     int nSkillId;
     int nSkillLevel;

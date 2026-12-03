@@ -70,12 +70,12 @@ void __fastcall SrvJoinGame(int dwClientId, unsigned short nGameId, int nClass, 
 int __stdcall GAME_UpdateGamesProgress(int bLimitCatchUp); // 0x0052FC20
 void __fastcall sSrvSendGameInit(int nClientId, char* szGameName, unsigned char nGameType, unsigned char nCharTemplate, const char* szClientName, int nArena, unsigned int nFlags, int nArenaTemplate, int nUnused1, int nUnused2, unsigned char nDifficulty, unsigned char nLocale, int nUnused3, int nUnused4); // 0x00530BF0
 void __fastcall PLRSAVE_EnableSaveFileWriting(int nValue); // 0x00530F30
-int __stdcall D2GAME_SAVE_SerializeItem(D2UnitStrc* pItem, unsigned char* pBitstream, unsigned int nBitstreamSize, int bUseTradeInventory, int nUnused, int bSizing); // 0x005316D0
+int __fastcall D2GAME_SAVE_SerializeItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pItem, unsigned char* pBitstream, unsigned int nBitstreamSize, int bUseTradeInventory, int nUnused, int bSizing); // 0x005316D0
 D2UnitStrc* __stdcall DEBUG_GetUnitFromTypeAndGUID(int nUnitType, int nUnitGUID); // 0x00534650
-void __fastcall DEBUG_ReportHitChance(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5); // 0x005347B0
-void __fastcall DEBUG_Stub6(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5, int nUnused6); // 0x005347C0
-void __fastcall DEBUG_Stub9(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5, int nUnused6, int nUnused7, int nUnused8, int nUnused9); // 0x005347D0
-void __fastcall DEBUG_ReportAbsorb(int nUnused1, int nUnused2, int nUnused3, int nUnused4, int nUnused5); // 0x005347E0
+void __fastcall DEBUG_ReportHitChance(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nChance, int nRand); // 0x005347B0
+void __fastcall DEBUG_Stub6(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nChance, int nRand, const char* szText); // 0x005347C0
+void __fastcall DEBUG_Stub9(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nDamage, int nResistance, int nReduction, int nAmount, const char* szName, unsigned char nFlags); // 0x005347D0
+void __fastcall DEBUG_ReportAbsorb(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nAbsorbed, const char* szName); // 0x005347E0
 void __fastcall PLAYER_ClearTargetIfMatch(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget); // 0x00534AB0
 void __fastcall PLAYER_CreateStartItemsFromCharStatsTxt(D2UnitStrc* pPlayer, D2GameStrc* pGame, void* pUnused); // 0x00534F10
 void __fastcall PLAYER_StopInteractions(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005350F0
@@ -83,7 +83,7 @@ void __fastcall PLAYER_CloseInteraction(D2GameStrc* pGame, D2UnitStrc* pUnit); /
 void __fastcall PLAYER_PlaceCorpse(D2GameStrc* pGame, D2ActiveRoomStrc* hRoom, int nPlayerGUID, D2CoordStrc* pCoord); // 0x005352C0
 int __fastcall PLAYER_SetSkillHotKey(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nHotkeyId, short nSkillId, unsigned char nHand, int nFlags); // 0x005356B0
 int __fastcall PLAYER_HasHostilePlayer(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x00535B10
-void __fastcall SUNITPROXY_InitializeNpcEventChain(D2GameStrc* pGame, int nUnused, D2UnitStrc* pUnit); // 0x00536850
+void __fastcall SUNITPROXY_InitializeNpcEventChain(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nLevel); // 0x00536850
 D2NpcVendorChainStrc* __fastcall SUNITPROXY_GetVendorChain(D2GameStrc* pGame, D2NpcRecordStrc* pNpcRecord, D2UnitStrc* pPlayer); // 0x00536CB0
 void __fastcall SUNITPROXY_OnClientRemovedFromGame(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x00537580
 unsigned int __fastcall D2GAME_GetSaveChecksumFromClient(D2ClientStrc* ptClient); // 0x00538350
@@ -298,14 +298,13 @@ int __fastcall ACT1Q4_GetCainPortalOutsideTownCoordinates(D2GameStrc* pGame, D2U
 int __fastcall ACT1Q4_UpdateCainPortalCoordinates(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005944B0
 void __fastcall ACT1Q4_OnCainInTownActivated(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x005945F0
 bool __fastcall ACT3Q7_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc* pPlayer, D2BitBufferStrc* pGlobalFlags, D2BitBufferStrc* pFlags, unsigned char* pStatus); // 0x00598770
-void __stdcall ACT2Q1_OnRadamentCreated(int nUnused1); // 0x005991B0
+void __fastcall ACT2Q1_OnRadamentCreated(D2GameStrc* pGame, D2QuestDataStrc* pQuestData, D2UnitStrc* pUnit); // 0x005991B0
 void __fastcall ACT2Q3_ApplyPendingDarkness(D2GameStrc* pGame, unsigned char nActNo); // 0x0059AC40
 int __fastcall ACT2Q4_IsHaremBlockerObjectOpened(D2GameStrc* pGame); // 0x0059AEC0
 int __fastcall ACT2Q4_IsGuardMoving(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x0059B6E0
 int __fastcall ACT2Q4_HasGuardMovedToEndPosition(D2GameStrc* pGame); // 0x0059B8B0
 int __fastcall ACT2Q4_GetGuardCoordinates(D2GameStrc* pGame, D2CoordStrc* pCoord); // 0x0059B8F0
 void __fastcall ACT2Q4_SetPortalMode(D2GameStrc* pGame, int nLevelId); // 0x0059BAF0
-void __stdcall ACT2Q5_OnSummonerCreated(int nUnused1); // 0x0059C3B0
 void __fastcall ACT2Q6_AttachCompletionSoundToPlayers(D2GameStrc* pGame); // 0x0059C750
 void __fastcall ACT2Q6_DeleteAllHoradricItemsAndOpenTomb(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pObject); // 0x0059DD80
 int __fastcall ACT2Q6_IsInRangeOfTyrael(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x0059DF50

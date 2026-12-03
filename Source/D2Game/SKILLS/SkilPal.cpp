@@ -43,7 +43,7 @@ struct D2BasicAuraParamStrc;
 
 struct D2DamageAuraParamStrc;
 
-struct D2UnkPalSkillStrc2;
+struct D2RedemptionAuraArgStrc;
 
 struct D2AiCmdStrc;
 
@@ -133,12 +133,6 @@ static inline int GetUnitType(D2UnitStrc* pUnit) { int nType = 6; if (pUnit) nTy
 
 static inline int GetUnitId(D2UnitStrc* pUnit) { int nId = -1; if (pUnit) nId = pUnit->dwUnitId; return nId; }
 
-struct D2RedemptionAuraCallbackArgStrc
-{
-    int nSkillId;
-    int nSkillLevel;
-    int nCounter;
-};
 
 struct D2MonStatsTxt;
 
@@ -359,7 +353,7 @@ int __fastcall SKILLS_SrvDo150_Smite(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
             D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, STATE_HOLYSHIELD);
             if (pStatList)
             {
-                const int nHolyShieldId = (int)STATLIST_GetSkillId(pStatList);
+                const int nHolyShieldId = STATLIST_GetSkillId(pStatList);
                 const int nHolyShieldLevel = STATLIST_GetSkillLevel(pStatList);
                 nMinDamage += SKILLS_GetMinPhysDamage(pUnit, nHolyShieldId, nHolyShieldLevel, 1);
                 nMaxDamage += SKILLS_GetMaxPhysDamage(pUnit, nHolyShieldId, nHolyShieldLevel, 1);
@@ -1637,7 +1631,7 @@ static inline int SKILLS_ApplyRedemptionEffect_Inline(D2GameStrc* pGame, D2UnitS
 // 0x005D0D70
 int __fastcall SKILLS_AuraCallback_Redemption(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit)
 {
-    D2RedemptionAuraCallbackArgStrc* pArgs = (D2RedemptionAuraCallbackArgStrc*)pAuraCallback->pArgs;
+    D2RedemptionAuraArgStrc* pArgs = (D2RedemptionAuraArgStrc*)pAuraCallback->pArgs;
 
     D2UnitStrc* pOwner = pAuraCallback->pOwner;
     const int nSkillLevel = pArgs->nSkillLevel;

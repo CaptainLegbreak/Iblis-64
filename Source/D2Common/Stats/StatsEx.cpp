@@ -1606,9 +1606,9 @@ void __stdcall STATLIST_SetSkillId(D2StatListStrc* pStatList, int nSkillId)
 }
 
 // 0x006260E0
-D2SkillStrc* __stdcall STATLIST_GetSkillId(D2StatListStrc* pStatList)
+int __stdcall STATLIST_GetSkillId(D2StatListStrc* pStatList)
 {
-    return pStatList->pSkill;
+    return pStatList->dwSkillNo;
 }
 
 // 0x006260F0

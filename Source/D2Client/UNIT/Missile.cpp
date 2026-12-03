@@ -127,7 +127,7 @@ int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, 
 
 int __fastcall SOUNDINST_GetSoundIdByHandle(void* pKey); // 0x004B9CA0
 
-void __fastcall SOUNDINST_UpdateUnitHint(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
+void __fastcall SOUNDINST_UpdateUnitHint(int nSfxHandle, D2UnitStrc* pUnit, int bForce); // 0x004BA790
 
 
 
@@ -258,7 +258,7 @@ typedef char cc_M338_D2MissilesTxt_size[sizeof(D2MissilesTxt) == 0x1A4 ? 1 : -1]
 
 void __fastcall MISSILE_SpawnFollowUp(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3);             // 0x004CE050
 
-int __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
+D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
 
 
 void __fastcall MISSILE_InitChargedBoltSubmissile(D2UnitStrc* pMissile, int nUnused); // 0x004CCCC0
@@ -425,7 +425,7 @@ static inline unsigned __int64 SEED_RollNextHL_Inline(D2SeedStrc* pSeed, unsigne
     return lSeed;
 }
 
-D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int nArg7); // 0x004C5EB0
+D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nArg5, int nUnitId, int* pOut); // 0x004C5EB0
 
 
 extern const int gaRing5OffsetX[]; // 0x006DB0EC
@@ -456,7 +456,7 @@ inline int UNITS_CanBeAttackedInline(D2UnitStrc* pUnit)
 }
 
 
-void __stdcall PATH_AllocDynamicPath(int nArg1, int nArg2, int nArg3, int nArg4, D2UnitStrc* pUnit, int nArg6); // 0x00649D00
+void __stdcall PATH_AllocDynamicPath(D2PoolSystemStrc* pMemPool, D2ActiveRoomStrc* pRoom, int nX, int nY, D2UnitStrc* pUnit, int bSetFlag); // 0x00649D00
 
 // 0x004CC800
 static inline int __stdcall MISSILE_CheckDistanceAndLineOfSight(int nMaxDistanceSq, int nX, int nY, D2ActiveRoomStrc* pRoom, int nOffsetX, int nOffsetY)
@@ -536,7 +536,7 @@ static int MISSILE_UseCharge(D2UnitStrc* pUnit); // 0x004CD310
 
 
 
-void __fastcall SOUNDINST_StopSound(void* pUnitSfx);                                                                 // 0x004BA840
+void __fastcall SOUNDINST_StopSound(int nSfxHandle);                                                                 // 0x004BA840
 
 
 static void __stdcall MISSILE_RollPierce(D2UnitStrc* pOwner, D2UnitStrc* pMissile); // 0x004CD420
@@ -1031,7 +1031,7 @@ int __fastcall MISSILE_CltCanMissileDestroy(D2UnitStrc* pUnit, void* pArgument)
 }
 
 // 0x004CD0A0
-void __fastcall MISSILE_InitMissileUnit(D2UnitStrc* pMissile, int nArg, int nTargetX, int nTargetY, int nUnused)
+void __fastcall MISSILE_InitMissileUnit(D2UnitStrc* pMissile, D2ActiveRoomStrc* pRoom, int nTargetX, int nTargetY, int nUnused)
 {
     if (!pMissile)
     {
@@ -1046,7 +1046,7 @@ void __fastcall MISSILE_InitMissileUnit(D2UnitStrc* pMissile, int nArg, int nTar
 
     MISSILE_AllocMissileData(pMissile);
     UNITS_ChangeAnimMode(pMissile, pMissilesTxtRecord->nCollideType);
-    PATH_AllocDynamicPath(0, nArg, nTargetX, nTargetY, pMissile, 1);
+    PATH_AllocDynamicPath(0, pRoom, nTargetX, nTargetY, pMissile, 1);
 
     D2DynamicPathStrc* pDynamicPath = pMissile->pDynamicPath;
     if (pMissilesTxtRecord->nCollision)
@@ -1113,7 +1113,7 @@ extern const int gaRingOffsetX[64]; // 0x006DB440
 #define LIGHT_LIMIT 60
 
 
-void __fastcall SOUNDINST_UpdateUnitHint(D2UnitStrc* pUnit, D2UnitStrc* pOther, int bForce); // 0x004BA790
+void __fastcall SOUNDINST_UpdateUnitHint(int nSfxHandle, D2UnitStrc* pUnit, int bForce); // 0x004BA790
 
 struct D2OwnerStrc_004CA990;
 
@@ -2181,10 +2181,10 @@ void __fastcall MISSILE_CltDoDefault(D2UnitStrc* pMissile)
     D2MissilesTxt* pMissilesTxtRecord = SKILLS_GetMissilesTxtRecord(pMissile->dwClassId);
     if (pMissilesTxtRecord && (short)pMissilesTxtRecord->wTravelSound >= 0)
     {
-        void* pUnitSfx = UNITSND_FindUnitSfxInRange(pMissile, (short)pMissilesTxtRecord->wTravelSound);
-        if (pUnitSfx)
+        const int nSfxHandle = UNITSND_FindUnitSfxInRange(pMissile, (short)pMissilesTxtRecord->wTravelSound);
+        if (nSfxHandle)
         {
-            SOUNDINST_UpdateUnitHint(pUnitSfx, pMissile, 0);
+            SOUNDINST_UpdateUnitHint(nSfxHandle, pMissile, 0);
         }
     }
 
@@ -2307,9 +2307,9 @@ void __fastcall MISSILE_CltDoLightGrow(D2UnitStrc* pMissile)
 
     if (nFrames == nParam0 - 2)
     {
-        void* pHint = UNITSND_GetLinkFirst(pMissile);
-        if (pHint)
-            SOUNDINST_UpdateUnitHint(pHint, pMissile, 1);
+        const int nSfxHandle = UNITSND_GetLinkFirst(pMissile);
+        if (nSfxHandle)
+            SOUNDINST_UpdateUnitHint(nSfxHandle, pMissile, 1);
 
         if (pMissilesTxtRecord->wProgSound > 0)
             SOUNDINST_PlaySound(pMissilesTxtRecord->wProgSound, pMissile, 0, 0, 0);
@@ -6025,9 +6025,9 @@ D2UnitStrc* __fastcall MISSILE_CltMissileHit(D2UnitStrc* pMissile, D2UnitStrc* p
         const short nProgSfx = pMissilesTxtRecord->wTravelSound;
         if (nProgSfx >= 0)
         {
-            void* pUnitSfx = UNITSND_FindUnitSfxInRange(pMissile, nProgSfx);
-            if (pUnitSfx)
-                SOUNDINST_UpdateUnitHint(pUnitSfx, pMissile, 0);
+            const int nSfxHandle = UNITSND_FindUnitSfxInRange(pMissile, nProgSfx);
+            if (nSfxHandle)
+                SOUNDINST_UpdateUnitHint(nSfxHandle, pMissile, 0);
         }
 
         D2R01LightStrc* pLight = UNITS_ResetLightMap(pMissile);
@@ -6431,10 +6431,10 @@ D2UnitStrc* __fastcall MISSILE_CreateClientMissile(D2MissileStrc* pMissileParams
             SOUNDINST_PlaySound(nSound, pMissile, 0, 0, 0);
             if (pMissileParams->pOwner)
             {
-                void* pUnitSfx = UNITSND_FindUnitSfxInRange(pMissileParams->pOwner, 0x13A);
-                if (pUnitSfx)
+                const int nSfxHandle = UNITSND_FindUnitSfxInRange(pMissileParams->pOwner, 0x13A);
+                if (nSfxHandle)
                 {
-                    SOUNDINST_StopSound(pUnitSfx);
+                    SOUNDINST_StopSound(nSfxHandle);
                 }
             }
         }

@@ -19,7 +19,7 @@ script logs every exception (`WINEDEBUG=+seh`) and takes a screenshot of the vir
 | D2CMP `CelDrawRleBlend` | The blend table reached the drawer through `int` arguments and an `int` local, cut to 32 bits. | 0021-celdraw-tables |
 | D2Launch `MAINMENUS_FlushInput` (the intro's input flush) | `PeekMessageA` wrote x64's 48-byte `MSG` into the 28-byte `D2WinMsgStrc`, overwriting the return address, when a message was waiting. | 0022-win32-msg |
 | user32, under the game's window procedures | `DefWindowProcA` got `WM_NCCREATE`'s `CREATESTRUCT` pointer (and others) cut to 32 bits. | 0023-message-widths |
-| D2Win `CreateComposite` (the class screen) | The weapon-class table, one entry short, overwrote the composite list head. | 0024 |
+| D2Win `CreateComposite` (the class screen) | The weapon-class table, one entry short, overwrote the composite list head. | 0024 (now in Codex) |
 | D2CMP `CodecEncodeSprite` | Its view of the DCC frame read the pixel pointer at x86's offset. | 0025 |
 | Fog `ASYNCDATA_Finish` | `OVERLAPPED` mirrors with 32-bit fields; D2CMP's load descriptor, longer on x64 than Fog's copy of it, wrote its size over the event slot. | 0025 |
 | D2Hell `Unlink`, then the error reporter | The string callback was stored at +8, inside the x64 list link. | 0026 |
@@ -36,7 +36,7 @@ script logs every exception (`WINEDEBUG=+seh`) and takes a screenshot of the vir
 | D2Client floor drawing | The floor view is also read as a grid-light record whose seed slot was 4 bytes; the tile-record view read flags at x86 offsets. | 0028 |
 | D2CMP `CelGetHandle`, `CelDrawRleShadow` | The skill icon cel file and the shadow table crossed `int` declarations. | 0028 |
 | Chat log | Every frame printed an empty `<BattleNet>:` line: the client's view of the Battle.net function table had 4-byte unused slots, so it called the wrong function. | 0028 |
-| Life and mana globes drawn empty | The row-limited cel draw passed the draw-mode lookup's scratch value as the row count: argument order (x86 pushes right to left). | 0029 |
+| Life and mana globes drawn empty | The row-limited cel draw passed the draw-mode lookup's scratch value as the row count: argument order (x86 pushes right to left). | 0029 (now in Codex) |
 
 The run at the menu shows one exception, a debug print (`DBG_PRINTEXCEPTION_C`), and no faults in the game's code.
 Until 0023, Wine also reported handled faults inside user32 for `WM_NCCREATE` and similar messages: the game's

@@ -341,7 +341,7 @@ void __cdecl SOUNDHDR_LoadSoundTables()
 }
 
 
-int __fastcall sub_004DF9D0_CheckCacheEntry(int nId);                                                       // 0x004DF9D0
+D2SlotStrc* __fastcall SoundChannelFind(int nOwner);                                                       // 0x004DF9D0
 
 // 0x004824A0
 int __stdcall INV_FreeCacheEntries(unsigned int nFree, int bTwoPasses, int bCheckAge)
@@ -366,7 +366,7 @@ int __stdcall INV_FreeCacheEntries(unsigned int nFree, int bTwoPasses, int bChec
                 {
                     continue;
                 }
-                if (!sub_004DF9D0_CheckCacheEntry(nId))
+                if (!SoundChannelFind(nId))
                 {
                     SOUNDHDR_ReleaseCacheEntry(nId);
                     bFreed = 1;

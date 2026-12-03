@@ -1172,9 +1172,9 @@ int gnRevealSkip; // 0x007A51A4
 int gnMiniMapY;                                                                                    // 0x007A51D8
 
 
-void* __stdcall DRLG_GetLevelTypeFromLevelId(int nLevelId); // 0x00642750
+int __stdcall DRLG_GetLevelTypeFromLevelId(int nLevelId); // 0x00642750
 
-int __fastcall DATATBLS_GetAutomapCellId(void* pAutomapLevelType, int nAutomapTileType, int nStyle, int nSequence); // 0x0061FFF0
+int __fastcall DATATBLS_GetAutomapCellId(int nLevelType, int nAutomapTileType, int nStyle, int nSequence); // 0x0061FFF0
 
 D2DrlgRoomStrc* __fastcall DUNGEON_GetRoomExFromRoom(D2ActiveRoomStrc* pRoom); // 0x0061AAE0
 
@@ -2019,11 +2019,11 @@ static void __stdcall AUTOMAP_RevealAutomapTile(D2DrlgTileDataStrc* pTileData, D
         return;
     }
     pTileData->dwFlags |= 0x40000;
-    void* pLevelType = DRLG_GetLevelTypeFromLevelId(pRoom->ptDrlgLevel->eLevelId);
+    const int nLevelType = DRLG_GetLevelTypeFromLevelId(pRoom->ptDrlgLevel->eLevelId);
     const int nType = TileGetType(pTileData->pTile);
     const int nStyle = TileGetStyle(pTileData->pTile);
     const int nSequence = TileGetSequence(pTileData->pTile);
-    const int nCell = DATATBLS_GetAutomapCellId(pLevelType, nType, nStyle, nSequence);
+    const int nCell = DATATBLS_GetAutomapCellId(nLevelType, nType, nStyle, nSequence);
     if (nCell == -1)
     {
         return;

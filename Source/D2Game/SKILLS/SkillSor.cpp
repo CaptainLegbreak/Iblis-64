@@ -32,7 +32,7 @@ struct D2AuraCallbackStrc;
 struct D2StaticFieldCallbackArgStrc;
 struct D2BasicAuraParamStrc;
 struct D2DamageAuraParamStrc;
-struct D2UnkPalSkillStrc2;
+struct D2RedemptionAuraArgStrc;
 struct D2AiCmdStrc;
 struct D2DifficultyLevelsTxt;
 struct D2MissilesTxt;

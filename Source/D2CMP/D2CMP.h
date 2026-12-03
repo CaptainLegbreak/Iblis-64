@@ -334,7 +334,7 @@ D2TileLibraryHashStrc* __stdcall D2CMPGetFindTile(const char* szName); // 0x0060
 void __stdcall D2CMPLoadProjectRecord(D2TileLibraryHeaderStrc** ppLibrary, const char* szFilePath); // 0x00600790
 unsigned char __stdcall GetClosestColor(const unsigned char* pPalette, unsigned int nCount, int nC0, int nC1, int nC2); // 0x00605210
 void* __stdcall CreateD2Palette(void* pSource); // 0x00606930
-void __fastcall CelDrawRleShadow(D2CelStrc* pCel, unsigned char* pDst, int nX, int nClipLeft, int nClipRight, int nPitch, int nSkip, int nLines, int nTable, int nColor); // 0x00608D60
+void __fastcall CelDrawRleShadow(const D2CelStrc* pCel, unsigned char* pDst, int nX, int nClipLeft, int nClipRight, unsigned int nPitch, int nSkip, int nLines, const unsigned char* pShadowTable, int nColor); // 0x00608D60
 unsigned char __fastcall FindTileHash(int a, int b, int c); // 0x0060CD70
 void __fastcall FindTileAddTile(D2TileLibraryHashStrc* pHash, D2TileLibraryEntryStrc* pTile); // 0x0060CFA0
 void __fastcall CelIterateRgbPixels(D2CelStrc* pCel, int nArg, int nTermination); // 0x0060D110

@@ -1223,7 +1223,7 @@ struct D2ClientCacheNodeStrc
     D2ClientCacheNodeStrc* pNext;
 };
 
-typedef void (__fastcall* D2ClientCallbackFn)(void* pArg);
+typedef void (__fastcall* D2ClientCallbackFn)(int bNoCursor);
 
 struct D2ClientSkillArgsStrc
 {

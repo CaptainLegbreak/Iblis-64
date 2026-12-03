@@ -728,7 +728,7 @@ static inline int UNITS_GetYPositionInline(D2UnitStrc* pUnit)
 }
 
 // 0x005A8F20
-void __fastcall MISSMODE_SetElementalLength(D2GameStrc* pGame, D2UnitStrc* pMissile, int nUnused, D2DamageStrc* pDamage, int nValue)
+void __fastcall MISSMODE_SetElementalLength(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nValue)
 {
     if (pMissile)
     {
@@ -781,7 +781,7 @@ static inline D2MissilesTxt* GetMissilesTxtRecordFromUnit(D2UnitStrc* pMissile)
 }
 
 // 0x005A89A0
-void __stdcall MISSMODE_FillDamageParams(D2UnitStrc* pMissile, D2UnitStrc* pTarget, D2DamageStrc* pDamage)
+void __fastcall MISSMODE_FillDamageParams(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pMissile, D2UnitStrc* pTarget, D2DamageStrc* pDamage)
 {
     memset(pDamage, 0x00, sizeof(*pDamage));
 

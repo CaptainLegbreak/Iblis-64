@@ -62,10 +62,10 @@ struct D2ItemTypeNameStrc
 struct D2SpeedNameStrc
 {
     unsigned short nString;
-    unsigned short unk0x02[2];
+    unsigned short unused0x02[2];
 };
 
 struct D2HirelingIconRecordStrc
 {
-    int unk0x00[5];
+    int unused0x00[5];
 };

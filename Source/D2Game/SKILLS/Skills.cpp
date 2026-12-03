@@ -3506,7 +3506,7 @@ D2StatListStrc* __fastcall SKILLS_ApplyStateEffect(D2CurseStrc* pCurse)
         pStatList = STATLIST_GetStatListFromUnitAndState(pTarget, nState);
     if (pStatList)
     {
-        if (STATLIST_GetState(pStatList) == pCurse->nState && pCurse->nSkill == (int)STATLIST_GetSkillId(pStatList))
+        if (STATLIST_GetState(pStatList) == pCurse->nState && pCurse->nSkill == STATLIST_GetSkillId(pStatList))
         {
             const int nSkillLevel = STATLIST_GetSkillLevel(pStatList);
             if (pCurse->nSkillLevel == nSkillLevel)

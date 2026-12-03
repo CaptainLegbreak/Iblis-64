@@ -295,7 +295,7 @@ void __stdcall UNITS_AllocPlayerData(D2UnitStrc* ptUnit); // 0x00621F90
 void __stdcall SKILLS_InitSkillList(D2UnitStrc* pUnit); // 0x00647EE0
 int __stdcall SKILLS_GetSkillRange(D2UnitStrc* pUnit, D2SkillStrc* pSkill); // 0x00645460
 void __stdcall DUNGEON_InitRoomTileAnimation(D2DrlgActStrc* pAct, D2ActiveRoomStrc* pRoom1, D2ActiveRoomStrc* pRoom2); // 0x0061AF10
-void __stdcall UNITS_GetRunAndWalkSpeedForPlayer(int nUnused, int nCharId, int* pWalkSpeed, int* pRunSpeed); // 0x00620E40
+void __stdcall UNITS_GetRunAndWalkSpeedForPlayer(D2UnitStrc* pUnit, int nCharId, int* pWalkSpeed, int* pRunSpeed); // 0x00620E40
 int __stdcall UNITS_IsInMovingModeEx(D2UnitStrc* pUnit); // 0x00622DC0
 void __stdcall UNITS_SetCurrentRoomInvalid(D2UnitStrc* ptUnit, int bInvalid); // 0x00620FA0
 int __stdcall MONSTERS_GetSpawnMode_XY(D2UnitStrc* pMonster, int bFromMonster, int nSkillId, int nSkillLevel, int* pSpawnMode, int* pX, int* pY); // 0x0063EA70
@@ -344,7 +344,7 @@ void __stdcall DUNGEON_GameTileToClientCoords(int* pX, int* pY); // 0x00643310
 int __stdcall ITEMS_Is1Or2Handed(D2UnitStrc* hPlayer, D2UnitStrc* hItem); // 0x0062A1E0
 int __stdcall MISSILE_GetElementalLength(D2UnitStrc* pMissile, D2UnitStrc* pOwner, int nMissileId, int nLevel); // 0x0064B2A0
 D2RareAffixTxt* __stdcall DATATBLS_GetRareAffixTxtRecord(int nId); // 0x00634260
-void __stdcall D2COMMON_10251_Return(int nUnused); // 0x0063BD00
+void __stdcall D2COMMON_10251_Return(D2InventoryStrc* pInventory); // 0x0063BD00
 void __stdcall INVENTORY_RemoveInventoryItems(D2InventoryStrc* pInventory); // 0x0063CB70
 unsigned int __stdcall UNITS_GetHealingCost(D2UnitStrc* pUnit); // 0x00622DE0
 int __stdcall ITEMS_GetNoOfUnidItems(D2UnitStrc* pUnit); // 0x0062A530
@@ -389,7 +389,7 @@ int __stdcall DATATBLS_MapOldItemIndexToCurrent(int nItemId); // 0x006335A0
 D2DrlgDeleteStrc* __stdcall DUNGEON_GetDrlgDeleteFromRoom(D2ActiveRoomStrc* pRoom); // 0x0061A330
 unsigned char __stdcall PATH_GetMaxDistance(D2DynamicPathStrc* pDynamicPath); // 0x00648EA0
 int __stdcall D2COMMON_11079_Return0(D2UnitStrc* pUnit, D2UnitStrc* pItem); // 0x0062A360
-void __stdcall D2COMMON_10267_Return(int nUnused1, int nUnused2); // 0x0063C550
+void __stdcall D2COMMON_10267_Return(D2InventoryStrc* pInventory, int nX); // 0x0063C550
 unsigned int __stdcall ITEMS_GetAutoStack(D2UnitStrc* pItem); // 0x0062E790
 D2UnitStrc* __stdcall INVENTORY_FindBackPackItemForStack(D2InventoryStrc* pInventory, D2UnitStrc* pStackable, D2UnitStrc* pCheckItem); // 0x0063C200
 D2UnitStrc* __stdcall INVENTORY_FindEquippedItemForStack(D2InventoryStrc* pInventory, D2UnitStrc* pStackable, D2UnitStrc* pCheckItem); // 0x0063C2F0

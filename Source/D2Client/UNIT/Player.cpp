@@ -263,7 +263,7 @@ int __fastcall CUNIT_CanUseSkill(D2UnitStrc* pUnit, D2SkillStrc* pSkill); // 0x0
 
 void __stdcall DUNGEON_InitRoomTileAnimation(D2DrlgActStrc* pAct, D2ActiveRoomStrc* pRoom1, D2ActiveRoomStrc* pRoom2); // 0x0061AF10
 
-void __stdcall UNITS_GetRunAndWalkSpeedForPlayer(int nUnused, int nCharId, int* pWalkSpeed, int* pRunSpeed); // 0x00620E40
+void __stdcall UNITS_GetRunAndWalkSpeedForPlayer(D2UnitStrc* pUnit, int nCharId, int* pWalkSpeed, int* pRunSpeed); // 0x00620E40
 
 
 
@@ -2136,7 +2136,7 @@ struct D2PlayerModeInfoStrc
 extern D2PlayerModeInfoStrc gaPlayerModeInfo[]; // 0x00711E00
 struct D2DynamicPathStrc;
 struct D2RoomStrc;
-void __stdcall D2Common_10230(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3); // 0x00650C60
+int __stdcall D2Common_10230(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY); // 0x00650C60
 void __stdcall INVENTORY_GetItemSaveGfxInfo(D2UnitStrc* pUnit, unsigned char* pTableA, unsigned char* pTableB); // 0x0063E510
 struct D2InventoryStrc;
 extern D2PlayerModeInfoStrc gaPlayerModeInfo[];                                                    // 0x00711E00
@@ -2174,7 +2174,7 @@ int __fastcall sub_00463130_GetPlayerTableB(unsigned char* pTable, unsigned int 
 }
 
 // 0x00463180
-void __fastcall AUTOMAP_UpdatePathAndMove(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3)
+void __fastcall AUTOMAP_UpdatePathAndMove(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nPathX, int nPathY)
 {
     int nMode = pUnit->dwAnimMode;
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
@@ -2191,7 +2191,7 @@ void __fastcall AUTOMAP_UpdatePathAndMove(D2UnitStrc* pUnit, int nArg1, int nArg
             ITEM_GetTargetPosition(pUnit, &nX, &nY);
         }
     }
-    D2Common_10230(pPath, pUnit, nArg1, nArg2, nArg3);
+    D2Common_10230(pPath, pUnit, pRoom, nPathX, nPathY);
     if (bMove)
     {
         D2UnitTargetStrc tTarget;

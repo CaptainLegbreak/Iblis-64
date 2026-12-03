@@ -3,6 +3,6 @@
 
 struct D2Net52BE10Strc
 {
-    char unk0x00[0xD0];
+    char unused0x00[0xD0];
     char aData[4];
 };

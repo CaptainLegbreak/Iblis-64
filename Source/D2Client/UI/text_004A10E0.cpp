@@ -14,8 +14,8 @@
 
 
 void __fastcall GAME_ResetMouseState(); // 0x0044DA40
-D2SoundStrc* __fastcall SOUNDINST_FindSoundHandle(int nSound); // 0x004B9610
-void __fastcall SOUNDINST_ArmHint(D2SoundStrc* pSound, int nZero, int nZero2, int nMode); // 0x004B9EF0
+int __fastcall SOUNDINST_FindSoundHandle(int nSound); // 0x004B9610
+void __fastcall SOUNDINST_ArmHint(int nHandle, int nZero, int nZero2, unsigned int nMode); // 0x004B9EF0
 void __fastcall SELECT_SetSelectionRect(D2RectStrc* pRect); // 0x00467430
 D2TextBoxStrc* __fastcall TEXT_CreateTextBox(const Unicode* pText, int nMode); // 0x004A05E0
 extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -73,9 +73,9 @@ void __fastcall TEXT_ShowNpcMessage(D2UnitStrc* pUnit, unsigned short nMessage, 
     GAME_ResetMouseState();
     if (gnHintId)
     {
-        D2SoundStrc* pSound = SOUNDINST_FindSoundHandle(gnHintId);
-        if (pSound)
-            SOUNDINST_ArmHint(pSound, 0, 0, 4);
+        const int nHandle = SOUNDINST_FindSoundHandle(gnHintId);
+        if (nHandle)
+            SOUNDINST_ArmHint(nHandle, 0, 0, 4);
         gnHintId = 0;
     }
     gtTextState.hHintSound = 0;

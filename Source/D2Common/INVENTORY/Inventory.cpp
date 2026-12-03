@@ -1634,7 +1634,7 @@ inline D2UnitStrc* INVENTORY_UnitIsItem_Inl(D2UnitStrc* pItem)
 }
 
 // 0x0063BD00
-void __stdcall D2COMMON_10251_Return(int nUnused)
+void __stdcall D2COMMON_10251_Return(D2InventoryStrc* pInventory)
 {
 }
 
@@ -2190,7 +2190,7 @@ BOOL __stdcall INVENTORY_PlaceItemInBeltSlot(D2InventoryStrc* pInventory, D2Unit
 }
 
 // 0x0063C550
-void __stdcall D2COMMON_10267_Return(int nUnused1, int nUnused2)
+void __stdcall D2COMMON_10267_Return(D2InventoryStrc* pInventory, int nX)
 {
 }
 
