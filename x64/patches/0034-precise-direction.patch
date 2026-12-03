@@ -1,0 +1,30 @@
+diff -ruN a/Source/D2Common/Unknown_0064FAD0.cpp b/Source/D2Common/Unknown_0064FAD0.cpp
+--- a/Source/D2Common/Unknown_0064FAD0.cpp	2026-12-02 18:05:42.511030483 -0800
++++ b/Source/D2Common/Unknown_0064FAD0.cpp	2026-12-02 18:05:42.211729289 -0800
+@@ -424,10 +424,26 @@
+ // 0x0064FE10
+ int __stdcall PATH_ComputeDirectionFromPreciseCoords(unsigned int dwStartPrecisionX, unsigned int dwStartPrecisionY, unsigned int dwTargetPrecisionX, unsigned int dwTargetPrecisionY)
+ {
++#ifdef _WIN64
++    // x86 reads each X and the Y after it as one D2FP32_16, as they lie next to each other in its argument area, and
++    // uses the first two arguments' slots for the vector it doesn't need. x64's argument slots are 8 bytes apart,
++    // so the pairs are built from the arguments here.
++    D2FP32_16 tStart;
++    tStart.dwPrecisionX = dwStartPrecisionX;
++    tStart.dwPrecisionY = dwStartPrecisionY;
++    D2FP32_16 tTarget;
++    tTarget.dwPrecisionX = dwTargetPrecisionX;
++    tTarget.dwPrecisionY = dwTargetPrecisionY;
++    D2CoordStrc tVector;
++    int nDirection;
++    PATH_GetDirectionVector(&tVector, &nDirection, tStart, tTarget);
++    return nDirection;
++#else
+ 
+     PATH_GetDirectionVector((D2CoordStrc*)&dwStartPrecisionX, (int*)&dwTargetPrecisionY, *(D2FP32_16*)&dwStartPrecisionX, *(D2FP32_16*)&dwTargetPrecisionX);
+ 
+     return (int)dwTargetPrecisionY;
++#endif
+ }
+ 
+ // 0x0064FE40
