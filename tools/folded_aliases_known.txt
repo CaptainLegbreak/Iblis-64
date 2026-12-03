@@ -1,0 +1,56 @@
+# tools/folded_aliases.py: bindings checked on x64 (docs/X86_SIZES.md, "Shared code"). NAME  note
+
+INVENTORY_GetUnitGUIDFromCorpse      own definition under _WIN64 (0046-corpse-guid); the alias no longer applies
+sub_0040B480                         one side names no struct: the same pointer passed through
+sub_0043E6C0_OnError                 one side names no struct: the same pointer passed through
+sub_0043EB00_OnErrorDone             one side names no struct: the same pointer passed through
+sub_0043F9B0_EditKey                 a D2Win control: the specific control is the same object (its struct starts with the control)
+sub_004435D0_IsTextChar              a D2Win control: the specific control is the same object (its struct starts with the control)
+sub_00454600                         one side names no struct: the same pointer passed through
+sub_00464A30_GetWarpName             the same unit/object under another name (from the signatures; the body not read)
+sub_0046E570_GetGfxEntry             the caller keeps the result opaque or passes it on unchanged
+sub_0046E570_GetGfxEntry             the caller keeps the result opaque or passes it on unchanged
+sub_0046F060                         D2BallisticStrc and D2GfxMotionStrc: ints only, the same offsets on x64
+sub_00480C10_UnitEvent               the same unit/object under another name (from the signatures; the body not read)
+sub_004B32E0_GetQuestHistory         returns the pointer at full width (D2_INTPTR)
+sub_004B9330_UniqueEvent             one side names no struct: the same pointer passed through
+sub_004DF7B0                         one side names no struct: the same pointer passed through
+sub_004EA4A0                         the same unit/object under another name (from the signatures; the body not read)
+sub_004F9160_SetLoopValue            one side names no struct: the same pointer passed through
+sub_004FB6A0_ClearText               a D2Win control: the specific control is the same object (its struct starts with the control)
+sub_004FB740                         a D2Win control: the specific control is the same object (its struct starts with the control)
+sub_004FB950_GetFirstVisible         a D2Win control: the specific control is the same object (its struct starts with the control)
+sub_004FB990_GetSelection            a D2Win control: the specific control is the same object (its struct starts with the control)
+sub_004FB9D0_Select                  a D2Win control: the specific control is the same object (its struct starts with the control)
+sub_004FBC20                         a D2Win control: the specific control is the same object (its struct starts with the control)
+sub_004FBC80                         a D2Win control: the specific control is the same object (its struct starts with the control)
+sub_004FC620_GetValue                a D2Win control: the specific control is the same object (its struct starts with the control)
+sub_004FC660_SetValue                a D2Win control: the specific control is the same object (its struct starts with the control)
+sub_004FC9B0_SetText                 a D2Win control: the specific control is the same object (its struct starts with the control)
+sub_004FD830                         a D2Win control: the specific control is the same object (its struct starts with the control)
+sub_004FDA50                         a D2Win control: the specific control is the same object (its struct starts with the control)
+sub_004FDD50_SetMaxLength            a D2Win control: the specific control is the same object (its struct starts with the control)
+sub_004FDDD0_LinkTab                 a D2Win control: the specific control is the same object (its struct starts with the control)
+sub_00500960_IsPressed               a D2Win control: the specific control is the same object (its struct starts with the control)
+sub_005041B0_Destroy                 the same unit/object under another name (from the signatures; the body not read)
+sub_005041B0_FreeAnim                one side names no struct: the same pointer passed through
+sub_005042F0_SetAnimMode             one side names no struct: the same pointer passed through
+sub_005051A0_SetAnimField            one side names no struct: the same pointer passed through
+sub_00505260_SetAnimField            one side names no struct: the same pointer passed through
+sub_005052B0_SetAnimX                one side names no struct: the same pointer passed through
+sub_005052F0_SetAnimY                one side names no struct: the same pointer passed through
+sub_00505360_SetAnimFlags            one side names no struct: the same pointer passed through
+sub_00518C00                         the same unit/object under another name (from the signatures; the body not read)
+sub_0053D960_SendPacket0x63          both packets are packed 0x15 bytes (D2_CHECK_SIZE)
+sub_0054DC40_FindSpawnCoordinates    the caller keeps the result opaque or passes it on unchanged
+sub_005531C0_Client                  the same unit/object under another name (from the signatures; the body not read)
+sub_00564CA0_Return1                 one side names no struct: the same pointer passed through
+sub_005A6190_GetAiParam              the same pointer; returned at full width (D2_UINTPTR)
+sub_005B15D0_GetAiState              the caller keeps the result opaque or passes it on unchanged
+sub_0061AD30_GetCoordList            the caller keeps the result opaque or passes it on unchanged
+sub_0061B130_GetCoordList            the caller keeps the result opaque or passes it on unchanged
+sub_0066A220_Stub                    one side names no struct: the same pointer passed through
+sub_006B8220_DrawFlat                one side names no struct: the same pointer passed through
+sub_006B9730_SetQuadColor            Direct3D renderer, the same object under another struct name
+sub_006BA830_FreeCache               Direct3D renderer, the same object under another struct name
+sub_006BA830_FreeTextureCache        Direct3D renderer, the same object under another struct name
