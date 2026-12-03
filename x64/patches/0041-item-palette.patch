@@ -1,0 +1,27 @@
+diff -ruN a/Source/D2Client/ENGINE/Gfx.cpp b/Source/D2Client/ENGINE/Gfx.cpp
+--- a/Source/D2Client/ENGINE/Gfx.cpp	2026-12-02 22:12:50.104638410 -0800
++++ b/Source/D2Client/ENGINE/Gfx.cpp	2026-12-02 22:12:49.772096978 -0800
+@@ -2562,7 +2562,7 @@
+         return 0;
+     }
+     unsigned char nShift;
+-    const int nPalette = ITEMS_GetColor(0, pItem, &nShift, 1);
++    const D2_INTPTR nPalette = ITEMS_GetColor(0, pItem, &nShift, 1);   // x64: the palette is a pointer
+     int nDrawMode = 5;
+     if (ITEMS_CheckItemFlag(pItem, 0x400000, 0xAC2, ".\\ENGINE\\Gfx.cpp"))
+     {
+diff -ruN a/Source/Fog/Unknown_00402820.cpp b/Source/Fog/Unknown_00402820.cpp
+--- a/Source/Fog/Unknown_00402820.cpp	2026-12-02 22:12:50.160879063 -0800
++++ b/Source/Fog/Unknown_00402820.cpp	2026-12-02 22:12:49.772496485 -0800
+@@ -118,7 +118,11 @@
+ {
+     const char* szName;
+     char* szText;
++#ifdef _WIN64
++    void* nUnk08;   // x64: D2CrashInputStrc's pFrames, pointer-wide, so the fields after it line up with that struct
++#else
+     int nUnk08;
++#endif
+     int nUnk0C;
+     int nUnk10;
+     unsigned long dwThreadId;
