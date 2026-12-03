@@ -1,0 +1,18 @@
+diff -ruN a/Source/D2Client/UI/text_0049C9C0.cpp b/Source/D2Client/UI/text_0049C9C0.cpp
+--- a/Source/D2Client/UI/text_0049C9C0.cpp	2026-12-02 20:50:47.541427151 -0800
++++ b/Source/D2Client/UI/text_0049C9C0.cpp	2026-12-02 20:50:41.633142219 -0800
+@@ -2,7 +2,14 @@
+ // file through a D2GfxDataStrc field (pCellFile) the shared struct doesn't have under that name, and passes
+ // QUESTRECORD_GetQuestState an int where text.cpp's prototype takes a D2BitBufferStrc*. It joins once those agree.
+ struct D2UnitStrc; struct D2ActiveRoomStrc; struct D2BitBufferStrc;
++#ifdef _WIN64
++// x64: the shared layout (D2CelContext.h). This file's own view puts the cel file at x86's 0x34, which on x64 is not
++// where D2CMP reads it (its szName is pointer-wide), so every waypoint panel drew with no cel file and crashed.
++#include "D2CelContext.h"
++#define pCellFile pCelFile
++#else
+ struct D2GfxDataStrc { int nFrame; int unknown04[12]; void* pCellFile; int unknown38[2]; int nDirection; int unknown44; };
++#endif
+ struct Unicode { unsigned short wChar; };
+ #include "D2WaypointLayout.h"
+ #pragma pack(push,1)

@@ -50,6 +50,7 @@ for p, lines in files.items():
             continue
         if '(' in l.split('//')[0]:
             continue
+        l = re.sub(r'^extern\s+"C"\s*\{\s*([^{}]*;)\s*\}', r'\1', l)   # extern "C" { int x; } // 0x...
         m = DEF.match(l)
         if m:
             defs[int(m.group(5), 16)].append((m.group(2), m.group(1).strip(), m.group(3), p, i))
