@@ -1,0 +1,57 @@
+diff -ruN a/Source/D2Sound/Src/D2SoundSmp.cpp b/Source/D2Sound/Src/D2SoundSmp.cpp
+--- a/Source/D2Sound/Src/D2SoundSmp.cpp	2026-12-02 19:18:43.405857652 -0800
++++ b/Source/D2Sound/Src/D2SoundSmp.cpp	2026-12-02 19:18:42.957590059 -0800
+@@ -222,7 +222,11 @@
+     const unsigned int nBytes = (nFlags & 1) ? 0x40000 : 0x20000;
+     D2DSBufferDescStrc tDesc;
+     memset(&tDesc, 0, sizeof(tDesc));
++#ifdef _WIN64
++    tDesc.dwSize = sizeof(tDesc);   // x64: DSBUFFERDESC1 is 24 bytes (its format pointer); 20 is x86's
++#else
+     tDesc.dwSize = 0x14;
++#endif
+     tDesc.dwFlags = gbSoundGlobalFocus ? 0x80A0 : 0xA0;
+     if (nFlags & 2)
+         tDesc.dwFlags |= 0x14;
+diff -ruN a/Source/D2Sound/Unknown_00513BC0.cpp b/Source/D2Sound/Unknown_00513BC0.cpp
+--- a/Source/D2Sound/Unknown_00513BC0.cpp	2026-12-02 19:18:43.137644488 -0800
++++ b/Source/D2Sound/Unknown_00513BC0.cpp	2026-12-02 19:18:42.958320563 -0800
+@@ -385,7 +385,11 @@
+ 
+     D2DSBufferDescStrc tDesc;
+     memset(&tDesc, 0, sizeof(tDesc));
++#ifdef _WIN64
++    tDesc.dwSize = sizeof(tDesc);   // x64: DSBUFFERDESC1 is 24 bytes (its format pointer); 20 is x86's
++#else
+     tDesc.dwSize = 0x14;
++#endif
+     tDesc.dwFlags = 1;
+     if (gb3DSound)
+     {
+@@ -441,7 +445,11 @@
+         D2SOUNDSMP_InitWaveFormat(&tEaxFormat, 1);
+         D2DSBufferDescStrc tEaxDesc;
+     memset(&tEaxDesc, 0, sizeof(tEaxDesc));
++#ifdef _WIN64
++        tEaxDesc.dwSize = sizeof(tEaxDesc);   // x64: DSBUFFERDESC1 is 24 bytes (its format pointer); 20 is x86's
++#else
+         tEaxDesc.dwSize = 0x14;
++#endif
+         tEaxDesc.dwBufferBytes = 0x400;
+         tEaxDesc.dwFlags = 0x12;
+         tEaxDesc.lpwfxFormat = &tEaxFormat;
+diff -ruN a/Source/Storm/SOURCE/SFILE.CPP b/Source/Storm/SOURCE/SFILE.CPP
+--- a/Source/Storm/SOURCE/SFILE.CPP	2026-12-02 19:18:43.382296600 -0800
++++ b/Source/Storm/SOURCE/SFILE.CPP	2026-12-02 19:18:42.958890854 -0800
+@@ -2758,7 +2758,11 @@
+         if (ownsBuffer) {
+             D2DSBufferDescStrc desc;
+             SMemZero(&desc, sizeof(desc));
++#ifdef _WIN64
++            desc.dwSize = sizeof(desc);   // x64: DSBUFFERDESC1 is 24 bytes (its format pointer); 20 is x86's
++#else
+             desc.dwSize = 20;
++#endif
+             desc.dwFlags = 0x80;
+             if (nFlags & 0x20) desc.dwFlags = 0xa0;
+             if (nFlags & 0x40) desc.dwFlags |= 0x40;
