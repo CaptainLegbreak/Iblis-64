@@ -27,7 +27,7 @@ extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned int nSize); //
 
 extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
 
-int __fastcall WINMAIN_SendMcpCharCreate(int nA, int nB, int nC); // 0x0044A2E0
+int __fastcall WINMAIN_SendMcpCharCreate(const char* szName, int nClass, unsigned short wFlags); // 0x0044A2E0
 
 int __fastcall WINMAIN_SendMcpCharLogon(const char* szText); // 0x0044A380
 
@@ -324,9 +324,9 @@ int __cdecl GAME_GetMcpGameHash()
 }
 
 // 0x00449DF0
-int __stdcall CHATDLG_RequestCharCreate(int nA, int nB, int nC)
+int __stdcall CHATDLG_RequestCharCreate(const char* szName, int nClass, int nFlags)
 {
-    return WINMAIN_SendMcpCharCreate(nA, nB, nC);
+    return WINMAIN_SendMcpCharCreate(szName, nClass, nFlags);
 }
 
 // 0x00449E10

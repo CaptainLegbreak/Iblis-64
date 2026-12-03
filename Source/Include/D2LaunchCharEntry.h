@@ -12,7 +12,7 @@ struct D2LaunchCharEntryStrc
     unsigned char aFlags[16];                               // 0x300
     unsigned char aColors[16];                              // 0x310
     unsigned char nType;                                    // 0x320
-    unsigned char unk0x321;                                 // 0x321
+    unsigned char unused0x321;                                 // 0x321
     union
     {
         unsigned short nLevel;                              // 0x322
@@ -49,7 +49,7 @@ struct D2LaunchCharEntryStrc
         unsigned char nByte330;                             // 0x330
         char cByte330;
     };
-    char unk0x331[3];                                       // 0x331
+    char unused0x331[3];                                       // 0x331
     int nState;                                             // 0x334
     union
     {
@@ -57,7 +57,7 @@ struct D2LaunchCharEntryStrc
         D2CelFileStrc* pCellFile;
         void* pAnim;
     };
-    int unk0x33C;                                           // 0x33C
+    int unused0x33C;                                           // 0x33C
     unsigned int nKeyLow;                                   // 0x340
     unsigned int nKeyHigh;                                  // 0x344
     union

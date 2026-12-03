@@ -99,7 +99,7 @@ extern D2CompItemStrc gaCompItems[]; // 0x0072E1E0
 
 D2CompItemStrc gaItems[255]; // 0x0087D838
 
-int gaItemWeaponClass[254]; // 0x0087E430
+int gaItemWeaponClass[255]; // 0x0087E430
 
 D2CompositeUnitStrc* gpCompositeUnitList;                                                          // 0x0087E838
 

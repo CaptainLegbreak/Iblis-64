@@ -29,7 +29,7 @@ struct D2UnitOverlayStrc
         D2R01LightStrc* pLight;
         void* pResource;
     };
-    char unk0x44[0x60]; // 0x44
+    char unused0x44[0x60]; // 0x44
     D2UnitOverlayStrc* pNext; // 0xA4
 };
 

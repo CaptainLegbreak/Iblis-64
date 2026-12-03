@@ -128,7 +128,7 @@ void __stdcall DIALOG_LButtonDownMsg(SMSGHANDLER_PARAMS* pMsg);
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, int nArg5, int nArg6); // 0x0046EFD0
 
 
-void* __cdecl UI_GetFocusCel(); // 0x00453AB0
+D2CelFileStrc* __cdecl UI_GetFocusCel(); // 0x00453AB0
 
 int gnSelectionFrame; // 0x007C0E50
 
@@ -703,13 +703,13 @@ void __cdecl DIALOG_LoadDialogHotkeys()
 }
 
 // 0x004B7EB0
-D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int nArg8, int nArgC, int nArg10, int nArg14,
+D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int (__cdecl* pfnDefault)(), int (__cdecl* pfnOutside)(), int nArg10, int nArg14,
     int nArg18, int nArg1C, int nArg20, int nArg24, int nArg28)
 {
     UI_TogglePanelHandlers(0);
     CUNIT_SetDialogState(0);
     GAME_ResetMouseState();
-    if (!nArg8)
+    if (!pfnDefault)
     {
         return 0;
     }
@@ -722,8 +722,8 @@ D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int nAr
     memset(pDialog, 0, sizeof(D2ClientDialogStrc));
     pDialog->nCenterX = nArg1;
     pDialog->nX = nArg1;
-    pDialog->pfnDefault = (void (__cdecl*)())nArg8;
-    pDialog->pfnOutside = (int (__cdecl*)())nArgC;
+    pDialog->pfnDefault = (void (__cdecl*)())pfnDefault;
+    pDialog->pfnOutside = pfnOutside;
     pDialog->bAutoSize = nArg18;
     pDialog->nHeight = 0;
     pDialog->nLines = 0;

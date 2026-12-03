@@ -1196,15 +1196,15 @@ int __fastcall UI_GetUIVarUnchecked(int nUIVar)
 }
 
 // 0x00453AA0
-int __cdecl UI_GetPentspinCel()
+D2CelFileStrc* __cdecl UI_GetPentspinCel()
 {
-    return gdwGlobal_007A2878;
+    return gpPentspinCel;
 }
 
 // 0x00453AB0
-int __cdecl UI_GetFocusCel()
+D2CelFileStrc* __cdecl UI_GetFocusCel()
 {
-    return gdwGlobal_007A2880;
+    return gpFocus16Cel;
 }
 
 // 0x00453AC0

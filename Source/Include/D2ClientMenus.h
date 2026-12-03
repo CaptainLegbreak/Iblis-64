@@ -21,13 +21,13 @@ struct D2NpcChoiceStrc
 struct D2NpcEntryStrc
 {
     int nId; // 0x00
-    char unk0x04; // 0x04
+    char unused0x04; // 0x04
     D2NpcChoiceStrc* pChoices; // 0x05
     int nChoices; // 0x09
     int nSelected; // 0x0D
     char bSelected; // 0x11
     char bFlag; // 0x12
-    char unk0x13; // 0x13
+    char unused0x13; // 0x13
     char bFlag14; // 0x14
     char bRefreshed; // 0x15
 };

@@ -25,9 +25,9 @@ void __stdcall D2CMPSpriteCacheInit(D2PoolSystemStrc* pMemPool, unsigned int nMa
 void __stdcall D2CMPSpriteCacheDestroy(int bFree); // 0x005FFE30
 void __cdecl D2CMP_LoadItemPalShifts(); // 0x00600B80
 int __fastcall DATATBLS_CallFree(void* pMemory); // 0x00600C60
-void __stdcall CelFileNormalize(D2CelFileStrc* pFile, D2CelFileStrc** ppOutFile, const char* szFile, int nLine, int nSpecVersion, int nUnused); // 0x00601340
+void __stdcall CelFileNormalize(D2CelFileStrc* pFile, D2CelFileStrc** ppOutFile, const char* szFile, int nLine, int nSpecVersion, const char* szPath); // 0x00601340
 void __stdcall CelDrawEx(D2GfxDataStrc* pContext, int nX, int nY, int nArg4, int nArg5, unsigned char* pBuffer, int nHeight, int nPitch, int nArg9, int nArg10, int nClipTop, int nClipRows, int nArg13); // 0x00601650
-void __stdcall CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY, int nClipLeft, int nClipRight, unsigned char* pBuffer, int nHeightLimit, int nPitch, int nTable, int nColor); // 0x00601730
+void __stdcall CelDrawShadow(D2GfxDataStrc* pContext, int nX, int nY, int nClipLeft, int nClipRight, unsigned char* pBuffer, int nHeightLimit, int nPitch, unsigned char* pShadowTable, int nColor); // 0x00601730
 D2CelStrc* __stdcall CelGetHandle(D2GfxDataStrc* pCelContext); // 0x00601840
 int __stdcall CelGetWidth(D2CelStrc* pCel); // 0x006018C0
 unsigned int __stdcall CelGetHeight(D2CelStrc* pCel); // 0x006018F0

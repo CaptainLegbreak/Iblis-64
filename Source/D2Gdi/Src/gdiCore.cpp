@@ -770,9 +770,10 @@ void __fastcall GDICORE_DrawImageRows(D2GfxDataStrc* pContext, int nX, int nY, i
     if (GDICORE_IsCelOffScreen(pContext->pCel, nX, nY, 0))
         return;
 
+    const int nRows = nDrawHeight;
     CelDrawEx(pContext, nX, nY, gnGdiOriginX, gnModeWidth, gpScreenBuffer_007C9154,
         gnRenderHeight, gnRenderWidth, 0, GDICORE_GetSetting(nDrawMode, &nDrawHeight),
-        nSkipTop, nDrawHeight, 0);
+        nSkipTop, nRows, 0);
 }
 
 // 0x006C87E0

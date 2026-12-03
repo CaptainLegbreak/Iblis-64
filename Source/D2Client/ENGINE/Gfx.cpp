@@ -1503,7 +1503,7 @@ extern D2HashedFileStrc gtGlobalHashedFile; // 0x007A78F0
 
 extern D2HashedFileStrc gtUnitGfxHashedFile; // 0x007A8100
 
-static int __stdcall GFX_LoadGfxNode(int* pValue, int nIndex, D2UnitStrc* pUnit); // 0x0046E740
+static D2GfxLayerStrc* __stdcall GFX_LoadGfxNode(D2GfxLayerStrc** ppLayer, int nIndex, D2UnitStrc* pUnit); // 0x0046E740
 
 static int GFX_LoadGfxNodeSetByte(D2UnitStrc* pUnit, int nIndex); // 0x0046EA50
 
@@ -1551,7 +1551,7 @@ static void __fastcall GFX_GetBaseName(const char* szPath, char* szDest); // 0x0
 
 static int GFX_RemoveGfxNode(D2UnitStrc* pUnit, D2HashedFileEntryStrc* pEntry); // 0x0046E610
 
-static int __stdcall GFX_FindGfxNode(int nId, D2GfxListNodeStrc** ppNode, int* pValue, D2UnitStrc* pUnit, int nMode); // 0x0046E690
+static int __stdcall GFX_FindGfxNode(int nId, D2GfxListNodeStrc** ppNode, D2GfxLayerStrc** ppLayer, D2UnitStrc* pUnit, int nMode); // 0x0046E690
 
 static int GFX_LoadMonsterGfx(D2UnitStrc* pUnit, int nIndex); // 0x0046E8D0
 
@@ -1621,7 +1621,7 @@ extern const unsigned int gdwBitMasks[]; // 0x006CE268
 extern D2CofModeEntryStrc gaCofModeCodes[]; // 0x00712B04
 extern D2HashedFileStrc gtGlobalHashedFile; // 0x007A78F0
 extern D2HashedFileStrc gtUnitGfxHashedFile; // 0x007A8100
-static int __stdcall GFX_LoadGfxNode(int* pValue, int nIndex, D2UnitStrc* pUnit); // 0x0046E740
+static D2GfxLayerStrc* __stdcall GFX_LoadGfxNode(D2GfxLayerStrc** ppLayer, int nIndex, D2UnitStrc* pUnit); // 0x0046E740
 static int GFX_LoadGfxNodeSetByte(D2UnitStrc* pUnit, int nIndex); // 0x0046EA50
 
 
@@ -2087,7 +2087,7 @@ void __stdcall GFX_DrawUnitOverlays(D2UnitStrc* pUnit, unsigned int nColor, int 
 }
 
 // 0x0046E570
-int __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode)
+D2GfxLayerStrc* __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode)
 {
     D2UnitGfxDataStrc* pGfxData = CUNIT_GetGfxData(pUnit);
     if (pGfxData)
@@ -2096,7 +2096,7 @@ int __fastcall GFX_GetNodeValue(D2UnitStrc* pUnit, int nMode)
         {
             if (pNode->nMode == nMode)
             {
-                return pNode->pTarget->nValue;
+                return pNode->pTarget->pLayer;
             }
         }
     }
@@ -2132,7 +2132,7 @@ static int GFX_RemoveGfxNode(D2UnitStrc* pUnit, D2HashedFileEntryStrc* pEntry)
 }
 
 // 0x0046E690
-static int __stdcall GFX_FindGfxNode(int nId, D2GfxListNodeStrc** ppNode, int* pValue, D2UnitStrc* pUnit, int nMode)
+static int __stdcall GFX_FindGfxNode(int nId, D2GfxListNodeStrc** ppNode, D2GfxLayerStrc** ppLayer, D2UnitStrc* pUnit, int nMode)
 {
     D2UnitGfxDataStrc* pGfxData = CUNIT_GetGfxData(pUnit);
     D2_ASSERT(pGfxData, 0x3F0);
@@ -2153,7 +2153,7 @@ static int __stdcall GFX_FindGfxNode(int nId, D2GfxListNodeStrc** ppNode, int* p
             }
 
             *ppNode = 0;
-            *pValue = GFX_GetNodeValue(pUnit, nMode);
+            *ppLayer = GFX_GetNodeValue(pUnit, nMode);
             D2_ASSERT(GFX_RemoveGfxNode(pUnit, pNode->pFileEntry), 0x406);
             return 1;
         }
@@ -2162,7 +2162,7 @@ static int __stdcall GFX_FindGfxNode(int nId, D2GfxListNodeStrc** ppNode, int* p
 }
 
 // 0x0046E740
-static int __stdcall GFX_LoadGfxNode(int* pValue, int nIndex, D2UnitStrc* pUnit)
+static D2GfxLayerStrc* __stdcall GFX_LoadGfxNode(D2GfxLayerStrc** ppLayer, int nIndex, D2UnitStrc* pUnit)
 {
     int nId = 0;
     char szPath[0x104] = { 0 };
@@ -2194,7 +2194,7 @@ static int __stdcall GFX_LoadGfxNode(int* pValue, int nIndex, D2UnitStrc* pUnit)
         return 0;
     }
 
-    if (GFX_FindGfxNode(nId, (D2GfxListNodeStrc**)&pValue, pValue, pUnit, nIndex))
+    if (GFX_FindGfxNode(nId, (D2GfxListNodeStrc**)&ppLayer, ppLayer, pUnit, nIndex))
     {
         D2GfxListNodeStrc* pNewNode = (D2GfxListNodeStrc*)FOG_Alloc(sizeof(D2GfxListNodeStrc), ".\\ENGINE\\Gfx.cpp", 0x434, 0);
         D2_ASSERT(pNewNode, 0x435);
@@ -2255,7 +2255,7 @@ static int GFX_LoadMonsterGfx(D2UnitStrc* pUnit, int nIndex)
 // 0x0046E980
 static int GFX_LoadObjectGfx(D2UnitStrc* pUnit, int nIndex)
 {
-    int nValue;
+    D2GfxLayerStrc* pLayer;
     int nUnitType;
     int nMode;
     int nClassId;
@@ -2279,7 +2279,7 @@ static int GFX_LoadObjectGfx(D2UnitStrc* pUnit, int nIndex)
         {
             return 0;
         }
-        D2_ASSERT(GFX_LoadGfxNode(&nValue, nIndex, pUnit), 0x4D4);
+        D2_ASSERT(GFX_LoadGfxNode(&pLayer, nIndex, pUnit), 0x4D4);
         GFXUTIL_SetGfxEntryByte(pUnit, nIndex, 1);
         return 1;
     }
@@ -2290,8 +2290,8 @@ static int GFX_LoadObjectGfx(D2UnitStrc* pUnit, int nIndex)
 // 0x0046EA50
 static inline int GFX_LoadGfxNodeSetByte(D2UnitStrc* pUnit, int nIndex)
 {
-    int nValue;
-    if (!GFX_LoadGfxNode(&nValue, nIndex, pUnit))
+    D2GfxLayerStrc* pLayer;
+    if (!GFX_LoadGfxNode(&pLayer, nIndex, pUnit))
     {
         return 0;
     }
@@ -4224,7 +4224,7 @@ int __fastcall GFX_DrawUnitShadow(D2UnitStrc* pUnit)
     if (!GFXUTIL_FindGfxListNode(pUnit, nWeaponClass, -1) && !GFX_LoadUnitGfxNode(pUnit, nWeaponClass, -1))
         return 0;
 
-    pGfx = (void*)GFX_GetNodeValue(pUnit, nMode);
+    pGfx = GFX_GetNodeValue(pUnit, nMode);
     if (!pGfx)
         return 0;
 

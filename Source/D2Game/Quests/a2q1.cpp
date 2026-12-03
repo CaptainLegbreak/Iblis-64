@@ -655,7 +655,7 @@ void __fastcall ACT2Q1_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2Qu
 }
 
 // 0x005991B0
-void __stdcall ACT2Q1_OnRadamentCreated(int nUnused1)
+void __fastcall ACT2Q1_OnRadamentCreated(D2GameStrc* pGame, D2QuestDataStrc* pQuestData, D2UnitStrc* pUnit)
 {
 }
 

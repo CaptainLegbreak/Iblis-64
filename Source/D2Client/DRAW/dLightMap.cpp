@@ -158,7 +158,7 @@ struct D2DynamicPathStrc;
 
 
 
-void __fastcall DLIGHTMAP_ReleaseLight(void* pResource);                                       // 0x004743D0
+void __fastcall DLIGHTMAP_ReleaseLight(D2R01LightStrc* pLight);                                     // 0x004743D0
 
 void __stdcall DLIGHTMAP_UpdateLightGrid(int nArg);                                                                      // 0x00474610
 

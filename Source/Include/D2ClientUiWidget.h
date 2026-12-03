@@ -33,5 +33,5 @@ public:
     virtual int OnKeyLeft(SMSGHANDLER_PARAMS* pMsg) = 0;
     virtual int GetValue() = 0;
 
-    int unk0x04;
+    int nFilterProc; // the EDITBOX_FILTER the edit box runs on each key (0: none)
 };

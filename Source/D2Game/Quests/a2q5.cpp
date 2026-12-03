@@ -544,7 +544,7 @@ void __fastcall ACT2Q5_OnSummonerActivated(D2GameStrc* pGame, D2UnitStrc* pUnit)
 }
 
 // 0x0059C3B0
-void __stdcall ACT2Q5_OnSummonerCreated(int nUnused1)
+void __fastcall ACT2Q5_OnSummonerCreated(D2GameStrc* pGame, D2QuestDataStrc* pQuestData, D2UnitStrc* pUnit)
 {
 }
 

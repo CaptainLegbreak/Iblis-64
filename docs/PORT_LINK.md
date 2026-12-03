@@ -46,7 +46,7 @@ on calling convention, argument bytes and return register (`x86/tools/abi.py`); 
 of function pointers) is bound for its address alone. No game source is changed, and an alias drops out when Codex
 fixes the declaration.
 
-At Codex 3cdf1e5 (#572): **886 aliases** (82 of them address-only), with Codex's map; at ce6a7ea: 1197 aliases (311 of them address-only), unresolved symbols with them **398** (1222 at 16572ad). Checked against
+At Codex 7feed92 (#573): **822 aliases** (81 of them address-only), with Codex's map; at 3cdf1e5 (#572): 886 (82 address-only); at ce6a7ea: 1197 aliases (311 of them address-only), unresolved symbols with them **398** (1222 at 16572ad). Checked against
 Codex's own `LINK_DEBT.json` (linkdebt.py with the user's Game.exe): 2803 agree; 3 bind the same address through the
 one external definition where Codex names it differently (`gpHoverItem`, `gbGoldButtonDisabled`); 25 aren't in Codex's
 list (references in code Codex's ordinary link leaves out, or tables the engine holds as source) and were checked by

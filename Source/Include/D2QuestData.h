@@ -283,7 +283,7 @@ struct D2Act2Quest4Strc
     unsigned char bJerhynTeleportedToPalace; // 0x0F
     unsigned char bGuardMoveStarted; // 0x10
     unsigned char bHaremBlockerInitialized; // 0x11
-    unsigned char unk0x12[2]; // 0x12: [0] set while Jerhyn awaits the palace talk, [1] once he has walked to the harem blocker (ACT2Q4_GetAndUpdatePalaceNpcState)
+    unsigned char abJerhynHaremWalk[2]; // 0x12: [0] set while Jerhyn awaits the palace talk, [1] once he has walked to the harem blocker (ACT2Q4_GetAndUpdatePalaceNpcState)
     unsigned char bJerhynInPalace; // 0x14
     unsigned char bJerhynCoordinatesStored; // 0x15
     unsigned char bPortalToCanyonOpen; // 0x16

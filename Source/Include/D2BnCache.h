@@ -7,7 +7,7 @@ struct D2CacheHeaderStrc
     unsigned int dwMagic;
     unsigned int dwHeaderSize;
     unsigned int dwFileSize;
-    unsigned int unk0x0C;
+    unsigned int unused0x0C;
     unsigned int dwHashOffset;
     unsigned int dwBlockOffset;
     unsigned int nHashTableSize;

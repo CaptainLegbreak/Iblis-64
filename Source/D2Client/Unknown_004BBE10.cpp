@@ -113,27 +113,6 @@ extern D2ButtonStringStrc gaButtonStrings[]; // 0x007275A8
 
 void __fastcall sub_00526F20_ToUnicode(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
 
-struct D2ButtonPairStrc
-{
-    char unk_00[0x10];
-    int nFirstX;
-    int nFirstY;
-    int nSecondX;
-    int nSecondY;
-    int unk_20;
-    int nHeight;
-    int nWidth;
-    int unk_2C;
-    int f_30;
-    int bFirst;
-    int bSecond;
-    void (__cdecl* pCallback)();
-    int unk_40;
-    unsigned long nTick;
-    int unk_48;
-    int bInvoking;
-};
-
 extern "C" void _ReadWriteBarrier(void);
 
 #pragma intrinsic(_ReadWriteBarrier)
@@ -342,43 +321,43 @@ int SpinnerImplementation::OnMouseWheel(SMSGHANDLER_PARAMS* pMsg)
     SMsgBreakHandlerChain(pMsg);
     return 1;
 }
-static inline int sub_004BC0A0_IsInFirst(D2ButtonPairStrc* pButtons, SMSGHANDLER_PARAMS* pMessage)
+static inline int sub_004BC0A0_IsInFirst(SpinnerImplementation* pSpinner, SMSGHANDLER_PARAMS* pMessage)
 {
     const int nX = pMessage->nXpos;
     const int nY = pMessage->nYpos;
-    return nX > pButtons->nFirstX && nX < pButtons->nFirstX + pButtons->nWidth
-        && nY > pButtons->nFirstY - pButtons->nHeight && nY <= pButtons->nFirstY;
+    return nX > pSpinner->nUpX && nX < pSpinner->nUpX + pSpinner->nArrowWidth
+        && nY > pSpinner->nUpY - pSpinner->nArrowHeight && nY <= pSpinner->nUpY;
 }
 
-static inline int sub_004BC0A0_IsInSecond(D2ButtonPairStrc* pButtons, SMSGHANDLER_PARAMS* pMessage)
+static inline int sub_004BC0A0_IsInSecond(SpinnerImplementation* pSpinner, SMSGHANDLER_PARAMS* pMessage)
 {
     const int nX = pMessage->nXpos;
     const int nY = pMessage->nYpos;
-    return nX > pButtons->nSecondX && nX < pButtons->nSecondX + pButtons->nWidth
-        && nY > pButtons->nSecondY - pButtons->nHeight && nY < pButtons->nSecondY;
+    return nX > pSpinner->nDownX && nX < pSpinner->nDownX + pSpinner->nArrowWidth
+        && nY > pSpinner->nDownY - pSpinner->nArrowHeight && nY < pSpinner->nDownY;
 }
 
 // 0x004BC0A0
-int __fastcall EDITBOX_HandleSpinnerPress(D2ButtonPairStrc* pButtons, int nUnused, SMSGHANDLER_PARAMS* pMessage)
+int SpinnerImplementation::OnLButtonDown(SMSGHANDLER_PARAMS* pMsg)
 {
-    pButtons->f_30 = 1;
-    if (sub_004BC0A0_IsInFirst(pButtons, pMessage))
+    bMouseDown = 1;
+    if (sub_004BC0A0_IsInFirst(this, pMsg))
     {
-        pButtons->nTick = GetTickCount();
-        pButtons->bFirst = 1;
-        pButtons->bInvoking = 1;
-        pButtons->pCallback();
-        pButtons->bInvoking = 0;
+        unk0x44 = GetTickCount();
+        bUpPressed = 1;
+        unk0x4C = 1;
+        pfUnk0x3C();
+        unk0x4C = 0;
         return 1;
     }
     _ReadWriteBarrier();
-    if (sub_004BC0A0_IsInSecond(pButtons, pMessage))
+    if (sub_004BC0A0_IsInSecond(this, pMsg))
     {
-        pButtons->nTick = GetTickCount();
-        pButtons->bSecond = 1;
-        pButtons->bInvoking = 1;
-        pButtons->pCallback();
-        pButtons->bInvoking = 0;
+        unk0x44 = GetTickCount();
+        bDownPressed = 1;
+        unk0x4C = 1;
+        pfUnk0x3C();
+        unk0x4C = 0;
         return 1;
     }
     return 0;

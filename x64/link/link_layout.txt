@@ -120,12 +120,10 @@ Source/D2CMP/SRC/SpriteCache.cpp ?gaFileOffsets@@3PAIA 0089DBB0
 Source/D2CMP/SRC/SpriteCache.cpp ?gbCmpSmallCelCache@@3HA 0089DB58
 Source/D2CMP/SRC/SpriteCache.cpp ?gnCelDataCacheMaxMemory@@3HA 0088DB24
 Source/D2CMP/SRC/SpriteCache.cpp ?gnCelDataCacheUsedMemory@@3HA 0088DB28
-Source/D2CMP/SRC/SpriteCache.cpp ?gnCmpPoolArg@@3HA 0088CB18
 Source/D2CMP/SRC/SpriteCache.cpp ?gnCmpTilePoolBlocks@@3HA 00741EF8
 Source/D2CMP/SRC/SpriteCache.cpp ?gnWarn@@3HA 008ADBB0
 Source/D2CMP/SRC/TileProjects.cpp ?gpTileRecords@@3PEAUD2TileRecordStrc@@EA 008ADBB4
 Source/D2CMP/Unknown_006008D0.cpp ?gaItemShiftMaps@@3PAY1GJ@BAA@EA 008ADBB8
-Source/D2CMP/Unknown_006008D0.cpp ?gpTileRecords@@3PEAUD2TileRecordStrc@@EA 008ADBB4
 Source/D2Client/CORE/WINMAIN.CPP ?gpszCaption_007A0450@@3PEBDEB 007A0450
 Source/D2Client/CORE/WINMAIN.CPP ?gpszHelpCaption@@3PEBDEB 007A0454
 Source/D2Client/CORE/WINMAIN.CPP ?s_bHelpChecked@@3HA 007A0448
@@ -267,7 +265,7 @@ Source/D2Client/GAME/Game.cpp ?gpComInterface@@3PEAUD2ComInterfaceStrc@@EA 007A0
 Source/D2Client/GAME/Game.cpp ?gpLoadingCell@@3PEAUD2CelFileStrc@@EA 007A2794
 Source/D2Client/GAME/Game.cpp ?gpMemPool@@3PEAUD2PoolSystemStrc@@EA 007A0488
 Source/D2Client/GAME/Game.cpp ?gpSaveBuffer@@3PEAEEA 007A5224
-Source/D2Client/GAME/Game.cpp ?gpfnClientCallback@@3P6AXPEAX@ZEA 007A0484
+Source/D2Client/GAME/Game.cpp ?gpfnClientCallback@@3P6AXH@ZEA 007A0484
 Source/D2Client/GAME/Game.cpp ?gszClientCharName@@3PADA 007A05C4
 Source/D2Client/GAME/Game.cpp ?gszGameName@@3PADA 007A05DC
 Source/D2Client/GAME/Game.cpp ?gszModulePath@@3PADA 007A0320
@@ -304,8 +302,6 @@ Source/D2Client/GAME/Roster.cpp ?gpStoredUnits2@@3PEAUD2StoredUnitRecordStrc@@EA
 Source/D2Client/GAME/Roster.cpp ?gpStoredUnits@@3PEAUD2StoredUnitRecordStrc@@EA 007BB5C0
 Source/D2Client/GAME/RosterPets.cpp ?gbPanelButtonDown@@3HA 007BCE90
 Source/D2Client/GAME/RosterPets.cpp ?gbRedraw@@3HA 007C0280
-Source/D2Client/GAME/RosterPets.cpp ?gnInvMouseX@@3HA 007BCA4C
-Source/D2Client/GAME/RosterPets.cpp ?gnInvMouseY@@3HA 007BCBD8
 Source/D2Client/GAME/RosterPets.cpp ?gpRosterPets@@3PEAUD2RosterPetStrc@@EA 007BB5BC
 Source/D2Client/GAME/SCmd.cpp ?gdwUnloadCompleteTick@@3HA 007A0524
 Source/D2Client/GAME/SCmd.cpp ?gnLargePacketBlocks@@3HA 007A6B04
@@ -316,7 +312,6 @@ Source/D2Client/GAME/SCmd.cpp ?gnPacketRecordSize@@3HA 007A5230
 Source/D2Client/GAME/SCmd.cpp ?gnPopUpTextMode@@3HA 007A2D28
 Source/D2Client/GAME/SCmd.cpp ?gnPopUpTextX@@3HA 007A2D20
 Source/D2Client/GAME/SCmd.cpp ?gnPopUpTextY@@3HA 007A2D24
-Source/D2Client/GAME/SCmd.cpp ?gnSaveBufferSize@@3IA 007A5228
 Source/D2Client/GAME/SCmd.cpp ?gnViewEffectFadeIn@@3HA 007B8D14
 Source/D2Client/GAME/SCmd.cpp ?gnViewEffectFadeOut@@3HA 007B8D1C
 Source/D2Client/GAME/SCmd.cpp ?gnViewEffectHold@@3HA 007B8D18
@@ -544,12 +539,10 @@ Source/D2Client/UI/inv.cpp ?gbCubeClosed@@3HA 007BCC54
 Source/D2Client/UI/inv.cpp ?gbCubeItemClicked@@3HA 007BCC50
 Source/D2Client/UI/inv.cpp ?gbFlag_007BCC06@@3EA 007BCC06
 Source/D2Client/UI/inv.cpp ?gbHoverInBodyLoc@@3HA 007BCBE8
-Source/D2Client/UI/inv.cpp ?gbHoverInGrid@@3HA 007BCBE4
 Source/D2Client/UI/inv.cpp ?gbInvGoldButtonDown@@3HA 007BCE30
 Source/D2Client/UI/inv.cpp ?gbNpcTradeClicked@@3HA 007BCBEC
 Source/D2Client/UI/inv.cpp ?gbNpcUiRecordsLoaded@@3HA 007BCBE0
 Source/D2Client/UI/inv.cpp ?gbPanelButtonClicked@@3HA 007BCE9C
-Source/D2Client/UI/inv.cpp ?gbPanelButtonDown@@3HA 007BCE90
 Source/D2Client/UI/inv.cpp ?gbQuestTimerActive@@3HA 007BCC10
 Source/D2Client/UI/inv.cpp ?gbStashButtonClicked@@3HA 007BCE3C
 Source/D2Client/UI/inv.cpp ?gbStashButtonDown@@3HA 007BCE38
@@ -596,7 +589,6 @@ Source/D2Client/UI/inv.cpp ?gpCelNpcInv@@3PEAXEA 007BCE88
 Source/D2Client/UI/inv.cpp ?gpCelTradeBtn@@3PEAXEA 007BCE80
 Source/D2Client/UI/inv.cpp ?gpGoldButtonCel@@3PEAXEA 007BCC34
 Source/D2Client/UI/inv.cpp ?gpHoradricCel@@3PEAUD2CelFileStrc@@EA 007BCC1C
-Source/D2Client/UI/inv.cpp ?gpHoverItem@@3PEAUD2UnitStrc@@EA 007BCBF4
 Source/D2Client/UI/inv.cpp ?gpLastHoverItem@@3PEAUD2UnitStrc@@EA 007BCBF8
 Source/D2Client/UI/inv.cpp ?gpMiniConvertCel@@3PEAUD2CelFileStrc@@EA 007BCC28
 Source/D2Client/UI/inv.cpp ?gpService@@3PEAUD2ClientServiceStrc@@EA 007BC998
@@ -623,20 +615,11 @@ Source/D2Client/UI/inv.cpp ?gtTradePage2Rect@@3UD2InvRectStrc@@A 007BCA90
 Source/D2Client/UI/inv.cpp ?gtTrophyCaseGrid@@3UD2InventoryGridInfoStrc@@A 007BCA50
 Source/D2Client/UI/inv.cpp ?gtTrophyCaseRect@@3UD2InvRectStrc@@A 007BCAC8
 Source/D2Client/UI/inv.cpp ?gwszRecipeScrollText@@3PAUUnicode@@A 007BCEA8
-Source/D2Client/UI/inv_0048DD90.cpp ?gArchiveA@@3PEAUD2CelFileStrc@@EA 007BCC2C
-Source/D2Client/UI/inv_0048DD90.cpp ?gArchiveB@@3PEAUD2CelFileStrc@@EA 007BCC3C
 Source/D2Client/UI/inv_0048DD90.cpp ?gRequest@@3HA 007BCC0C
-Source/D2Client/UI/inv_0048DD90.cpp ?gUiArchive@@3PEAUD2CelFileStrc@@EA 007BCC30
 Source/D2Client/UI/inv_0048DD90.cpp ?gaCompGrids@@3PAUD2InvCompGridStrc@@A 007BCC58
-Source/D2Client/UI/inv_0048DD90.cpp ?gbCubeButtonDown@@3HA 007BCE40
-Source/D2Client/UI/inv_0048DD90.cpp ?gbCubeCloseButtonDown@@3HA 007BCE48
 Source/D2Client/UI/inv_0048DD90.cpp ?gbHoverInGrid@@3HA 007BCBE4
-Source/D2Client/UI/inv_0048DD90.cpp ?gbStashButtonDown@@3HA 007BCE38
-Source/D2Client/UI/inv_0048DD90.cpp ?gbTradeAccepted@@3HA 007BCE18
 Source/D2Client/UI/inv_0048DD90.cpp ?gbTradeFlag@@3HA 007BCE28
 Source/D2Client/UI/inv_0048DD90.cpp ?gbWeaponSwitch@@3HA 007BCC4C
-Source/D2Client/UI/inv_0048DD90.cpp ?gnInvMouseX@@3HA 007BCA4C
-Source/D2Client/UI/inv_0048DD90.cpp ?gnInvMouseY@@3HA 007BCBD8
 Source/D2Client/UI/inv_0048DD90.cpp ?gnPanelOffsetX@@3HA 007A2858
 Source/D2Client/UI/inv_0048DD90.cpp ?gnPanelOffsetY@@3HA 007A285C
 Source/D2Client/UI/inv_0048DD90.cpp ?gpHoverItem@@3PEAUD2UnitStrc@@EA 007BCBF4
@@ -695,7 +678,6 @@ Source/D2Client/UI/text.cpp ?gbSkillButtonPressed@@3HA 007C02E8
 Source/D2Client/UI/text.cpp ?gbTextBoxDone@@3HA 007BF1BC
 Source/D2Client/UI/text.cpp ?gbTextBoxShown@@3HA 007BF1C8
 Source/D2Client/UI/text.cpp ?gbTextDataOpen@@3HA 007BF254
-Source/D2Client/UI/text.cpp ?gbWaypointClosePressed@@3_NA 007BF06C
 Source/D2Client/UI/text.cpp ?gdwTextEndTick@@3KA 007BF1AC
 Source/D2Client/UI/text.cpp ?gnGlobal_007BF1E0@@3HA 007BF1E0
 Source/D2Client/UI/text.cpp ?gnGlobal_007BF264@@3HA 007BF264
@@ -718,7 +700,6 @@ Source/D2Client/UI/text.cpp ?gpfnTextCallback@@3P6AHPEAXHH@ZEA 007BF258
 Source/D2Client/UI/text.cpp ?gtTextState@@3UD2ClientTextStateStrc@@A 007BF1E4
 Source/D2Client/UI/text_0049C9C0.cpp ?gnWaypointAct@@3HA 007BF086
 Source/D2Client/UI/text_0049C9C0.cpp ?gnWaypointId@@3HA 007BF07D
-Source/D2Client/UI/text_004A10E0.cpp ?gnHandlersSet_007BF27C@@3HA 007BF27C
 Source/D2Client/UI/ui.cpp ?gaUIVarStates@@3PAHA 007A27C0
 Source/D2Client/UI/ui.cpp ?gbAutomapLeftSaved@@3HA 007A51E8
 Source/D2Client/UI/ui.cpp ?gbDeathScreenShown@@3HA 007A2890
@@ -768,8 +749,6 @@ Source/D2Client/UNIT/MonUnique.cpp ?gwszNameSeparator@@3PAUUnicode@@A 007C0C58
 Source/D2Client/UNIT/Monster.cpp ?gnDialogCount@@3HA 007C0E5C
 Source/D2Client/UNIT/Monster.cpp ?gpEventUnit@@3_JA 007C0C5C
 Source/D2Client/UNIT/Object.cpp ?gaAutomapCellTable@@3PAHA 007A3150
-Source/D2Client/UNIT/Object.cpp ?gnAutomapOffsetY@@3HA 007A519C
-Source/D2Client/UNIT/Object.cpp ?gnAutomapScale@@3HA 00711254
 Source/D2Client/UNIT/Player.cpp ?gbPlayerCommandPending@@3HA 007A5264
 Source/D2Client/UNIT/Player.cpp ?gdwLastClampTick@@3IA 007A5268
 Source/D2Client/UNIT/Player.cpp ?gnFilterMsgState@@3HA 007A526C
@@ -2494,7 +2473,7 @@ gszKernel32 006CD6E4
 ?gszStackStringLine@@3QBDB 006CD8C8
 ?gszLogLineFormat@@3QBDB 006CD90C
 d2va_006CD90C 006CD90C
-gszLogLineFormat_006CD90C 006CD90C
+gszLogLineFormat 006CD90C
 ?gszStackEipLine@@3QBDB 006CD938
 d2va_006CDA54 006CDA54
 gszSemicolon 006CDA54
@@ -2606,11 +2585,8 @@ gszCmdHomeChannel 006D5654
 gszCmdD2Notify 006D56C0
 gszCmdReply 006D56CC
 gszCmdR 006D56D4
-?gszFormatD@@3QBDB 006D57BC
-?gszFormatInt_006D57BC@@3QBDB 006D57BC
 d2va_006D57BC 006D57BC
 gszFormatD 006D57BC
-szIntFormat_006D57BC 006D57BC
 ?gabCdKeyMap@@3QBEB 006D59F0
 ?gpfnLaunchInit@@3QBQ6AHXZB 006D5BE0
 d2va_006D5BE0 006D5BE0
@@ -2831,10 +2807,6 @@ gData_006DB8FC 006DB8FC
 ?gaSetPropIds@@3QBHB 006DBD70
 ?gawPeriodOfDayStr@@3QBGB 006DBD88
 ?gaSetMaskToBonusMappingTable@@3QBHB 006DBD90
-d2va_006DBEAC 006DBEAC
-gszFmtRangeKK 006DBEAC
-d2va_006DBEB8 006DBEB8
-gszFmtRangeK 006DBEB8
 d2va_006DBEC4 006DBEC4
 gszPlus 006DBEC4
 ?gaElemDamageColors@@3QBHB 006DBEE4
@@ -2883,13 +2855,9 @@ gszDDSmackFile 006DE20C
 gData_006DE3E0 006DE3E0
 ?gtIidKsPropertySet@@3UD2GuidStrc@@B 006DE410
 gData_006DE420 006DE420
-?gDSPROPSETID_EAX20_ListenerProperties_006DE460@@3UD2GuidStrc@@B 006DE460
 ?gtEaxListener20PropertySet@@3UD2GuidStrc@@B 006DE460
-d2va_006DE460 006DE460
 ?gtEaxBuffer20PropertySet@@3UD2GuidStrc@@B 006DE470
-?gDSPROPSETID_EAX_ReverbProperties_006DE480@@3UD2GuidStrc@@B 006DE480
 ?gtEaxListener10PropertySet@@3UD2GuidStrc@@B 006DE480
-d2va_006DE480 006DE480
 ?gtEaxBuffer10PropertySet@@3UD2GuidStrc@@B 006DE490
 ?gfMaxSoundDistance@@3MB 006DEB10
 d2va_006DEB10 006DEB10
@@ -3018,7 +2986,7 @@ gszFmtItemsDc6 006E35D4
 ?gszObjectsDir@@3QBDB 006E3628
 d2va_006E3628 006E3628
 ?gapfnCelFileBuilders@@3QBQ6AXPEAUCELLIST@@PEAUD2CelFileStrc@@@ZB 006E3680
-?gpfnCelDraw@@3QBQ6AXPEAUD2CelStrc@@PEAEHHHHHHHHH@ZB 006E3688
+?gpfnCelDraw@@3QBQ6AXPEAUD2CelStrc@@PEAEHHHHHH_J22@ZB 006E3688
 ?gpfCelFileConvert@@3QBQ6AXPEAUD2CelFileStrc@@0HH@ZB 006E3690
 ?gpfnCelFileCellOp@@3QBQ6AXPEAUD2CelStrc@@H@ZB 006E3698
 ?gaDirectionIndex32@@3QAY0CA@$$CBHA 006E3A20
@@ -3044,10 +3012,7 @@ gData_006E6030 006E6030
 ?gadwDccSignExtend@@3QBIB 006E60B8
 d2va_006E60B8 006E60B8
 gData_006E60B8 006E60B8
-?gszSubTileFile@@3QBDB 006E61F8
-d2va_006E61F8 006E61F8
 szSubTileFile 006E61F8
-szTileCodecFile 006E61F8
 ??_7ChatIgnoreList@@6B@ 006E6248
 ?gszBangLineFormat@@3QBDB 006E62A8
 ??_7?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@6B@ 006E62B4
@@ -3796,8 +3761,6 @@ gszSetTextureFailed 006FC26C
 d2va_006FC310 006FC310
 gData_006FC310 006FC310
 ?gLockFailure@@3QBDB 006FC330
-d2va_006FC330 006FC330
-gData_006FC330 006FC330
 ?gszTexPoolSourceFile@@3QBDB 006FC36C
 ?gszSubtilePoolSourceFile@@3QBDB 006FC3A8
 ?gszFloorPoolSourceFile@@3QBDB 006FC3E4
@@ -4114,8 +4077,6 @@ gData_0070CB88 0070CB88
 gData_0070CBC4 0070CBC4
 ?gnSelected@@3HA 0070CC00
 d2va_0070CC00 0070CC00
-?gnGlobal_0070CC04@@3HA 0070CC04
-d2va_0070CC04 0070CC04
 ?gdwGlobal_0070CC08@@3HA 0070CC08
 ?gnGlobal_0070CC08@@3HA 0070CC08
 d2va_0070CC08 0070CC08
@@ -4135,9 +4096,7 @@ gData_0070CD18 0070CD18
 ?gKey_0070CD54@@3DA 0070CD54
 d2va_0070CD54 0070CD54
 gData_0070CD54 0070CD54
-?gnRequestId_0070CD60@@3HA 0070CD60
 ?gwRequestId@@3GA 0070CD60
-d2va_0070CD60 0070CD60
 ?gnSelectModeA@@3EA 0070CD62
 ?gnSelectModeB@@3EA 0070CD63
 ?gnSelectModeB_0070CD63@@3DA 0070CD63
@@ -4293,7 +4252,7 @@ gData_0070EE54 0070EE54
 ?gaszLaunchModeNames@@3PAPEBDA 0070EE70
 ?gbExitApplication@@3HA 0070EE8C
 gData_0070EED0 0070EED0
-?gpfnClientCallbacks@@3PAP6AXPEAX@ZA 0070EF0C
+?gpfnClientCallbacks@@3PAP6AXH@ZA 0070EF0C
 ?gnGameState@@3HA 0070EF18
 ?gnState_0070EF18@@3HA 0070EF18
 d2va_0070EF18 0070EF18
@@ -4384,15 +4343,9 @@ gData_00711000 00711000
 gData_00711098 00711098
 ?gapUIVarRecords@@3PAPEAUD2UIVarRecordStrc@@A 00711130
 ?gnLineHeight@@3HA 007111C8
-?gnGlobal_007111CC@@3HA 007111CC
 ?gnProgressiveStatesBottomWide@@3HA 007111CC
-d2va_007111CC 007111CC
-?gnGlobal_007111D0@@3HA 007111D0
 ?gnProgressiveStatesRight@@3HA 007111D0
-d2va_007111D0 007111D0
-?gnGlobal_007111D4@@3HA 007111D4
 ?gnProgressiveStatesBottom@@3HA 007111D4
-d2va_007111D4 007111D4
 gData_007111D8 007111D8
 gData_00711218 00711218
 ?gnAutomapScale@@3HA 00711254
@@ -4998,7 +4951,7 @@ gData_00731B30 00731B30
 ?gnCasketClusterIdCount@@3HA 00731D88
 ?gnCasket6ClusterIdCount@@3HA 00731D8C
 ?gnCount_00731D90@@3HA 00731D90
-_gnUrnClusterIdCount$r274 00731D90
+_gnUrnClusterIdCount$r275 00731D90
 d2va_00731D90 00731D90
 ?gnMummyCoffinClusterIdCount@@3HA 00731D94
 ?gnBasketClusterIdCount@@3HA 00731D98
@@ -5216,9 +5169,7 @@ gszTypeNameMappingEntryList 007436AC
 gData_00743780 00743780
 ?gaProfEntries@@3PAUD2ProfileCounterStrc@@A 00743800
 gData_007442C8 007442C8
-?sgptDataTable@@3PAUD2DataTablesStrc@@A 00744304
 ?sgptDataTables@@3PEAUD2DataTablesStrc@@EA 00744304
-d2va_00744304 00744304
 ?DATATBLS_LoadFromBin@@3HA 00744308
 gData_0074430C 0074430C
 gData_00744338 00744338
@@ -5834,8 +5785,8 @@ d2va_00779990 00779990
 ?gpScrollDownButton@@3PEAUD2WinControlStrc@@EA 00779B64
 ?gszCharName@@3PADA 00779B68
 ?gpControl_00779C68@@3PEAUD2WinControlStrc@@EA 00779C68
-?gbFlag_00779C6C@@3HA 00779C6C
 d2va_00779C6C 00779C6C
+gbFlag_00779C6C 00779C6C
 ?gpControl_00779C70@@3PEAUD2WinControlStrc@@EA 00779C70
 ?gpControl_00779C74@@3PEAUD2WinControlStrc@@EA 00779C74
 ?gpControl_00779C78@@3PEAUD2WinControlStrc@@EA 00779C78
@@ -5850,9 +5801,7 @@ d2va_00779C6C 00779C6C
 ?gpControl_00779D98@@3PEAUD2WinControlStrc@@EA 00779D98
 ?gpControl_00779D9C@@3PEAUD2WinControlStrc@@EA 00779D9C
 ?gbCharSelBusy@@3HA 00779DA0
-?gdwGlobal_00779DA4@@3HA 00779DA4
 ?gfHasCharEntries@@3HA 00779DA4
-d2va_00779DA4 00779DA4
 ?gbRealmNamesInit@@3DA 00779DA8
 ?gnBusy@@3HA 00779DAC
 ?gpszName@@3PEADEA 00779DB0
@@ -5861,12 +5810,10 @@ d2va_00779DA4 00779DA4
 ?gpCharList@@3PEAUD2LaunchCharEntryStrc@@EA 00779DBC
 ?gpCharEntry_00779DC0@@3PEAUD2LaunchCharEntryStrc@@EA 00779DC0
 d2va_00779DC0 00779DC0
-?gnCharEntryCount@@3HA 00779DC4
-?gnCount_00779DC4@@3HA 00779DC4
-?gnGlobal_00779DC4@@3HA 00779DC4
 d2va_00779DC4 00779DC4
-?gnTopRow@@3HA 00779DC8
+gnCharEntryCount 00779DC4
 d2va_00779DC8 00779DC8
+gnTopRow 00779DC8
 ?gpControl_00779DD0@@3PEAUD2WinControlStrc@@EA 00779DD0
 d2va_00779DD0 00779DD0
 ?gpCharSelectText@@3PEAUD2WinControlStrc@@EA 00779DD4
@@ -5976,8 +5923,6 @@ d2va_0077BC18 0077BC18
 ?gpChannelNameEdit@@3PEAUD2WinControlStrc@@EA 0077BCF4
 ?gpChannelListBox@@3PEAUD2WinControlStrc@@EA 0077BCFC
 ?gbSelectActive@@3PEAUD2WinControlStrc@@EA 0077BD00
-?gbSelectActive_0077BD00@@3HA 0077BD00
-d2va_0077BD00 0077BD00
 ?gpNamesButton@@3PEAUD2WinControlStrc@@EA 0077BD08
 ?gpCreateGameBckgCelFile@@3PEAUD2CelFileStrc@@EA 0077BD0C
 ?gpCreateGameButtonCelFile@@3PEAUD2CelFileStrc@@EA 0077BD10
@@ -6110,7 +6055,7 @@ d2va_00798F38 00798F38
 ?gdwMcpGameHash@@3HA 00798F88
 ?gwMcpRequestId@@3GA 00798F8C
 ?gnMcpGameToken@@3HA 00798FB0
-?gpMcpConnection@@3PAXA 00798FB4
+?gpMcpConnection@@3PEAUD2ThreadRecord006BC5A0Strc@@EA 00798FB4
 ?gtThreadRecord@@3UD2LaunchThreadRecordStrc@@A 00798FB8
 ?gbMcpPacket0BReceived@@3HA 00799100
 ?gnMcpCreateQueuePosition@@3HA 00799104
@@ -6157,7 +6102,7 @@ gnSubsystemActive 007A0458
 ?gaClientState_007A0480@@3PADA 007A0480
 ?gnClientState@@3HA 007A0480
 d2va_007A0480 007A0480
-?gpfnClientCallback@@3P6AXPEAX@ZEA 007A0484
+?gpfnClientCallback@@3P6AXH@ZEA 007A0484
 ?gdwGlobal_007A0488@@3_JA 007A0488
 ?gpMemPool@@3PEAUD2PoolSystemStrc@@EA 007A0488
 d2va_007A0488 007A0488
@@ -6200,9 +6145,7 @@ d2va_007A0524 007A0524
 ?gnLoadingIndex@@3HA 007A05D4
 ?gszGameName@@3PADA 007A05DC
 ?gnThreadId@@3KA 007A05F0
-?gdwGlobal_007A05F4@@3_JA 007A05F4
 ?gpComInterface@@3PEAUD2ComInterfaceStrc@@EA 007A05F4
-d2va_007A05F4 007A05F4
 ?gdwGameStartTick@@3HA 007A05F8
 ?gbColorFlag@@3HA 007A05FC
 ?gnBetaScreens@@3HA 007A0600
@@ -6218,14 +6161,11 @@ d2va_007A05F4 007A05F4
 ?gnCinematicPlayed@@3HA 007A062C
 ?gtGameList@@3PADA 007A0630
 ?gpAct@@3PEAUD2DrlgActStrc@@EA 007A0634
-?gpDrlgAct_007A0634@@3PAUD2DrlgActStrc@@A 007A0634
 ?gpGlobal_007A0634@@3PEAXEA 007A0634
 d2va_007A0634 007A0634
 gContext 007A0634
 ?gpAutomapRecord@@3PEAUD2AutomapRecordStrc@@EA 007A0638
 ?gnTownLevelId@@3HA 007A063C
-?gnTownLevelId@@3PAUD2DrlgActStrc@@A 007A063C
-d2va_007A063C 007A063C
 ?gpClientView@@3PEAUD2ViewStrc@@EA 007A0640
 ?gnVersionValid@@3HA 007A0644
 ?gbQServerStop@@3HA 007A0648
@@ -6273,13 +6213,9 @@ d2va_007A2778 007A2778
 ?gnPanelOffsetY@@3HA 007A285C
 ?gnPanelFlag@@3HA 007A2864
 ?gbLoadingScreenActive@@3HA 007A2868
-?gdwGlobal_007A2878@@3_JA 007A2878
 ?gpPentspinCel@@3PEAUD2CelFileStrc@@EA 007A2878
-d2va_007A2878 007A2878
 ?gpBuySellButton@@3PEAUD2CelFileStrc@@EA 007A287C
-?gdwGlobal_007A2880@@3_JA 007A2880
 ?gpFocus16Cel@@3PEAUD2CelFileStrc@@EA 007A2880
-d2va_007A2880 007A2880
 ?gdwGlobal_007A2884@@3HA 007A2884
 ?gpLoadingScreen@@3PEAUD2CelFileStrc@@EA 007A2888
 ?gnLoadingAct@@3HA 007A288C
@@ -6351,8 +6287,6 @@ d2va_007A519C 007A519C
 ?gnPanelSlideOffsetX@@3HA 007A5214
 ?gnBeltUiRecordRow@@3HA 007A5218
 ?gnAutomapHeight@@3HA 007A521C
-?gnStarFieldHeight_007A521C@@3HA 007A521C
-d2va_007A521C 007A521C
 ?gnAutomapWidth@@3HA 007A5220
 ?gpSaveBuffer@@3PEAEEA 007A5224
 ?gnSaveBufferSize@@3IA 007A5228
@@ -6501,8 +6435,6 @@ d2va_007B9530 007B9530
 ?gabGlobalPalShifts@@3PAY0BAA@EA 007B9580
 ?gbGlobalPalShifts@@3HA 007BB380
 ?gpBloodRemap@@3PEAXEA 007BB384
-?gpBloodRemap@@3_JA 007BB384
-d2va_007BB384 007BB384
 ?gdwGlobal_007BB388@@3HA 007BB388
 ?gdwGlobal_007BB38C@@3HA 007BB38C
 ?gnDisplayFps@@3IA 007BB390
@@ -6813,9 +6745,7 @@ d2va_007BF1D0 007BF1D0
 ?gnTextBoxY@@3HA 007BF1D4
 ?gnGlobal_007BF1E0@@3HA 007BF1E0
 ?gtTextState@@3UD2ClientTextStateStrc@@A 007BF1E4
-?gdwGlobal_007BF250@@3_JA 007BF250
 ?gpTextHeader@@3PEAUD2TextHeaderStrc@@EA 007BF250
-d2va_007BF250 007BF250
 ?gbTextDataOpen@@3HA 007BF254
 ?gpfnTextCallback@@3P6AHPEAXHH@ZEA 007BF258
 ?gpTextCallbackContext@@3PEAXEA 007BF25C
@@ -7000,13 +6930,12 @@ d2va_007C9148 007C9148
 ?gpTileDrawFunctions@@3PEAUD2TileDrawFunctionsStrc@@EA 007C914C
 d2va_007C914C 007C914C
 ?gpGfxPaletteView@@3PEAUD2PaletteTableStrc@@EA 007C9150
-?gpShadowTable_007C9150@@3PEAHEA 007C9150
+?gpShadowTable_007C9150@@3PEAPEAEEA 007C9150
 d2va_007C9150 007C9150
 ?gnValue_007C9154@@3_JA 007C9154
 ?gpBuffer_007C9154@@3PEAEEA 007C9154
 ?gpPixels_007C9154@@3PEAEEA 007C9154
 ?gpScreenBuffer_007C9154@@3PEAEEA 007C9154
-?gpSurfaceBits@@3PAXA 007C9154
 ?gpSurfaceBits@@3PEAEEA 007C9154
 ?gpSurfaceBits_007C9154@@3PEAEEA 007C9154
 d2va_007C9154 007C9154
@@ -7156,9 +7085,7 @@ d2va_0087E838 0087E838
 ?gnSelectedCelFileFrame@@3HA 0087E858
 ?gbCompItemsInit@@3HA 0087E85C
 ?gszSmackFileName@@3PADA 0087E860
-?gnSmackVersion@@3DA 0087E964
 ?gnSmackVersion@@3EA 0087E964
-d2va_0087E964 0087E964
 ?gbSmackKeepFile@@3HA 0087E968
 ?sghPentagram@@3PEAUD2CelFileStrc@@EA 0087E96C
 ?gdwListLastClickTick@@3KA 0087E970
@@ -7501,7 +7428,7 @@ d2va_00882D38 00882D38
 ?gdwLastClientsUpdateTick@@3KA 00883D5C
 ?gnTargetMsPerFrame@@3HA 00883D60
 ?gnAdminConnectionCount@@3JA 00883D64
-_gnPreviousMemUsageTick$r252 00883D68
+_gnPreviousMemUsageTick$r253 00883D68
 d2va_00883D68 00883D68
 ?gnUnchangedSaveCount@@3HA 00883D6C
 ?gnVirtualPlayerCount@@3HA 00883D70
@@ -7789,9 +7716,8 @@ d2va_00970E68 00970E68
 d2va_00970E6C 00970E6C
 ?gpInterface@@3PEAUD2ComObjectStrc@@EA 00970E70
 ?gpGammaControl@@3PEAUGamma@@EA 00970E74
-?gpD3DDevice_00970E78@@3PAUD2D3DDeviceStrc@@A 00970E78
+?gpD3DDevice@@3PEAUD2D3DDeviceStrc@@EA 00970E78
 ?gpDevice@@3PEAUDevice@@EA 00970E78
-?gpDevice_00970E78@@3PAUD2D3DDeviceStrc@@A 00970E78
 ?gpDrawDevice@@3PEAUD2DrawDeviceStrc@@EA 00970E78
 ?gpInterface_00970E78@@3PEAUD2ComObjectStrc@@EA 00970E78
 d2va_00970E78 00970E78
@@ -7913,27 +7839,16 @@ d2va_0098A16C 0098A16C
 ?gszTextBuffer@@3PADA 0098A280
 ?ghDbgHelp@@3PEAXEA 0098A680
 ?gpfnSymGetModuleInfo64@@3P6AHPEAX_KPEAUD2ImagehlpModule64Strc@@@ZEA 0098A684
-?gpfnSymGetModuleInfo64@@3PAXA 0098A684
 ?gpfnSymGetModuleInfo64B_0098A684@@3P6AHPEAX_KPEAUD2ImagehlpModule64Strc@@@ZEA 0098A684
 d2va_0098A684 0098A684
 ?gpfnSymEnumerateModules64@@3PEAXEA 0098A688
 ?gpfnSymGetSymFromAddr64@@3P6AHPEAX_KPEA_KPEAUD2ImagehlpSymbol64Strc@@@ZEA 0098A68C
-?gpfnSymGetSymFromAddr64@@3PAXA 0098A68C
-d2va_0098A68C 0098A68C
 ?gpfnSymSetSearchPath@@3P6AHPEAXPEBD@ZEA 0098A690
-?gpfnSymSetSearchPath@@3PAXA 0098A690
-d2va_0098A690 0098A690
 ?gpfnSymUnloadModule64@@3P6AHPEAX_K@ZEA 0098A694
-?gpfnSymUnloadModule64@@3PAXA 0098A694
-d2va_0098A694 0098A694
 ?gpfnSymFunctionTableAccess64@@3PEAXEA 0098A698
 ?gpfnSymGetModuleBase64@@3PEAXEA 0098A69C
 ?gpfnStackWalk64@@3P6AHKPEAX0000000@ZEA 0098A6A0
-?gpfnStackWalk64@@3PAXA 0098A6A0
-d2va_0098A6A0 0098A6A0
 ?gpfnEnumerateLoadedModules64@@3P6AHPEAX00@ZEA 0098A6A4
-?gpfnEnumerateLoadedModules64@@3PAXA 0098A6A4
-d2va_0098A6A4 0098A6A4
 ?gpfnSymInitialize@@3PEAXEA 0098A6A8
 ?gpfnSymGetOptions@@3PEAXEA 0098A6AC
 ?gbSymInitialized@@3_NA 0098A6B0
@@ -7946,18 +7861,10 @@ d2va_0098A6B8 0098A6B8
 ?ghDbgHelpWorkEvent@@3PEAXEA 0098A6C0
 ?gtDbgHelpRequestLock@@3UD2CriticalSectionStrc@@A 0098A6C4
 ?gpfnSymLoadModule64@@3P6A_KPEAX0PEBD1_KK@ZEA 0098A6DC
-?gpfnSymLoadModule64@@3PAXA 0098A6DC
-d2va_0098A6DC 0098A6DC
 ?gpfnMiniDumpWriteDump@@3P6AHPEAXK0HPEAUD2MiniDumpExceptionInfoStrc@@PEAUD2MiniDumpUserStreamInfoStrc@@0@ZEA 0098A6E0
-?gpfnMiniDumpWriteDump@@3PAXA 0098A6E0
-d2va_0098A6E0 0098A6E0
 ?gpMiniDumpRequest@@3PEAUD2MiniDumpRequestStrc@@EA 0098A6E4
 ?gpfnSymGetLineFromAddr64@@3P6AHPEAX_KPEAKPEAUD2ImagehlpLine64Strc@@@ZEA 0098A6E8
-?gpfnSymGetLineFromAddr64@@3PAXA 0098A6E8
-d2va_0098A6E8 0098A6E8
 ?gpfnSymFindFileInPath@@3P6AHPEAXPEBD10IIIPEADP6AHHH@Z0@ZEA 0098A6EC
-?gpfnSymFindFileInPath@@3PAXA 0098A6EC
-d2va_0098A6EC 0098A6EC
 ?gtSymbolLock@@3UD2CriticalSectionStrc@@A 0098A6F0
 ?gtSymbolLockB_0098A6F0@@3UD2CriticalSectionStrc@@A 0098A6F0
 d2va_0098A6F0 0098A6F0
@@ -7971,8 +7878,6 @@ d2va_00992B10 00992B10
 ?gpCrashContext@@3PEAXEA 00992B14
 ?gpfnPreviousFilter@@3P6AJPEAX@ZEA 00992B18
 ?gdwMainThreadId@@3HA 00992B1C
-?gdwMainThreadId@@3KA 00992B1C
-d2va_00992B1C 00992B1C
 ?gahPsapiModules@@3PAPEAXA 00992B20
 _debugger_hook_dummy 00993B20
 __setlc_active 00993B24

@@ -23,7 +23,7 @@ struct D2ClientTextStateStrc
     D2TextPanelListStrc tHistory; // 0x0C up to 128 sent lines
     unsigned long nTextDisplaySetting; // 0x12
     int bTextPanelOpen; // 0x16
-    int unk0x1A; // 0x1A
+    int unused0x1A; // 0x1A
     int nTextNpcId; // 0x1E
     int nTextObjectId; // 0x22
     int bTextFromObject; // 0x26

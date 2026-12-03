@@ -554,7 +554,7 @@ D2CompositeUnitStrc* __stdcall D2COMP_CreateCompositeUnit(unsigned int nUnitInde
 void __stdcall D2COMP_SetX(D2CompositeUnitStrc* ptUnit, int nX); // 0x005052B0
 
 
-void __fastcall CHATDLG_OnChatTime(void* pA, void* pB); // 0x0043E4C0
+int __fastcall CHATDLG_OnChatTime(unsigned int nTime, const char* szText); // 0x0043E4C0
 
 int __stdcall CHATDLG_OnTick(int nUnused); // 0x00441500
 

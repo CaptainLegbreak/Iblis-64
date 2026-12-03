@@ -48,7 +48,7 @@ int __stdcall sub_K06_EmitGettier1(int nValue);
 void __stdcall sub_K06_EmitPuttier1(int nValue, int nOther);
 int __stdcall sub_K06_EmitGettier2(int nValue);
 void __stdcall sub_K06_EmitPuttier2(int nValue, int nOther);
-void __fastcall SOUNDINST_UpdateUnitHint(void* pUnitSfx, D2UnitStrc* pUnit, int bForce); // 0x004BA790
+void __fastcall SOUNDINST_UpdateUnitHint(int nSfxHandle, D2UnitStrc* pUnit, int bForce); // 0x004BA790
 
 
 
@@ -646,10 +646,10 @@ void __fastcall PLRSKILLS_StateStopSkillSound(D2UnitStrc* pUnit, int nState)
     D2SkillsTxt* pSkillsTxtRecord = DATATBLS_GetSkillsTxtRecordStd(STATLIST_GetStatValue(pStatList, STAT_MODIFIERLIST_SKILL, 0));
     if (pSkillsTxtRecord && pSkillsTxtRecord->wPrgSound > 0)
     {
-        void* pUnitSfx = UNITSND_FindUnitSfxInRange(pUnit, pSkillsTxtRecord->wPrgSound);
-        if (pUnitSfx)
+        const int nSfxHandle = UNITSND_FindUnitSfxInRange(pUnit, pSkillsTxtRecord->wPrgSound);
+        if (nSfxHandle)
         {
-            SOUNDINST_UpdateUnitHint(pUnitSfx, pUnit, 1);
+            SOUNDINST_UpdateUnitHint(nSfxHandle, pUnit, 1);
         }
     }
 }

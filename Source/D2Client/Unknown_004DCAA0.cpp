@@ -16,10 +16,10 @@ unsigned int gdwSongPositionTick;                                               
 D2TimedHintStrc gtTimedHint;                                                                        // 0x007C89E4
 int gnSpeechLevelId;                                                                                      // 0x007C8A04
 
-int __fastcall SOUNDINST_IsTypeOneSound(void* pEntry);                                                                  // 0x004B9590
-void* __fastcall SOUNDINST_FindSoundHandle(int nId);                                                                     // 0x004B9610
+int __fastcall SOUNDINST_IsTypeOneSound(int nHandle);                                                                  // 0x004B9590
+int __fastcall SOUNDINST_FindSoundHandle(int nId);                                                                     // 0x004B9610
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4);           // 0x004B9A00
-int __fastcall SOUNDINST_GetPosition(void* pEntry);                                                      // 0x004B9D50
+int __fastcall SOUNDINST_GetPosition(int nHandle);                                                      // 0x004B9D50
 
 unsigned int __cdecl DLIGHTMAP_GetSoundTick(); // 0x00481820
 
@@ -141,13 +141,13 @@ void __fastcall SOUNDHDR_UpdateLevelSong(unsigned int dwTick)
     }
 
     D2SoundsTxt* pSoundTxt = SOUNDHDR_GetSoundRecord(gnCurrentSongId);
-    void* pEntry = SOUNDINST_FindSoundHandle(gnCurrentSongId);
-    if (!pEntry || !SOUNDINST_IsTypeOneSound(pEntry))
+    const int nHandle = SOUNDINST_FindSoundHandle(gnCurrentSongId);
+    if (!nHandle || !SOUNDINST_IsTypeOneSound(nHandle))
     {
         return;
     }
 
-    int nPosition = SOUNDINST_GetPosition(pEntry);
+    int nPosition = SOUNDINST_GetPosition(nHandle);
     int nValue = 0;
     if (nPosition >= 0 && nPosition < pSoundTxt->nBlock[0])
     {
@@ -175,8 +175,8 @@ void __fastcall ITEM_ShowTimedHint(int nSoundId, int nDelayA, int nDelayC, unsig
     if (gnCurrentSongId)
     {
         D2SoundsTxt* pSoundTxt = SOUNDHDR_GetSoundRecord(gnCurrentSongId);
-        void* pEntry = SOUNDINST_FindSoundHandle(gnCurrentSongId);
-        if (pEntry && SOUNDINST_IsTypeOneSound(pEntry))
+        const int nHandle = SOUNDINST_FindSoundHandle(gnCurrentSongId);
+        if (nHandle && SOUNDINST_IsTypeOneSound(nHandle))
         {
             const int nValue = nIndex > 0 ? pSoundTxt->nBlock[nIndex - 1] : 0;
             const int nOffset = 4 * (gnCurrentSongId - SOUNDHDR_GetSongMin());

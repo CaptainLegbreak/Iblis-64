@@ -8,7 +8,7 @@
 #include "D2CommonApi.h"
 #include "D2CommonApi2.h"
 
-D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc*, int, int, int, int, int, int); // 0x004C5EB0
+D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc*, int, int, int, int, int, int*); // 0x004C5EB0
 
 inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecord(int skillId)
 {

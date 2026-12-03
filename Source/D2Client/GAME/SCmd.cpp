@@ -243,7 +243,7 @@ void __fastcall TEXT_HandleNpcTextPacket(D2GSPacketSrv27Strc* pPacket); // 0x004
 D2UnitStrc* __fastcall MISSILE_SubmitMissileRequest(D2UnitStrc* pUnit, int nRequest, int nX, int nY, int nA, int nB); // 0x004CDB40
 
 
-int __fastcall PLRSKILLS_SetStateStat(D2UnitStrc* pUnit, int nPrev, int nState, int nStatId, int nValue, int nLayer); // 0x004D9D70
+D2StatListStrc* __fastcall PLRSKILLS_SetStateStat(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int nState, int nStatId, int nValue, int nLayer); // 0x004D9D70
 
 
 
@@ -2718,7 +2718,7 @@ void __fastcall SCMD_HandleSetState(D2GSPacketSrvA8* pPacket)
 
     D2BitBufferStrc tBuffer;
     BITMANIP_Initialize(&tBuffer, pPacket->pData, pPacket->nSize - 8);
-    int nPrev = 0;
+    D2StatListStrc* pStatList = 0;
     int nStatId = BITMANIP_Read(&tBuffer, 9);
     while (nStatId < STAT_ID_END)
     {
@@ -2740,7 +2740,7 @@ void __fastcall SCMD_HandleSetState(D2GSPacketSrvA8* pPacket)
         else
             nValue = BITMANIP_Read(&tBuffer, pItemStatCostTxtRecord->nSendBits);
 
-        nPrev = PLRSKILLS_SetStateStat(pUnit, nPrev, nState, nStatId, nValue, nLayer);
+        pStatList = PLRSKILLS_SetStateStat(pUnit, pStatList, nState, nStatId, nValue, nLayer);
         nStatId = BITMANIP_Read(&tBuffer, 9);
     }
 
@@ -2791,7 +2791,7 @@ void __fastcall SCMD_HandleAddUnitStates(D2GSPacketSrvAA* pPacket)
         PLRSKILLS_BeginState(pUnit, nState);
         if (BITMANIP_Read(&tBuffer, 1))
         {
-            int nPrev = 0;
+            D2StatListStrc* pStatList = 0;
             int nStatId = BITMANIP_Read(&tBuffer, 9);
             while (nStatId < STAT_ID_END)
             {
@@ -2813,7 +2813,7 @@ void __fastcall SCMD_HandleAddUnitStates(D2GSPacketSrvAA* pPacket)
                 else
                     nValue = BITMANIP_Read(&tBuffer, pItemStatCostTxtRecord->nSendBits);
 
-                nPrev = PLRSKILLS_SetStateStat(pUnit, nPrev, nState, nStatId, nValue, nLayer);
+                pStatList = PLRSKILLS_SetStateStat(pUnit, pStatList, nState, nStatId, nValue, nLayer);
                 nStatId = BITMANIP_Read(&tBuffer, 9);
             }
         }

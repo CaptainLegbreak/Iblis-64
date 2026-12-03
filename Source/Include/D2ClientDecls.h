@@ -72,7 +72,7 @@ unsigned int __cdecl GAME_GetPingAverage(); // 0x0044CE70
 void __cdecl GAME_SetCinematicPlayed(); // 0x0044D510
 void __cdecl GAME_RequestExit(); // 0x0044D520
 void __fastcall GAME_SetPlayCinematic(int nValue); // 0x0044D530
-int __cdecl GAME_GetComInterface(); // 0x0044D540
+struct D2ComInterfaceStrc* __cdecl GAME_GetComInterface(); // 0x0044D540
 int __cdecl GAME_IsExitPending(); // 0x0044DA30
 void __cdecl GAME_ResetMouseState(); // 0x0044DA40
 void __cdecl GAME_ResetMouseButtons(); // 0x0044DA70
@@ -105,8 +105,8 @@ void __fastcall UI_BuildItemHoverName(D2UnitStrc* pUnit, Unicode* pOut, int nMax
 void __fastcall UI_DrawRectangleBorder(D2RectStrc* pRect); // 0x00452E50
 int __fastcall GAME_GetUIVarState(unsigned int nUIVar); // 0x004538D0
 int __fastcall UI_GetUIVarUnchecked(int nUIVar); // 0x00453A90
-int __cdecl UI_GetPentspinCel(); // 0x00453AA0
-int __cdecl UI_GetFocusCel(); // 0x00453AB0
+D2CelFileStrc* __cdecl UI_GetPentspinCel(); // 0x00453AA0
+D2CelFileStrc* __cdecl UI_GetFocusCel(); // 0x00453AB0
 void __cdecl UI_SendMouseMove(); // 0x00453B00
 const Unicode* __fastcall UI_GetLevelName(int nLevelId); // 0x00453E70
 void __cdecl UI_CancelCursorItemUse(); // 0x00453EC0
@@ -139,7 +139,7 @@ int __cdecl UI_RunPopup2(); // 0x004605A0
 int __cdecl UI_RunOkCancel(); // 0x00460680
 void __fastcall PLAYER_SetPlayerMode(int nMode, D2UnitStrc* pUnit, int nArg1, int nArg2); // 0x00460780
 void __cdecl PLAYER_ClearCommandPending(); // 0x00462920
-void __fastcall AUTOMAP_UpdatePathAndMove(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3); // 0x00463180
+void __fastcall AUTOMAP_UpdatePathAndMove(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nPathX, int nPathY); // 0x00463180
 int __fastcall PLAYER_GetBaseIdFromMonsterId(int nMonsterId); // 0x00463830
 int __fastcall CUNIT_GetMonsterBaseId(D2UnitStrc* pUnit); // 0x00463860
 int __cdecl CUNIT_IsPlayerDeadOrMissing(); // 0x00463DF0
@@ -203,8 +203,8 @@ void __fastcall VIEW_SetViewPos(D2ViewStrc* pView, int nX, int nY); // 0x004760A
 void __fastcall VIEW_PrepareView(D2ViewStrc* pView, int nArg); // 0x00476140
 D2ViewStrc* __cdecl VIEW_CreateView(); // 0x00476B10
 void __fastcall VIEW_AdjustViewPos(int* pX, int* pY); // 0x00476D40
-int __cdecl DLIGHTMAP_GetLocalBloodPalette(); // 0x00477680
-void __fastcall VIEW_SetGamma(void* pArg); // 0x004776C0
+unsigned char* __cdecl DLIGHTMAP_GetLocalBloodPalette(); // 0x00477680
+void __fastcall VIEW_SetGamma(int nGamma); // 0x004776C0
 void __cdecl sub_004776E0_SetModeValuesOne(); // 0x004776E0
 void __cdecl INV_SetRenderModeGlide(); // 0x004776F0
 void __cdecl INV_SetRenderModeOpenGL(); // 0x00477700
@@ -331,7 +331,7 @@ void __fastcall TEXT_PrintChatLine(const Unicode* wszText, char nColor); // 0x00
 void __fastcall TEXT_PrintPartyText(const Unicode* wszText, char nColor); // 0x0049E5C0
 void __fastcall TEXT_HandleEventMessage(D2GSPacketSrv5A* pPacket); // 0x0049EB10
 void __fastcall TEXT_ClearHoverText(D2PacketSize06Strc* pPacket); // 0x0049F8C0
-int __cdecl DLIGHTMAP_GetTextHeader(); // 0x0049F900
+struct D2TextHeaderStrc* __cdecl DLIGHTMAP_GetTextHeader(); // 0x0049F900
 const Unicode* __fastcall TEXT_GetTextString(unsigned short nId); // 0x0049F910
 void __fastcall TEXT_AcceptWordPacket(D2GSPacketSrv50* pPacket); // 0x0049FF60
 void __fastcall TEXT_OpenTextData(D2UnitStrc* pUnit, D2ItemsTxt* pTextData); // 0x0049FF90
@@ -360,7 +360,7 @@ int __cdecl NPCMENU_GetUseItemMode(); // 0x004B1670
 void __fastcall NPCMENU_SendNpcAction(int nArg); // 0x004B2370
 void __fastcall NPCMENU_OnNpcPacketStoreSubId(D2GSPacketSrv50* pPacket); // 0x004B25C0
 void __fastcall NPCMENU_CopyQuestBuffer(unsigned char* pBuffer); // 0x004B2620
-void __fastcall NPCMENU_SetInvRequest(int nUnused); // 0x004B2640
+void __fastcall NPCMENU_SetInvRequest(D2UnitStrc* pUnit); // 0x004B2640
 void __fastcall NPCMENU_FinishPendingAction(int nUnitId); // 0x004B29E0
 void __fastcall sub_004B2A00_FinishPendingAction(int nUnitId); // 0x004B2A00
 void __fastcall sub_004B2A20_FinishPendingAction(int nUnitId); // 0x004B2A20
@@ -393,7 +393,7 @@ void __fastcall MONSTER_SetValue(unsigned long nValue, bool bFirst); // 0x004B90
 int __cdecl MONSTER_GetSecondaryTradeGold(); // 0x004B90F0
 int __cdecl MONSTER_GetPrimaryTradeGold(); // 0x004B9100
 int __fastcall SOUNDINST_IsTypeOneSound(int nKey); // 0x004B9590
-void* __fastcall SOUNDINST_FindSoundHandle(int nHintId); // 0x004B9610
+int __fastcall SOUNDINST_FindSoundHandle(int nHintId); // 0x004B9610
 int __fastcall SOUNDINST_PlaySound(int nSoundId, D2UnitStrc* pUnit, int nDelay, int nArg3, int nArg4); // 0x004B9A00
 void __fastcall SOUNDINST_SetValue(int nKey, int nValue); // 0x004B9B50
 int __fastcall SOUNDINST_HasActiveHint(int nKey); // 0x004B9BE0
@@ -403,7 +403,7 @@ int __fastcall SOUNDINST_CompareSounds(D2ClientSoundStrc* pA, D2ClientSoundStrc*
 int __fastcall SOUNDINST_IsNearPlayer(D2UnitStrc* pUnit); // 0x004B9E10
 int __fastcall SOUNDINST_HasUnitSound(D2UnitStrc* pUnit); // 0x004B9E90
 void __fastcall SOUNDINST_UpdateSounds(unsigned int nTick); // 0x004BA020
-void __fastcall SOUNDINST_UpdateUnitHint(D2UnitStrc* pUnit, D2UnitStrc* pOther, int bForce); // 0x004BA790
+void __fastcall SOUNDINST_UpdateUnitHint(int nSfxHandle, D2UnitStrc* pUnit, int bForce); // 0x004BA790
 void __fastcall SOUNDINST_StopSound(int nHandle); // 0x004BA840
 int __fastcall PANEL_CountLinesInView(D2TextPanelStrc* pPanel); // 0x004BE340
 int __cdecl sub_004BF9B0_Return0(); // 0x004BF9B0
@@ -414,7 +414,7 @@ void __fastcall ITEM_SetUninterruptableState(D2UnitStrc* pUnit); // 0x004C21F0
 int __fastcall ITEM_IsItemActionBlocked(D2UnitStrc* pUnit); // 0x004C2240
 void __fastcall SKILLS_ClearUnitActionState(D2PacketSize06Strc* pPacket); // 0x004C51B0
 void __fastcall SKILLS_ScaleUpDirection(int* pX, int* pY); // 0x004C5390
-int __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
+D2UnitStrc* __fastcall SKILLS_ScanFindUnit(D2UnitStrc* pUnit, int nX, int nY, int nRange, int nFlags, int nArg, int* pOut); // 0x004C5EB0
 int __stdcall sub_004C6020_AlwaysOne(int nArg); // 0x004C6020
 int __fastcall SKILLS_StartSkillOnUnit(D2UnitStrc* pUnit, D2ClientSkillArgsStrc* pArgs); // 0x004C6EB0
 int __fastcall SKILLS_StartSkillAtPos(D2UnitStrc* pUnit, D2ClientSkillArgsStrc* pArgs); // 0x004C6F40
@@ -424,7 +424,7 @@ int __fastcall MISSILE_RollRange(D2SeedStrc* pSeed, int nMin, int nMax); // 0x00
 void __fastcall MISSILE_InitFromOwner(D2UnitStrc* pMissile, int nInitArg); // 0x004CC870
 int __fastcall MISSILE_CltHitFlagOwner(D2UnitStrc* pMissile, D2UnitStrc* pUnit); // 0x004CCCA0
 int __fastcall MISSILE_CltHitClearGlobals(D2UnitStrc* pMissile, D2UnitStrc* pUnit); // 0x004CCF00
-void __fastcall MISSILE_InitMissileUnit(D2UnitStrc* pMissile, int nArg, int nTargetX, int nTargetY, int nUnused); // 0x004CD0A0
+void __fastcall MISSILE_InitMissileUnit(D2UnitStrc* pMissile, D2ActiveRoomStrc* pRoom, int nTargetX, int nTargetY, int nUnused); // 0x004CD0A0
 D2UnitStrc* __fastcall MISSILE_SubmitMissileRequest(D2UnitStrc* pUnit, int nRequest, int nX, int nY, int nA, int nB); // 0x004CDB40
 void __fastcall MISSILE_CreateBurstAt(D2UnitStrc* pUnit, int nX, int nY, int nCount, int nMissile, int nSkill, int nLevel, int nPerStep, int nMult); // 0x004CED60
 D2StatListStrc* __fastcall PLRSKILLS_SetStateStat(D2UnitStrc* pUnit, D2StatListStrc* pStatList, int nState, int nStatId, int nValue, int nLayer); // 0x004D9D70
@@ -440,7 +440,7 @@ int __fastcall GFXUTIL_GetOverlayFrameCount(D2UnitStrc* pUnit, D2UnitOverlayStrc
 void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg40, int nArg0, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0
 void __cdecl GFXUTIL_ClearFadeTimer(); // 0x004DC0A0
 D2CltUnitEventStrc* __fastcall CUNITEVENT_AddCltUnitEvent(D2UnitStrc* pUnit, int nType, int nParam1, int nParam2, int nParam3, int nParam4, int nParam5); // 0x004DC110
-int __fastcall CUNITEVENT_RunCltUnitEvents(int nType, D2UnitStrc* pUnit, int nArg1, int nArg2); // 0x004DC210
+int __fastcall CUNITEVENT_RunCltUnitEvents(int nType, D2UnitStrc* pUnit, D2UnitStrc* pOther, int nArg2); // 0x004DC210
 void __fastcall sub_004DC7B0_DrawUnitByType(D2UnitStrc* pUnit, int nColor, int bForce); // 0x004DC7B0
 void __fastcall SOUNDHDR_UpdateLevelSong(unsigned int dwTick); // 0x004DCAA0
 void __fastcall ITEM_ShowTimedHint(int nSoundId, int nDelayA, int nDelayC, unsigned int nIndex, int nArgE, int nDelayF, int nArgG); // 0x004DCD40
@@ -465,7 +465,7 @@ void __fastcall SKILLDESC_BuildItemPropText(D2UnitStrc* pItem, int nArg, int nAr
 void __fastcall SKILLDESC_BuildSocketFillerText(D2UnitStrc* pItem, Unicode* pBuffer, int nSize); // 0x004E6850
 void __fastcall SKILLDESC_DrawTwoTexts(const Unicode* wszText1, const Unicode* wszText2, int nLeft, int nY, int nRight, int nColor1, int nColor2); // 0x004E9870
 void __fastcall SKILLDESC_DrawSkillWeaponLine(D2UnitStrc* pUnit, D2SkillStrc* pSkill, D2SkillsTxt* pSkillsTxt, int nSkillLevel, int nLeft, int nY, int nRight); // 0x004EA010
-void __fastcall SKILLDESC_ToggleStateOff(D2UnitStrc* pUnit, int nState, int nSkillLevel); // 0x004F2440
+void __fastcall SKILLDESC_ToggleStateOff(D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList); // 0x004F2440
 void __cdecl OBJECTS_InitFunction70_Unused(); // 0x00587830
 extern "C" D2MonLvlTxt* __fastcall MISSILES_GetMonLvlTxtRecord(int nLevel); // 0x005A0000
 extern "C" int __fastcall SKILLS_GetSkillsTxtParam7(int nSkillId); // 0x005C8BC0

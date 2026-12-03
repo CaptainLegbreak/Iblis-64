@@ -76,7 +76,7 @@ struct D2MonCommandStrc
 
 struct D2UnitSfxNodeStrc
 {
-    void* pUnitSfx; // 0x00
+    int nSfxHandle; // 0x00
     D2UnitSfxNodeStrc* pNext; // 0x04
 };
 

@@ -15,7 +15,7 @@ struct WardenSectionStrc
 struct WardenHeaderStrc
 {
     unsigned int dwImageSize;
-    unsigned int unk0x04;
+    unsigned int unused0x04;
     unsigned int dwRelocOffset;
     unsigned int nRelocCount;
     unsigned int dwExportOffset;

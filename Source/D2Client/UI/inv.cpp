@@ -1,4 +1,3 @@
-struct D2ClientInterfaceStrc;
 struct D2LowQualityItemsTxt;
 struct D2CelFileStrc;
 struct Unicode;
@@ -529,7 +528,7 @@ int __cdecl NPCMENU_IsAnyDialogOpen();                                          
 
 void __cdecl NPCMENU_CloseNpcShop();                                                                                // 0x004B3ED0
 
-int __fastcall sub_004DF9D0_CheckCacheEntry(int nId);                                                       // 0x004DF9D0
+struct D2SlotStrc* __fastcall SoundChannelFind(int nOwner);                                                       // 0x004DF9D0
 
 void __stdcall PATH_SetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pTargetUnit);                       // 0x00648B90
 
@@ -742,7 +741,7 @@ D2ClientServiceStrc* gpService; // 0x007BC998
 
 int gdwGlobal_007BEEFC; // 0x007BEEFC
 
-D2ClientInterfaceStrc* __cdecl GAME_GetComInterface();                                           // 0x0044D540
+D2ComInterfaceStrc* __cdecl GAME_GetComInterface();                                           // 0x0044D540
 
 int __cdecl CHAT_HasClassOverride();                                                                // 0x0047AA30
 
@@ -1543,11 +1542,7 @@ void __cdecl INV_SendLeaveGame()
     }
 }
 
-struct D2ClientInterfaceStrc
-{
-    char unk0x00[0x5C];
-    int (__cdecl* pfnGetVersion)();
-};
+#include "D2ComInterface.h"
 
 // 0x00477F70
 void __fastcall INV_SendGameLogon(unsigned short wJoinId, int nServerHash)

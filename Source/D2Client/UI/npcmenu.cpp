@@ -177,9 +177,9 @@ const Unicode* __fastcall TEXT_GetTextString(unsigned short nStringId); // 0x004
 D2ClientDialogStrc* __fastcall DIALOG_CreateDialog(int nArg1, int nArg2, int (__cdecl* pfnArg8)(),
     int (__cdecl* pfnArgC)(), int nArg10, int nArg14, int nArg18, int nArg1C, int nArg20, int nArg24, int nArg28); // 0x004B7EB0
 
-void __fastcall ROSTER_SetCtrlState(void* pPanel, int nValue); // 0x004B8370
+void __fastcall ROSTER_SetCtrlState(D2ClientDialogStrc* pPanel, int nValue); // 0x004B8370
 
-void __fastcall DIALOG_AddTextLine(void* pPanel, const Unicode* pText, int nArg3, int nArg4, int nArg5, int nArg6,
+void __fastcall DIALOG_AddTextLine(D2ClientDialogStrc* pPanel, const Unicode* pText, int nArg3, int nArg4, int nArg5, int nArg6,
     int (__cdecl* pfnArg7)(), int nArg8); // 0x004B85F0
 
 
@@ -337,7 +337,7 @@ unsigned short __fastcall NPCMENU_GetFreeStringId(unsigned short wStringId); // 
 
 int __fastcall NPCMENU_NpcMessageCallback(void* pContext, int nArg, int nValue); // 0x004B18C0
 
-void __fastcall ROSTER_SetCtrlState(void* pPanel, int nValue); // 0x004B8370
+void __fastcall ROSTER_SetCtrlState(D2ClientDialogStrc* pPanel, int nValue); // 0x004B8370
 
 #include "D2GSPacketSrv91.h"
 
@@ -1147,7 +1147,7 @@ void __fastcall NPCMENU_CopyQuestBuffer(unsigned char* pBuffer)
 }
 
 // 0x004B2640
-void __fastcall NPCMENU_SetInvRequest(int nUnused)
+void __fastcall NPCMENU_SetInvRequest(D2UnitStrc* pUnit)
 {
     INV_SetRequest();
 }
