@@ -1,0 +1,23 @@
+diff -ruN a/Source/D2Common/INVENTORY/Inventory.cpp b/Source/D2Common/INVENTORY/Inventory.cpp
+--- a/Source/D2Common/INVENTORY/Inventory.cpp	2026-12-03 03:05:28.607450113 -0800
++++ b/Source/D2Common/INVENTORY/Inventory.cpp	2026-12-03 03:05:28.507377862 -0800
+@@ -3259,6 +3259,19 @@
+     return pSkillList->pFirstSkill;
+ }
+ 
++#ifdef _WIN64
++// x64: in 1.14d this is the same code as SKILLS_GetFirstSkillFromSkillList (both read the dword at +4), and the link
++// list binds the name to it. On x64 the skill list's first pointer sits at +8 and the corpse's unit id at +4, so the
++// bound function read the merc-name field instead: every corpse looked like unit 0, and a corpse saved with items
++// was never placed in town on rejoin. Its own definition here takes precedence over the alias.
++int __stdcall INVENTORY_GetUnitGUIDFromCorpse(D2CorpseStrc* pCorpse)
++{
++    if (!pCorpse)
++        return 0;
++    return pCorpse->dwUnitId;
++}
++#endif
++
+ // 0x0063D650
+ unsigned int __stdcall INVENTORY_GetCorpseMercNameId(D2CorpseStrc* pCorpse)
+ {

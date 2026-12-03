@@ -1,0 +1,18 @@
+diff -ruN a/Source/D2Client/UI/automap.cpp b/Source/D2Client/UI/automap.cpp
+--- a/Source/D2Client/UI/automap.cpp	2026-12-03 02:44:13.733605262 -0800
++++ b/Source/D2Client/UI/automap.cpp	2026-12-03 02:44:13.398733616 -0800
+@@ -2524,7 +2524,14 @@
+     if (!pLayer)
+     {
+         D2AutomapLayerStrc* pNew = (D2AutomapLayerStrc*)FOG_Alloc(sizeof(D2AutomapLayerStrc), ".\\UI\\automap.cpp", 0x5ED, 0);
++#ifdef _WIN64
++        // x64: 1.14d clears fSaved and the four cell roots as 5 ints; with 8-byte pointers that left pObjects and
++        // pExtras as whatever the heap held (often freed automap cells), and drawing the new level's automap read
++        // them: a crash on first entering a level.
++        memset(&pNew->fSaved, 0, sizeof(pNew->fSaved) + 4 * sizeof(D2AutomapCellStrc*));
++#else
+         memset(&pNew->fSaved, 0, 5 * sizeof(int));
++#endif
+         D2AutomapLayerStrc* pHead = gpAutomapNodes;
+         pNew->nLayerNo = nLayerNo;
+         pNew->pNext = pHead;
