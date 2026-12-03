@@ -12,6 +12,6 @@ struct D2SCmdArgStrc
 
 struct D2SCmdParamsStrc
 {
-    char unk0x00[0x18]; // 0x00: the option's flags, id, name, target and two parameters (Storm's OptionInfoStrc)
+    char aOptionInfo[0x18]; // 0x00: the option's flags, id, name, target and two parameters (Storm's OptionInfoStrc)
     const char* szValue; // 0x18
 };

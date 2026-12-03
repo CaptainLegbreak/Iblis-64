@@ -26,7 +26,7 @@ struct D2ViewNodeStrc
 struct D2ViewCellStrc
 {
     unsigned int dwFlags; // 0x00
-    int unk0x04; // 0x04
+    int unused0x04; // 0x04
     int nX; // 0x08
     int nY; // 0x0C
     D2ViewNodeStrc* pFloorList; // 0x10 floor tiles, corpses and overlays

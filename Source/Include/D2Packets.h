@@ -378,8 +378,8 @@ struct D2GSPacketSrv0FStrc
 
 struct FieldStrc_005A6220
 {
-    int unk0x00[4]; // 0x00
-    int unk0x10; // 0x10
+    int unused0x00[4]; // 0x00
+    int unused0x10; // 0x10
 };
 
 #pragma pack(push, 1)

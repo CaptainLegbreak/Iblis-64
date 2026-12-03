@@ -5,16 +5,16 @@
 struct D2McpInfoStrc
 {
     unsigned short f_0;
-    unsigned short unk0x02;
-    int unk0x04;
+    unsigned short unused0x02;
+    int nGameListValue; // the game list reply's value (WINMAIN_HandleMcpGameList)
     int nValue;
     unsigned char nByte0C;
     unsigned char nByte0D;
     unsigned char nByte0E;
-    unsigned char unk0x0F;
+    unsigned char unused0x0F;
     int nCount;
     int nToken;
-    char unk0x18[0x10];
+    char szGameListName[0x10]; // the game list reply's first string, colour codes stripped
     char szName[0x20];
     unsigned short aFirst[16];
     unsigned short aSecond[16];

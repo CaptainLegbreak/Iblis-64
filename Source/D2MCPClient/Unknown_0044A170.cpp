@@ -836,7 +836,7 @@ int __fastcall WINMAIN_HandleMcpGameList(D2McpPacket05Strc* pPacket, int nSize)
     if (pPacket->wRequestId != gwMcpRequestId)
         return 1;
     gtMcpInfo.f_0 = gwMcpRequestId;
-    gtMcpInfo.unk0x04 = nValue;
+    gtMcpInfo.nGameListValue = nValue;
     gtMcpInfo.nCount = pPacket->nCount;
     gtMcpInfo.nToken = nToken;
     if (nToken == -2)
@@ -859,7 +859,7 @@ int __fastcall WINMAIN_HandleMcpGameList(D2McpPacket05Strc* pPacket, int nSize)
     GAME_StripColorCodes(wszText);
     char szText[0x400];
     UNICODE_ToAscii(szText, wszText, 0x400);
-    SStrCopy(gtMcpInfo.unk0x18, szText, 0x10);
+    SStrCopy(gtMcpInfo.szGameListName, szText, 0x10);
     SStrCopy(gtMcpInfo.szName, szSecond, 0x10);
     gdwGlobal_00799108 = (unsigned int)(szSecond + nSecondLength + 1 - (const char*)pPacket) < (unsigned int)nSize;
     return 1;

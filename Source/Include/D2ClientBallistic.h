@@ -12,8 +12,8 @@ struct D2BallisticStrc
     int nVelA;
     int nVelB;
     int nStartVelocity;
-    int unk0x1C[2];
+    int unused0x1C[2];
     int nAcceleration;
-    int unk0x28[8];
+    int unused0x28[8];
     int nFrames;
 };

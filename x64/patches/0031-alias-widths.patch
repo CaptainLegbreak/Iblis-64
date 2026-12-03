@@ -1,6 +1,6 @@
 diff -ruN a/Source/D2Client/SKILLS/Skills.cpp b/Source/D2Client/SKILLS/Skills.cpp
---- a/Source/D2Client/SKILLS/Skills.cpp	2026-12-02 10:14:48.503133142 -0800
-+++ b/Source/D2Client/SKILLS/Skills.cpp	2026-12-02 10:14:34.581638788 -0800
+--- a/Source/D2Client/SKILLS/Skills.cpp	2026-12-02 16:27:34.141879260 -0800
++++ b/Source/D2Client/SKILLS/Skills.cpp	2026-12-02 16:27:33.823396288 -0800
 @@ -2389,7 +2389,7 @@
  
  extern void* gpfnClientStateEvents[2]; // 0x00727DB4
@@ -11,8 +11,8 @@ diff -ruN a/Source/D2Client/SKILLS/Skills.cpp b/Source/D2Client/SKILLS/Skills.cp
  // 0x004C7C40
  int __fastcall SKILLS_CallClientStateEvent(void* pArg1, int nArg2, int nArg3, int nArg4, unsigned int nIndex, int nArg6, int nArg7)
 diff -ruN a/Source/D2Client/UNIT/CUnitEvent.cpp b/Source/D2Client/UNIT/CUnitEvent.cpp
---- a/Source/D2Client/UNIT/CUnitEvent.cpp	2026-12-02 10:14:48.161618396 -0800
-+++ b/Source/D2Client/UNIT/CUnitEvent.cpp	2026-12-02 10:14:34.584677184 -0800
+--- a/Source/D2Client/UNIT/CUnitEvent.cpp	2026-12-02 16:27:33.936891948 -0800
++++ b/Source/D2Client/UNIT/CUnitEvent.cpp	2026-12-02 16:27:33.824322937 -0800
 @@ -29,7 +29,7 @@
  
  
@@ -22,9 +22,37 @@ diff -ruN a/Source/D2Client/UNIT/CUnitEvent.cpp b/Source/D2Client/UNIT/CUnitEven
  {
      if (!pUnit)
      {
+diff -ruN a/Source/D2Client/UNIT/UnitSnd.cpp b/Source/D2Client/UNIT/UnitSnd.cpp
+--- a/Source/D2Client/UNIT/UnitSnd.cpp	2026-12-02 15:02:27.807296268 -0800
++++ b/Source/D2Client/UNIT/UnitSnd.cpp	2026-12-02 16:27:33.849882973 -0800
+@@ -1,3 +1,6 @@
++#ifndef D2_INTPTR
++#define D2_INTPTR int
++#endif
+ struct D2UnitSfxNodeStrc;
+ struct D2UnitStrc;
+ struct D2MonSoundsTxt;
+@@ -153,7 +156,7 @@
+ 
+ extern struct D2TimedHintNodeStrc;
+ 
+-void __fastcall D2SOUNDUTIL_ListAddHead(D2TimedHintNodeStrc** ppList, int nSfxHandle); // 0x00516950
++void __fastcall D2SOUNDUTIL_ListAddHead(D2TimedHintNodeStrc** ppList, D2_INTPTR nSfxHandle); // 0x00516950 (x64: the list's data is pointer-wide)
+ 
+ void __fastcall ITEM_ShowTimedHint(int nSoundId, int nDelayA, int nDelayC, unsigned int nIndex, int nArgE, int nDelayF, int nArgG); // 0x004DCD40
+ 
+@@ -467,7 +470,7 @@
+     D2SOUNDUTIL_ListAddHead(UNITSND_GetUnitHintList(pUnit), nSfxHandle);
+ }
+ 
+-void __fastcall D2SOUNDUTIL_ListRemove(D2TimedHintNodeStrc** ppList, int nSfxHandle); // 0x00516980
++void __fastcall D2SOUNDUTIL_ListRemove(D2TimedHintNodeStrc** ppList, D2_INTPTR nSfxHandle); // 0x00516980
+ 
+ // 0x004CA8D0
+ void __fastcall UNITSND_RemoveUnitHint(D2UnitStrc* pUnit, int nSfxHandle)
 diff -ruN a/Source/Include/D2ClientDecls.h b/Source/Include/D2ClientDecls.h
---- a/Source/Include/D2ClientDecls.h	2026-12-02 10:14:48.563183164 -0800
-+++ b/Source/Include/D2ClientDecls.h	2026-12-02 10:14:44.419701272 -0800
+--- a/Source/Include/D2ClientDecls.h	2026-12-02 16:27:34.187925866 -0800
++++ b/Source/Include/D2ClientDecls.h	2026-12-02 16:27:33.824933255 -0800
 @@ -451,7 +451,7 @@
  int __fastcall GFXUTIL_GetOverlayFrameCount(D2UnitStrc* pUnit, D2UnitOverlayStrc* pOverlay); // 0x004DBE20
  void __fastcall GFXUTIL_GetUnitCelSize(D2UnitStrc* pUnit, int nArg40, int nArg0, unsigned int* pWidth, unsigned int* pHeight); // 0x004DBEA0

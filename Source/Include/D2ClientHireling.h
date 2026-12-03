@@ -6,8 +6,8 @@
 struct D2HirelingInfoStrc
 {
     unsigned short wNameId; // 0x00
-    unsigned short unk0x02; // 0x02
+    unsigned short unused0x02; // 0x02
     int nSeed; // 0x04
-    int unk0x08[2]; // 0x08
+    int unused0x08[2]; // 0x08
 };
 D2_CHECK_SIZE(D2HirelingInfoStrc, 0x10);

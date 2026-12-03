@@ -1,6 +1,6 @@
 diff -ruN a/Source/D2Client/CORE/WINMAIN.CPP b/Source/D2Client/CORE/WINMAIN.CPP
---- a/Source/D2Client/CORE/WINMAIN.CPP	2026-12-02 10:14:55.207028508 -0800
-+++ b/Source/D2Client/CORE/WINMAIN.CPP	2026-12-02 10:14:49.274248948 -0800
+--- a/Source/D2Client/CORE/WINMAIN.CPP	2026-12-02 15:02:41.264256738 -0800
++++ b/Source/D2Client/CORE/WINMAIN.CPP	2026-12-02 15:02:35.220182316 -0800
 @@ -1687,9 +1687,13 @@
  
  struct D2CmdLineArgStrc;
@@ -17,8 +17,8 @@ diff -ruN a/Source/D2Client/CORE/WINMAIN.CPP b/Source/D2Client/CORE/WINMAIN.CPP
  };
  
 diff -ruN a/Source/D2Game/Ai/AiThink4.cpp b/Source/D2Game/Ai/AiThink4.cpp
---- a/Source/D2Game/Ai/AiThink4.cpp	2026-12-02 10:14:55.137425792 -0800
-+++ b/Source/D2Game/Ai/AiThink4.cpp	2026-12-02 10:14:49.276948253 -0800
+--- a/Source/D2Game/Ai/AiThink4.cpp	2026-12-02 15:02:41.223656602 -0800
++++ b/Source/D2Game/Ai/AiThink4.cpp	2026-12-02 15:02:35.220969097 -0800
 @@ -6697,6 +6697,11 @@
  }
  
@@ -32,8 +32,8 @@ diff -ruN a/Source/D2Game/Ai/AiThink4.cpp b/Source/D2Game/Ai/AiThink4.cpp
  {
      if (pSkill && pTarget && pArg)
 diff -ruN a/Source/D2Game/ITEMS/ItemMode.cpp b/Source/D2Game/ITEMS/ItemMode.cpp
---- a/Source/D2Game/ITEMS/ItemMode.cpp	2026-12-02 10:14:54.695776144 -0800
-+++ b/Source/D2Game/ITEMS/ItemMode.cpp	2026-12-02 10:14:49.278626596 -0800
+--- a/Source/D2Game/ITEMS/ItemMode.cpp	2026-12-02 15:02:40.891481429 -0800
++++ b/Source/D2Game/ITEMS/ItemMode.cpp	2026-12-02 15:02:35.222274835 -0800
 @@ -462,6 +462,36 @@
  int __fastcall GAME_GetUnitGUID(D2UnitStrc* pUnit); // 0x00451F50
  
@@ -94,8 +94,8 @@ diff -ruN a/Source/D2Game/ITEMS/ItemMode.cpp b/Source/D2Game/ITEMS/ItemMode.cpp
  extern "C" void __fastcall D2GAME_UpdateClientItem(void*, Unit*, Unit*, unsigned int); // 0x0053D010
  
 diff -ruN a/Source/D2Launch/Src/CharSel.cpp b/Source/D2Launch/Src/CharSel.cpp
---- a/Source/D2Launch/Src/CharSel.cpp	2026-12-02 10:14:55.235212609 -0800
-+++ b/Source/D2Launch/Src/CharSel.cpp	2026-12-02 10:14:49.279641124 -0800
+--- a/Source/D2Launch/Src/CharSel.cpp	2026-12-02 15:02:41.282701885 -0800
++++ b/Source/D2Launch/Src/CharSel.cpp	2026-12-02 15:02:35.222987339 -0800
 @@ -443,7 +443,11 @@
      int nState;                                             // 0x019
      char unk0x01D[0x1F3];
@@ -109,8 +109,8 @@ diff -ruN a/Source/D2Launch/Src/CharSel.cpp b/Source/D2Launch/Src/CharSel.cpp
      unsigned char aColors[16];                              // 0x3B1
      char nLevel;                                            // 0x3C1
 diff -ruN a/Source/Include/D2AiCallbackArgs.h b/Source/Include/D2AiCallbackArgs.h
---- a/Source/Include/D2AiCallbackArgs.h	2026-12-02 10:12:18.951430849 -0800
-+++ b/Source/Include/D2AiCallbackArgs.h	2026-12-02 10:14:49.280245012 -0800
+--- a/Source/Include/D2AiCallbackArgs.h	2026-12-02 15:02:27.842176144 -0800
++++ b/Source/Include/D2AiCallbackArgs.h	2026-12-02 15:02:35.223389001 -0800
 @@ -188,9 +188,15 @@
      int nCounter;
  };
@@ -139,22 +139,22 @@ diff -ruN a/Source/Include/D2AiCallbackArgs.h b/Source/Include/D2AiCallbackArgs.
      D2Unk005EAD50LimitsStrc* pLimits;
  };
 diff -ruN a/Source/Include/D2SCmdArgs.h b/Source/Include/D2SCmdArgs.h
---- a/Source/Include/D2SCmdArgs.h	2026-12-02 10:12:18.969074372 -0800
-+++ b/Source/Include/D2SCmdArgs.h	2026-12-02 10:14:49.280447256 -0800
+--- a/Source/Include/D2SCmdArgs.h	2026-12-02 15:02:27.914140088 -0800
++++ b/Source/Include/D2SCmdArgs.h	2026-12-02 15:02:40.708750159 -0800
 @@ -12,6 +12,10 @@
  
  struct D2SCmdParamsStrc
  {
 +#ifdef _WIN64
-+    char unk0x00[0x20]; // x64: Storm's OptionInfoStrc puts its value after the pointer-wide name and target
++    char aOptionInfo[0x20]; // x64: Storm's OptionInfoStrc puts its value after the pointer-wide name and target
 +#else
-     char unk0x00[0x18]; // 0x00: the option's flags, id, name, target and two parameters (Storm's OptionInfoStrc)
+     char aOptionInfo[0x18]; // 0x00: the option's flags, id, name, target and two parameters (Storm's OptionInfoStrc)
 +#endif
      const char* szValue; // 0x18
  };
 diff -ruN a/Source/Storm/SOURCE/SCMD.CPP b/Source/Storm/SOURCE/SCMD.CPP
---- a/Source/Storm/SOURCE/SCMD.CPP	2026-12-02 10:14:54.828709048 -0800
-+++ b/Source/Storm/SOURCE/SCMD.CPP	2026-12-02 10:14:49.280680290 -0800
+--- a/Source/Storm/SOURCE/SCMD.CPP	2026-12-02 15:02:40.972161821 -0800
++++ b/Source/Storm/SOURCE/SCMD.CPP	2026-12-02 15:02:35.223611760 -0800
 @@ -105,7 +105,15 @@
      void* pTarget;
      int nParam24;
