@@ -43,6 +43,7 @@ script logs every exception (`WINEDEBUG=+seh`) and takes a screenshot of the vir
 | Crash opening Create New Character (`ANIMIMAGE_Draw`) | The class screen's animation descriptors were 1.14d's packed bytes, read with pointer-wide handles. | 0037 |
 | A store's page tabs (Armor, Weapons, Misc) missing | The store's request to pick its first page was two variables on x64: set in one file, read from another's copy. | 0038 |
 | Crash on clicking a waypoint (`GfxHashGetDirectionKey`) | The waypoint panel used its own x86 copy of the cel struct, so its background went in the wrong field and was drawn as a unit with no sprite file. | 0039 |
+| Crash opening a store with a recolored item (`CelDrawRleShift`), and no BlizzardError report for any crash | The item's palette pointer was kept in an `int`; the crash handler's input struct had an `int` where the reader has a pointer. | 0041 |
 
 The run at the menu shows one exception, a debug print (`DBG_PRINTEXCEPTION_C`), and no faults in the game's code.
 Until 0023, Wine also reported handled faults inside user32 for `WM_NCCREATE` and similar messages: the game's
