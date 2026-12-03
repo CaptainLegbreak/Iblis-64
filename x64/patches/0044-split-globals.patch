@@ -1,0 +1,1083 @@
+diff -ruN a/Source/D2Client/ENGINE/Gfx.cpp b/Source/D2Client/ENGINE/Gfx.cpp
+--- a/Source/D2Client/ENGINE/Gfx.cpp	2026-12-03 01:57:00.153698536 -0800
++++ b/Source/D2Client/ENGINE/Gfx.cpp	2026-12-03 01:56:59.589815023 -0800
+@@ -546,7 +546,11 @@
+     return (pUnit->dwFlags >> 5) & 1;
+ }
+ 
++#ifdef _WIN64
++D2WeatherStrc* gpWeatherParticles;                                                                   // 0x007A8A04   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static D2WeatherStrc* gpWeatherParticles;                                                                   // 0x007A8A04
++#endif
+ 
+ struct D2WeatherSplashStrc;
+ 
+@@ -556,7 +560,11 @@
+ 
+ 
+ 
++#ifdef _WIN64
++int gbLightningEnabled; // 0x007A8A08   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbLightningEnabled; // 0x007A8A08
++#endif
+ 
+ static inline void GFX_SetPhaseActive(int bValue); // 0x00472530
+ 
+@@ -571,7 +579,11 @@
+ 
+ extern const D2PeriodLightStrc gaPeriodLights[];                                                    // 0x006D6E40
+ 
++#ifdef _WIN64
++int gbSnowWeather;                                                                               // 0x007A8A18   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbSnowWeather;                                                                               // 0x007A8A18
++#endif
+ 
+ void __fastcall MONSTER_HandleMonsterCommand(int nCommand, D2UnitStrc* pUnit, D2MonCommandStrc* pTarget);    // 0x004AFF60
+ D2UnitStrc* __fastcall MISSILE_SubmitMissileRequest(D2UnitStrc* pUnit, int nRequest, int nX, int nY, int nA, int nB); // 0x004CDB40
+diff -ruN a/Source/D2Client/GAME/Record.cpp b/Source/D2Client/GAME/Record.cpp
+--- a/Source/D2Client/GAME/Record.cpp	2026-12-03 01:57:00.064044946 -0800
++++ b/Source/D2Client/GAME/Record.cpp	2026-12-03 01:56:59.578855434 -0800
+@@ -143,7 +143,12 @@
+     CloseHandle(hFile);
+ }
+ 
++#ifdef _WIN64
++extern D2MsgRecordChunkStrc *gpMsgRecordChunk_0070F7A0; // 0x0070F7A0 (x64: the copy in D2Client/GAME/Record.cpp; one variable in 1.14d, tools/split_globals.py)
++#define gpMsgRecordChunk gpMsgRecordChunk_0070F7A0
++#else
+ static D2MsgRecordChunkStrc* gpMsgRecordChunk; // 0x0070F7A0
++#endif
+ 
+ // 0x00451710
+ void __cdecl RECORD_LoadRecordFile()
+diff -ruN a/Source/D2Client/GAME/RosterPets.cpp b/Source/D2Client/GAME/RosterPets.cpp
+--- a/Source/D2Client/GAME/RosterPets.cpp	2026-12-03 01:57:00.120564791 -0800
++++ b/Source/D2Client/GAME/RosterPets.cpp	2026-12-03 01:56:59.588738299 -0800
+@@ -68,14 +68,30 @@
+ int gbPanelButtonDown;                                                                                      // 0x007BCE90
+ 
+ 
++#ifdef _WIN64
++int gbPopupMouseDown;                                                                               // 0x007A5248   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbPopupMouseDown;                                                                               // 0x007A5248
++#endif
+ 
++#ifdef _WIN64
++int gbPopupDismissed;                                                                               // 0x007A5254   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbPopupDismissed;                                                                               // 0x007A5254
++#endif
+ 
+ 
++#ifdef _WIN64
++D2RosterPetStrc* gpRosterPets;                                                          // 0x007BB5BC   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static D2RosterPetStrc* gpRosterPets;                                                          // 0x007BB5BC
++#endif
+ 
++#ifdef _WIN64
++int gnImeState;                                                                               // 0x007BB5F0   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gnImeState;                                                                               // 0x007BB5F0
++#endif
+ 
+ #ifdef _WIN64
+ extern int gnInvMouseX; // 0x007BCA4C (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
+diff -ruN a/Source/D2Client/GAME/View.cpp b/Source/D2Client/GAME/View.cpp
+--- a/Source/D2Client/GAME/View.cpp	2026-12-03 01:57:00.002745027 -0800
++++ b/Source/D2Client/GAME/View.cpp	2026-12-03 01:56:59.590958935 -0800
+@@ -120,7 +120,11 @@
+ 
+ extern int gnBeltHover; // 0x007BEF94
+ 
++#ifdef _WIN64
++int gnPetIconPopupState; // 0x007BEECC   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gnPetIconPopupState; // 0x007BEECC
++#endif
+ 
+ extern int gnHoverTopX; // 0x00721E3C
+ 
+@@ -144,11 +148,23 @@
+ 
+ int gdwViewEffectStartTick; // 0x007B8D10
+ 
++#ifdef _WIN64
++extern int gnViewEffectFadeIn; // 0x007B8D14 (x64: the copy in D2Client/GAME/SCmd.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnViewEffectFadeIn;                                                                               // 0x007B8D14
++#endif
+ 
++#ifdef _WIN64
++extern int gnViewEffectHold; // 0x007B8D18 (x64: the copy in D2Client/GAME/SCmd.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnViewEffectHold;                                                                               // 0x007B8D18
++#endif
+ 
++#ifdef _WIN64
++extern int gnViewEffectFadeOut; // 0x007B8D1C (x64: the copy in D2Client/GAME/SCmd.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnViewEffectFadeOut;                                                                               // 0x007B8D1C
++#endif
+ 
+ static int gnViewShiftY; // 0x007B8D20
+ 
+@@ -228,7 +244,11 @@
+ 
+ void __cdecl GFX_StepWeather();
+ 
++#ifdef _WIN64
++extern D2RosterPetStrc *gpRosterPets; // 0x007BB5BC (x64: the copy in D2Client/GAME/RosterPets.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static D2RosterPetStrc* gpRosterPets; // 0x007BB5BC
++#endif
+ 
+ void* gpLerpTable16; // 0x007B9540
+ 
+@@ -255,7 +275,12 @@
+ int gbDebugDrawLights; // 0x007B9564
+ 
+ 
++#ifdef _WIN64
++extern int gnGlobal_007BEED4; // 0x007BEED4 (x64: the copy in D2Client/WARDEN/WardenClient.cpp; one variable in 1.14d, tools/split_globals.py)
++#define gnPopupX gnGlobal_007BEED4
++#else
+ static int gnPopupX; // 0x007BEED4
++#endif
+ 
+ void __fastcall VIEW_AdjustViewPos(int* pX, int* pY); // 0x00476D40
+ 
+diff -ruN a/Source/D2Client/UI/Hireables.cpp b/Source/D2Client/UI/Hireables.cpp
+--- a/Source/D2Client/UI/Hireables.cpp	2026-12-03 01:57:00.156969678 -0800
++++ b/Source/D2Client/UI/Hireables.cpp	2026-12-03 01:56:59.593905848 -0800
+@@ -45,7 +45,11 @@
+ 
+ 
+ 
++#ifdef _WIN64
++extern int gnPetIconPopupState; // 0x007BEECC (x64: the copy in D2Client/GAME/View.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnPetIconPopupState;                                                                               // 0x007BEECC
++#endif
+ 
+ 
+ 
+@@ -139,7 +143,12 @@
+ 
+ extern D2CelFileStrc* gapHirelingIcons[7];                                                         // 0x007BEEB0
+ 
++#ifdef _WIN64
++extern int gnGlobal_007BEED4; // 0x007BEED4 (x64: the copy in D2Client/WARDEN/WardenClient.cpp; one variable in 1.14d, tools/split_globals.py)
++#define gnPopupX gnGlobal_007BEED4
++#else
+ static int gnPopupX;                                                                               // 0x007BEED4
++#endif
+ 
+ static int gnPopupY;                                                                               // 0x007BEED8
+ 
+@@ -906,7 +915,12 @@
+ 
+ extern int gnGlobal_00722310; // 0x00722310
+ 
++#ifdef _WIN64
++extern int gnGlobal_007BEF04; // 0x007BEF04 (x64: the copy in D2Client/GAME/View.cpp; one variable in 1.14d, tools/split_globals.py)
++#define gbHelpButtonPressed gnGlobal_007BEF04
++#else
+ static int gbHelpButtonPressed; // 0x007BEF04
++#endif
+ 
+ // 0x004952B0
+ void __stdcall HIREABLES_ButtonDownMsg(SMSGHANDLER_PARAMS* pMsg)
+diff -ruN a/Source/D2Client/UI/chat.cpp b/Source/D2Client/UI/chat.cpp
+--- a/Source/D2Client/UI/chat.cpp	2026-12-03 01:57:00.082716058 -0800
++++ b/Source/D2Client/UI/chat.cpp	2026-12-03 01:56:59.591395630 -0800
+@@ -399,7 +399,11 @@
+ 
+ extern int gnLanguageId; // 0x007BB5DC
+ 
++#ifdef _WIN64
++extern int gnImeState; // 0x007BB5F0 (x64: the copy in D2Client/GAME/RosterPets.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnImeState;                                                                               // 0x007BB5F0
++#endif
+ 
+ // 0x0047ACA0
+ void __stdcall CHAT_HandleImeStartComposition(SMSGHANDLER_PARAMS* pMsg)
+diff -ruN a/Source/D2Client/UI/dialog.cpp b/Source/D2Client/UI/dialog.cpp
+--- a/Source/D2Client/UI/dialog.cpp	2026-12-03 01:57:00.121674369 -0800
++++ b/Source/D2Client/UI/dialog.cpp	2026-12-03 01:56:59.594752965 -0800
+@@ -112,7 +112,11 @@
+ #define D2_DIALOG_HOTKEY_B gnGlobal_00727400
+ #endif
+ 
++#ifdef _WIN64
++D2ClientDialogStrc* gpDialogList; // 0x007C0E54   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static D2ClientDialogStrc* gpDialogList; // 0x007C0E54
++#endif
+ 
+ extern "C" void __stdcall DIALOG_SelectPreviousMsg(SMSGHANDLER_PARAMS* pMsg);
+ 
+@@ -127,9 +131,17 @@
+ 
+ extern "C" void __stdcall DIALOG_WheelMsg(SMSGHANDLER_PARAMS* pMsg);
+ 
++#ifdef _WIN64
++int gnDialogHandlerRegCount; // 0x007C0E4C   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gnDialogHandlerRegCount; // 0x007C0E4C
++#endif
+ 
++#ifdef _WIN64
++int gbDialogHandlersRegistered; // 0x007C0E58   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbDialogHandlersRegistered; // 0x007C0E58
++#endif
+ 
+ extern int gnDialogCount; // 0x007C0E5C
+ 
+diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
+--- a/Source/D2Client/UI/inv.cpp	2026-12-03 01:57:00.122501270 -0800
++++ b/Source/D2Client/UI/inv.cpp	2026-12-03 01:56:59.592762378 -0800
+@@ -255,19 +255,35 @@
+ 
+ int gnInvMouseY;                                                                                      // 0x007BCBD8
+ 
++#ifdef _WIN64
++int gbHoverInBodyLoc; // 0x007BCBE8   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbHoverInBodyLoc; // 0x007BCBE8
++#endif
+ 
++#ifdef _WIN64
++D2UnitStrc* gpLastHoverItem; // 0x007BCBF8   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static D2UnitStrc* gpLastHoverItem; // 0x007BCBF8
++#endif
+ 
+ static unsigned char gnSelectedTab; // 0x007BCC04
+ 
+ extern "C" { int gbTradeFlag; } // 0x007BCE28
+ 
++#ifdef _WIN64
++int gbInvGoldButtonDown; // 0x007BCE30   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbInvGoldButtonDown; // 0x007BCE30
++#endif
+ 
+ extern void* gpCel_007BCE8C; // 0x007BCE8C
+ 
++#ifdef _WIN64
++int gbPanelButtonClicked;                                                                                      // 0x007BCE9C   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbPanelButtonClicked;                                                                                      // 0x007BCE9C
++#endif
+ 
+ D2InventoryGridInfoStrc gtBigBankGrid; // 0x007BCA78
+ 
+@@ -731,13 +747,25 @@
+ extern D2CoordStrc gtOffsetLArm; // 0x007220F8
+ 
+ 
++#ifdef _WIN64
++int gnHoverBodyLoc; // 0x007BCC20   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gnHoverBodyLoc; // 0x007BCC20
++#endif
+ 
++#ifdef _WIN64
++int gnSelectedShopButtonKey; // 0x007BCC44   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gnSelectedShopButtonKey; // 0x007BCC44
++#endif
+ 
+ extern int gbGoldButtonDisabled; // 0x007BCE2C
+ 
++#ifdef _WIN64
++int gbStashGoldButtonDown; // 0x007BCE34   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbStashGoldButtonDown; // 0x007BCE34
++#endif
+ 
+ #ifdef _WIN64
+ int gbStashButtonDown; // 0x007BCE38 (x64: shared with the other copies of 0x007BCE38)
+@@ -745,9 +773,17 @@
+ static int gbStashButtonDown; // 0x007BCE38
+ #endif
+ 
++#ifdef _WIN64
++int gbStashButtonClicked; // 0x007BCE3C   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbStashButtonClicked; // 0x007BCE3C
++#endif
+ 
++#ifdef _WIN64
++int gnGlobal_007BCE94; // 0x007BCE94   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gnGlobal_007BCE94; // 0x007BCE94
++#endif
+ 
+ void __cdecl sub_004972B0_InitializePalette(); // 0x004972B0
+ 
+@@ -813,7 +849,11 @@
+ 
+ int gnSelectedShopButton; // 0x007BCC40
+ 
++#ifdef _WIN64
++int gbCubeItemClicked; // 0x007BCC50   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbCubeItemClicked; // 0x007BCC50
++#endif
+ 
+ int gbCubeClosed; // 0x007BCC54
+ 
+@@ -857,9 +897,17 @@
+ 
+ int gbTradeCancelClicked; // 0x007BCE1C
+ 
++#ifdef _WIN64
++int gbTradeAcceptButtonDown; // 0x007BCE20   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbTradeAcceptButtonDown; // 0x007BCE20
++#endif
+ 
++#ifdef _WIN64
++int gbTradeCancelButtonDown; // 0x007BCE24   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbTradeCancelButtonDown; // 0x007BCE24
++#endif
+ 
+ D2CelFileStrc* gpBuySellTabsCel; // 0x007BCC24
+ 
+@@ -887,7 +935,11 @@
+ static int gbCubeButtonDown; // 0x007BCE40
+ #endif
+ 
++#ifdef _WIN64
++int gbCubeButtonClicked; // 0x007BCE44   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbCubeButtonClicked; // 0x007BCE44
++#endif
+ 
+ #ifdef _WIN64
+ int gbCubeCloseButtonDown; // 0x007BCE48 (x64: shared with the other copies of 0x007BCE48)
+@@ -895,7 +947,11 @@
+ static int gbCubeCloseButtonDown; // 0x007BCE48
+ #endif
+ 
++#ifdef _WIN64
++int gbCubeCloseClicked; // 0x007BCE4C   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbCubeCloseClicked; // 0x007BCE4C
++#endif
+ 
+ void* gUiArchive; // 0x007BCC30
+ 
+diff -ruN a/Source/D2Client/UI/inv_0048BC10.cpp b/Source/D2Client/UI/inv_0048BC10.cpp
+--- a/Source/D2Client/UI/inv_0048BC10.cpp	2026-12-03 01:56:59.716565716 -0800
++++ b/Source/D2Client/UI/inv_0048BC10.cpp	2026-12-03 01:56:59.593396634 -0800
+@@ -123,35 +123,95 @@
+ 
+ extern D2InvRectStrc gtNpcInvRect; // 0x007BCBB0
+ 
++#ifdef _WIN64
++extern int gbHoverInBodyLoc; // 0x007BCBE8 (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbHoverInBodyLoc; // 0x007BCBE8
++#endif
+ 
++#ifdef _WIN64
++extern D2UnitStrc *gpLastHoverItem; // 0x007BCBF8 (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static D2UnitStrc* gpLastHoverItem; // 0x007BCBF8
++#endif
+ 
++#ifdef _WIN64
++extern int gnHoverBodyLoc; // 0x007BCC20 (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnHoverBodyLoc; // 0x007BCC20
++#endif
+ 
++#ifdef _WIN64
++extern int gnSelectedShopButtonKey; // 0x007BCC44 (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnSelectedShopButtonKey; // 0x007BCC44
++#endif
+ 
++#ifdef _WIN64
++extern int gbCubeItemClicked; // 0x007BCC50 (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbCubeItemClicked; // 0x007BCC50
++#endif
+ 
++#ifdef _WIN64
++extern int gbTradeAccepted; // 0x007BCE18 (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbTradeAccepted; // 0x007BCE18
++#endif
+ 
++#ifdef _WIN64
++extern int gbTradeCancelClicked; // 0x007BCE1C (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbTradeCancelClicked; // 0x007BCE1C
++#endif
+ 
++#ifdef _WIN64
++extern int gbTradeAcceptButtonDown; // 0x007BCE20 (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbTradeAcceptButtonDown; // 0x007BCE20
++#endif
+ 
++#ifdef _WIN64
++extern int gbTradeCancelButtonDown; // 0x007BCE24 (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbTradeCancelButtonDown; // 0x007BCE24
++#endif
+ 
++#ifdef _WIN64
++extern int gbInvGoldButtonDown; // 0x007BCE30 (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbInvGoldButtonDown; // 0x007BCE30
++#endif
+ 
++#ifdef _WIN64
++extern int gbStashGoldButtonDown; // 0x007BCE34 (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbStashGoldButtonDown; // 0x007BCE34
++#endif
+ 
++#ifdef _WIN64
++extern int gbStashButtonDown; // 0x007BCE38 (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbStashButtonDown; // 0x007BCE38
++#endif
+ 
++#ifdef _WIN64
++extern int gbStashButtonClicked; // 0x007BCE3C (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbStashButtonClicked; // 0x007BCE3C
++#endif
+ 
++#ifdef _WIN64
++extern int gnGlobal_007BCE94; // 0x007BCE94 (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnGlobal_007BCE94; // 0x007BCE94
++#endif
+ 
++#ifdef _WIN64
++extern int gbPanelButtonClicked; // 0x007BCE9C (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbPanelButtonClicked; // 0x007BCE9C
++#endif
+ 
+ void __stdcall INV_DrawGridCells(D2InventoryGridInfoStrc* pGrid, int nX, int nColor, unsigned char nWidth, unsigned char nHeight, int nY); // 0x004839D0
+ 
+@@ -250,13 +310,29 @@
+ 
+ static void INV_SelectButtonByKey(int nKey);
+ 
++#ifdef _WIN64
++extern int gbCubeButtonDown; // 0x007BCE40 (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbCubeButtonDown; // 0x007BCE40
++#endif
+ 
++#ifdef _WIN64
++extern int gbCubeButtonClicked; // 0x007BCE44 (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbCubeButtonClicked; // 0x007BCE44
++#endif
+ 
++#ifdef _WIN64
++extern int gbCubeCloseButtonDown; // 0x007BCE48 (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbCubeCloseButtonDown; // 0x007BCE48
++#endif
+ 
++#ifdef _WIN64
++extern int gbCubeCloseClicked; // 0x007BCE4C (x64: the copy in D2Client/UI/inv.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbCubeCloseClicked; // 0x007BCE4C
++#endif
+ 
+ static int INV_IsOverTradeButtonLeft(int nX, int nY);
+ 
+diff -ruN a/Source/D2Client/UI/text.cpp b/Source/D2Client/UI/text.cpp
+--- a/Source/D2Client/UI/text.cpp	2026-12-03 01:57:00.124459206 -0800
++++ b/Source/D2Client/UI/text.cpp	2026-12-03 01:56:59.595505122 -0800
+@@ -566,13 +566,29 @@
+ static void __stdcall TEXT_ShowHoverText(const Unicode* wszText, D2UnitStrc* pUnit, D2HoverTextStrc* pHoverText, D2CoordStrc* pPos); // 0x004A0A00
+ 
+ 
++#ifdef _WIN64
++extern int gnDialogHandlerRegCount; // 0x007C0E4C (x64: the copy in D2Client/UI/dialog.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnDialogHandlerRegCount; // 0x007C0E4C
++#endif
+ 
++#ifdef _WIN64
++extern D2ClientDialogStrc *gpDialogList; // 0x007C0E54 (x64: the copy in D2Client/UI/dialog.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static D2ClientDialogStrc* gpDialogList; // 0x007C0E54
++#endif
+ 
++#ifdef _WIN64
++extern int gbDialogHandlersRegistered; // 0x007C0E58 (x64: the copy in D2Client/UI/dialog.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbDialogHandlersRegistered; // 0x007C0E58
++#endif
+ 
++#ifdef _WIN64
++extern int gnDialogCount; // 0x007C0E5C (x64: the copy in D2Client/UNIT/Monster.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnDialogCount; // 0x007C0E5C
++#endif
+ 
+ 
+ 
+diff -ruN a/Source/D2Client/Unknown_0044B400.cpp b/Source/D2Client/Unknown_0044B400.cpp
+--- a/Source/D2Client/Unknown_0044B400.cpp	2026-12-03 01:56:59.981533200 -0800
++++ b/Source/D2Client/Unknown_0044B400.cpp	2026-12-03 01:56:59.588056707 -0800
+@@ -159,9 +159,17 @@
+ 
+ extern "C" void* __cdecl memcpy(void*,const void*,D2_SIZE_T);
+ 
++#ifdef _WIN64
++int gnChunkPosition; // 0x0079930C   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gnChunkPosition; // 0x0079930C
++#endif
+ 
++#ifdef _WIN64
++int gnChunkExpected; // 0x00799310   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gnChunkExpected; // 0x00799310
++#endif
+ 
+ extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);                                      // 0x006CC130
+ 
+diff -ruN a/Source/D2Client/Unknown_00460420.cpp b/Source/D2Client/Unknown_00460420.cpp
+--- a/Source/D2Client/Unknown_00460420.cpp	2026-12-03 01:56:59.906938399 -0800
++++ b/Source/D2Client/Unknown_00460420.cpp	2026-12-03 01:56:59.589038018 -0800
+@@ -28,7 +28,11 @@
+ static D2CelFileStrc* gpOkCancelButtonCel;                                                                          // 0x007A5240
+ static D2CelFileStrc* gpPopupOkCelB;                                                                          // 0x007A5244
+ static int gbPopupOkPressed;                                                                               // 0x007A524C
++#ifdef _WIN64
++extern int gbPopupDismissed; // 0x007A5254 (x64: the copy in D2Client/GAME/RosterPets.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbPopupDismissed;                                                                                      // 0x007A5254
++#endif
+ static int gbOkCancelAccepted;                                                                                      // 0x007A5258
+ static int gbOkCancelCancelled;                                                                                      // 0x007A525C
+ 
+@@ -146,7 +150,11 @@
+ 
+ 
+ 
++#ifdef _WIN64
++extern int gbPopupMouseDown; // 0x007A5248 (x64: the copy in D2Client/GAME/RosterPets.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbPopupMouseDown; // 0x007A5248
++#endif
+ 
+ static int gbPopupCancelPressed; // 0x007A5250
+ 
+diff -ruN a/Source/D2Client/Unknown_00472210.cpp b/Source/D2Client/Unknown_00472210.cpp
+--- a/Source/D2Client/Unknown_00472210.cpp	2026-12-03 01:56:59.847578967 -0800
++++ b/Source/D2Client/Unknown_00472210.cpp	2026-12-03 01:56:59.590409177 -0800
+@@ -76,7 +76,12 @@
+     return nRoll & (nMask - 1);
+ }
+ 
++#ifdef _WIN64
++extern D2WeatherStrc *gpWeatherParticles; // 0x007A8A04 (x64: the copy in D2Client/ENGINE/Gfx.cpp; one variable in 1.14d, tools/split_globals.py)
++#define gpWeatherParticles (*(D2DataArrayStrc **)&gpWeatherParticles)
++#else
+ static D2DataArrayStrc* gpWeatherParticles; // 0x007A8A04
++#endif
+ 
+ static D2DataArrayStrc* gpWeatherSplashes; // 0x007A89FC
+ 
+@@ -86,7 +91,11 @@
+ 
+ int gnBaseWindAngleMax; // 0x007A899C
+ 
++#ifdef _WIN64
++extern int gbLightningEnabled; // 0x007A8A08 (x64: the copy in D2Client/ENGINE/Gfx.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbLightningEnabled; // 0x007A8A08
++#endif
+ 
+ int gnViewDeltaX; // 0x007A0678
+ 
+@@ -101,7 +110,11 @@
+ 
+ static int gbWeatherSplash; // 0x007A8A14
+ 
++#ifdef _WIN64
++extern int gbSnowWeather; // 0x007A8A18 (x64: the copy in D2Client/ENGINE/Gfx.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbSnowWeather; // 0x007A8A18
++#endif
+ 
+ int gbPhaseActive; // 0x007A8A1C
+ 
+diff -ruN a/Source/D2Client/WARDEN/WardenClient.cpp b/Source/D2Client/WARDEN/WardenClient.cpp
+--- a/Source/D2Client/WARDEN/WardenClient.cpp	2026-12-03 01:57:00.126823085 -0800
++++ b/Source/D2Client/WARDEN/WardenClient.cpp	2026-12-03 01:56:59.594385012 -0800
+@@ -234,7 +234,11 @@
+ 
+ 
+ 
++#ifdef _WIN64
++extern int gnPetIconPopupState; // 0x007BEECC (x64: the copy in D2Client/GAME/View.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnPetIconPopupState; // 0x007BEECC
++#endif
+ 
+ D2WaypointMenuEntryStrc gaWaypointEntries[9]; // 0x007BF03C
+ 
+diff -ruN a/Source/D2Game/GAME/Clients.cpp b/Source/D2Game/GAME/Clients.cpp
+--- a/Source/D2Game/GAME/Clients.cpp	2026-12-03 01:57:00.106767722 -0800
++++ b/Source/D2Game/GAME/Clients.cpp	2026-12-03 01:56:59.596625729 -0800
+@@ -1769,9 +1769,17 @@
+ 
+ extern "C" const char gszGameSourceFile; // 0x006D5D1C
+ 
++#ifdef _WIN64
++unsigned int gnPeakMemoryUsageInLast10s; // 0x00883D48   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static unsigned int gnPeakMemoryUsageInLast10s; // 0x00883D48
++#endif
+ 
++#ifdef _WIN64
++unsigned int gnPreviousMemUsageTick; // 0x00883D68   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static unsigned int gnPreviousMemUsageTick; // 0x00883D68
++#endif
+ 
+ 
+ struct D2PoolSystemStrc;
+diff -ruN a/Source/D2Game/GAME/Game.cpp b/Source/D2Game/GAME/Game.cpp
+--- a/Source/D2Game/GAME/Game.cpp	2026-12-03 01:57:00.098828153 -0800
++++ b/Source/D2Game/GAME/Game.cpp	2026-12-03 01:56:59.579766580 -0800
+@@ -708,14 +708,27 @@
+ 
+ extern "C" const char gszGameSourceFile; // 0x006D5D1C
+ 
++#ifdef _WIN64
++extern unsigned int gnPeakMemoryUsageInLast10s; // 0x00883D48 (x64: the copy in D2Game/GAME/Clients.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static unsigned int gnPeakMemoryUsageInLast10s; // 0x00883D48
++#endif
+ 
++#ifdef _WIN64
++extern unsigned int gnPreviousMemUsageTick; // 0x00883D68 (x64: the copy in D2Game/GAME/Clients.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static unsigned int gnPreviousMemUsageTick; // 0x00883D68
++#endif
+ 
+ 
+ struct D2PoolSystemStrc;
+ 
++#ifdef _WIN64
++extern int gdwGlobal_00731010; // 0x00731010 (x64: the copy in D2Game/GAME/Game.cpp; one variable in 1.14d, tools/split_globals.py)
++#define gnFrameRate gdwGlobal_00731010
++#else
+ static int gnFrameRate = 25;                                                                      // 0x00731010
++#endif
+ #include "StormApi2.h"
+ #include "D2CommonApi3.h"
+ 
+diff -ruN a/Source/D2Game/OBJECTS/Objects.cpp b/Source/D2Game/OBJECTS/Objects.cpp
+--- a/Source/D2Game/OBJECTS/Objects.cpp	2026-12-03 01:57:00.034941100 -0800
++++ b/Source/D2Game/OBJECTS/Objects.cpp	2026-12-03 01:56:59.580780014 -0800
+@@ -327,7 +327,12 @@
+ 
+ int __fastcall OBJECTS_SpawnWeaponRack(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2DrlgCoordsStrc* pDrlgCoords);
+ 
++#ifdef _WIN64
++extern int gnCount_00731D90; // 0x00731D90 (x64: the copy in D2Game/OBJECTS/Objects.cpp; one variable in 1.14d, tools/split_globals.py)
++#define gnUrnClusterIdCount gnCount_00731D90
++#else
+ static int gnUrnClusterIdCount; // 0x00731D90
++#endif
+ 
+ static int __stdcall OBJECTS_PopulateRoomTheme(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, unsigned int nThemes, D2ObjectRegionStrc* pObjectRegion);
+ 
+diff -ruN a/Source/D2Game/OBJECTS/objrgn.cpp b/Source/D2Game/OBJECTS/objrgn.cpp
+--- a/Source/D2Game/OBJECTS/objrgn.cpp	2026-12-03 01:57:00.099559381 -0800
++++ b/Source/D2Game/OBJECTS/objrgn.cpp	2026-12-03 01:56:59.596990637 -0800
+@@ -411,9 +411,17 @@
+ 
+ extern "C" const char gszGameSourceFile; // 0x006D5D1C
+ 
++#ifdef _WIN64
++extern unsigned int gnPeakMemoryUsageInLast10s; // 0x00883D48 (x64: the copy in D2Game/GAME/Clients.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static unsigned int gnPeakMemoryUsageInLast10s; // 0x00883D48
++#endif
+ 
++#ifdef _WIN64
++extern unsigned int gnPreviousMemUsageTick; // 0x00883D68 (x64: the copy in D2Game/GAME/Clients.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static unsigned int gnPreviousMemUsageTick; // 0x00883D68
++#endif
+ 
+ 
+ struct D2PoolSystemStrc;
+diff -ruN a/Source/D2Glide/Src/glDebugFont.cpp b/Source/D2Glide/Src/glDebugFont.cpp
+--- a/Source/D2Glide/Src/glDebugFont.cpp	2026-12-01 14:38:53.377723446 -0800
++++ b/Source/D2Glide/Src/glDebugFont.cpp	2026-12-03 01:56:59.595727161 -0800
+@@ -79,7 +79,11 @@
+ 
+ D2GlideSpriteVertexStrc gaGlideDebugFontVertices[4];                         // 0x00880258
+ 
++#ifdef _WIN64
++extern int gnGlideDebugFontTmu; // 0x00880450 (x64: the copy in D2Glide/Unknown_0050BD30.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnGlideDebugFontTmu;                                            // 0x00880450
++#endif
+ 
+ 
+ 
+diff -ruN a/Source/D2Glide/Src/glPerspective.cpp b/Source/D2Glide/Src/glPerspective.cpp
+--- a/Source/D2Glide/Src/glPerspective.cpp	2026-12-01 14:38:53.377042030 -0800
++++ b/Source/D2Glide/Src/glPerspective.cpp	2026-12-03 01:56:59.595807709 -0800
+@@ -54,7 +54,11 @@
+     *pScreenY = ((((nZScaled * 0x376 - (nSum << 9)) >> 10) * nPerspective) >> 20) + gnRenderHeight / 2 - 0x20;
+ }
+ 
++#ifdef _WIN64
++extern int *gpnPerspectiveTable; // 0x00880B6C (x64: the copy in D2Glide/Src/glVertex.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int* gpnPerspectiveTable;                                                                   // 0x00880B6C
++#endif
+ 
+ // 0x0050DE10
+ void __fastcall GLPERSPECTIVE_ProjectToScreenScaled(int nX, int nY, int nZ, int* pScreenX, int* pScreenY, int bLarge)
+diff -ruN a/Source/D2Launch/Src/CharSel.cpp b/Source/D2Launch/Src/CharSel.cpp
+--- a/Source/D2Launch/Src/CharSel.cpp	2026-12-03 01:57:00.116694642 -0800
++++ b/Source/D2Launch/Src/CharSel.cpp	2026-12-03 01:56:59.577971388 -0800
+@@ -80,7 +80,11 @@
+ 
+ 
+ 
++#ifdef _WIN64
++int gnCharEntryCount; // 0x00779DC4   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gnCharEntryCount; // 0x00779DC4
++#endif
+ 
+ extern int gdwGlobal_0070CC08; // 0x0070CC08
+ 
+@@ -96,7 +100,11 @@
+ 
+ D2CharSelCacheStrc* gpCharSelCache; // 0x00779DE8
+ 
++#ifdef _WIN64
++int gbFlag_00779C6C;             // 0x00779C6C   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbFlag_00779C6C;             // 0x00779C6C
++#endif
+ 
+ extern char gszCharName[]; // 0x00779B68
+ 
+@@ -143,7 +151,11 @@
+ 
+ int __stdcall CHARSEL_HandleListKey(SMSGHANDLER_PARAMS* pMsg); // 0x00439E90
+ 
++#ifdef _WIN64
++int gnTopRow; // 0x00779DC8   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gnTopRow; // 0x00779DC8
++#endif
+ 
+ 
+ void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
+@@ -182,13 +194,29 @@
+ 
+ D2WinControlStrc* gpControl_00779C84;                                                                       // 0x00779C84
+ 
++#ifdef _WIN64
++int gnSelected = -1;                                                                                 // 0x0070CC00   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gnSelected = -1;                                                                                 // 0x0070CC00
++#endif
+ 
++#ifdef _WIN64
++extern D2WinControlStrc *gpCharSelectText; // 0x00779DD4 (x64: the copy in D2Multi/Src/ComCallback.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static D2WinControlStrc* gpCharSelectText; // 0x00779DD4
++#endif
+ 
++#ifdef _WIN64
++D2WinControlStrc* gpControl_00779DD0;        // 0x00779DD0   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static D2WinControlStrc* gpControl_00779DD0;        // 0x00779DD0
++#endif
+ 
++#ifdef _WIN64
++int gnLastValue;        // 0x00779DCC   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gnLastValue;        // 0x00779DCC
++#endif
+ 
+ int __stdcall CHARSEL_OnCreateAccountTick(int nArg); // 0x0043B8E0
+ 
+@@ -2599,7 +2627,11 @@
+ }
+ 
+ int gfCharSelCancelled; // 0x0077AC04
++#ifdef _WIN64
++int gbConnecting; // 0x0077AC0C   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbConnecting; // 0x0077AC0C
++#endif
+ 
+ int __stdcall CHARSEL_OnDownloadTick(int nArg); // 0x0043B850
+ 
+diff -ruN a/Source/D2Launch/Src/CharSel_0042E600.cpp b/Source/D2Launch/Src/CharSel_0042E600.cpp
+--- a/Source/D2Launch/Src/CharSel_0042E600.cpp	2026-12-03 01:56:59.755784614 -0800
++++ b/Source/D2Launch/Src/CharSel_0042E600.cpp	2026-12-03 01:56:59.578464638 -0800
+@@ -44,7 +44,11 @@
+ };
+ extern "C" char* __cdecl strstr(const char* szString, const char* szSubString); // 0x00686900
+ extern "C" int __stdcall CHARSEL_CreateNotice(const Unicode* pTitle, const Unicode* pText, int nState, unsigned char nSel); // 0x0043A460
++#ifdef _WIN64
++extern int gnCharEntryCount; // 0x00779DC4 (x64: the copy in D2Launch/Src/CharSel.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnCharEntryCount; // 0x00779DC4
++#endif
+ extern int gnSelectionB; // 0x0070CC08
+ extern "C" int __cdecl strcmp(const char* sz1, const char* sz2);
+ int __fastcall MAINMENUS_ShowOptionDescription(unsigned int nArg, int nMode, int nStringId1, int nStringId2); // 0x004307A0
+@@ -55,7 +59,11 @@
+ extern int gnSlotCount; // 0x0077998C
+ int __cdecl MAINMENUS_FreeSlots(); // 0x00430A20
+ extern D2CharSelCacheStrc* gpCharSelCache; // 0x00779DE8
++#ifdef _WIN64
++extern int gbFlag_00779C6C; // 0x00779C6C (x64: the copy in D2Launch/Src/CharSel.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbFlag_00779C6C;             // 0x00779C6C
++#endif
+ extern char gszCharName[]; // 0x00779B68
+ #include "D2GridCell.h"
+ typedef void (__stdcall* D2RecordHandlerFn)(int nArg1, int nArg2, int nArg3);
+@@ -80,7 +88,11 @@
+ extern D2GridCellStrc gtGridCells_007B0E68[]; // 0x007B0E68
+ void __stdcall CHARSEL_AddToScrollValue(int nDelta); // 0x00439E60
+ int __stdcall CHARSEL_HandleListKey(SMSGHANDLER_PARAMS* pMsg); // 0x00439E90
++#ifdef _WIN64
++extern int gnTopRow; // 0x00779DC8 (x64: the copy in D2Launch/Src/CharSel.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnTopRow; // 0x00779DC8
++#endif
+ void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
+ extern int gnBusy; // 0x00779DAC
+ extern "C" D2_SIZE_T __cdecl strlen(const char* sz);
+@@ -96,9 +108,21 @@
+ extern D2WinControlStrc* gpControl_007799F8;                                                                       // 0x007799F8
+ extern D2WinControlStrc* gapRowControls[8];                                                                     // 0x00779A20
+ extern void* gapRowControlsX[8];                                                                          // 0x00779B40
++#ifdef _WIN64
++extern int gnSelected; // 0x0070CC00 (x64: the copy in D2Launch/Src/CharSel.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnSelected;         // 0x0070CC00
++#endif
++#ifdef _WIN64
++extern D2WinControlStrc *gpControl_00779DD0; // 0x00779DD0 (x64: the copy in D2Launch/Src/CharSel.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static D2WinControlStrc* gpControl_00779DD0;        // 0x00779DD0
++#endif
++#ifdef _WIN64
++extern int gnLastValue; // 0x00779DCC (x64: the copy in D2Launch/Src/CharSel.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnLastValue;        // 0x00779DCC
++#endif
+ int __stdcall CHARSEL_OnCreateAccountTick(int nArg); // 0x0043B8E0
+ int __stdcall CHARSEL_OnChangePasswordTick(int nArg); // 0x0043B940
+ extern D2RecordHandlerFn gpfnPrevHandler; // 0x007A2764
+diff -ruN a/Source/D2Launch/Src/MainMenus.cpp b/Source/D2Launch/Src/MainMenus.cpp
+--- a/Source/D2Launch/Src/MainMenus.cpp	2026-12-03 01:57:00.140947184 -0800
++++ b/Source/D2Launch/Src/MainMenus.cpp	2026-12-03 01:56:59.583880296 -0800
+@@ -154,7 +154,11 @@
+     int nField04;
+ };
+ 
++#ifdef _WIN64
++extern D2LaunchSlotStrc **gppSlots; // 0x00779988 (x64: the copy in D2Launch/Src/CharSel.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static D2LaunchSlotStrc** gppSlots; // 0x00779988
++#endif
+ 
+ extern int gnSlotCount; // 0x0077998C
+ 
+@@ -2449,7 +2453,12 @@
+     return 1;
+ }
+ 
++#ifdef _WIN64
++extern D2WinControlStrc *gpList_00779964; // 0x00779964 (x64: the copy in D2Launch/Src/CharSel.cpp; one variable in 1.14d, tools/split_globals.py)
++#define gpCreditsList gpList_00779964
++#else
+ D2WinControlStrc* gpCreditsList;                                                                          // 0x00779964
++#endif
+ 
+ // 0x00430C80
+ void __cdecl MAINMENUS_FillCreditsList()
+@@ -2530,9 +2539,19 @@
+     return pText;
+ }
+ 
++#ifdef _WIN64
++extern D2WinControlStrc *gpList_0077995C; // 0x0077995C (x64: the copy in D2Launch/Src/CharSel.cpp; one variable in 1.14d, tools/split_globals.py)
++#define gpCreditsLeftList gpList_0077995C
++#else
+ D2WinControlStrc* gpCreditsLeftList;                                                                          // 0x0077995C
++#endif
+ 
++#ifdef _WIN64
++extern D2WinControlStrc *gpList_00779960; // 0x00779960 (x64: the copy in D2Launch/Src/CharSel.cpp; one variable in 1.14d, tools/split_globals.py)
++#define gpCreditsRightList gpList_00779960
++#else
+ D2WinControlStrc* gpCreditsRightList;                                                                          // 0x00779960
++#endif
+ 
+ // 0x00430EF0
+ void __cdecl MAINMENUS_SyncCreditsLists()
+diff -ruN a/Source/D2Launch/Unknown_0043B7A0.cpp b/Source/D2Launch/Unknown_0043B7A0.cpp
+--- a/Source/D2Launch/Unknown_0043B7A0.cpp	2026-12-03 01:57:00.041857571 -0800
++++ b/Source/D2Launch/Unknown_0043B7A0.cpp	2026-12-03 01:56:59.585467336 -0800
+@@ -62,9 +62,17 @@
+ 
+ extern int gfCharSelCancelled; // 0x0077AC04
+ 
++#ifdef _WIN64
++extern int gbBattleNetConnected; // 0x0077AC08 (x64: the copy in D2Client/GAME/Game.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbBattleNetConnected; // 0x0077AC08
++#endif
+ 
++#ifdef _WIN64
++extern int gbConnecting; // 0x0077AC0C (x64: the copy in D2Launch/Src/CharSel.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbConnecting; // 0x0077AC0C
++#endif
+ 
+ int __stdcall sub_00436E90_AlwaysOne(int nArg); // 0x00436E90
+ 
+diff -ruN a/Source/D2MCPClient/Unknown_0044A170.cpp b/Source/D2MCPClient/Unknown_0044A170.cpp
+--- a/Source/D2MCPClient/Unknown_0044A170.cpp	2026-12-03 01:56:59.756648396 -0800
++++ b/Source/D2MCPClient/Unknown_0044A170.cpp	2026-12-03 01:56:59.588380558 -0800
+@@ -187,9 +187,17 @@
+ 
+ extern CompletionCallback gpfnChunkComplete; // 0x00799304
+ 
++#ifdef _WIN64
++extern int gnChunkPosition; // 0x0079930C (x64: the copy in D2Client/Unknown_0044B400.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnChunkPosition; // 0x0079930C
++#endif
+ 
++#ifdef _WIN64
++extern int gnChunkExpected; // 0x00799310 (x64: the copy in D2Client/Unknown_0044B400.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gnChunkExpected; // 0x00799310
++#endif
+ 
+ unsigned char gabChunkBuffer[0x7000]; // 0x00799318
+ 
+diff -ruN a/Source/D2Multi/Src/ChatDlg.cpp b/Source/D2Multi/Src/ChatDlg.cpp
+--- a/Source/D2Multi/Src/ChatDlg.cpp	2026-12-03 01:57:00.086674217 -0800
++++ b/Source/D2Multi/Src/ChatDlg.cpp	2026-12-03 01:56:59.587409491 -0800
+@@ -468,7 +468,11 @@
+ 
+ static D2ChatMessageStrc* gpChatQueueHead; // 0x0077BDAC
+ 
++#ifdef _WIN64
++extern D2ChatMessageStrc *gpChatQueueTail; // 0x0077BDB0 (x64: the copy in D2Launch/Src/CharSel.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static D2ChatMessageStrc* gpChatQueueTail; // 0x0077BDB0
++#endif
+ 
+ void __cdecl CHATDLG_OpenStandardLadder(); // 0x004408B0
+ 
+diff -ruN a/Source/D2Multi/Src/ComCallback.cpp b/Source/D2Multi/Src/ComCallback.cpp
+--- a/Source/D2Multi/Src/ComCallback.cpp	2026-12-03 01:57:00.067879311 -0800
++++ b/Source/D2Multi/Src/ComCallback.cpp	2026-12-03 01:56:59.584893943 -0800
+@@ -217,7 +217,12 @@
+ 
+ extern int gbFlag_00779DD8; // 0x00779DD8
+ 
++#ifdef _WIN64
++extern int gnCounter_00779DDC; // 0x00779DDC (x64: the copy in D2Launch/Src/CharSel.cpp; one variable in 1.14d, tools/split_globals.py)
++#define gnCounter gnCounter_00779DDC
++#else
+ int gnCounter; // 0x00779DDC
++#endif
+ 
+ D2WinControlStrc* gpPanelBackground; // 0x00798BEC
+ 
+diff -ruN a/Source/D2Sound/Unknown_00513BC0.cpp b/Source/D2Sound/Unknown_00513BC0.cpp
+--- a/Source/D2Sound/Unknown_00513BC0.cpp	2026-12-03 01:57:00.137903346 -0800
++++ b/Source/D2Sound/Unknown_00513BC0.cpp	2026-12-03 01:56:59.596162580 -0800
+@@ -47,7 +47,11 @@
+ 
+ extern D2CriticalSectionStrc gtSoundLock;                                                           // 0x0088174C
+ 
++#ifdef _WIN64
++extern D2SoundStrc *gpSoundChannel; // 0x00881794 (x64: the copy in D2Sound/Src/D2SoundFast.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static D2SoundStrc* gpSoundChannel;                                                                // 0x00881794
++#endif
+ 
+ int __cdecl SFileDdaDestroy(); // 0x00419F30
+ 
+diff -ruN a/Source/Fog/Src/ErrorManager.cpp b/Source/Fog/Src/ErrorManager.cpp
+--- a/Source/Fog/Src/ErrorManager.cpp	2026-12-03 01:57:00.103651035 -0800
++++ b/Source/Fog/Src/ErrorManager.cpp	2026-12-03 01:56:59.582013989 -0800
+@@ -3342,9 +3342,17 @@
+ 
+ 
+ 
++#ifdef _WIN64
++int gbExpansionChecked; // 0x0074F0DC   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbExpansionChecked; // 0x0074F0DC
++#endif
+ 
++#ifdef _WIN64
++int gbExpansionMpq; // 0x0074F0D8   // x64: one variable with the copies at this address (tools/split_globals.py)
++#else
+ static int gbExpansionMpq; // 0x0074F0D8
++#endif
+ 
+ static inline int FOG_FileExists(const char* szFile)
+ {
+diff -ruN a/Source/Fog/Src/Safesock.cpp b/Source/Fog/Src/Safesock.cpp
+--- a/Source/Fog/Src/Safesock.cpp	2026-12-03 01:56:59.896215933 -0800
++++ b/Source/Fog/Src/Safesock.cpp	2026-12-03 01:56:59.582742109 -0800
+@@ -407,9 +407,17 @@
+ 
+ extern unsigned long gdwRegValue; // 0x0074F0E0
+ 
++#ifdef _WIN64
++extern int gbExpansionChecked; // 0x0074F0DC (x64: the copy in Fog/Src/ErrorManager.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbExpansionChecked; // 0x0074F0DC
++#endif
+ 
++#ifdef _WIN64
++extern int gbExpansionMpq; // 0x0074F0D8 (x64: the copy in Fog/Src/ErrorManager.cpp; one variable in 1.14d, tools/split_globals.py)
++#else
+ static int gbExpansionMpq; // 0x0074F0D8
++#endif
+ 
+ static int FOG_FileExists(const char* szFile)
+ {
