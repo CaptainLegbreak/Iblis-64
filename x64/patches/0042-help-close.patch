@@ -1,0 +1,41 @@
+diff -ruN a/Source/D2Client/UI/Hireables.cpp b/Source/D2Client/UI/Hireables.cpp
+--- a/Source/D2Client/UI/Hireables.cpp	2026-12-03 01:07:51.925282586 -0800
++++ b/Source/D2Client/UI/Hireables.cpp	2026-12-03 01:07:51.588871705 -0800
+@@ -584,7 +584,9 @@
+ 
+ void __stdcall D2GFX_DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, unsigned char nAlpha); // 0x004F6380
+ 
+-static int gbHelpCloseButtonDown; // 0x007BEEFC
++// x64: 1.14d has one flag at 0x007BEEFC, set by the help screen's close-button down and read by its up (inv.cpp
++// defines it as gdwGlobal_007BEEFC); a second, static copy here left the close button dead.
++extern int gdwGlobal_007BEEFC; // 0x007BEEFC
+ 
+ 
+ 
+@@ -748,7 +750,7 @@
+     D2GfxDataStrc tContext;
+     memset(&tContext, 0, sizeof(tContext));
+     tContext.pCelFile = sub_00454600();
+-    tContext.nFrame = (gbHelpCloseButtonDown != 0) + 10;
++    tContext.nFrame = (gdwGlobal_007BEEFC != 0) + 10;
+     tContext.nDirection = 0;
+     if (D2GFX_GetResolutionMode() == 2)
+     {
+@@ -799,7 +801,7 @@
+     {
+         if (nX >= 0x2AD && nX <= 0x2CD && nY >= 0x18 && nY <= 0x38)
+         {
+-            gbHelpCloseButtonDown = 1;
++            gdwGlobal_007BEEFC = 1;
+             pMsg->bReturn = 1;
+             pMsg->lResult = 0;
+             SMsgBreakHandlerChain(pMsg);
+@@ -810,7 +812,7 @@
+     {
+         if (nX >= 0x20D && nX <= 0x22D && nY >= 0x18 && nY <= 0x38)
+         {
+-            gbHelpCloseButtonDown = 1;
++            gdwGlobal_007BEEFC = 1;
+             pMsg->bReturn = 1;
+             pMsg->lResult = 0;
+             SMsgBreakHandlerChain(pMsg);
