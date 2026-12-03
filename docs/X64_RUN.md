@@ -38,6 +38,7 @@ script logs every exception (`WINEDEBUG=+seh`) and takes a screenshot of the vir
 | Chat log | Every frame printed an empty `<BattleNet>:` line: the client's view of the Battle.net function table had 4-byte unused slots, so it called the wrong function. | 0028 |
 | Life and mana globes drawn empty | The row-limited cel draw passed the draw-mode lookup's scratch value as the row count: argument order (x86 pushes right to left). | 0029 (now in Codex) |
 | Crash attacking in place (Shift) in town, in `PATH_GetDirectionVector` | `PATH_ComputeDirectionFromPreciseCoords` read its arguments as two adjacent pairs, which they are only on x86's stack. | 0034 |
+| Every attack faces one way; attacking a monster crashes | The skill code's views of the unit event's argument slots were 4-byte where the slots are 8. | 0035 |
 
 The run at the menu shows one exception, a debug print (`DBG_PRINTEXCEPTION_C`), and no faults in the game's code.
 Until 0023, Wine also reported handled faults inside user32 for `WM_NCCREATE` and similar messages: the game's
