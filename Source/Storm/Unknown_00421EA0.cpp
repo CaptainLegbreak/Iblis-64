@@ -2,13 +2,11 @@
 #include "D2StormSha1.h"
 #include "StormApi.h"
 
-struct D2GameStrc;
 struct D2StormArrayAStrc;
 struct BigBuffer;
 struct D2StormBigStrc;
 struct BigStack;
 struct D2StormArrayBStrc;
-struct D2GameLinkStrc;
 extern "C" void __stdcall SMemZero(void* pLocation, unsigned int nLength); // 0x0041D300
 
 struct D2StormArrayAStrc
@@ -179,22 +177,6 @@ struct D2StormBigStrc
 void __stdcall ToBinaryAppend(D2StormArrayBStrc* pOut, BigBuffer* pIn); // 0x00421CB0
 extern "C" int __stdcall SMemFree(void* pMemory, const char* szFile, int nLine, unsigned int dwFlags); // 0x00412650
 
-struct D2GameLinkStrc
-{
-    D2GameLinkStrc* pPrevLink;
-    D2GameStrc* pNext;
-};
-
-struct D2GameStrc
-{
-    unsigned int dwHashValue;
-    D2GameLinkStrc tLinkToSlot;
-    D2GameLinkStrc tLinkToFull;
-    char unk0x14[0x1DE0];
-
-    ~D2GameStrc();                                                                                          // 0x0044F820
-    static void operator delete(void* pMemory);
-};
 
 
 // 0x00422080

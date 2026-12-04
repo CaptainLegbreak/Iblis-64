@@ -321,7 +321,6 @@ int __fastcall OBJECTS_SpawnArmorStand(D2GameStrc* pGame, D2ActiveRoomStrc* pRoo
 
 int __fastcall OBJECTS_SpawnWeaponRack(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2DrlgCoordsStrc* pDrlgCoords);
 
-static int gnUrnClusterIdCount; // 0x00731D90
 
 static int __stdcall OBJECTS_PopulateRoomTheme(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, unsigned int nThemes, D2ObjectRegionStrc* pObjectRegion);
 
@@ -2611,7 +2610,7 @@ extern int gnCasketClusterIdCount = 3; // 0x00731D88
 
 extern int gnCasket6ClusterIdCount = 2; // 0x00731D8C
 
-extern int gnCount_00731D90 = 5; // 0x00731D90
+static int gnUrnClusterIdCount = 5; // 0x00731D90
 
 extern int gnMummyCoffinClusterIdCount = 2; // 0x00731D94
 

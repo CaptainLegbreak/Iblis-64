@@ -93,7 +93,7 @@ int __fastcall TEXTBOX_SetScrollCallback(D2WinTextBoxStrc* pTextBox, void(__stdc
 extern D2WinControlStrc* gpControl_007799F8;                                                                       // 0x007799F8
 extern D2WinControlStrc* gapRowControls[8];                                                                     // 0x00779A20
 extern void* gapRowControlsX[8];                                                                          // 0x00779B40
-static int gnSelected;         // 0x0070CC00
+extern int gnSelected;         // 0x0070CC00
 static D2WinControlStrc* gpControl_00779DD0;        // 0x00779DD0
 static int gnLastValue;        // 0x00779DCC
 int __stdcall CHARSEL_OnCreateAccountTick(int nArg); // 0x0043B8E0

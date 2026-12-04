@@ -53,6 +53,7 @@ struct D2StormLinkStrc
     D2StormLinkStrc* __thiscall sub_005174C0(int nLinkOffset); // 0x005174C0
     void __thiscall sub_005174E2_Unlink(); // 0x005174E2
     void __thiscall sub_0051752A_ForwardUnlink(); // 0x0051752A
+    void __thiscall sub_00517623_ForwardUnlink(); // 0x00517623
 };
 
 D2_CHECK_SIZE(D2StormLinkStrc, 0x8);

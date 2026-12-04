@@ -212,7 +212,7 @@ struct D2PartyCallbackArgStrc
     void* pCallbackArg;
 };
 
-void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, unsigned int* pnNumRooms); // 0x00619790
+void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, int* pnNumRooms); // 0x00619790
 
 
 struct D2UnkAiTableStrc
@@ -954,7 +954,7 @@ static D2UnitStrc* __stdcall AIUTIL_FindTargetInAdjacentRooms(D2GameStrc* pGame,
     }
 
     D2ActiveRoomStrc** ppRoomList;
-    unsigned int nNumRooms;
+    int nNumRooms;
     DUNGEON_GetAdjacentRoomsListFromRoom(pRoom, &ppRoomList, &nNumRooms);
     for (unsigned int i = 0; i < nNumRooms; ++i)
     {
@@ -981,7 +981,7 @@ D2UnitStrc* __stdcall AIUTIL_FindPlayerTargetInAdjacentRooms(D2GameStrc* pGame, 
     }
 
     D2ActiveRoomStrc** ppRoomList;
-    unsigned int nNumRooms;
+    int nNumRooms;
     DUNGEON_GetAdjacentRoomsListFromRoom(pRoom, &ppRoomList, &nNumRooms);
     for (unsigned int i = 0; i < nNumRooms; ++i)
     {
@@ -1024,7 +1024,7 @@ static D2UnitStrc* __stdcall AIUTIL_FindTargetInAdjacentActiveRooms(D2GameStrc* 
     }
 
     D2ActiveRoomStrc** ppRoomList;
-    unsigned int nNumRooms;
+    int nNumRooms;
     DUNGEON_GetAdjacentRoomsListFromRoom(pRoom, &ppRoomList, &nNumRooms);
     for (unsigned int i = 0; i < nNumRooms; ++i)
     {

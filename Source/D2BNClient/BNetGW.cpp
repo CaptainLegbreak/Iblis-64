@@ -201,15 +201,15 @@ char* __stdcall BNETGW_LoadGatewayFile(unsigned int* pSize)
     void* pBuffer;
     unsigned int nSize = 0;
     D2_ASSERT(SFileLoadFile("DATA\\GLOBAL\\gateways.txt", &pBuffer, &nSize, 0, 0), 0x1F9);
-    // stands for the original reading the out-pointer before the loaded size; a plain *pSize = nSize loads them
-    // the other way round and also moves Load's (0x5186D0) register choice.
+    // volatile: the original loads the out-pointer as a register variable (eax) ahead of the size (edx); a plain
+    // *pSize = nSize makes both scratch values, and the pointer then takes edx and the size eax.
     unsigned int* const pOut = *(unsigned int* volatile*)&pSize;
     *pOut = nSize;
     return (char*)pBuffer;
 }
 
 // 0x00518360
-void BNGatewayAccess::WriteDefaultGatewayList()
+inline void BNGatewayAccess::WriteDefaultGatewayList()
 {
     unsigned int nSize;
     BNDOWNLOAD_LogPrintf("Writing default gateway list");
@@ -324,8 +324,6 @@ void __stdcall BNGatewayAccess::Load()
         return;
     }
 
-    int nOffset;
-
     m_nNumGateways = 0;
     m_nCurGateway = 0;
     m_pRealms = 0;
@@ -355,23 +353,18 @@ void __stdcall BNGatewayAccess::Load()
 
     if (!m_pGatewayList)
     {
-        BNDOWNLOAD_LogPrintf("Writing default gateway list");
-        char* szText = BNETGW_LoadGatewayFile((unsigned int*)&nOffset);
-        if (szText)
-        {
-            UpdateGatewaysFromIni(szText);
-        }
+        WriteDefaultGatewayList();
     }
 
     D2_ASSERT(m_nVersion >= 1000, 0x5B);
 
     const char* szEntry = m_pGatewayList;
     int nStrings = -2;
-    for (nOffset = 0; nOffset < m_nGatewayListSize; ++nStrings)
+    for (int nOffset = 0; nOffset < m_nGatewayListSize; ++nStrings)
     {
         const int nLength = SStrLen(szEntry) + 1;
-        nOffset += nLength;
         szEntry += nLength;
+        nOffset += nLength;
     }
 
     --nStrings;

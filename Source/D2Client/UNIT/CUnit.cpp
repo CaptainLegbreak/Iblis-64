@@ -341,7 +341,7 @@ D2MonStatsTxt* __fastcall DATATBLS_GetMonStatsTxtRecord(int nMonsterId); // 0x00
 
 const Unicode* __fastcall sub_00464A30_GetWarpName(D2ActiveRoomStrc* pRoom, D2UnitStrc* pTile); // 0x00464A30
 
-void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, unsigned int* pnNumRooms); // 0x00619790
+void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, int* pnNumRooms); // 0x00619790
 
 
 
@@ -1580,7 +1580,7 @@ const Unicode* __fastcall CUNIT_GetUnitName(D2UnitStrc* pUnit)
     D2ActiveRoomStrc* pRoom;
     D2UnitStrc* pTile;
     D2ActiveRoomStrc** ppRooms;
-    unsigned int nRooms;
+    int nRooms;
     int nValue;
     D2_ASSERT(pUnit, 0x99D);
     switch (pUnit->dwUnitType)

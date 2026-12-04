@@ -26,6 +26,8 @@
 ?gbIsPlatformNT@@3HA 0x30CC
 ?gbErrorMgrInit@@3HA 0x30D0
 ?gnSourcePrefixLength@@3HA 0x30D4
+?gbExpansionMpq@@3HA 0x30D8
+?gbExpansionChecked@@3HA 0x30DC
 ?gdwRegValue@@3KA 0x30E0
 ?gtPoolManager@@3UD2PoolDirectoryStrc@@A 0x30E8
 ?gnAsyncDataPostponeCount@@3HA 0xEF8C
@@ -848,7 +850,6 @@ _gnAutomapOffsetY$r88 0x5919C
 ?gbNoPickup@@3HA 0x5AA90
 ?gbSelectionRectValid@@3HA 0x5AA9C
 ?gpHoverRoom@@3PAUD2ActiveRoomStrc@@A 0x5AAA4
-?gpCursorCel@@3PAUD2CelFileStrc@@A 0x5AAD8
 ?gnPacketBytes@@3HA 0x5AAF4
 ?gnSentBytes@@3HA 0x5AAF8
 ?gnPacketBlocks@@3HA 0x5AAFC
@@ -2472,8 +2473,6 @@ Source/D2Win/Src/D2WinEditBox.cpp ?gdwEditBoxLastClickTick@@3KA 0xF5B7C
 Source/D2Win/Src/D2WinEditBox.cpp ?ghClipboardData@@3PAXA 0xF5D80
 Source/Fog/Src/AsyncData.cpp ?gnAsyncEventSlots@@3IA 0xEF98
 Source/Fog/Src/AsyncData.cpp ?sgptAsyncEventArray@@3PAUAsyncDataEventSlot@@A 0xEF9C
-Source/Fog/Src/ErrorManager.cpp ?gbExpansionChecked@@3HA 0x30DC
-Source/Fog/Src/ErrorManager.cpp ?gbExpansionMpq@@3HA 0x30D8
 Source/Fog/Src/QServer/QServer.cpp ?gnGlobal_00989C28@@3HA 0x23DC28
 Source/Storm/SOURCE/SCOMP.CPP ?gdwWorkBufferOwner_00779210@@3KA 0x2D210
 Source/Storm/SOURCE/SCOMP.CPP ?gnWorkBufferSize_00779208@@3IA 0x2D208

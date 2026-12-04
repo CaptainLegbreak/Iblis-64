@@ -190,7 +190,7 @@ extern D2ConfigStrc* gpClientConfig; // 0x007A0438
 extern D2ClientListEntryStrc* gpListEntries; // 0x00724264
 extern D2DataTablesStrc* sgptDataTables; // 0x00744304
 extern D2ConfigStrc* gpLaunchRecord; // 0x007795D4
-extern D2MsgRecordChunkStrc* gpMsgRecordChunk_0070F7A0; // 0x0070F7A0
+extern D2MsgRecordChunkStrc* gpMsgRecordChunk; // 0x0070F7A0
 extern D2UIVarRecordStrc* gapUIVarRecords[]; // 0x00711130
 extern D2UnitStrc* gpBeltItemB_007BEFAC; // 0x007BEFAC
 extern D2UnitStrc* gpEventUnit_007C0C5C; // 0x007C0C5C
@@ -692,7 +692,7 @@ void __fastcall ARCHIVE_CloseFile(void* pUnused, void* hFile); // 0x00516E84
 void __fastcall ARCHIVE_ReadFileToBuffer(void* hArchive, void* hFile, void* pBuffer, unsigned int dwBytesToRead); // 0x00516F85
 void __fastcall D2SOUND_SetStreamChannelValue(int nValue); // 0x005148F0
 void __fastcall TEXTBOX_AddAnsiText(D2WinControlStrc* pControl, const char* szText); // 0x004FCF80
-void __fastcall FOG_GetInstallPath(char* szPath, int nBufferSize); // 0x00406BA0
+int __fastcall FOG_GetInstallPath(char* szPath, unsigned int nBufferSize); // 0x00406BA0
 int __fastcall FOG_FCloseFile(void* pArg); // 0x004068F0
 void __fastcall FOG_AsyncDataFree(AsyncData* ptAsyncData); // 0x0040AB00
 int __fastcall FOG_FreePool(D2PoolSystemStrc* pMemPool, void* pFree, const char* szFile, int nLine, int n0); // 0x0040B480

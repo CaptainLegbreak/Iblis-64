@@ -25,7 +25,7 @@ As Iblis-Engine's, regenerated after each sync, in this order, each from a link 
 | `tools/static_export.py BUILD LOG_REPORT CODEX >> x64/link/comdat_any.txt` | `comdat_any.txt` | statics of one 1.14d object shared by its pieces |
 | `tools/link_aliases.py BUILD LOG CODEX --map CODEX_MAP` | `link_aliases.cpp`, `link_retarget.txt`, `link_layout.txt`, `link_bss.txt` | references named differently from their definitions bound to the definition at the declared address |
 
-`BUILD` must be an absolute path. `tools/comdat_any.py` applies the lists to every library's objects before it is
+`BUILD` must be an absolute path. `link_aliases.py` reads C++ names through MSVC's `undname` under Wine: set `IBLIS_UNDNAME` to the x64 one (`.../bin/Hostx64/x64/undname.exe`; the x86 tools take `Hostx64/x86`). Without it every C++ name's signature is unknown and the list comes out about 150 aliases short of 950, with no error. `CODEX` is a Codex checkout built at the synced commit (`python tools/build.py`), whose `out/link/linked.map` the tool reads. `tools/comdat_any.py` applies the lists to every library's objects before it is
 archived (a list that changes needs the libraries archived again). `tools/link_report.py BUILD LOG CODEX` sorts
 what is left.
 
@@ -70,7 +70,7 @@ Measured 2026-12-01, Source/ at Codex 3cdf1e5, patches 0001–0018, `link` 14.44
 | with the aliases, retargets and shims (before patch 0018) | 87 | 0 |
 | patch 0018, the aliases regenerated | **0** | **0** |
 
-The lists (Codex 7feed92, #573): 950 aliases (110 for an address only; 1,020 at #572), 54 C runtime routines and imports, 18 references only dead
+The lists (Codex f16449d, #575): 945 aliases (110 for an address only; 950 at 7feed92, 1,020 at #572), 54 C runtime routines and imports, 18 references only dead
 code makes bound to a trap (`iblis_unreachable_emit`), 19 retargets, 16 zero-initialised globals no source defines.
 
 ### What the x64 check found (patch 0018)

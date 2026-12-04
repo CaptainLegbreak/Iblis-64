@@ -3247,9 +3247,9 @@ void __fastcall FOG_InitErrorMgr(const char* szProgramName, const char* szVersio
 
 
 
-static int gbExpansionChecked; // 0x0074F0DC
+int gbExpansionChecked; // 0x0074F0DC
 
-static int gbExpansionMpq; // 0x0074F0D8
+int gbExpansionMpq; // 0x0074F0D8
 
 static inline int FOG_FileExists(const char* szFile)
 {

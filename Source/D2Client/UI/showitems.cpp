@@ -33,7 +33,7 @@ extern "C" const char gszShowItems[]; // 0x006DAB64
 
 
 
-void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc*,D2ActiveRoomStrc***,unsigned int*); // 0x00619790
+void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc*,D2ActiveRoomStrc***,int*); // 0x00619790
 
 
 
@@ -140,7 +140,7 @@ void __cdecl SHOWITEMS_DrawUnitNames()
     int nMouseX=sub_00468730_GetMouseX();
     int nMouseY=sub_00468740_GetMouseY();
     D2ActiveRoomStrc** ppRooms;
-    unsigned int nRoomCount;
+    int nRoomCount;
     DUNGEON_GetAdjacentRoomsListFromRoom(pRoom,&ppRooms,&nRoomCount);
     unsigned char nHighlight=PALETTE_FindPaletteIndex(0,64,128);
     gnItemLabelCount=0;

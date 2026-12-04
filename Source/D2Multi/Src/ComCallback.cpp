@@ -423,7 +423,7 @@ extern const unsigned int gdwBitMask7; // 0x006CE284
 extern D2WinEditBoxStrc* gpEditBox_00798C3C; // 0x00798C3C
 
 
-extern D2MsgRecordChunkStrc* gpMsgRecordChunk_0070F7A0; // 0x0070F7A0
+extern D2MsgRecordChunkStrc* gpMsgRecordChunk; // 0x0070F7A0
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetFileAttributesA(const char* szFileName); // 0x006CC1B0
 

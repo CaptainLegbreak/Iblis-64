@@ -398,9 +398,9 @@ extern int gbIsPlatformNT; // 0x0074F0CC
 
 extern unsigned long gdwRegValue; // 0x0074F0E0
 
-static int gbExpansionChecked; // 0x0074F0DC
+extern int gbExpansionChecked; // 0x0074F0DC
 
-static int gbExpansionMpq; // 0x0074F0D8
+extern int gbExpansionMpq; // 0x0074F0D8
 
 static int FOG_FileExists(const char* szFile)
 {
