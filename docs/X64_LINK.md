@@ -70,7 +70,7 @@ Measured 2026-12-01, Source/ at Codex 3cdf1e5, patches 0001–0018, `link` 14.44
 | with the aliases, retargets and shims (before patch 0018) | 87 | 0 |
 | patch 0018, the aliases regenerated | **0** | **0** |
 
-The lists (Codex f16449d, #575): 945 aliases (110 for an address only; 950 at 7feed92, 1,020 at #572), 54 C runtime routines and imports, 18 references only dead
+The lists (Codex ef352f8, #576): 942 aliases (109 for an address only; 945 at f16449d, 950 at 7feed92, 1,020 at #572), 54 C runtime routines and imports, 18 references only dead
 code makes bound to a trap (`iblis_unreachable_emit`), 19 retargets, 16 zero-initialised globals no source defines.
 
 ### What the x64 check found (patch 0018)

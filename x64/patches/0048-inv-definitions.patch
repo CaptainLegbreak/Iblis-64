@@ -1,0 +1,85 @@
+diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
+--- a/Source/D2Client/UI/inv.cpp	2026-12-04 11:50:53.190565114 -0800
++++ b/Source/D2Client/UI/inv.cpp	2026-12-04 11:50:52.624234084 -0800
+@@ -107,7 +107,11 @@
+ 
+ extern int gbPopupDismissed; // 0x007A5254
+ 
++#ifdef _WIN64
++D2UnitStrc* gpHoverItem; // 0x007BCBF4 (x64: defined here; Codex's join of inv_0048BC10/inv_0048DD90 into this file left it with no definition the other files reach, x64/patches/0048)
++#else
+ static D2UnitStrc* gpHoverItem; // 0x007BCBF4
++#endif
+ 
+ 
+ 
+@@ -181,15 +185,27 @@
+ 
+ extern int gbLeavingGame; // 0x007A0620
+ 
++#ifdef _WIN64
++int gnPanelOffsetX; // 0x007A2858 (x64: defined here; Codex's join of inv_0048BC10/inv_0048DD90 into this file left it with no definition the other files reach, x64/patches/0048)
++#else
+ extern int gnPanelOffsetX; // 0x007A2858
++#endif
+ 
++#ifdef _WIN64
++int gnPanelOffsetY; // 0x007A285C (x64: defined here; Codex's join of inv_0048BC10/inv_0048DD90 into this file left it with no definition the other files reach, x64/patches/0048)
++#else
+ extern int gnPanelOffsetY; // 0x007A285C
++#endif
+ 
+ extern int gdwGlobal_007BB5DC; // 0x007BB5DC
+ 
+ extern unsigned char gnGlobal_007BB5E0; // 0x007BB5E0
+ 
++#ifdef _WIN64
++int gbHoverInGrid; // 0x007BCBE4 (x64: defined here; Codex's join of inv_0048BC10/inv_0048DD90 into this file left it with no definition the other files reach, x64/patches/0048)
++#else
+ static int gbHoverInGrid; // 0x007BCBE4
++#endif
+ 
+ extern int gnRecipeScrollColor; // 0x007BCEA4
+ 
+@@ -247,9 +263,17 @@
+ 
+ extern int gnButtonCount; // 0x00722160
+ 
++#ifdef _WIN64
++int gnInvMouseX; // 0x007BCA4C (x64: defined here; Codex's join of inv_0048BC10/inv_0048DD90 into this file left it with no definition the other files reach, x64/patches/0048)
++#else
+ static int gnInvMouseX; // 0x007BCA4C
++#endif
+ 
++#ifdef _WIN64
++int gnInvMouseY; // 0x007BCBD8 (x64: defined here; Codex's join of inv_0048BC10/inv_0048DD90 into this file left it with no definition the other files reach, x64/patches/0048)
++#else
+ static int gnInvMouseY; // 0x007BCBD8
++#endif
+ 
+ #ifdef _WIN64
+ int gbHoverInBodyLoc; // 0x007BCBE8   // x64: one variable with the copies at this address (tools/split_globals.py)
+@@ -1051,7 +1075,11 @@
+ 
+ D2InvRectStrc gtPlayerInvRect;                                                                            // 0x007BCAA0
+ 
++#ifdef _WIN64
++D2InvCompGridStrc gaCompGrids[11]; // 0x007BCC58 (x64: defined here; Codex's join of inv_0048BC10/inv_0048DD90 into this file left it with no definition the other files reach, x64/patches/0048)
++#else
+ extern D2InvCompGridStrc gaCompGrids[11]; // 0x007BCC58
++#endif
+ 
+ D2InventoryGridInfoStrc gtTradePage2Grid;        // 0x007BCA30
+ 
+@@ -1244,7 +1272,11 @@
+ 
+ struct D2SetsTxt;
+ 
++#ifdef _WIN64
++int gbWeaponSwitch; // 0x007BCC4C (x64: defined here; Codex's join of inv_0048BC10/inv_0048DD90 into this file left it with no definition the other files reach, x64/patches/0048)
++#else
+ extern int gbWeaponSwitch; // 0x007BCC4C
++#endif
+ 
+ 
+ 

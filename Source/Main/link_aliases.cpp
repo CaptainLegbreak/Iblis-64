@@ -6,7 +6,7 @@
 // in Codex's source (one name, one declaration); it drops out of this file when that fix arrives with a
 // sync.
 //
-// 818 aliases. Not aliased, by reason: abi: definition 3, abi: register argument never read 4, address_from_map 6, address_from_name 5, by_map_name 28, definition_not_one_symbol 1, emit_sink_trap 19, in_bss_image 24, no_address 18, retarget 167, runtime_routine 54, same_address_in_map 8, source_constant 10
+// 813 aliases. Not aliased, by reason: abi: definition 3, abi: register argument never read 4, address_from_map 6, address_from_name 5, by_map_name 26, definition_not_one_symbol 1, emit_sink_trap 19, in_bss_image 55, no_address 18, renamed_definition 2, retarget 166, runtime_routine 54, same_address_in_map 8, source_constant 10
 
 // String literals of the C runtime that the game's data points at (named by the runtime's symbol).
 extern "C" const char iblis_runtime_literal_0[] = ""; // ??_C@_00CNPNBAHC@?$AA@
@@ -177,7 +177,6 @@ extern "C" __declspec(noreturn) void __cdecl iblis_unreachable_emit() { __fastfa
 #pragma comment(linker, "/alternatename:?D2Win_10042_TEXTBOX_Create@@YIPAUD2WinControlStrc@@HHHHHHPAUD2CelFileStrc@@HHHH@Z=?D2Win_10042_TEXTBOX_Create@@YIPAUD2WinTextBoxStrc@@HHHHHHPAUD2CelFileStrc@@P6GHPAUSMSGHANDLER_PARAMS@@@ZIPAH3@Z")
 #pragma comment(linker, "/alternatename:?D2Win_10050_TEXTBOX_SetLine@@YIXPAUD2WinControlStrc@@H@Z=?D2Win_10050_TEXTBOX_SetLine@@YIXPAUD2WinTextBoxStrc@@H@Z")
 #pragma comment(linker, "/alternatename:?D2Win_10070_EDITBOX_Create@@YIPAUD2WinControlStrc@@HHHHHHPAUD2CelFileStrc@@HHHH@Z=?D2Win_10070_EDITBOX_Create@@YIPAUD2WinEditBoxStrc@@HHHHHHPAUD2CelFileStrc@@HP6GHPAUSMSGHANDLER_PARAMS@@@ZHPAUD2WinFontAndColorStrc@@@Z")
-#pragma comment(linker, "/alternatename:?D2Win_10117_DrawText@@YIXPBGHHHH@Z=?D2Win_10117_DrawText@@YIXPBUUnicode@@HHHH@Z")
 #pragma comment(linker, "/alternatename:?D3DCORE_CopySurface@@YIXPAXPAUD2DDSurfaceStrc@@H@Z=?D3DCORE_CopySurface@@YIXPAUD2DDSurfaceStrc@@0I@Z")
 #pragma comment(linker, "/alternatename:?D3DCORE_CreateDeviceTexture@@YIHPAPAXPAPAUD2D3DTextureStrc@@HH@Z=?D3DCORE_CreateDeviceTexture@@YIHPAPAUD2DDSurfaceStrc@@PAPAUD2D3DTextureStrc@@II@Z")
 #pragma comment(linker, "/alternatename:?D3DCORE_CreateMemoryTexture@@YIHPAPAX0HH@Z=?D3DCORE_CreateMemoryTexture@@YIHPAPAUD2DDSurfaceStrc@@PAPAUD2D3DTextureStrc@@II@Z")
@@ -285,7 +284,6 @@ extern "C" __declspec(noreturn) void __cdecl iblis_unreachable_emit() { __fastfa
 #pragma comment(linker, "/alternatename:?INVENTORY_GetUnitGUIDFromCorpse@@YGHPAUD2CorpseStrc@@@Z=?SKILLS_GetFirstSkillFromSkillList@@YGPAUD2SkillStrc@@PAUD2SkillListStrc@@@Z")
 #pragma comment(linker, "/alternatename:?INVENTORY_GetUseableItemFromBeltSlot@@YGHPAUD2InventoryStrc@@PAUD2UnitStrc@@HPAH@Z=?INVENTORY_GetUseableItemFromBeltSlot@@YGHPAUD2InventoryStrc@@PAUD2UnitStrc@@HPAPAU2@@Z")
 #pragma comment(linker, "/alternatename:?INVENTORY_OnBodyLocChanged@@YGXHH@Z=?INVENTORY_OnBodyLocChanged@@YGXPAUD2InventoryStrc@@H@Z")
-#pragma comment(linker, "/alternatename:?INV_GetPanelY@@YGHXZ=?INV_GetPanelY@@YAHXZ")
 #pragma comment(linker, "/alternatename:?INV_SendPacket67@@YIXPBDH@Z=?INV_SendPacket67@@YIXPBD@Z")
 #pragma comment(linker, "/alternatename:?ITEMMODE_AddItemScrollSkillQuantity@@YIXPAUUnit@@0@Z=?ITEMMODE_AddItemScrollSkillQuantity@@YIXPAUD2UnitStrc@@0@Z")
 #pragma comment(linker, "/alternatename:?ITEMMODE_ClearTargetingFlags@@YIXPAUUnit@@PBDH@Z=?ITEMMODE_ClearTargetingFlags@@YIXPAUD2UnitStrc@@PBDH@Z")
@@ -322,7 +320,6 @@ extern "C" __declspec(noreturn) void __cdecl iblis_unreachable_emit() { __fastfa
 #pragma comment(linker, "/alternatename:?MONSTER_SetValue@@YIXHE@Z=?MONSTER_SetValue@@YIXK_N@Z")
 #pragma comment(linker, "/alternatename:?MonitorFullness@D2GameDataTableStrc@@QAEHI@Z=?MonitorFullness@D2StormHashTable00530600Strc@@QAEHI@Z")
 #pragma comment(linker, "/alternatename:?NPCMENU_ClearUnicode@@YIXPAUUnicode@@@Z=??_FUnicode@@QAEXXZ")
-#pragma comment(linker, "/alternatename:?NPCMENU_ClearUnicode@@YIXPAX@Z=??_FUnicode@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?NPCMENU_CopyQuestBuffer@@YIXPBE@Z=?NPCMENU_CopyQuestBuffer@@YIXPAE@Z")
 #pragma comment(linker, "/alternatename:?NPCMENU_GetMonsterTypeFlags@@YIHPAUD2UnitStrc@@H@Z=@NPCMENU_GetMonsterTypeFlags@8")
 #pragma comment(linker, "/alternatename:?Name@@YGPBDPAUD2FuncRecordStrc@@H@Z=?Name@BNGatewayAccess@@QAGPBDH@Z")
@@ -461,7 +458,6 @@ extern "C" __declspec(noreturn) void __cdecl iblis_unreachable_emit() { __fastfa
 #pragma comment(linker, "/alternatename:?UI_BuildItemHoverName@@YIXPAUD2UnitStrc@@HH@Z=?UI_BuildItemHoverName@@YIXPAUD2UnitStrc@@PAUUnicode@@H@Z")
 #pragma comment(linker, "/alternatename:?UI_DrawFrame@@YIXH@Z=?UI_DrawFrame@@YAXXZ")
 #pragma comment(linker, "/alternatename:?UI_ToggleListDialog@@YIXH@Z=?UI_ToggleListDialog@@YAXXZ")
-#pragma comment(linker, "/alternatename:?UNICODE_StrLen@@YIIPBUUnicode@@@Z=?UNICODE_StrLen@@YIHPBUUnicode@@@Z")
 #pragma comment(linker, "/alternatename:?UNITFINDS_InitializeUnitFindData@@YGXPAUD2PoolSystemStrc@@PAUD2UnitFindDataStrc@@PAUD2ActiveRoomStrc@@HHHP6IHPAUD2UnitStrc@@@ZPAUD2UnitFindArgStrc@@@Z=?UNITFINDS_InitializeUnitFindData@@YGXPAUD2PoolSystemStrc@@PAUD2UnitFindDataStrc@@PAUD2ActiveRoomStrc@@HHHP6IHPAUD2UnitStrc@@PAUD2UnitFindArgStrc@@@Z4@Z")
 #pragma comment(linker, "/alternatename:?UNITFINDS_InitializeUnitFindData@@YGXPAUD2PoolSystemStrc@@PAUD2UnitFindDataStrc@@PAUD2ActiveRoomStrc@@HHHP6IHPAUD2UnitStrc@@PAX@ZPAUD2UnitFindArgStrc@@@Z=?UNITFINDS_InitializeUnitFindData@@YGXPAUD2PoolSystemStrc@@PAUD2UnitFindDataStrc@@PAUD2ActiveRoomStrc@@HHHP6IHPAUD2UnitStrc@@PAUD2UnitFindArgStrc@@@Z4@Z")
 #pragma comment(linker, "/alternatename:?UNITFINDS_InitializeUnitFindData@@YGXPAUD2PoolSystemStrc@@PAUD2UnitFindDataStrc@@PAUD2ActiveRoomStrc@@HHHPAXPAUD2UnitFindArgStrc@@@Z=?UNITFINDS_InitializeUnitFindData@@YGXPAUD2PoolSystemStrc@@PAUD2UnitFindDataStrc@@PAUD2ActiveRoomStrc@@HHHP6IHPAUD2UnitStrc@@PAUD2UnitFindArgStrc@@@Z4@Z")
@@ -540,7 +536,6 @@ extern "C" __declspec(noreturn) void __cdecl iblis_unreachable_emit() { __fastfa
 #pragma comment(linker, "/alternatename:?sITEMSAddStatsList@@YIXPAUGame@@PAUUnit@@1H@Z=?sITEMSAddStatsList@@YIXPAUD2GameStrc@@PAUD2UnitStrc@@1H@Z")
 #pragma comment(linker, "/alternatename:?strncpy@@YIPAUUnicode@@PAU1@PBU1@H@Z=?strncpy@Unicode@@SIPAU1@PAU1@PBU1@H@Z")
 #pragma comment(linker, "/alternatename:?sub_00403040_VectorConstructor@@YGXPAXIHP6IXPAUUnicode@@@Z@Z=??_H@YGXPAXIIP6EPAX0@Z@Z")
-#pragma comment(linker, "/alternatename:?sub_00403040_VectorCtor@@YGXPAXIHP6IX0@Z@Z=??_H@YGXPAXIIP6EPAX0@Z@Z")
 #pragma comment(linker, "/alternatename:?sub_0040B480@@YIXPAX0PBDHH@Z=?FOG_FreePool@@YIHPAUD2PoolSystemStrc@@PAXPBDHH@Z")
 #pragma comment(linker, "/alternatename:?sub_00410A80_GetTime@@YAHXZ=?SYSTEM_GetSyncTime@@YAJXZ")
 #pragma comment(linker, "/alternatename:?sub_00413020_Alloc@@YGPAXIPBDHI@Z=_SMemAlloc@16")

@@ -621,23 +621,6 @@ Source/D2Client/UI/inv.cpp ?gtTradePage2Rect@@3UD2InvRectStrc@@A 007BCA90
 Source/D2Client/UI/inv.cpp ?gtTrophyCaseGrid@@3UD2InventoryGridInfoStrc@@A 007BCA50
 Source/D2Client/UI/inv.cpp ?gtTrophyCaseRect@@3UD2InvRectStrc@@A 007BCAC8
 Source/D2Client/UI/inv.cpp ?gwszRecipeScrollText@@3PAUUnicode@@A 007BCEA8
-Source/D2Client/UI/inv_0048DD90.cpp ?gArchiveA@@3PAUD2CelFileStrc@@A 007BCC2C
-Source/D2Client/UI/inv_0048DD90.cpp ?gArchiveB@@3PAUD2CelFileStrc@@A 007BCC3C
-Source/D2Client/UI/inv_0048DD90.cpp ?gRequest@@3HA 007BCC0C
-Source/D2Client/UI/inv_0048DD90.cpp ?gUiArchive@@3PAUD2CelFileStrc@@A 007BCC30
-Source/D2Client/UI/inv_0048DD90.cpp ?gaCompGrids@@3PAUD2InvCompGridStrc@@A 007BCC58
-Source/D2Client/UI/inv_0048DD90.cpp ?gbCubeButtonDown@@3HA 007BCE40
-Source/D2Client/UI/inv_0048DD90.cpp ?gbCubeCloseButtonDown@@3HA 007BCE48
-Source/D2Client/UI/inv_0048DD90.cpp ?gbHoverInGrid@@3HA 007BCBE4
-Source/D2Client/UI/inv_0048DD90.cpp ?gbStashButtonDown@@3HA 007BCE38
-Source/D2Client/UI/inv_0048DD90.cpp ?gbTradeAccepted@@3HA 007BCE18
-Source/D2Client/UI/inv_0048DD90.cpp ?gbTradeFlag@@3HA 007BCE28
-Source/D2Client/UI/inv_0048DD90.cpp ?gbWeaponSwitch@@3HA 007BCC4C
-Source/D2Client/UI/inv_0048DD90.cpp ?gnInvMouseX@@3HA 007BCA4C
-Source/D2Client/UI/inv_0048DD90.cpp ?gnInvMouseY@@3HA 007BCBD8
-Source/D2Client/UI/inv_0048DD90.cpp ?gnPanelOffsetX@@3HA 007A2858
-Source/D2Client/UI/inv_0048DD90.cpp ?gnPanelOffsetY@@3HA 007A285C
-Source/D2Client/UI/inv_0048DD90.cpp ?gpHoverItem@@3PAUD2UnitStrc@@A 007BCBF4
 Source/D2Client/UI/npcmenu.cpp ?gdwTradeThrottleTick@@3KA 007C0E48
 Source/D2Client/UI/npcmenu.cpp ?gnHandlerCount@@3HA 007253DC
 Source/D2Client/UI/npcmenu.cpp ?gnHireMercIndex@@3HA 007C0C60
@@ -4171,7 +4154,7 @@ _gData_00711098 00711098
 _gData_007111D8 007111D8
 _gData_00711218 00711218
 ?gnAutomapScale@@3HA 00711254
-_gnAutomapScale$r88 00711254
+_gnAutomapScale$r86 00711254
 ?gaAutomapPairs@@3PAUD2AutomapPairStrc@@A 00711258
 ?gbAutomapCenter@@3HA 007113E0
 ?gbAutomapParty@@3HA 007113E4
@@ -5999,7 +5982,7 @@ _gData_007A29D0 007A29D0
 ?gnAutomapViewY@@3HA 007A5194
 ?gnAutomapOffsetX@@3HA 007A5198
 ?gnAutomapOffsetY@@3HA 007A519C
-_gnAutomapOffsetY$r88 007A519C
+_gnAutomapOffsetY$r86 007A519C
 ?gbRevealAutomap@@3HA 007A51A0
 ?gnRevealSkip@@3HA 007A51A4
 ?gdwAutoMapFade@@3HA 007A51A8
@@ -6243,9 +6226,7 @@ _gnFlag_007BB3A8 007BB3A8
 ?gaNpcButtons@@3PAUD2NpcButtonStrc@@A 007BC9E0
 ?gtTradePage2Grid@@3UD2InventoryGridInfoStrc@@A 007BCA30
 ?gdwTradeCheckTick@@3HA 007BCA48
-?gnInvMouseX@@3HA 007BCA4C
 _gnInvMouseX$r45 007BCA4C
-_gnInvMouseX$r72 007BCA4C
 ?gtTrophyCaseGrid@@3UD2InventoryGridInfoStrc@@A 007BCA50
 ?gtBankRect@@3UD2InvRectStrc@@A 007BCA68
 ?gtBigBankGrid@@3UD2InventoryGridInfoStrc@@A 007BCA78
@@ -6268,9 +6249,7 @@ _gnInvMouseX$r72 007BCA4C
 ?gtGuildVaultRect@@3UD2InvRectStrc@@A 007BCBA0
 ?gtNpcInvRect@@3UD2InvRectStrc@@A 007BCBB0
 ?gtHirelingInvGrid@@3UD2InventoryGridInfoStrc@@A 007BCBC0
-?gnInvMouseY@@3HA 007BCBD8
 _gnInvMouseY$r45 007BCBD8
-_gnInvMouseY$r72 007BCBD8
 ?gbUiRecordsLoaded@@3HA 007BCBDC
 ?gbNpcUiRecordsLoaded@@3HA 007BCBE0
 ?gbHoverInGrid@@3HA 007BCBE4
@@ -6291,13 +6270,10 @@ _gRequest 007BCC0C
 ?gpBuySellTabsCel@@3PAUD2CelFileStrc@@A 007BCC24
 ?gpMiniConvertCel@@3PAUD2CelFileStrc@@A 007BCC28
 ?gArchiveA@@3PAXA 007BCC2C
-_gArchiveA$r72 007BCC2C
 ?gUiArchive@@3PAXA 007BCC30
-_gUiArchive$r72 007BCC30
 ?gpGoldButtonCel@@3PAXA 007BCC34
 ?gpShopInvChar6TabCel@@3PAUD2CelFileStrc@@A 007BCC38
 ?gArchiveB@@3PAXA 007BCC3C
-_gArchiveB$r72 007BCC3C
 ?gnSelectedShopButton@@3HA 007BCC40
 ?gbNpcButtonHandled@@3HA 007BCC48
 ?gbWeaponSwitch@@3HA 007BCC4C
@@ -6307,21 +6283,14 @@ _gArchiveB$r72 007BCC3C
 ?gbTradeAcceptedSelf@@3HA 007BCD34
 ?gaBodyLocRects@@3PAUD2InvCompGridStrc@@A 007BCD38
 ?gbTradeAcceptedOther@@3HA 007BCE14
-_gbTradeAccepted$r72 007BCE18
 ?gbTradeCancelClicked@@3HA 007BCE1C
-?gbTradeAcceptButtonDown@@3HA 007BCE20
-?gbTradeCancelButtonDown@@3HA 007BCE24
 _gbTradeFlag 007BCE28
-_gbTradeFlag$r72 007BCE28
 ?gbGoldButtonDisabled@@3HA 007BCE2C
 ?gButtonA@@3IA 007BCE30
 ?gbInvGoldButtonDown@@3HA 007BCE30
 ?gButtonB@@3IA 007BCE34
 ?gPressedFrame@@3IA 007BCE38
-_gbStashButtonDown$r72 007BCE38
 ?gButtonLatch@@3IA 007BCE3C
-_gbCubeButtonDown$r72 007BCE40
-_gbCubeCloseButtonDown$r72 007BCE48
 ?gpCelInvArmor@@3PAXA 007BCE68
 ?gpCelInvBelt@@3PAXA 007BCE6C
 ?gpCelInvBoots@@3PAXA 007BCE70
@@ -6334,10 +6303,8 @@ _gbCubeCloseButtonDown$r72 007BCE48
 ?gpCel_007BCE8C@@3PAXA 007BCE8C
 ?gpRecipeScrollCel@@3PAUD2CelFileStrc@@A 007BCE8C
 ?gbPanelButtonDown@@3HA 007BCE90
-?gbPanelButtonClicked@@3HA 007BCE9C
 ?gbBuySellPressed@@3HA 007BCEA0
 ?gnRecipeScrollColor@@3HA 007BCEA4
-?gwszRecipeScrollText@@3PAGA 007BCEA8
 ?gwszRecipeScrollText@@3PAUUnicode@@A 007BCEA8
 ?gnLoadedUiRecordRow@@3HA 007BEEA8
 ?gpHirelingRecords@@3PAPAXA 007BEEAC
@@ -6448,7 +6415,7 @@ _gawScrollSlots 007BF098
 ?gpTextPanelFrameCel@@3PAXA 007BF274
 ?gnTextLeft@@3HA 007BF278
 ?gbTextHandlersRegistered@@3HA 007BF27C
-_gbTextHandlersRegistered$r145 007BF27C
+_gbTextHandlersRegistered$r143 007BF27C
 ?gaQuestPageDefault@@3PAHA 007BF280
 ?gtQuestLog@@3UD2QuestLogStateStrc@@A 007BF298
 ?gnKeyConfigThumbScale@@3HA 007C0278
@@ -6849,7 +6816,7 @@ _gnGlobal_007C89E4 007C89E4
 ?gaGlideDebugFontCharWidths@@3PAHA 008802C8
 ?gdwGlideDebugFontBkColor@@3KA 00880448
 ?gpGlideDebugFontGlyphs@@3PAEA 0088044C
-_gnGlideDebugFontTmu$r364 00880450
+_gnGlideDebugFontTmu$r362 00880450
 ?gppGlideDebugBuffer@@3PAPAUD2GlideDebugCellStrc@@A 00880454
 ?gaGlideTileGrid@@3PAUD2GlideSpriteVertexStrc@@A 00880458
 ?gaGlideTileQuad@@3PAUD2GlideSpriteVertexStrc@@A 00880600
@@ -7080,7 +7047,7 @@ _gnFlag_00882528 00882528
 ?gdwLastClientsUpdateTick@@3KA 00883D5C
 ?gnTargetMsPerFrame@@3HA 00883D60
 ?gnAdminConnectionCount@@3JA 00883D64
-_gnPreviousMemUsageTick$r253 00883D68
+_gnPreviousMemUsageTick$r251 00883D68
 ?gnUnchangedSaveCount@@3HA 00883D6C
 ?gnVirtualPlayerCount@@3HA 00883D70
 ?gaUnitProxyItemCache@@3PAUD2UnitProxyStrc@@A 00883D78

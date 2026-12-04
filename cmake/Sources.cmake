@@ -79,8 +79,6 @@ set(IBLIS_D2Client_SOURCES
     ${IBLIS_TREE}/Source/D2Client/UI/editbox.cpp
     ${IBLIS_TREE}/Source/D2Client/UI/Hireables.cpp
     ${IBLIS_TREE}/Source/D2Client/UI/inv.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/inv_0048BC10.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/inv_0048DD90.cpp
     ${IBLIS_TREE}/Source/D2Client/UI/npcmenu.cpp
     ${IBLIS_TREE}/Source/D2Client/UI/npcmenu_004B5C60.cpp
     ${IBLIS_TREE}/Source/D2Client/UI/panel.cpp
@@ -713,135 +711,6 @@ set_source_files_properties(
     ${IBLIS_TREE}/Source/Storm/SOURCE/SSignature.cpp
     PROPERTIES COMPILE_OPTIONS "/TP;/Gy;/O2;/Ob1")
 
-# /TP /Gy /O2 /Ob1 /GS- /EHsc
-set_source_files_properties(
-    ${IBLIS_TREE}/Source/D2Client/CORE/ARCHIVE.CPP
-    ${IBLIS_TREE}/Source/D2Client/CORE/WINMAIN.CPP
-    ${IBLIS_TREE}/Source/D2Client/DRAW/dLightMap.cpp
-    ${IBLIS_TREE}/Source/D2Client/ENGINE/Cursor.cpp
-    ${IBLIS_TREE}/Source/D2Client/ENGINE/Gfx.cpp
-    ${IBLIS_TREE}/Source/D2Client/ENGINE/GfxUtil.cpp
-    ${IBLIS_TREE}/Source/D2Client/ENGINE/Particle.cpp
-    ${IBLIS_TREE}/Source/D2Client/GAME/Game.cpp
-    ${IBLIS_TREE}/Source/D2Client/GAME/Lng.cpp
-    ${IBLIS_TREE}/Source/D2Client/GAME/Msg.cpp
-    ${IBLIS_TREE}/Source/D2Client/GAME/PalShift.cpp
-    ${IBLIS_TREE}/Source/D2Client/GAME/Record.cpp
-    ${IBLIS_TREE}/Source/D2Client/GAME/Roster.cpp
-    ${IBLIS_TREE}/Source/D2Client/GAME/RosterPets.cpp
-    ${IBLIS_TREE}/Source/D2Client/GAME/SCmd.cpp
-    ${IBLIS_TREE}/Source/D2Client/GAME/Select.cpp
-    ${IBLIS_TREE}/Source/D2Client/GAME/View.cpp
-    ${IBLIS_TREE}/Source/D2Client/GAME/Wall2.cpp
-    ${IBLIS_TREE}/Source/D2Client/SKILLS/Skills.cpp
-    ${IBLIS_TREE}/Source/D2Client/SKILLS/SkillsAma.cpp
-    ${IBLIS_TREE}/Source/D2Client/SKILLS/SkillsBar.cpp
-    ${IBLIS_TREE}/Source/D2Client/SKILLS/SkillsEMon.cpp
-    ${IBLIS_TREE}/Source/D2Client/SKILLS/SkillsMon.cpp
-    ${IBLIS_TREE}/Source/D2Client/SKILLS/SkillsNec.cpp
-    ${IBLIS_TREE}/Source/D2Client/SKILLS/SkillsPal.cpp
-    ${IBLIS_TREE}/Source/D2Client/Sound/SoundHdr.cpp
-    ${IBLIS_TREE}/Source/D2Client/Sound/SoundInst.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/automap.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/chat.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/CmdTbl.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/dialog.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/editbox.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/Hireables.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/inv.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/inv_0048BC10.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/inv_0048DD90.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/npcmenu.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/npcmenu_004B5C60.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/panel.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/Party.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/QuestLog.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/showitems.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/SkillDesc.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/SkillDesc_004E1FF0.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/spellsel.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/text.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/text_0049C9C0.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/text_004A10E0.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/ui.cpp
-    ${IBLIS_TREE}/Source/D2Client/UI/UseItem.cpp
-    ${IBLIS_TREE}/Source/D2Client/UNIT/CUnit.cpp
-    ${IBLIS_TREE}/Source/D2Client/UNIT/CUnitEvent.cpp
-    ${IBLIS_TREE}/Source/D2Client/UNIT/Item.cpp
-    ${IBLIS_TREE}/Source/D2Client/UNIT/Missile.cpp
-    ${IBLIS_TREE}/Source/D2Client/UNIT/Monster.cpp
-    ${IBLIS_TREE}/Source/D2Client/UNIT/MonUnique.cpp
-    ${IBLIS_TREE}/Source/D2Client/UNIT/Object.cpp
-    ${IBLIS_TREE}/Source/D2Client/UNIT/Player.cpp
-    ${IBLIS_TREE}/Source/D2Client/UNIT/PlayerList.cpp
-    ${IBLIS_TREE}/Source/D2Client/UNIT/PlrSkills.cpp
-    ${IBLIS_TREE}/Source/D2Client/UNIT/UnitMode.cpp
-    ${IBLIS_TREE}/Source/D2Client/UNIT/UnitSnd.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_0044B400.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_0044BA20.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_00451E70.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_0045AE90.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_0045B5F0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_0045C370.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_0045FB80.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_00460420.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_0046ACE0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_0046C570.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_00472210.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_00477620.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_0047A980.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_0047CC90.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_00482C70.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_0049AF60.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_0049BB40.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004A43E0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004A6260.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004A6460.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004A9BD0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004AA9C0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004B5810.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004B8720.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004B9200.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004BABF0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004BBE10.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004BC1B0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004BC1B0_004BE770.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004BC500.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004BDFD0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004C9420.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004C9D50.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004D1300.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004D9FC0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004DC7B0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004DCAA0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004DEDB0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004DF4B0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004DF6C0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004DF770.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004E12D0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004E1320.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004E40A0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004E4670.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004F1430.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004F3FB0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004F4170.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004F42E0.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004F4450.cpp
-    ${IBLIS_TREE}/Source/D2Client/Unknown_004F4590.cpp
-    ${IBLIS_TREE}/Source/D2Client/WARDEN/WardenClient.cpp
-    ${IBLIS_TREE}/Source/D2Direct3D/Src/d3dCore.cpp
-    ${IBLIS_TREE}/Source/D2Direct3D/Src/d3dFloorCache.cpp
-    ${IBLIS_TREE}/Source/D2Direct3D/Src/d3dSmack.cpp
-    ${IBLIS_TREE}/Source/D2Direct3D/Src/d3dSprite.cpp
-    ${IBLIS_TREE}/Source/D2Direct3D/Src/d3dSubtileCache.cpp
-    ${IBLIS_TREE}/Source/D2Direct3D/Src/d3dTextureCache.cpp
-    ${IBLIS_TREE}/Source/D2Direct3D/Unknown_006B7250.cpp
-    ${IBLIS_TREE}/Source/D2Direct3D/Unknown_006B76C0.cpp
-    ${IBLIS_TREE}/Source/D2Direct3D/Unknown_006B7FD0.cpp
-    ${IBLIS_TREE}/Source/D2Direct3D/Unknown_006B96C0.cpp
-    ${IBLIS_TREE}/Source/D2Direct3D/Unknown_006BBBF0.cpp
-    PROPERTIES COMPILE_OPTIONS "/TP;/Gy;/O2;/Ob1;/GS-;/EHsc")
-
 # /TP /Gy /O2 /Ob1 /EHsc
 set_source_files_properties(
     ${IBLIS_TREE}/Source/D2CMP/SRC/CelCmp.cpp
@@ -970,6 +839,133 @@ set_source_files_properties(
     ${IBLIS_TREE}/Source/Storm/Unknown_006C9A68.cpp
     ${IBLIS_TREE}/Source/Storm/Unknown_006CACE0.cpp
     PROPERTIES COMPILE_OPTIONS "/TP;/Gy;/O2;/Ob1;/EHsc")
+
+# /TP /Gy /O2 /Ob1 /GS- /EHsc
+set_source_files_properties(
+    ${IBLIS_TREE}/Source/D2Client/CORE/ARCHIVE.CPP
+    ${IBLIS_TREE}/Source/D2Client/CORE/WINMAIN.CPP
+    ${IBLIS_TREE}/Source/D2Client/DRAW/dLightMap.cpp
+    ${IBLIS_TREE}/Source/D2Client/ENGINE/Cursor.cpp
+    ${IBLIS_TREE}/Source/D2Client/ENGINE/Gfx.cpp
+    ${IBLIS_TREE}/Source/D2Client/ENGINE/GfxUtil.cpp
+    ${IBLIS_TREE}/Source/D2Client/ENGINE/Particle.cpp
+    ${IBLIS_TREE}/Source/D2Client/GAME/Game.cpp
+    ${IBLIS_TREE}/Source/D2Client/GAME/Lng.cpp
+    ${IBLIS_TREE}/Source/D2Client/GAME/Msg.cpp
+    ${IBLIS_TREE}/Source/D2Client/GAME/PalShift.cpp
+    ${IBLIS_TREE}/Source/D2Client/GAME/Record.cpp
+    ${IBLIS_TREE}/Source/D2Client/GAME/Roster.cpp
+    ${IBLIS_TREE}/Source/D2Client/GAME/RosterPets.cpp
+    ${IBLIS_TREE}/Source/D2Client/GAME/SCmd.cpp
+    ${IBLIS_TREE}/Source/D2Client/GAME/Select.cpp
+    ${IBLIS_TREE}/Source/D2Client/GAME/View.cpp
+    ${IBLIS_TREE}/Source/D2Client/GAME/Wall2.cpp
+    ${IBLIS_TREE}/Source/D2Client/SKILLS/Skills.cpp
+    ${IBLIS_TREE}/Source/D2Client/SKILLS/SkillsAma.cpp
+    ${IBLIS_TREE}/Source/D2Client/SKILLS/SkillsBar.cpp
+    ${IBLIS_TREE}/Source/D2Client/SKILLS/SkillsEMon.cpp
+    ${IBLIS_TREE}/Source/D2Client/SKILLS/SkillsMon.cpp
+    ${IBLIS_TREE}/Source/D2Client/SKILLS/SkillsNec.cpp
+    ${IBLIS_TREE}/Source/D2Client/SKILLS/SkillsPal.cpp
+    ${IBLIS_TREE}/Source/D2Client/Sound/SoundHdr.cpp
+    ${IBLIS_TREE}/Source/D2Client/Sound/SoundInst.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/automap.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/chat.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/CmdTbl.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/dialog.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/editbox.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/Hireables.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/inv.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/npcmenu.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/npcmenu_004B5C60.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/panel.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/Party.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/QuestLog.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/showitems.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/SkillDesc.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/SkillDesc_004E1FF0.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/spellsel.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/text.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/text_0049C9C0.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/text_004A10E0.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/ui.cpp
+    ${IBLIS_TREE}/Source/D2Client/UI/UseItem.cpp
+    ${IBLIS_TREE}/Source/D2Client/UNIT/CUnit.cpp
+    ${IBLIS_TREE}/Source/D2Client/UNIT/CUnitEvent.cpp
+    ${IBLIS_TREE}/Source/D2Client/UNIT/Item.cpp
+    ${IBLIS_TREE}/Source/D2Client/UNIT/Missile.cpp
+    ${IBLIS_TREE}/Source/D2Client/UNIT/Monster.cpp
+    ${IBLIS_TREE}/Source/D2Client/UNIT/MonUnique.cpp
+    ${IBLIS_TREE}/Source/D2Client/UNIT/Object.cpp
+    ${IBLIS_TREE}/Source/D2Client/UNIT/Player.cpp
+    ${IBLIS_TREE}/Source/D2Client/UNIT/PlayerList.cpp
+    ${IBLIS_TREE}/Source/D2Client/UNIT/PlrSkills.cpp
+    ${IBLIS_TREE}/Source/D2Client/UNIT/UnitMode.cpp
+    ${IBLIS_TREE}/Source/D2Client/UNIT/UnitSnd.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_0044B400.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_0044BA20.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_00451E70.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_0045AE90.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_0045B5F0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_0045C370.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_0045FB80.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_00460420.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_0046ACE0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_0046C570.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_00472210.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_00477620.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_0047A980.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_0047CC90.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_00482C70.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_0049AF60.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_0049BB40.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004A43E0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004A6260.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004A6460.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004A9BD0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004AA9C0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004B5810.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004B8720.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004B9200.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004BABF0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004BBE10.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004BC1B0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004BC1B0_004BE770.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004BC500.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004BDFD0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004C9420.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004C9D50.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004D1300.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004D9FC0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004DC7B0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004DCAA0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004DEDB0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004DF4B0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004DF6C0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004DF770.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004E12D0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004E1320.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004E40A0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004E4670.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004F1430.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004F3FB0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004F4170.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004F42E0.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004F4450.cpp
+    ${IBLIS_TREE}/Source/D2Client/Unknown_004F4590.cpp
+    ${IBLIS_TREE}/Source/D2Client/WARDEN/WardenClient.cpp
+    ${IBLIS_TREE}/Source/D2Direct3D/Src/d3dCore.cpp
+    ${IBLIS_TREE}/Source/D2Direct3D/Src/d3dFloorCache.cpp
+    ${IBLIS_TREE}/Source/D2Direct3D/Src/d3dSmack.cpp
+    ${IBLIS_TREE}/Source/D2Direct3D/Src/d3dSprite.cpp
+    ${IBLIS_TREE}/Source/D2Direct3D/Src/d3dSubtileCache.cpp
+    ${IBLIS_TREE}/Source/D2Direct3D/Src/d3dTextureCache.cpp
+    ${IBLIS_TREE}/Source/D2Direct3D/Unknown_006B7250.cpp
+    ${IBLIS_TREE}/Source/D2Direct3D/Unknown_006B76C0.cpp
+    ${IBLIS_TREE}/Source/D2Direct3D/Unknown_006B7FD0.cpp
+    ${IBLIS_TREE}/Source/D2Direct3D/Unknown_006B96C0.cpp
+    ${IBLIS_TREE}/Source/D2Direct3D/Unknown_006BBBF0.cpp
+    PROPERTIES COMPILE_OPTIONS "/TP;/Gy;/O2;/Ob1;/GS-;/EHsc")
 
 # /TP /Gy /O2 /Ob1 /GS-
 set_source_files_properties(

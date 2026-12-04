@@ -1333,36 +1333,6 @@ diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
  #include "D2PanelTab.h"
  D2CelFileStrc* __cdecl GAME_GetBuySellButtonCells(); // 0x00454600
  
-diff -ruN a/Source/D2Client/UI/inv_0048BC10.cpp b/Source/D2Client/UI/inv_0048BC10.cpp
---- a/Source/D2Client/UI/inv_0048BC10.cpp	2026-12-04 09:59:11.559969726 -0800
-+++ b/Source/D2Client/UI/inv_0048BC10.cpp	2026-12-04 09:59:16.261126454 -0800
-@@ -177,7 +177,10 @@
- 
- extern "C" const char gszInvCpp[];                                                                  // 0x006D9BC0
- 
--extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);                                // 0x00681EF0
-+#ifndef D2_SIZE_T
-+#define D2_SIZE_T unsigned int
-+#endif
-+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);                                // 0x00681EF0
- 
- enum D2C_UIvars
- {
-diff -ruN a/Source/D2Client/UI/inv_0048DD90.cpp b/Source/D2Client/UI/inv_0048DD90.cpp
---- a/Source/D2Client/UI/inv_0048DD90.cpp	2026-12-04 09:59:11.553782764 -0800
-+++ b/Source/D2Client/UI/inv_0048DD90.cpp	2026-12-04 09:59:16.261263504 -0800
-@@ -6,7 +6,10 @@
- // 0x004873A0 do, but the image has it inline in 0x00483BF0 and 0x00489580, so a noinline cannot keep both.
- struct D2SkillStrc;
- struct D2UnitStrc;
--extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize);
-+#ifndef D2_SIZE_T
-+#define D2_SIZE_T unsigned int
-+#endif
-+extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
- struct D2InventoryStrc;
- extern "C" void __cdecl FOG_DisplayHalt(const char* szText, const char* szFile, int nLine); // 0x00408A60
- extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
 diff -ruN a/Source/D2Client/UI/npcmenu.cpp b/Source/D2Client/UI/npcmenu.cpp
 --- a/Source/D2Client/UI/npcmenu.cpp	2026-12-04 09:59:11.572791453 -0800
 +++ b/Source/D2Client/UI/npcmenu.cpp	2026-12-04 09:59:16.261554802 -0800

@@ -799,7 +799,7 @@ _gData_007A29D0 0x569D0
 ?gnAutomapViewY@@3HA 0x59194
 ?gnAutomapOffsetX@@3HA 0x59198
 ?gnAutomapOffsetY@@3HA 0x5919C
-_gnAutomapOffsetY$r88 0x5919C
+_gnAutomapOffsetY$r86 0x5919C
 ?gbRevealAutomap@@3HA 0x591A0
 ?gnRevealSkip@@3HA 0x591A4
 ?gdwAutoMapFade@@3HA 0x591A8
@@ -1043,9 +1043,7 @@ _gnFlag_007BB3A8 0x6F3A8
 ?gaNpcButtons@@3PAUD2NpcButtonStrc@@A 0x709E0
 ?gtTradePage2Grid@@3UD2InventoryGridInfoStrc@@A 0x70A30
 ?gdwTradeCheckTick@@3HA 0x70A48
-?gnInvMouseX@@3HA 0x70A4C
 _gnInvMouseX$r45 0x70A4C
-_gnInvMouseX$r72 0x70A4C
 ?gtTrophyCaseGrid@@3UD2InventoryGridInfoStrc@@A 0x70A50
 ?gtBankRect@@3UD2InvRectStrc@@A 0x70A68
 ?gtBigBankGrid@@3UD2InventoryGridInfoStrc@@A 0x70A78
@@ -1068,9 +1066,7 @@ _gnInvMouseX$r72 0x70A4C
 ?gtGuildVaultRect@@3UD2InvRectStrc@@A 0x70BA0
 ?gtNpcInvRect@@3UD2InvRectStrc@@A 0x70BB0
 ?gtHirelingInvGrid@@3UD2InventoryGridInfoStrc@@A 0x70BC0
-?gnInvMouseY@@3HA 0x70BD8
 _gnInvMouseY$r45 0x70BD8
-_gnInvMouseY$r72 0x70BD8
 ?gbUiRecordsLoaded@@3HA 0x70BDC
 ?gbNpcUiRecordsLoaded@@3HA 0x70BE0
 ?gbHoverInGrid@@3HA 0x70BE4
@@ -1091,13 +1087,10 @@ _gRequest 0x70C0C
 ?gpBuySellTabsCel@@3PAUD2CelFileStrc@@A 0x70C24
 ?gpMiniConvertCel@@3PAUD2CelFileStrc@@A 0x70C28
 ?gArchiveA@@3PAXA 0x70C2C
-_gArchiveA$r72 0x70C2C
 ?gUiArchive@@3PAXA 0x70C30
-_gUiArchive$r72 0x70C30
 ?gpGoldButtonCel@@3PAXA 0x70C34
 ?gpShopInvChar6TabCel@@3PAUD2CelFileStrc@@A 0x70C38
 ?gArchiveB@@3PAXA 0x70C3C
-_gArchiveB$r72 0x70C3C
 ?gnSelectedShopButton@@3HA 0x70C40
 ?gbNpcButtonHandled@@3HA 0x70C48
 ?gbWeaponSwitch@@3HA 0x70C4C
@@ -1107,21 +1100,14 @@ _gArchiveB$r72 0x70C3C
 ?gbTradeAcceptedSelf@@3HA 0x70D34
 ?gaBodyLocRects@@3PAUD2InvCompGridStrc@@A 0x70D38
 ?gbTradeAcceptedOther@@3HA 0x70E14
-_gbTradeAccepted$r72 0x70E18
 ?gbTradeCancelClicked@@3HA 0x70E1C
-?gbTradeAcceptButtonDown@@3HA 0x70E20
-?gbTradeCancelButtonDown@@3HA 0x70E24
 _gbTradeFlag 0x70E28
-_gbTradeFlag$r72 0x70E28
 ?gbGoldButtonDisabled@@3HA 0x70E2C
 ?gButtonA@@3IA 0x70E30
 ?gbInvGoldButtonDown@@3HA 0x70E30
 ?gButtonB@@3IA 0x70E34
 ?gPressedFrame@@3IA 0x70E38
-_gbStashButtonDown$r72 0x70E38
 ?gButtonLatch@@3IA 0x70E3C
-_gbCubeButtonDown$r72 0x70E40
-_gbCubeCloseButtonDown$r72 0x70E48
 ?gpCelInvArmor@@3PAXA 0x70E68
 ?gpCelInvBelt@@3PAXA 0x70E6C
 ?gpCelInvBoots@@3PAXA 0x70E70
@@ -1134,10 +1120,8 @@ _gbCubeCloseButtonDown$r72 0x70E48
 ?gpCel_007BCE8C@@3PAXA 0x70E8C
 ?gpRecipeScrollCel@@3PAUD2CelFileStrc@@A 0x70E8C
 ?gbPanelButtonDown@@3HA 0x70E90
-?gbPanelButtonClicked@@3HA 0x70E9C
 ?gbBuySellPressed@@3HA 0x70EA0
 ?gnRecipeScrollColor@@3HA 0x70EA4
-?gwszRecipeScrollText@@3PAGA 0x70EA8
 ?gwszRecipeScrollText@@3PAUUnicode@@A 0x70EA8
 ?gnLoadedUiRecordRow@@3HA 0x72EA8
 ?gpHirelingRecords@@3PAPAXA 0x72EAC
@@ -1248,7 +1232,7 @@ _gawScrollSlots 0x73098
 ?gpTextPanelFrameCel@@3PAXA 0x73274
 ?gnTextLeft@@3HA 0x73278
 ?gbTextHandlersRegistered@@3HA 0x7327C
-_gbTextHandlersRegistered$r145 0x7327C
+_gbTextHandlersRegistered$r143 0x7327C
 ?gaQuestPageDefault@@3PAHA 0x73280
 ?gtQuestLog@@3UD2QuestLogStateStrc@@A 0x73298
 ?gnKeyConfigThumbScale@@3HA 0x74278
@@ -1649,7 +1633,7 @@ _gnGlobal_007C89E4 0x7C9E4
 ?gaGlideDebugFontCharWidths@@3PAHA 0x1342C8
 ?gdwGlideDebugFontBkColor@@3KA 0x134448
 ?gpGlideDebugFontGlyphs@@3PAEA 0x13444C
-_gnGlideDebugFontTmu$r364 0x134450
+_gnGlideDebugFontTmu$r362 0x134450
 ?gppGlideDebugBuffer@@3PAPAUD2GlideDebugCellStrc@@A 0x134454
 ?gaGlideTileGrid@@3PAUD2GlideSpriteVertexStrc@@A 0x134458
 ?gaGlideTileQuad@@3PAUD2GlideSpriteVertexStrc@@A 0x134600
@@ -1880,7 +1864,7 @@ _gnFlag_00882528 0x136528
 ?gdwLastClientsUpdateTick@@3KA 0x137D5C
 ?gnTargetMsPerFrame@@3HA 0x137D60
 ?gnAdminConnectionCount@@3JA 0x137D64
-_gnPreviousMemUsageTick$r253 0x137D68
+_gnPreviousMemUsageTick$r251 0x137D68
 ?gnUnchangedSaveCount@@3HA 0x137D6C
 ?gnVirtualPlayerCount@@3HA 0x137D70
 ?gaUnitProxyItemCache@@3PAUD2UnitProxyStrc@@A 0x137D78
@@ -2277,6 +2261,8 @@ Source/D2Client/GAME/Game.cpp ?s_pEndGameOkCell@@3PAUD2CelFileStrc@@A 0x546FC
 Source/D2Client/GAME/Roster.cpp ?gpRosterGroups@@3PAUD2RosterGroupStrc@@A 0x6F5C8
 Source/D2Client/GAME/Roster.cpp ?gpStoredUnits2@@3PAUD2StoredUnitRecordStrc@@A 0x6F5C4
 Source/D2Client/GAME/Roster.cpp ?gpStoredUnits@@3PAUD2StoredUnitRecordStrc@@A 0x6F5C0
+Source/D2Client/GAME/RosterPets.cpp ?gnInvMouseX@@3HA 0x70A4C
+Source/D2Client/GAME/RosterPets.cpp ?gnInvMouseY@@3HA 0x70BD8
 Source/D2Client/GAME/RosterPets.cpp ?gpRosterPets@@3PAUD2RosterPetStrc@@A 0x6F5BC
 Source/D2Client/GAME/SCmd.cpp ?gnViewEffectFadeIn@@3HA 0x6CD14
 Source/D2Client/GAME/SCmd.cpp ?gnViewEffectFadeOut@@3HA 0x6CD1C
@@ -2336,22 +2322,18 @@ Source/D2Client/UI/inv.cpp ?gbCubeButtonDown@@3HA 0x70E40
 Source/D2Client/UI/inv.cpp ?gbCubeCloseButtonDown@@3HA 0x70E48
 Source/D2Client/UI/inv.cpp ?gbCubeCloseClicked@@3HA 0x70E4C
 Source/D2Client/UI/inv.cpp ?gbCubeItemClicked@@3HA 0x70C50
+Source/D2Client/UI/inv.cpp ?gbPanelButtonClicked@@3HA 0x70E9C
 Source/D2Client/UI/inv.cpp ?gbStashButtonClicked@@3HA 0x70E3C
 Source/D2Client/UI/inv.cpp ?gbStashButtonDown@@3HA 0x70E38
 Source/D2Client/UI/inv.cpp ?gbStashGoldButtonDown@@3HA 0x70E34
+Source/D2Client/UI/inv.cpp ?gbTradeAcceptButtonDown@@3HA 0x70E20
 Source/D2Client/UI/inv.cpp ?gbTradeAccepted@@3HA 0x70E18
+Source/D2Client/UI/inv.cpp ?gbTradeCancelButtonDown@@3HA 0x70E24
 Source/D2Client/UI/inv.cpp ?gnGlobal_007BCE94@@3HA 0x70E94
 Source/D2Client/UI/inv.cpp ?gnHoverBodyLoc@@3HA 0x70C20
+Source/D2Client/UI/inv.cpp ?gnInvMouseX@@3HA 0x70A4C
+Source/D2Client/UI/inv.cpp ?gnInvMouseY@@3HA 0x70BD8
 Source/D2Client/UI/inv.cpp ?gnSelectedShopButtonKey@@3HA 0x70C44
-Source/D2Client/UI/inv_0048DD90.cpp ?gArchiveA@@3PAUD2CelFileStrc@@A 0x70C2C
-Source/D2Client/UI/inv_0048DD90.cpp ?gArchiveB@@3PAUD2CelFileStrc@@A 0x70C3C
-Source/D2Client/UI/inv_0048DD90.cpp ?gRequest@@3HA 0x70C0C
-Source/D2Client/UI/inv_0048DD90.cpp ?gUiArchive@@3PAUD2CelFileStrc@@A 0x70C30
-Source/D2Client/UI/inv_0048DD90.cpp ?gbCubeButtonDown@@3HA 0x70E40
-Source/D2Client/UI/inv_0048DD90.cpp ?gbCubeCloseButtonDown@@3HA 0x70E48
-Source/D2Client/UI/inv_0048DD90.cpp ?gbStashButtonDown@@3HA 0x70E38
-Source/D2Client/UI/inv_0048DD90.cpp ?gbTradeAccepted@@3HA 0x70E18
-Source/D2Client/UI/inv_0048DD90.cpp ?gbTradeFlag@@3HA 0x70E28
 Source/D2Client/UI/panel.cpp ?gbControlPanelClicked@@3HA 0x72FA4
 Source/D2Client/UI/panel.cpp ?gbMiniPanelButtonDown@@3HA 0x72FD0
 Source/D2Client/UI/panel.cpp ?gbRunButtonDown@@3HA 0x72FD8
