@@ -140,7 +140,7 @@ void __stdcall PATH_SetDirection(D2DynamicPathStrc* pDynamicPath, unsigned char 
 extern const unsigned int gdwBitMasks[]; // 0x006CE268
 
 
-extern "C" unsigned int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pUnit, unsigned int dwMask, unsigned int dwUnused3, unsigned int dwUnused4); // 0x006280A0
+int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile); // 0x006280A0
 
 
 
@@ -1628,7 +1628,7 @@ int __fastcall GFXUTIL_GetCompTransparency(D2UnitStrc* pUnit, int nComponent, in
             for (D2UnitStrc* pItem = INVENTORY_GetFirstItem(pInventory); pItem; pItem = INVENTORY_GetNextItem(pItem))
             {
                 D2UnitStrc* pChecked = INVENTORY_UnitIsItem(pItem);
-                if (pChecked && ITEMS_CheckItemFlag(pChecked, 0x400000, 0x5E6, (unsigned int)".\\ENGINE\\GfxUtil.cpp"))
+                if (pChecked && ITEMS_CheckItemFlag(pChecked, 0x400000, 0x5E6, ".\\ENGINE\\GfxUtil.cpp"))
                 {
                     *pOut = 1;
                     return 1;
@@ -1680,7 +1680,7 @@ int __fastcall GFXUTIL_GetCompTransparency(D2UnitStrc* pUnit, int nComponent, in
     case 7:
     {
         D2UnitStrc* pItem = INVENTORY_GetCompositItem(pInventory, 7);
-        if (pItem && ITEMS_CheckItemFlag(pItem, 0x400000, 0x627, (unsigned int)".\\ENGINE\\GfxUtil.cpp"))
+        if (pItem && ITEMS_CheckItemFlag(pItem, 0x400000, 0x627, ".\\ENGINE\\GfxUtil.cpp"))
         {
             *pOut = 2;
             return 1;
@@ -1690,7 +1690,7 @@ int __fastcall GFXUTIL_GetCompTransparency(D2UnitStrc* pUnit, int nComponent, in
     case 6:
     {
         D2UnitStrc* pItem = INVENTORY_GetCompositItem(pInventory, 6);
-        if (pItem && ITEMS_CheckItemFlag(pItem, 0x400000, 0x61C, (unsigned int)".\\ENGINE\\GfxUtil.cpp"))
+        if (pItem && ITEMS_CheckItemFlag(pItem, 0x400000, 0x61C, ".\\ENGINE\\GfxUtil.cpp"))
         {
             *pOut = 1;
             return 1;
@@ -1700,7 +1700,7 @@ int __fastcall GFXUTIL_GetCompTransparency(D2UnitStrc* pUnit, int nComponent, in
     case 5:
     {
         D2UnitStrc* pItem = INVENTORY_GetCompositItem(pInventory, 5);
-        if (pItem && ITEMS_CheckItemFlag(pItem, 0x400000, 0x611, (unsigned int)".\\ENGINE\\GfxUtil.cpp"))
+        if (pItem && ITEMS_CheckItemFlag(pItem, 0x400000, 0x611, ".\\ENGINE\\GfxUtil.cpp"))
         {
             *pOut = 1;
             return 1;

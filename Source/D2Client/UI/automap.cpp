@@ -1103,7 +1103,7 @@ void __stdcall DUNGEON_GameSubtileToClientCoords(int* pX, int* pY); // 0x0064326
 void __stdcall D2GFX_DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned char nColor, unsigned char nAlpha); // 0x004F6380
 
 
-void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, unsigned int* pnNumRooms); // 0x00619790
+void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, int* pnNumRooms); // 0x00619790
 
 int __stdcall UNITS_GetClientCoordX(D2UnitStrc* pUnit); // 0x00620650
 
@@ -2675,7 +2675,7 @@ void __cdecl AutoMapUpdate()
         return;
 
     D2ActiveRoomStrc** ppRoomList = 0;
-    unsigned int nNumRooms = 0;
+    int nNumRooms = 0;
     DUNGEON_GetAdjacentRoomsListFromRoom(pRoom, &ppRoomList, &nNumRooms);
     const int nLayerNo = DATATBLS_GetLevelDefRecord(DUNGEON_GetLevelIdFromRoom(pRoom))->dwLayer;
     D2AutomapLayerStrc* pLayer = AUTOMAP_InitAutomapLayer(nLayerNo);
@@ -3917,7 +3917,7 @@ void __cdecl AUTOMAP_DrawAutomapUnits()
     D2StoredUnitRecordStrc* pEntry = ROSTER_GetNextStoredUnit(0);
     D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
     D2ActiveRoomStrc** ppRooms = 0;
-    unsigned int nRooms = 0;
+    int nRooms = 0;
     DUNGEON_GetAdjacentRoomsListFromRoom(UNITS_GetRoom(pPlayer), &ppRooms, &nRooms);
     const int nCount = nRooms;
     for (int i = 0; i < nCount; ++i)

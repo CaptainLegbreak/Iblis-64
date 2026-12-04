@@ -942,7 +942,7 @@ void __stdcall D2COMMON_10160_PathUpdateDirection(D2DynamicPathStrc* pDynamicPat
 
 void __stdcall MISSILE_SetTotalFrames(D2UnitStrc* pMissile, int nTotalFrames); // 0x0064A2B0
 
-extern "C" int __stdcall MISSILE_GetTotalFrames(Unit0064A300* pUnit); // 0x0064A300
+int __stdcall MISSILE_GetTotalFrames(D2UnitStrc* pUnit); // 0x0064A300
 
 void __stdcall MISSILE_SetCurrentFrame(D2UnitStrc* pMissile, int nCurrentFrame); // 0x0064A330
 
@@ -984,7 +984,7 @@ int __fastcall SKILLSMON_CreateTimedMissileLine(D2UnitStrc* pUnit, int nSkillId,
         if (pMissile)
         {
             D2COMMON_10160_PathUpdateDirection(pMissile->pDynamicPath, UNITS_GetDirection(pUnit));
-            const int nFrames = MISSILE_GetTotalFrames((Unit0064A300*)pMissile);
+            const int nFrames = MISSILE_GetTotalFrames(pMissile);
             MISSILE_SetTotalFrames(pMissile, nFrames + nCount * nFrameStep);
             MISSILE_SetCurrentFrame(pMissile, nFrames + nCount * nFrameStep);
             MISSILE_SetActivateFrame(pMissile, nFrames - nCount * nFrameStep);
@@ -1004,7 +1004,7 @@ int __fastcall SKILLSMON_CreateTimedMissileLine(D2UnitStrc* pUnit, int nSkillId,
         if (nSpeed > 0)
             UNITS_SetAnimationSpeed(pMissile, nSpeed);
 
-        const int nFrames = MISSILE_GetTotalFrames((Unit0064A300*)pMissile);
+        const int nFrames = MISSILE_GetTotalFrames(pMissile);
         MISSILE_SetTotalFrames(pMissile, nFrames + nCount * nFrameStep);
         MISSILE_SetCurrentFrame(pMissile, nFrames + nCount * nFrameStep);
         MISSILE_SetActivateFrame(pMissile, nFrames - nCount * nFrameStep);

@@ -4,7 +4,7 @@
 // address the reference's declaration names, as Iblis Codex's linker does, where the call keeps x64's
 // registers, widths and return right (tools/abi64.py). Names are the x64 build's (tools/x64names.py).
 //
-// 950 aliases. Not aliased, by reason: abi: argument 3 1, abi: argument 5 1, address_from_map 5, address_from_name 5, bss_block 16, by_map_name 36, definition_not_one_symbol 1, emit_sink_trap 18, inside_a_global 6, no_address 18, retarget 19, runtime_routine 54, same_address_in_map 7, source_constant 10
+// 945 aliases. Not aliased, by reason: abi: argument 3 1, abi: argument 5 1, address_from_map 6, address_from_name 5, bss_block 16, by_map_name 36, definition_not_one_symbol 2, emit_sink_trap 18, inside_a_global 6, no_address 18, retarget 19, runtime_routine 54, same_address_in_map 8, source_constant 10
 
 // String literals of the C runtime that the game's data points at (named by the runtime's symbol).
 extern "C" const char iblis_runtime_literal_0[] = ""; // ??_C@_00CNPNBAHC@?$AA@
@@ -139,6 +139,7 @@ extern "C" __declspec(noreturn) void __cdecl iblis_unreachable_emit() { __fastfa
 #pragma comment(linker, "/alternatename:?ClientRemoveFromGame@@YAXPEAUD2GameStrc@@_JH@Z=?ClientRemoveFromGame@@YAXPEAUD2GameStrc@@PEAXH@Z")
 #pragma comment(linker, "/alternatename:?CodecEncodeSprite@@YAHPEAUD2DccFrameStrc@@PEAUD2CelStrc@@PEAE@Z=?CodecEncodeSprite@@YAHPEAUD2SpritePixelsStrc@@PEAUD2CelStrc@@PEAE@Z")
 #pragma comment(linker, "/alternatename:?D2CMPGetTileCacheHits@@YAXPEAIPEAH11@Z=?D2CMPGetTileCacheHits@@YAXPEAH000@Z")
+#pragma comment(linker, "/alternatename:?D2CMPLoadProjectRecord@@YAPEAUD2TileLibraryHeaderStrc@@PEAPEAU1@PEBD@Z=?D2CMPLoadProjectRecord@@YAPEAUD2TileLibraryHeaderStrc@@PEAPEAUD2TileLibraryHashStrc@@PEBD@Z")
 #pragma comment(linker, "/alternatename:?D2CMPLoadProjectRecord@@YAXPEAPEAUD2TileLibraryHeaderStrc@@PEBD@Z=?D2CMPLoadProjectRecord@@YAPEAUD2TileLibraryHeaderStrc@@PEAPEAUD2TileLibraryHashStrc@@PEBD@Z")
 #pragma comment(linker, "/alternatename:?D2CMPTileValidate@@YAHPEAXHH@Z=?D2CMPTileValidate@@YAHPEAUD2TileLibraryEntryStrc@@HH@Z")
 #pragma comment(linker, "/alternatename:?D2COMMON_10160_PathUpdateDirection@@YAXPEAUD2DynamicPathStrc@@UD2PathDirectionStrc@@@Z=?D2COMMON_10160_PathUpdateDirection@@YAXPEAUD2DynamicPathStrc@@E@Z")
@@ -224,7 +225,6 @@ extern "C" __declspec(noreturn) void __cdecl iblis_unreachable_emit() { __fastfa
 #pragma comment(linker, "/alternatename:?DUNGEON_AllocAct@@YAPEAUD2DrlgActStrc@@EIHPEAUD2GameStrc@@EPEAUD2PoolSystemStrc@@HP6AXPEAX@Z3@Z=?DUNGEON_AllocAct@@YAPEAUD2DrlgActStrc@@EIHPEAUD2GameStrc@@EPEAUD2PoolSystemStrc@@HP6AXPEAX@ZP6AXHHHH@Z@Z")
 #pragma comment(linker, "/alternatename:?DUNGEON_CallRoomCallback@@YAXPEAUD2ActiveRoomStrc@@PEAXPEAUD2WallRoomArgStrc@@@Z=?DUNGEON_CallRoomCallback@@YAXPEAUD2ActiveRoomStrc@@P6AH0PEAX@Z1@Z")
 #pragma comment(linker, "/alternatename:?DUNGEON_GameTileToSubtileCoords@@YAXPEAJ0@Z=?SKILLS_GameTileToSubtileCoords@@YAXPEAH0@Z")
-#pragma comment(linker, "/alternatename:?DUNGEON_GetAdjacentRoomsListFromRoom@@YAXPEAUD2ActiveRoomStrc@@PEAPEAPEAU1@PEAI@Z=?DUNGEON_GetAdjacentRoomsListFromRoom@@YAXPEAUD2ActiveRoomStrc@@PEAPEAPEAU1@PEAH@Z")
 #pragma comment(linker, "/alternatename:?DUNGEON_GetFloorTilesFromRoom@@YAPEAUD2DrlgTileDataStrc@@PEAUD2ActiveRoomStrc@@PEAI@Z=?DUNGEON_GetFloorTilesFromRoom@@YAPEAUD2DrlgTileDataStrc@@PEAUD2ActiveRoomStrc@@PEAH@Z")
 #pragma comment(linker, "/alternatename:?DUNGEON_GetRoofTilesFromRoom@@YAPEAUD2DrlgTileDataStrc@@PEAUD2ActiveRoomStrc@@PEAI@Z=?DUNGEON_GetRoofTilesFromRoom@@YAPEAUD2DrlgTileDataStrc@@PEAUD2ActiveRoomStrc@@PEAH@Z")
 #pragma comment(linker, "/alternatename:?DUNGEON_GetRoomClientRect@@YAXPEAUD2ActiveRoomStrc@@PEAURectangle@@@Z=?DUNGEON_GetRoomClientRect@@YAXPEAUD2ActiveRoomStrc@@PEAUtagRECT@@@Z")
@@ -245,7 +245,6 @@ extern "C" __declspec(noreturn) void __cdecl iblis_unreachable_emit() { __fastfa
 #pragma comment(linker, "/alternatename:?FOG_ComputeChecksum@@YAIPEBEI@Z=?FOG_ComputeChecksum@@YAHPEAEH@Z")
 #pragma comment(linker, "/alternatename:?FOG_CreateBinFile@@YAPEAUD2BinFileStrc@@PEAXH@Z=?FOG_CreateBinFile@@YAPEAUD2BinFileStrc@@PEADH@Z")
 #pragma comment(linker, "/alternatename:?FOG_FOpenFile@@YAHPEBDPEAPEAD@Z=?FOG_FOpenFile@@YAHPEBDPEAPEAX@Z")
-#pragma comment(linker, "/alternatename:?FOG_GetInstallPath@@YAXPEADH@Z=?FOG_GetInstallPath@@YAHPEADI@Z")
 #pragma comment(linker, "/alternatename:?FOG_ParseBinFields@@YAXPEAUD2BinFileStrc@@PEAUD2BinFieldStrc@@PEAXHH@Z=?FOG_ParseBinFields@@YAXPEAUD2BinFileStrc@@PEAUD2BinFieldStrc@@PEADII@Z")
 #pragma comment(linker, "/alternatename:?FOG_SOCKET_Connect@@YAPEAUFSafeSock@@PEAXHP6AX0@Z00@Z=?FOG_SOCKET_Connect@@YAPEAUFSafeSock@@PEADHP6AKPEAX@Z1PEBD@Z")
 #pragma comment(linker, "/alternatename:?FOG_SOCKET_GetError@@YAXPEAUFSafeSock@@PEAH1@Z=?FOG_SOCKET_GetError@@YAHPEAUFSafeSock@@PEAK1@Z")
@@ -282,7 +281,6 @@ extern "C" __declspec(noreturn) void __cdecl iblis_unreachable_emit() { __fastfa
 #pragma comment(linker, "/alternatename:?INVENTORY_CanItemBePlaced@@YAHPEAUD2InventoryStrc@@PEAUD2UnitStrc@@HHHPEAH2E@Z=?INVENTORY_CanItemBePlaced@@YAHPEAUD2InventoryStrc@@PEAUD2UnitStrc@@HHHPEAPEAU2@PEAIE@Z")
 #pragma comment(linker, "/alternatename:?INVENTORY_GetCorpseCount@@YAIPEAUD2InventoryStrc@@@Z=?INVENTORY_GetCorpseCount@@YAHPEAUD2InventoryStrc@@@Z")
 #pragma comment(linker, "/alternatename:?INVENTORY_GetDirectionDelta@@YAXEPEAI0@Z=?INVENTORY_GetDirectionDelta@@YAXEPEAH0@Z")
-#pragma comment(linker, "/alternatename:?INVENTORY_GetUnitGUIDFromCorpse@@YAHPEAUD2CorpseStrc@@@Z=?SKILLS_GetFirstSkillFromSkillList@@YAPEAUD2SkillStrc@@PEAUD2SkillListStrc@@@Z")
 #pragma comment(linker, "/alternatename:?INVENTORY_GetUseableItemFromBeltSlot@@YAHPEAUD2InventoryStrc@@PEAUD2UnitStrc@@HPEAH@Z=?INVENTORY_GetUseableItemFromBeltSlot@@YAHPEAUD2InventoryStrc@@PEAUD2UnitStrc@@HPEAPEAU2@@Z")
 #pragma comment(linker, "/alternatename:?INVENTORY_OnBodyLocChanged@@YAX_JH@Z=?INVENTORY_OnBodyLocChanged@@YAXPEAUD2InventoryStrc@@H@Z")
 #pragma comment(linker, "/alternatename:?INV_SendPacket67@@YAXPEBDH@Z=?INV_SendPacket67@@YAXPEBD@Z")
@@ -383,9 +381,7 @@ extern "C" __declspec(noreturn) void __cdecl iblis_unreachable_emit() { __fastfa
 #pragma comment(linker, "/alternatename:?SKILLS_AuraCallback_ApplyCurse@@YAHPEAUD2UnitStrc@@PEAX@Z=?SKILLS_AuraCallback_ApplyCurse@@YAHPEAUD2UnitStrc@@PEAUD2UnkNecSkillStrc@@@Z")
 #pragma comment(linker, "/alternatename:?SKILLS_GetSkillLevel@@YAHPEAUD2UnitStrc@@PEAXH@Z=?SKILLS_GetSkillLevel@@YAHPEAUD2UnitStrc@@PEAUD2SkillStrc@@H@Z")
 #pragma comment(linker, "/alternatename:?SKILLS_ScanArea@@YAXPEAUD2UnitStrc@@HHHHP6AHPEAX0@Z1H@Z=?SKILLS_ScanArea@@YAXPEAUD2UnitStrc@@HHHHP6AHPEAUD2AreaScanStrc@@0@ZPEAXH@Z")
-#pragma comment(linker, "/alternatename:?SKILLS_StartSkillAtPos@@YAHPEAUD2UnitStrc@@PEAUD2SkillRefStrc@@@Z=?SKILLS_StartSkillAtPos@@YAHPEAUD2UnitStrc@@PEAUD2ClientSkillArgsStrc@@@Z")
 #pragma comment(linker, "/alternatename:?SKILLS_StartSkillAtPos@@YAXPEAUD2UnitStrc@@PEAUD2MonCommandStrc@@@Z=?SKILLS_StartSkillAtPos@@YAHPEAUD2UnitStrc@@PEAUD2ClientSkillArgsStrc@@@Z")
-#pragma comment(linker, "/alternatename:?SKILLS_StartSkillOnUnit@@YAHPEAUD2UnitStrc@@PEAUD2SkillRefStrc@@@Z=?SKILLS_StartSkillOnUnit@@YAHPEAUD2UnitStrc@@PEAUD2ClientSkillArgsStrc@@@Z")
 #pragma comment(linker, "/alternatename:?SKILLS_StartSkillOnUnit@@YAXPEAUD2UnitStrc@@PEAUD2MonCommandStrc@@@Z=?SKILLS_StartSkillOnUnit@@YAHPEAUD2UnitStrc@@PEAUD2ClientSkillArgsStrc@@@Z")
 #pragma comment(linker, "/alternatename:?SKILLS_SwapSkillListLight@@YAPEAUD2R01LightStrc@@PEAUD2UnitStrc@@PEAX@Z=?SKILLS_SwapSkillListLight@@YAPEAXPEAUD2UnitStrc@@PEAX@Z")
 #pragma comment(linker, "/alternatename:?SMACK_Create@@YAPEAUD2WinControlStrc@@HHHH_J@Z=?SMACK_Create@@YAPEAUD2WinSmackStrc@@HHHHP6AHPEAUSMSGHANDLER_PARAMS@@@Z@Z")
@@ -868,7 +864,6 @@ extern "C" __declspec(noreturn) void __cdecl iblis_unreachable_emit() { __fastfa
 #pragma comment(linker, "/alternatename:ITEMS_SetItemCell=?ITEMS_SetItemCell@@YAXPEAUD2UnitStrc@@H@Z")
 #pragma comment(linker, "/alternatename:ITEMS_SetItemFlag=?ITEMS_SetItemFlag@@YAXPEAUD2UnitStrc@@IH@Z")
 #pragma comment(linker, "/alternatename:ITEMS_SetOrRemoveFlag=?ITEMS_SetOrRemoveFlag@@YAXPEAHHH@Z")
-#pragma comment(linker, "/alternatename:MISSILE_GetTotalFrames=?MISSILE_GetTotalFrames@@YAHPEAUD2UnitStrc@@@Z")
 #pragma comment(linker, "/alternatename:MISSMODE_SrvDo37_Unused=?MISSMODE_SrvDo37_CreateTimedSubmissiles@@YAHPEAUD2GameStrc@@PEAUD2UnitStrc@@@Z")
 #pragma comment(linker, "/alternatename:MISSMODE_SrvHit05_Unused=?MISSMODE_SrvHit05_CreateRadialSubmissiles@@YAHPEAUD2GameStrc@@PEAUD2UnitStrc@@1@Z")
 #pragma comment(linker, "/alternatename:MISSMODE_SrvHit06_Unused=?MISSMODE_SrvHit06_SpawnMonster@@YAHPEAUD2GameStrc@@PEAUD2UnitStrc@@1@Z")

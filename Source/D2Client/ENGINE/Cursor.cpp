@@ -64,7 +64,6 @@ struct D2CelFileStrc;
 
 extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 0x00681EF0
 
-D2CelFileStrc* gpCursorCel;        // 0x007A6AD8
 
 struct D2UnitStrc;
 
@@ -403,7 +402,7 @@ void __cdecl CURSOR_DrawCursorCel()
 {
     D2GfxDataStrc tContext;
     memset(&tContext, 0, sizeof(tContext));
-    tContext.pCelFile = gpCursorCel;
+    tContext.pCelFile = gapCursorCels[6];
     tContext.nFrame = gnCursorAnimFrame;
     const int nX = gnCursorX + gnCursorOffsetX;
     const int nY = gnCursorY + 0x21;

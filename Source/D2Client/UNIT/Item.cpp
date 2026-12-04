@@ -193,7 +193,7 @@ extern "C" int gnTable_00727A28[5]; // 0x00727A28
 
 extern "C" unsigned int gnTableCount; // 0x00727A3C
 
-extern "C" unsigned int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pUnit, unsigned int dwMask, unsigned int dwUnused3, unsigned int dwUnused4); // 0x006280A0
+int __stdcall ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int nLine, const char* szFile); // 0x006280A0
 
 void __stdcall INVENTORY_OnBodyLocChanged(int nUnused1, int nUnused2); // 0x0063BE30
 
@@ -1261,10 +1261,10 @@ void __fastcall ITEM_UpdateItemStat(unsigned int nA, unsigned char nB, unsigned 
     if ((int)nD <= 0)
         return;
 
-    if (ITEMS_CheckItemFlag(pItem, 4, 0xA38, (unsigned int)".\\UNIT\\Item.cpp"))
+    if (ITEMS_CheckItemFlag(pItem, 4, 0xA38, ".\\UNIT\\Item.cpp"))
         ITEMS_SetItemFlag(pItem, 4, 0);
 
-    if (ITEMS_CheckItemFlag(pItem, 0x4000, 0xA3C, (unsigned int)".\\UNIT\\Item.cpp"))
+    if (ITEMS_CheckItemFlag(pItem, 0x4000, 0xA3C, ".\\UNIT\\Item.cpp"))
         ITEMS_SetItemFlag(pItem, 0x4000, 0);
 }
 
@@ -1460,7 +1460,7 @@ void __fastcall ITEM_RemoveEquippedItems(D2UnitStrc* pUnit)
             if (pUnit->dwUnitType == UNIT_PLAYER)
                 INVENTORY_GetLeftHandWeapon(pUnit->pInventory);
 
-            if (!ITEMS_CheckItemFlag(pRemoved, 0x100, 0x96, (unsigned int)".\\UNIT\\Item.cpp"))
+            if (!ITEMS_CheckItemFlag(pRemoved, 0x100, 0x96, ".\\UNIT\\Item.cpp"))
                 STATLIST_ExpireUnitStatlist(pUnit, pRemoved);
 
             ITEM_RefreshEquippedItems(pUnit);

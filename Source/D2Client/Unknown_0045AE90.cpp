@@ -267,13 +267,13 @@ struct D2ClientUnitPointStrc
     D2ClientUnitPointStrc* pNext;
 };
 
-void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, unsigned int* pnNumRooms); // 0x00619790
+void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, int* pnNumRooms); // 0x00619790
 
 // 0x0045B0B0
 void __fastcall VIEW_DrawRoomUnitBoxes(D2ActiveRoomStrc* pRoom)
 {
     D2ActiveRoomStrc** ppRoomList;
-    unsigned int nNumRooms;
+    int nNumRooms;
     DUNGEON_GetAdjacentRoomsListFromRoom(pRoom, &ppRoomList, &nNumRooms);
     for (unsigned int i = 0; i < nNumRooms; ++i)
     {
@@ -380,7 +380,7 @@ void __stdcall AUTOMAP_DrawUnitTileRect(D2UnitStrc* pUnit)
 void __cdecl AUTOMAP_DrawRoomTileRects()
 {
     D2ActiveRoomStrc** ppRoomList;
-    unsigned int nNumRooms;
+    int nNumRooms;
     D2ActiveRoomStrc* pRoom = CUNIT_GetPlayerRoom();
     if (pRoom)
     {

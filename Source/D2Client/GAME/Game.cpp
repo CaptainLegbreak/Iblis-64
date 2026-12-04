@@ -1374,7 +1374,7 @@ void __cdecl GAME_DrawEndGameCharInfo(); // 0x0044E5A0
 
 int __fastcall GAME_GetCenteredTextX(unsigned short nStringIndex, int nCenterX); // 0x0044D390
 
-void __stdcall D2CMPLoadProjectRecord(D2TileLibraryHeaderStrc** ppLibrary, const char* szFilePath); // 0x00600790
+D2TileLibraryHeaderStrc* __stdcall D2CMPLoadProjectRecord(D2TileLibraryHeaderStrc** ppLibrary, const char* szFilePath); // 0x00600790
 
 void __fastcall MSG_SetProgress(int nValue, int nDivisor); // 0x00478130
 

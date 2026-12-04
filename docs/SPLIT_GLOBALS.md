@@ -4,7 +4,11 @@ The source labels every global with its 1.14d address (`int gnFoo; // 0x007A6AD8
 Where the source defines two variables at one address, 1.14d has one: the code that writes one copy and the code that
 reads the other no longer meet. These bugs look like "a button that does nothing" or "a pointer that's always null".
 Two of them reached the user first: the help screen's Close button (0042-help-close) and the scroll of identify
-crash (0043-cursor-cel).
+crash (0043-cursor-cel, since fixed in Codex).
+
+Codex is fixing them at the source (tools/split_globals.py is in Codex too). At f16449d (#575) it had joined 7: the
+cursor cel, the message-record chunk, the urn cluster count, character select's selection, the two expansion flags
+and the frame rate. On the synced source the tool reports 73.
 
     python3 tools/split_globals.py --x64        # the patched x64 tree (x64/tree/Source)
     python3 tools/split_globals.py Source       # the synced source
@@ -23,7 +27,7 @@ note), for any that are checked and left as they are.
 
 ## The fix: x64/patches/0044-split-globals
 
-0044 joins every split the tool found on x64 (63 addresses, 30 files) into one variable under `_WIN64`. The copy
+0044 joins every split the tool still finds on x64 (58 addresses, 26 files at Codex f16449d) into one variable under `_WIN64`. The copy
 that keeps the definition is the one with an initializer (1.14d's data), else a non-`static` one. A `static` that
 keeps the definition becomes global. Each other copy becomes `extern` and a `#define` to the kept name if its name
 differs. Where its type differs too (one case: the weather particle array), it's a cast of the kept variable to its

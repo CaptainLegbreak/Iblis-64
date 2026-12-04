@@ -160,7 +160,6 @@ Source/D2Client/ENGINE/Cursor.cpp ?gnCursorOffsetX@@3HA 007A6AB4
 Source/D2Client/ENGINE/Cursor.cpp ?gnCursorState@@3HA 007A6AF0
 Source/D2Client/ENGINE/Cursor.cpp ?gnCursorX@@3HA 007A6AB0
 Source/D2Client/ENGINE/Cursor.cpp ?gnCursorY@@3HA 007A6AAC
-Source/D2Client/ENGINE/Cursor.cpp ?gpCursorCel@@3PAUD2CelFileStrc@@A 007A6AD8
 Source/D2Client/ENGINE/Cursor.cpp ?gpCursorItem@@3PAUD2UnitStrc@@A 007A6ABC
 Source/D2Client/ENGINE/Cursor.cpp ?gwGlobal_007A6AE4@@3GA 007A6AE4
 Source/D2Client/ENGINE/Gfx.cpp ?gaPlayerGfxCache@@3PAUD2MonGfxCacheStrc@@A 007A7490
@@ -296,7 +295,6 @@ Source/D2Client/GAME/Record.cpp ?gbRecordPlaying@@3HA 007A2788
 Source/D2Client/GAME/Record.cpp ?gnRecordInitSeed@@3HA 007A2778
 Source/D2Client/GAME/Record.cpp ?gnRecordPos@@3HA 007A2784
 Source/D2Client/GAME/Record.cpp ?gnReplayEndTick@@3HA 007A2774
-Source/D2Client/GAME/Record.cpp ?gpMsgRecordChunk@@3PAUD2MsgRecordChunkStrc@@A 0070F7A0
 Source/D2Client/GAME/Record.cpp ?gtMsgRecordChunkFirst@@3UD2MsgRecordChunkStrc@@A 007A0818
 Source/D2Client/GAME/Record.cpp ?sgtReadFileHeader@@3UD2RecordHeaderStrc@@A 007A2768
 Source/D2Client/GAME/Roster.cpp ?gpRosterGroups@@3PAUD2RosterGroupStrc@@A 007BB5C8
@@ -4115,8 +4113,6 @@ _gData_0070F378 0070F378
 ??_R0?AV?$TSHashTableReuse@USGAMEDATA@@VHASHKEY_NONE@@$0A@@@@8 0070F630
 ??_R0?AV?$TSExportTableSimple@USGAMEDATA@@PAUHSGAMEDATA__@@$0A@@@@8 0070F678
 ??_R0?AV?$TSExportTableSync@USGAMEDATA@@PAUHSGAMEDATA__@@PAUHSGAMEDATALOCK__@@VCCritSect@@$0A@@@@8 0070F6C0
-?gpMsgRecordChunk_0070F7A0@@3PAUD2MsgRecordChunkStrc@@A 0070F7A0
-_gpMsgRecordChunk$r43 0070F7A0
 ?gbClientAppActive@@3HA 0070F7E0
 ?gaWindowMsgHandlers@@3PAUD2MsgHandlerEntryStrc@@A 0070F7E4
 _gData_0070F818 0070F818
@@ -4750,8 +4746,6 @@ _gData_00731B30 00731B30
 ?gnBasketClusterIds@@3PAHA 00731D80
 ?gnCasketClusterIdCount@@3HA 00731D88
 ?gnCasket6ClusterIdCount@@3HA 00731D8C
-?gnCount_00731D90@@3HA 00731D90
-_gnUrnClusterIdCount$r275 00731D90
 ?gnMummyCoffinClusterIdCount@@3HA 00731D94
 ?gnBasketClusterIdCount@@3HA 00731D98
 _gData_00731D9C 00731D9C
@@ -5232,6 +5226,8 @@ _gData_0074C5C8 0074C5C8
 ?gbIsPlatformNT@@3HA 0074F0CC
 ?gbErrorMgrInit@@3HA 0074F0D0
 ?gnSourcePrefixLength@@3HA 0074F0D4
+?gbExpansionMpq@@3HA 0074F0D8
+?gbExpansionChecked@@3HA 0074F0DC
 ?gdwRegValue@@3KA 0074F0E0
 ?gtPoolManager@@3UD2PoolDirectoryStrc@@A 0074F0E8
 ?gnAsyncDataPostponeCount@@3HA 0075AF8C
@@ -6054,7 +6050,6 @@ _gnAutomapOffsetY$r88 007A519C
 ?gbNoPickup@@3HA 007A6A90
 ?gbSelectionRectValid@@3HA 007A6A9C
 ?gpHoverRoom@@3PAUD2ActiveRoomStrc@@A 007A6AA4
-?gpCursorCel@@3PAUD2CelFileStrc@@A 007A6AD8
 ?gnPacketBytes@@3HA 007A6AF4
 ?gnSentBytes@@3HA 007A6AF8
 ?gnPacketBlocks@@3HA 007A6AFC

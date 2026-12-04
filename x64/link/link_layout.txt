@@ -158,7 +158,6 @@ Source/D2Client/ENGINE/Cursor.cpp ?gnCursorOffsetX@@3HA 007A6AB4
 Source/D2Client/ENGINE/Cursor.cpp ?gnCursorState@@3HA 007A6AF0
 Source/D2Client/ENGINE/Cursor.cpp ?gnCursorX@@3HA 007A6AB0
 Source/D2Client/ENGINE/Cursor.cpp ?gnCursorY@@3HA 007A6AAC
-Source/D2Client/ENGINE/Cursor.cpp ?gpCursorCel@@3PEAUD2CelFileStrc@@EA 007A6AD8
 Source/D2Client/ENGINE/Cursor.cpp ?gpCursorItem@@3PEAUD2UnitStrc@@EA 007A6ABC
 Source/D2Client/ENGINE/Cursor.cpp ?gwGlobal_007A6AE4@@3GA 007A6AE4
 Source/D2Client/ENGINE/Gfx.cpp ?gaPlayerGfxCache@@3PAUD2MonGfxCacheStrc@@A 007A7490
@@ -166,7 +165,9 @@ Source/D2Client/ENGINE/Gfx.cpp ?gabHealthBarColors@@3PAEA 007A890C
 Source/D2Client/ENGINE/Gfx.cpp ?gabRowTable@@3PAY0BAA@EA 007B5C10
 Source/D2Client/ENGINE/Gfx.cpp ?gbCharArchiveLoaded@@3HA 007A8928
 Source/D2Client/ENGINE/Gfx.cpp ?gbHealthBarColorsInit@@3HA 007A8924
+Source/D2Client/ENGINE/Gfx.cpp ?gbLightningEnabled@@3HA 007A8A08
 Source/D2Client/ENGINE/Gfx.cpp ?gbPreloadForce@@3HA 007A8920
+Source/D2Client/ENGINE/Gfx.cpp ?gbSnowWeather@@3HA 007A8A18
 Source/D2Client/ENGINE/Gfx.cpp ?gdwLastPreloadTick@@3HA 007A8910
 Source/D2Client/ENGINE/Gfx.cpp ?gnChatHistoryCursor@@3HA 007BB5D8
 Source/D2Client/ENGINE/Gfx.cpp ?gnCofMemoryUsed@@3HA 007A8918
@@ -175,6 +176,7 @@ Source/D2Client/ENGINE/Gfx.cpp ?gnPhaseLeft@@3IA 007A8A3C
 Source/D2Client/ENGINE/Gfx.cpp ?gnPhaseMax@@3IA 007A89C0
 Source/D2Client/ENGINE/Gfx.cpp ?gnPhaseTotal@@3IA 007A8A38
 Source/D2Client/ENGINE/Gfx.cpp ?gpPoolBlock@@3PEAUD2MonGfxCacheStrc@@EA 007A80FC
+Source/D2Client/ENGINE/Gfx.cpp ?gpWeatherParticles@@3PEAUD2WeatherStrc@@EA 007A8A04
 Source/D2Client/ENGINE/Gfx.cpp ?gtGlobalHashedFile@@3UD2HashedFileStrc@@A 007A78F0
 Source/D2Client/ENGINE/Gfx.cpp ?gtUnitGfxHashedFile@@3UD2HashedFileStrc@@A 007A8100
 Source/D2Client/ENGINE/GfxUtil.cpp ?gaClassTokens@@3PAIA 007C89C0
@@ -294,14 +296,16 @@ Source/D2Client/GAME/Record.cpp ?gbRecordPlaying@@3HA 007A2788
 Source/D2Client/GAME/Record.cpp ?gnRecordInitSeed@@3HA 007A2778
 Source/D2Client/GAME/Record.cpp ?gnRecordPos@@3HA 007A2784
 Source/D2Client/GAME/Record.cpp ?gnReplayEndTick@@3HA 007A2774
-Source/D2Client/GAME/Record.cpp ?gpMsgRecordChunk@@3PEAUD2MsgRecordChunkStrc@@EA 0070F7A0
 Source/D2Client/GAME/Record.cpp ?gtMsgRecordChunkFirst@@3UD2MsgRecordChunkStrc@@A 007A0818
 Source/D2Client/GAME/Record.cpp ?sgtReadFileHeader@@3UD2RecordHeaderStrc@@A 007A2768
 Source/D2Client/GAME/Roster.cpp ?gpRosterGroups@@3PEAUD2RosterGroupStrc@@EA 007BB5C8
 Source/D2Client/GAME/Roster.cpp ?gpStoredUnits2@@3PEAUD2StoredUnitRecordStrc@@EA 007BB5C4
 Source/D2Client/GAME/Roster.cpp ?gpStoredUnits@@3PEAUD2StoredUnitRecordStrc@@EA 007BB5C0
 Source/D2Client/GAME/RosterPets.cpp ?gbPanelButtonDown@@3HA 007BCE90
+Source/D2Client/GAME/RosterPets.cpp ?gbPopupDismissed@@3HA 007A5254
+Source/D2Client/GAME/RosterPets.cpp ?gbPopupMouseDown@@3HA 007A5248
 Source/D2Client/GAME/RosterPets.cpp ?gbRedraw@@3HA 007C0280
+Source/D2Client/GAME/RosterPets.cpp ?gnImeState@@3HA 007BB5F0
 Source/D2Client/GAME/RosterPets.cpp ?gpRosterPets@@3PEAUD2RosterPetStrc@@EA 007BB5BC
 Source/D2Client/GAME/SCmd.cpp ?gdwUnloadCompleteTick@@3HA 007A0524
 Source/D2Client/GAME/SCmd.cpp ?gnLargePacketBlocks@@3HA 007A6B04
@@ -358,10 +362,8 @@ Source/D2Client/GAME/View.cpp ?gnHelpShadeColor@@3EA 007BEEF8
 Source/D2Client/GAME/View.cpp ?gnLifeColorHigh@@3EA 007BEED0
 Source/D2Client/GAME/View.cpp ?gnLifeColorLow@@3EA 007BEED2
 Source/D2Client/GAME/View.cpp ?gnLifeColorMid@@3EA 007BEED1
+Source/D2Client/GAME/View.cpp ?gnPetIconPopupState@@3HA 007BEECC
 Source/D2Client/GAME/View.cpp ?gnSummitScroll@@3HA 007B9568
-Source/D2Client/GAME/View.cpp ?gnViewEffectFadeIn@@3HA 007B8D14
-Source/D2Client/GAME/View.cpp ?gnViewEffectFadeOut@@3HA 007B8D1C
-Source/D2Client/GAME/View.cpp ?gnViewEffectHold@@3HA 007B8D18
 Source/D2Client/GAME/View.cpp ?gnViewShiftX@@3HA 007B9538
 Source/D2Client/GAME/View.cpp ?gnViewShiftY@@3HA 007B8D20
 Source/D2Client/GAME/View.cpp ?gpBeltItemB@@3_JA 007BEFAC
@@ -409,16 +411,12 @@ Source/D2Client/UI/CmdTbl.cpp ?gnHotkeyMode@@3HA 007A7418
 Source/D2Client/UI/CmdTbl.cpp ?gpfnXButton2UpCommand@@3P6AXXZEA 007A6F8C
 Source/D2Client/UI/CmdTbl.cpp ?gtHotkeys_007A6F90@@3PAUD2HotkeyStrc@@A 007A6F90
 Source/D2Client/UI/CmdTbl.cpp ?gwszKeyText_007A741C@@3PAUUnicode@@A 007A741C
-Source/D2Client/UI/Hireables.cpp ?gbHelpButtonPressed@@3HA 007BEF04
-Source/D2Client/UI/Hireables.cpp ?gbHelpCloseButtonDown@@3HA 007BEEFC
 Source/D2Client/UI/Hireables.cpp ?gbHelpUiOpened@@3HA 007BEF00
 Source/D2Client/UI/Hireables.cpp ?gbPopupPending@@3HA 007BEEE0
 Source/D2Client/UI/Hireables.cpp ?gbPopupShown@@3HA 007BEEDC
 Source/D2Client/UI/Hireables.cpp ?gdwPopupTick@@3HA 007BEEE8
 Source/D2Client/UI/Hireables.cpp ?gdwShowHpText_007BEFDC@@3KA 007BEFDC
 Source/D2Client/UI/Hireables.cpp ?gdwShowMpText_007BEFE0@@3KA 007BEFE0
-Source/D2Client/UI/Hireables.cpp ?gnPetIconPopupState@@3HA 007BEECC
-Source/D2Client/UI/Hireables.cpp ?gnPopupX@@3HA 007BEED4
 Source/D2Client/UI/Hireables.cpp ?gnPopupY@@3HA 007BEED8
 Source/D2Client/UI/Hireables.cpp ?gpArrowCel@@3PEAXEA 007BEF78
 Source/D2Client/UI/Hireables.cpp ?gpBtnCel@@3PEAXEA 007BEF7C
@@ -511,7 +509,6 @@ Source/D2Client/UI/chat.cpp ?gbChatInputOpen@@3EA 007BB5E1
 Source/D2Client/UI/chat.cpp ?gbImeOpen@@3EA 007BB5E0
 Source/D2Client/UI/chat.cpp ?gdwBlinkTick@@3KA 007BC890
 Source/D2Client/UI/chat.cpp ?gnChatCaret@@3IA 007BB5E8
-Source/D2Client/UI/chat.cpp ?gnImeState@@3HA 007BB5F0
 Source/D2Client/UI/chat.cpp ?gnLanguageId@@3HA 007BB5DC
 Source/D2Client/UI/chat.cpp ?gpImeCandidateList@@3PEAUCANDIDATELIST@@EA 007BB5F4
 Source/D2Client/UI/chat.cpp ?gwChatHistoryCount@@3GA 007BB5E4
@@ -615,10 +612,8 @@ Source/D2Client/UI/inv.cpp ?gtTradePage2Rect@@3UD2InvRectStrc@@A 007BCA90
 Source/D2Client/UI/inv.cpp ?gtTrophyCaseGrid@@3UD2InventoryGridInfoStrc@@A 007BCA50
 Source/D2Client/UI/inv.cpp ?gtTrophyCaseRect@@3UD2InvRectStrc@@A 007BCAC8
 Source/D2Client/UI/inv.cpp ?gwszRecipeScrollText@@3PAUUnicode@@A 007BCEA8
-Source/D2Client/UI/inv_0048DD90.cpp ?gRequest@@3HA 007BCC0C
 Source/D2Client/UI/inv_0048DD90.cpp ?gaCompGrids@@3PAUD2InvCompGridStrc@@A 007BCC58
 Source/D2Client/UI/inv_0048DD90.cpp ?gbHoverInGrid@@3HA 007BCBE4
-Source/D2Client/UI/inv_0048DD90.cpp ?gbTradeFlag@@3HA 007BCE28
 Source/D2Client/UI/inv_0048DD90.cpp ?gbWeaponSwitch@@3HA 007BCC4C
 Source/D2Client/UI/inv_0048DD90.cpp ?gnPanelOffsetX@@3HA 007A2858
 Source/D2Client/UI/inv_0048DD90.cpp ?gnPanelOffsetY@@3HA 007A285C
@@ -761,6 +756,8 @@ Source/D2Client/UNIT/UnitSnd.cpp ?gnNeutralDelay@@3IA 007C88C0
 Source/D2Client/UNIT/UnitSnd.cpp ?gnNeutralTick@@3IA 007C88B8
 Source/D2Client/UNIT/UnitSnd.cpp ?gnSfxTick@@3IA 007C88BC
 Source/D2Client/Unknown_0044B400.cpp ?ghClientInstance@@3PEAXEA 007A0318
+Source/D2Client/Unknown_0044B400.cpp ?gnChunkExpected@@3HA 00799310
+Source/D2Client/Unknown_0044B400.cpp ?gnChunkPosition@@3HA 0079930C
 Source/D2Client/Unknown_0044B400.cpp ?gpfnMcpPacket08Callback@@3P6AXGPEAE@ZEA 007992F8
 Source/D2Client/Unknown_0044B400.cpp ?gpfnMcpPacket09Callback@@3P6AXGPEAE@ZEA 007992FC
 Source/D2Client/Unknown_0044B400.cpp ?gwMcpReplyRequestId@@3GA 00798F80
@@ -779,8 +776,6 @@ Source/D2Client/Unknown_00460420.cpp ?gbCinematicExpansion@@3HA 007A5238
 Source/D2Client/Unknown_00460420.cpp ?gbOkCancelAccepted@@3HA 007A5258
 Source/D2Client/Unknown_00460420.cpp ?gbOkCancelCancelled@@3HA 007A525C
 Source/D2Client/Unknown_00460420.cpp ?gbPopupCancelPressed@@3HA 007A5250
-Source/D2Client/Unknown_00460420.cpp ?gbPopupDismissed@@3HA 007A5254
-Source/D2Client/Unknown_00460420.cpp ?gbPopupMouseDown@@3HA 007A5248
 Source/D2Client/Unknown_00460420.cpp ?gbPopupOkPressed@@3HA 007A524C
 Source/D2Client/Unknown_00460420.cpp ?gpOkCancelButtonCel@@3PEAUD2CelFileStrc@@EA 007A5240
 Source/D2Client/Unknown_00460420.cpp ?gpPopupOkCelA@@3PEAUD2CelFileStrc@@EA 007A523C
@@ -801,13 +796,11 @@ Source/D2Client/Unknown_00472210.cpp ?gabParticleColorsDay@@3PAEA 007A8980
 Source/D2Client/Unknown_00472210.cpp ?gabParticleColorsNight@@3PAEA 007A89A4
 Source/D2Client/Unknown_00472210.cpp ?gabParticleColorsTwilight@@3PAEA 007A894C
 Source/D2Client/Unknown_00472210.cpp ?gabPeriodLightColors@@3PAEA 007A898C
-Source/D2Client/Unknown_00472210.cpp ?gbLightningEnabled@@3HA 007A8A08
 Source/D2Client/Unknown_00472210.cpp ?gbLightningFlash@@3HA 007A896C
 Source/D2Client/Unknown_00472210.cpp ?gbMudActive@@3HA 007A8A40
 Source/D2Client/Unknown_00472210.cpp ?gbPhaseActive@@3HA 007A8A1C
 Source/D2Client/Unknown_00472210.cpp ?gbPhaseBusy@@3HA 007A8A20
 Source/D2Client/Unknown_00472210.cpp ?gbRainActive@@3HA 007A8A44
-Source/D2Client/Unknown_00472210.cpp ?gbSnowWeather@@3HA 007A8A18
 Source/D2Client/Unknown_00472210.cpp ?gbWeatherResetDone@@3HA 007A8A30
 Source/D2Client/Unknown_00472210.cpp ?gbWeatherSplash@@3HA 007A8A14
 Source/D2Client/Unknown_00472210.cpp ?gfPhaseLevel@@3MA 007A89A0
@@ -827,7 +820,6 @@ Source/D2Client/Unknown_00472210.cpp ?gnWindAngleMax@@3HA 007A8998
 Source/D2Client/Unknown_00472210.cpp ?gnWindAngleMin@@3HA 007A89D8
 Source/D2Client/Unknown_00472210.cpp ?gnWindCountdown@@3HA 007A89E4
 Source/D2Client/Unknown_00472210.cpp ?gpWeatherBubbles@@3PEAUD2DataArrayStrc@@EA 007A8A00
-Source/D2Client/Unknown_00472210.cpp ?gpWeatherParticles@@3PEAUD2DataArrayStrc@@EA 007A8A04
 Source/D2Client/Unknown_00472210.cpp ?gpWeatherSplashes@@3PEAUD2DataArrayStrc@@EA 007A89FC
 Source/D2Client/Unknown_00472210.cpp ?gtBubbleCels@@3UD2WeatherLayerStateStrc@@A 007A893C
 Source/D2Client/Unknown_00472210.cpp ?gtSplashCels@@3UD2WeatherLayerStateStrc@@A 007A89B0
@@ -1184,6 +1176,8 @@ Source/D2Game/GAME/Clients.cpp ?gSrvClientListByNameLock@@3UD2CriticalSectionStr
 Source/D2Game/GAME/Clients.cpp ?gbClientListInitialized@@3HA 008846D8
 Source/D2Game/GAME/Clients.cpp ?gbUnitProxyItemCacheInitialized@@3PAEA 00883E88
 Source/D2Game/GAME/Clients.cpp ?gnAdminConnectionCount@@3JA 00883D64
+Source/D2Game/GAME/Clients.cpp ?gnPeakMemoryUsageInLast10s@@3IA 00883D48
+Source/D2Game/GAME/Clients.cpp ?gnPreviousMemUsageTick@@3IA 00883D68
 Source/D2Game/GAME/Clients.cpp ?gpClientList@@3PAPEAUD2ClientStrc@@A 008842A8
 Source/D2Game/GAME/Clients.cpp ?gpClientListByName@@3PAPEAUD2ClientStrc@@A 00883EA8
 Source/D2Game/GAME/Game.cpp ?gGameListLock@@3UD2CriticalSectionStrc@@A 00882D18
@@ -1192,14 +1186,11 @@ Source/D2Game/GAME/Game.cpp ?gdwGlobal_00882D14@@3HA 00882D14
 Source/D2Game/GAME/Game.cpp ?gdwLastClientsUpdateTick@@3KA 00883D5C
 Source/D2Game/GAME/Game.cpp ?gdwPlayerPos@@3KA 00883D4C
 Source/D2Game/GAME/Game.cpp ?gnAct@@3HA 00883D44
-Source/D2Game/GAME/Game.cpp ?gnFrameRate@@3HA 00731010
 Source/D2Game/GAME/Game.cpp ?gnGamesGUIDs@@3PA_JA 00882D38
 Source/D2Game/GAME/Game.cpp ?gnGlobal_00883D3C@@3HA 00883D3C
 Source/D2Game/GAME/Game.cpp ?gnGlobal_00883D40@@3HA 00883D40
 Source/D2Game/GAME/Game.cpp ?gnInitSeed@@3HA 00731004
 Source/D2Game/GAME/Game.cpp ?gnLastGamesUpdateTimeMs@@3HA 00883D58
-Source/D2Game/GAME/Game.cpp ?gnPeakMemoryUsageInLast10s@@3IA 00883D48
-Source/D2Game/GAME/Game.cpp ?gnPreviousMemUsageTick@@3IA 00883D68
 Source/D2Game/GAME/Game.cpp ?gnTargetMsPerFrame@@3HA 00883D60
 Source/D2Game/GAME/Game.cpp ?gpD2EventCallbackTable@@3PEAUD2ServerCallbackFunctions@@EA 00883D50
 Source/D2Game/GAME/Game.cpp ?gpGame@@3PEAUD2GameStrc@@EA 00882D34
@@ -1409,10 +1400,8 @@ Source/D2Glide/Src/glDebugFont.cpp ?gaGlideDebugFontTexAddr@@3PAHA 008800D8
 Source/D2Glide/Src/glDebugFont.cpp ?gaGlideDebugFontVertices@@3PAUD2GlideSpriteVertexStrc@@A 00880258
 Source/D2Glide/Src/glDebugFont.cpp ?gdwGlideDebugFontBkColor@@3KA 00880448
 Source/D2Glide/Src/glDebugFont.cpp ?gdwGlideDebugFontTextColor@@3KA 0072F2B0
-Source/D2Glide/Src/glDebugFont.cpp ?gnGlideDebugFontTmu@@3HA 00880450
 Source/D2Glide/Src/glDebugFont.cpp ?gpGlideDebugFontGlyphs@@3PEAEEA 0088044C
 Source/D2Glide/Src/glDebugFont.cpp ?gtGlideDebugFontTexInfo@@3UD2GrTexInfoStrc@@A 0072F2B4
-Source/D2Glide/Src/glPerspective.cpp ?gpnPerspectiveTable@@3PEAHEA 00880B6C
 Source/D2Glide/Src/glSmack.cpp ?gaGlideSmackVertices@@3PAUD2GlideSpriteVertexStrc@@A 00880B78
 Source/D2Glide/Src/glSmack.cpp ?gnGlideSmackTmu@@3HA 00880BF4
 Source/D2Glide/Src/glSmack.cpp ?gtGlideSmackTexInfoA@@3UD2GrTexInfoStrc@@A 0072F680
@@ -1482,6 +1471,7 @@ Source/D2Launch/Src/CharSel.cpp ?ganRowValues_007799FC@@3PAHA 007799FC
 Source/D2Launch/Src/CharSel.cpp ?gapRowControls@@3PAPEAUD2WinControlStrc@@A 00779A20
 Source/D2Launch/Src/CharSel.cpp ?gapRowControlsX@@3PAPEAXA 00779B40
 Source/D2Launch/Src/CharSel.cpp ?gbCharSelBusy@@3HA 00779DA0
+Source/D2Launch/Src/CharSel.cpp ?gbConnecting@@3HA 0077AC0C
 Source/D2Launch/Src/CharSel.cpp ?gbFlag_00779C6C@@3HA 00779C6C
 Source/D2Launch/Src/CharSel.cpp ?gbFlag_00779DD8@@3HA 00779DD8
 Source/D2Launch/Src/CharSel.cpp ?gbOverlaysEnabled@@3HA 007A289C
@@ -1510,7 +1500,6 @@ Source/D2Launch/Src/CharSel.cpp ?gpCharDescriptionText@@3PEAUD2WinControlStrc@@E
 Source/D2Launch/Src/CharSel.cpp ?gpCharList@@3PEAUD2LaunchCharEntryStrc@@EA 00779DBC
 Source/D2Launch/Src/CharSel.cpp ?gpCharNameText@@3PEAUD2WinControlStrc@@EA 00779B60
 Source/D2Launch/Src/CharSel.cpp ?gpCharSelCache@@3PEAUD2CharSelCacheStrc@@EA 00779DE8
-Source/D2Launch/Src/CharSel.cpp ?gpCharSelectText@@3PEAUD2WinControlStrc@@EA 00779DD4
 Source/D2Launch/Src/CharSel.cpp ?gpChatQueueTail@@3PEAUD2ChatMessageStrc@@EA 0077BDB0
 Source/D2Launch/Src/CharSel.cpp ?gpControl_007799D4@@3PEAUD2WinControlStrc@@EA 007799D4
 Source/D2Launch/Src/CharSel.cpp ?gpControl_007799EC@@3PEAUD2WinControlStrc@@EA 007799EC
@@ -1639,9 +1628,6 @@ Source/D2Launch/Src/MainMenus.cpp ?gpCreateNewCharImageCelFile@@3PEAUD2CelFileSt
 Source/D2Launch/Src/MainMenus.cpp ?gpCreatePasswordConfirmEdit@@3PEAUD2WinControlStrc@@EA 007795A8
 Source/D2Launch/Src/MainMenus.cpp ?gpCreatePasswordEdit@@3PEAUD2WinControlStrc@@EA 00779340
 Source/D2Launch/Src/MainMenus.cpp ?gpCreditsBckgCelFile@@3PEAUD2CelFileStrc@@EA 00779720
-Source/D2Launch/Src/MainMenus.cpp ?gpCreditsLeftList@@3PEAUD2WinControlStrc@@EA 0077995C
-Source/D2Launch/Src/MainMenus.cpp ?gpCreditsList@@3PEAUD2WinControlStrc@@EA 00779964
-Source/D2Launch/Src/MainMenus.cpp ?gpCreditsRightList@@3PEAUD2WinControlStrc@@EA 00779960
 Source/D2Launch/Src/MainMenus.cpp ?gpCursorOHandCelFile@@3PEAUD2CelFileStrc@@EA 0077971C
 Source/D2Launch/Src/MainMenus.cpp ?gpD2LogoBlackLeftCelFile@@3PEAUD2CelFileStrc@@EA 00779708
 Source/D2Launch/Src/MainMenus.cpp ?gpD2LogoBlackRightCelFile@@3PEAUD2CelFileStrc@@EA 00779710
@@ -1719,7 +1705,6 @@ Source/D2Launch/Src/MainMenus.cpp ?gpWideButtonBlank02CelFile@@3PEAUD2CelFileStr
 Source/D2Launch/Src/MainMenus.cpp ?gpWideButtonBlankCelFile@@3PEAUD2CelFileStrc@@EA 00779738
 Source/D2Launch/Src/MainMenus.cpp ?gpfnArchiveLoader2@@3PEAXEA 007798DC
 Source/D2Launch/Src/MainMenus.cpp ?gpfnArchiveLoader@@3PEAXEA 007798D8
-Source/D2Launch/Src/MainMenus.cpp ?gppSlots@@3PEAPEAUD2LaunchSlotStrc@@EA 00779988
 Source/D2Launch/Src/MainMenus.cpp ?gszEnteredName@@3PADA 00779C88
 Source/D2Launch/Src/MainMenus.cpp ?gszLastTcpIpAddress@@3PADA 007795F8
 Source/D2Launch/Src/MainMenus.cpp ?gszOldPassword@@3PADA 00779550
@@ -1736,8 +1721,6 @@ Source/D2Launch/Unknown_0042E5D0.cpp ?gpMediumSelButtonBlankCelFile@@3PEAUD2CelF
 Source/D2Launch/Unknown_0042E5D0.cpp ?gpPaFwSCelFile@@3PEAUD2CelFileStrc@@EA 007798C4
 Source/D2Launch/Unknown_0042E5D0.cpp ?gpTextBoxCelFile@@3PEAUD2CelFileStrc@@EA 007797BC
 Source/D2Launch/Unknown_004370B0.cpp ?gpPasswordOk@@3PEAUD2WinControlStrc@@EA 007799A4
-Source/D2Launch/Unknown_0043B7A0.cpp ?gbBattleNetConnected@@3HA 0077AC08
-Source/D2Launch/Unknown_0043B7A0.cpp ?gbConnecting@@3HA 0077AC0C
 Source/D2Launch/Unknown_0043B7A0.cpp ?gnLogonRetries@@3HA 0070CC4C
 Source/D2Launch/Unknown_0043B7A0.cpp ?gpFuncTable@@3PEAUD2ComInterfaceStrc@@EA 0077ABF0
 Source/D2MCPClient/Src/McpConnect.cpp ?ghConnectEvent@@3PEAXEA 007992EC
@@ -1748,8 +1731,6 @@ Source/D2MCPClient/Src/McpConnect.cpp ?gpMcpPacket@@3PEADEA 007992F4
 Source/D2MCPClient/Src/McpConnect.cpp ?gtThreadRecord@@3UD2LaunchThreadRecordStrc@@A 00798FB8
 Source/D2MCPClient/Unknown_0044A170.cpp ?gabChunkBuffer@@3PAEA 00799318
 Source/D2MCPClient/Unknown_0044A170.cpp ?gdwMcpGameHash@@3HA 00798F88
-Source/D2MCPClient/Unknown_0044A170.cpp ?gnChunkExpected@@3HA 00799310
-Source/D2MCPClient/Unknown_0044A170.cpp ?gnChunkPosition@@3HA 0079930C
 Source/D2MCPClient/Unknown_0044A170.cpp ?gnMcpGameToken@@3HA 00798FB0
 Source/D2MCPClient/Unknown_0044A170.cpp ?gszMcpGameServerIP@@3PADA 007992CC
 Source/D2MCPClient/Unknown_0044A170.cpp ?gwMcpRequestId@@3GA 00798F8C
@@ -1820,7 +1801,6 @@ Source/D2Multi/Src/ChatDlg.cpp ?gpChatLeftButtons1CelFile@@3PEAUD2CelFileStrc@@E
 Source/D2Multi/Src/ChatDlg.cpp ?gpChatLeftButtons2CelFile@@3PEAUD2CelFileStrc@@EA 0077BC30
 Source/D2Multi/Src/ChatDlg.cpp ?gpChatLeftButtonsCelFile@@3PEAUD2CelFileStrc@@EA 0077BC28
 Source/D2Multi/Src/ChatDlg.cpp ?gpChatQueueHead@@3PEAUD2ChatMessageStrc@@EA 0077BDAC
-Source/D2Multi/Src/ChatDlg.cpp ?gpChatQueueTail@@3PEAUD2ChatMessageStrc@@EA 0077BDB0
 Source/D2Multi/Src/ChatDlg.cpp ?gpChatRightButtonsCelFile@@3PEAUD2CelFileStrc@@EA 0077BC34
 Source/D2Multi/Src/ChatDlg.cpp ?gpChatRightTopButtonsCelFile@@3PEAUD2CelFileStrc@@EA 0077BC38
 Source/D2Multi/Src/ChatDlg.cpp ?gpChatTextBox@@3PEAUD2WinControlStrc@@EA 0077BD8C
@@ -1932,7 +1912,6 @@ Source/D2Multi/Src/ComCallback.cpp ?gdwLastRefresh@@3KA 00798CF0
 Source/D2Multi/Src/ComCallback.cpp ?gdwSelectionTick@@3IA 00798F4C
 Source/D2Multi/Src/ComCallback.cpp ?gnChannelEntries@@3HA 00798F3C
 Source/D2Multi/Src/ComCallback.cpp ?gnChannelUserCount@@3HA 00798F40
-Source/D2Multi/Src/ComCallback.cpp ?gnCounter@@3HA 00779DDC
 Source/D2Multi/Src/ComCallback.cpp ?gnSelectedLine@@3HA 0070EC1C
 Source/D2Multi/Src/ComCallback.cpp ?gpChannelUsers@@3PEAUD2MultiChannelUserStrc@@EA 00798F34
 Source/D2Multi/Src/ComCallback.cpp ?gpCharSelectText@@3PEAUD2WinControlStrc@@EA 00779DD4
@@ -2037,7 +2016,6 @@ Source/D2Sound/Unknown_00513BC0.cpp ?gnEaxVersion@@3HA 00881774
 Source/D2Sound/Unknown_00513BC0.cpp ?gp3DBuffer@@3PEAUD2DSound3DBufferStrc@@EA 00881740
 Source/D2Sound/Unknown_00513BC0.cpp ?gpDirectSound@@3PEAUD2DirectSoundStrc@@EA 00881768
 Source/D2Sound/Unknown_00513BC0.cpp ?gpEaxBuffer@@3PEAUD2DSoundBufferStrc@@EA 00881744
-Source/D2Sound/Unknown_00513BC0.cpp ?gpSoundChannel@@3PEAUD2SoundStrc@@EA 00881794
 Source/D2Sound/Unknown_00513BC0.cpp ?gpSoundObject@@3PEAUD2DSoundBufferStrc@@EA 00881748
 Source/D2Sound/Unknown_00513BC0.cpp ?gtDSCaps@@3UD2DSCaps@@A 008816E0
 Source/D2Win/Src/D2Comp.cpp ?gaItemWeaponClass@@3PAHA 0087E430
@@ -4288,9 +4266,6 @@ d2va_0070F56C 0070F56C
 ??_R0?AV?$TSHashTableReuse@USGAMEDATA@@VHASHKEY_NONE@@$0A@@@@8 0070F630
 ??_R0?AV?$TSExportTableSimple@USGAMEDATA@@PAUHSGAMEDATA__@@$0A@@@@8 0070F678
 ??_R0?AV?$TSExportTableSync@USGAMEDATA@@PAUHSGAMEDATA__@@PAUHSGAMEDATALOCK__@@VCCritSect@@$0A@@@@8 0070F6C0
-?gpMsgRecordChunk_0070F7A0@@3PEAUD2MsgRecordChunkStrc@@EA 0070F7A0
-_gpMsgRecordChunk$r43 0070F7A0
-d2va_0070F7A0 0070F7A0
 ?gbClientAppActive@@3HA 0070F7E0
 ?gaWindowMsgHandlers@@3PAUD2MsgHandlerEntryStrc@@A 0070F7E4
 gData_0070F818 0070F818
@@ -4950,9 +4925,6 @@ gData_00731B30 00731B30
 ?gnBasketClusterIds@@3PAHA 00731D80
 ?gnCasketClusterIdCount@@3HA 00731D88
 ?gnCasket6ClusterIdCount@@3HA 00731D8C
-?gnCount_00731D90@@3HA 00731D90
-_gnUrnClusterIdCount$r275 00731D90
-d2va_00731D90 00731D90
 ?gnMummyCoffinClusterIdCount@@3HA 00731D94
 ?gnBasketClusterIdCount@@3HA 00731D98
 gData_00731D9C 00731D9C
@@ -5440,6 +5412,8 @@ d2va_0074D88C 0074D88C
 ?gbIsPlatformNT@@3HA 0074F0CC
 ?gbErrorMgrInit@@3HA 0074F0D0
 ?gnSourcePrefixLength@@3HA 0074F0D4
+?gbExpansionMpq@@3HA 0074F0D8
+?gbExpansionChecked@@3HA 0074F0DC
 ?gdwRegValue@@3KA 0074F0E0
 ?gtPoolManager@@3UD2PoolDirectoryStrc@@A 0074F0E8
 ?gnAsyncDataPostponeCount@@3HA 0075AF8C
@@ -5737,9 +5711,9 @@ d2va_0077989C 0077989C
 ?gbGatewayFlag@@3HA 00779954
 d2va_00779954 00779954
 ?gpAddressEdit@@3PEAUD2WinControlStrc@@EA 00779958
-?gpCreditsLeftList@@3PEAUD2WinControlStrc@@EA 0077995C
-?gpCreditsRightList@@3PEAUD2WinControlStrc@@EA 00779960
-?gpCreditsList@@3PEAUD2WinControlStrc@@EA 00779964
+?gpCreditsLeftList@@3PAUD2WinControlStrc@@A 0077995C
+?gpCreditsRightList@@3PAUD2WinControlStrc@@A 00779960
+?gpCreditsList@@3PAUD2WinControlStrc@@A 00779964
 ?gpControl_00779968@@3PEAUD2WinControlStrc@@EA 00779968
 ?gnListPos@@3HA 0077996C
 ?gbPaletteBusy@@3HA 00779970
@@ -6194,6 +6168,7 @@ d2va_007A2774 007A2774
 ?gnRecordInitSeed@@3HA 007A2778
 d2va_007A2778 007A2778
 ?gbPlaybackRequested@@3HA 007A277C
+d2va_007A277C 007A277C
 ?gbRecordHandlerInstalled@@3HA 007A2780
 ?gnRecordPos@@3HA 007A2784
 ?gbRecordPlaying@@3HA 007A2788
@@ -6308,8 +6283,6 @@ d2va_007A5228 007A5228
 ?gbNoPickup@@3HA 007A6A90
 ?gbSelectionRectValid@@3HA 007A6A9C
 ?gpHoverRoom@@3PEAUD2ActiveRoomStrc@@EA 007A6AA4
-?gpCursorCel@@3PEAUD2CelFileStrc@@EA 007A6AD8
-d2va_007A6AD8 007A6AD8
 ?gnPacketBytes@@3HA 007A6AF4
 ?gnSentBytes@@3HA 007A6AF8
 ?gnPacketBlocks@@3HA 007A6AFC

@@ -109,7 +109,7 @@ extern "C" void* __cdecl memset(void* pDst, int nValue, unsigned int nSize); // 
 typedef D2UnitStrc* (__fastcall* OBJECTPOPULATEFN)(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, unsigned char nDensity, unsigned int nObjectId, unsigned short nProbability);
 
 extern OBJECTPOPULATEFN sgPopulateTable[10]; // 0x00731D00
-void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, unsigned int* pnNumRooms); // 0x00619790
+void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, int* pnNumRooms); // 0x00619790
 void __stdcall INVENTORY_GetItemSaveGfxInfo(D2UnitStrc* pUnit, unsigned char* pFirst, unsigned char* pSecond); // 0x0063E510
 #include "D2GameFuncs.h"
 #include "FogApi2.h"
@@ -601,14 +601,14 @@ static void __stdcall CLIENTS_ChangeRoom(D2ActiveRoomStrc* pRoom, D2ClientStrc* 
     int nAdjacentRooms = 0;
     if (pRoom)
     {
-        DUNGEON_GetAdjacentRoomsListFromRoom(pRoom, &ppAdjacentRooms, (unsigned int*)&nAdjacentRooms);
+        DUNGEON_GetAdjacentRoomsListFromRoom(pRoom, &ppAdjacentRooms, &nAdjacentRooms);
     }
 
     D2ActiveRoomStrc** ppClientAdjacentRooms = 0;
     int nClientAdjacentRooms = 0;
     if (pClientRoom)
     {
-        DUNGEON_GetAdjacentRoomsListFromRoom(pClientRoom, &ppClientAdjacentRooms, (unsigned int*)&nClientAdjacentRooms);
+        DUNGEON_GetAdjacentRoomsListFromRoom(pClientRoom, &ppClientAdjacentRooms, &nClientAdjacentRooms);
     }
 
     for (int i = 0; i < nAdjacentRooms; ++i)
@@ -786,7 +786,7 @@ void __fastcall CLIENTS_RefreshUnitsUpdateList(D2ClientStrc* ptClient, unsigned 
 {
     D2_ASSERT(ptClient->hRoom, 0x70B);
     D2ActiveRoomStrc** pAdjacentRoomsList;
-    unsigned int nNumRooms;
+    int nNumRooms;
     DUNGEON_GetAdjacentRoomsListFromRoom(ptClient->hRoom, &pAdjacentRoomsList, &nNumRooms);
     D2_ASSERT(pAdjacentRoomsList, 0x70D);
     D2UnitStrc* pPlayer = CLIENTS_GetPlayerFromClient(ptClient, 0);
@@ -997,7 +997,7 @@ void __fastcall CLIENTS_SendUnitIfOutsideAdjacentRooms(D2ClientStrc* pClient, D2
     D2ActiveRoomStrc* pClientRoom = pClient->hRoom;
     D2_ASSERT(pClientRoom, 2107);
     D2ActiveRoomStrc** ppRoomList;
-    unsigned int nNumRooms;
+    int nNumRooms;
     DUNGEON_GetAdjacentRoomsListFromRoom(pClientRoom, &ppRoomList, &nNumRooms);
     unsigned int i = 0;
     for (; i < nNumRooms; ++i)
@@ -1022,7 +1022,7 @@ void __fastcall CLIENTS_RemoveUnitIfNotAdjacent(D2ClientStrc* pClient, D2UnitStr
     D2_ASSERT(pClientRoom, 2137);
 
     D2ActiveRoomStrc** ppRoomList;
-    unsigned int nNumRooms;
+    int nNumRooms;
     DUNGEON_GetAdjacentRoomsListFromRoom(pClientRoom, &ppRoomList, &nNumRooms);
 
     unsigned int i = 0;

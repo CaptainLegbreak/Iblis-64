@@ -739,7 +739,7 @@ D2ActiveRoomStrc* gpHoverRoom;                                                  
 
 D2UnitStrc* __cdecl SELECT_GetSelectedUnit();                                                            // 0x00467A10
 
-void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, unsigned int* pnNumRooms); // 0x00619790
+void __stdcall DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc*** pppRoomList, int* pnNumRooms); // 0x00619790
 
 
 // 0x00467AC0
@@ -788,7 +788,7 @@ void __cdecl SELECT_UpdateHoverUnit()
 
     D2UnitStrc* pBest = 0;
     D2ActiveRoomStrc** ppRoomList;
-    unsigned int nNumRooms;
+    int nNumRooms;
     DUNGEON_GetAdjacentRoomsListFromRoom(pRoom, &ppRoomList, &nNumRooms);
     for (unsigned int i = 0; i < nNumRooms; ++i)
     {
