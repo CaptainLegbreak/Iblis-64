@@ -1,6 +1,6 @@
 diff -ruN a/Source/D2CMP/SRC/SpriteCache.cpp b/Source/D2CMP/SRC/SpriteCache.cpp
---- a/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-02 04:20:20.706996954 -0800
-+++ b/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-02 03:22:49.880463183 -0800
+--- a/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-04 11:50:41.967654005 -0800
++++ b/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-04 11:50:36.032142018 -0800
 @@ -274,7 +274,11 @@
  
  extern "C" { int gnValue_0088CB10; } // 0x0088CB10
@@ -14,8 +14,8 @@ diff -ruN a/Source/D2CMP/SRC/SpriteCache.cpp b/Source/D2CMP/SRC/SpriteCache.cpp
  // 0x005FE010
  void __stdcall D2CMPGetTileCacheHits(int* pnArg, int* pnCountB, int* pnCountA, int* pnHitPercent)
 diff -ruN a/Source/D2CMP/SRC/TileProjects.cpp b/Source/D2CMP/SRC/TileProjects.cpp
---- a/Source/D2CMP/SRC/TileProjects.cpp	2026-12-02 04:20:20.283416958 -0800
-+++ b/Source/D2CMP/SRC/TileProjects.cpp	2026-12-02 03:22:49.880676329 -0800
+--- a/Source/D2CMP/SRC/TileProjects.cpp	2026-12-04 11:50:41.712054862 -0800
++++ b/Source/D2CMP/SRC/TileProjects.cpp	2026-12-04 11:50:36.032639778 -0800
 @@ -4,7 +4,11 @@
  #include "D2CMPDecls.h"
  
@@ -29,8 +29,8 @@ diff -ruN a/Source/D2CMP/SRC/TileProjects.cpp b/Source/D2CMP/SRC/TileProjects.cp
  extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
  #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 diff -ruN a/Source/D2CMP/Unknown_006008D0.cpp b/Source/D2CMP/Unknown_006008D0.cpp
---- a/Source/D2CMP/Unknown_006008D0.cpp	2026-12-02 04:20:20.283651429 -0800
-+++ b/Source/D2CMP/Unknown_006008D0.cpp	2026-12-02 03:22:49.880954722 -0800
+--- a/Source/D2CMP/Unknown_006008D0.cpp	2026-12-04 11:50:41.712240965 -0800
++++ b/Source/D2CMP/Unknown_006008D0.cpp	2026-12-04 11:50:36.032853312 -0800
 @@ -33,7 +33,11 @@
  extern "C" char* __cdecl strcat(char* szDest, const char* szSource);
  unsigned char gaItemShiftMaps[9][105][256];                                                                 // 0x008ADBB8
@@ -44,8 +44,8 @@ diff -ruN a/Source/D2CMP/Unknown_006008D0.cpp b/Source/D2CMP/Unknown_006008D0.cp
  // 0x006008D0
  int __stdcall D2CMPIterateAllTiles(TILEFN pfnTile, void* pArg)
 diff -ruN a/Source/D2Client/GAME/Roster.cpp b/Source/D2Client/GAME/Roster.cpp
---- a/Source/D2Client/GAME/Roster.cpp	2026-12-02 04:20:20.546914034 -0800
-+++ b/Source/D2Client/GAME/Roster.cpp	2026-12-02 02:58:51.845081569 -0800
+--- a/Source/D2Client/GAME/Roster.cpp	2026-12-04 11:50:41.875027241 -0800
++++ b/Source/D2Client/GAME/Roster.cpp	2026-12-04 11:50:36.033093202 -0800
 @@ -403,7 +403,11 @@
          return pGroup;
      }
@@ -71,8 +71,8 @@ diff -ruN a/Source/D2Client/GAME/Roster.cpp b/Source/D2Client/GAME/Roster.cpp
              pGroup->pNext = gpRosterGroups;
              gpRosterGroups = pGroup;
 diff -ruN a/Source/D2Client/GAME/RosterPets.cpp b/Source/D2Client/GAME/RosterPets.cpp
---- a/Source/D2Client/GAME/RosterPets.cpp	2026-12-02 04:20:20.285991449 -0800
-+++ b/Source/D2Client/GAME/RosterPets.cpp	2026-12-02 03:22:49.876279487 -0800
+--- a/Source/D2Client/GAME/RosterPets.cpp	2026-12-04 11:50:41.714339301 -0800
++++ b/Source/D2Client/GAME/RosterPets.cpp	2026-12-04 11:50:36.033383066 -0800
 @@ -77,9 +77,17 @@
  
  static int gnImeState;                                                                               // 0x007BB5F0
@@ -92,8 +92,8 @@ diff -ruN a/Source/D2Client/GAME/RosterPets.cpp b/Source/D2Client/GAME/RosterPet
  
  static int gbRedraw;                                                                               // 0x007C0280
 diff -ruN a/Source/D2Client/GAME/SCmd.cpp b/Source/D2Client/GAME/SCmd.cpp
---- a/Source/D2Client/GAME/SCmd.cpp	2026-12-02 04:20:20.762930560 -0800
-+++ b/Source/D2Client/GAME/SCmd.cpp	2026-12-02 03:53:00.355339251 -0800
+--- a/Source/D2Client/GAME/SCmd.cpp	2026-12-04 11:50:41.995251187 -0800
++++ b/Source/D2Client/GAME/SCmd.cpp	2026-12-04 11:50:36.033786071 -0800
 @@ -597,7 +597,11 @@
  
  static void SCMD_RefreshUnitItems(D2UnitStrc* pUnit); // 0x0045D3B0
@@ -107,8 +107,8 @@ diff -ruN a/Source/D2Client/GAME/SCmd.cpp b/Source/D2Client/GAME/SCmd.cpp
  static void SCMD_HandleServerError(D2GSPacketSrvB4* pPacket); // 0x0045C6D0
  
 diff -ruN a/Source/D2Client/UI/dialog.cpp b/Source/D2Client/UI/dialog.cpp
---- a/Source/D2Client/UI/dialog.cpp	2026-12-02 04:20:20.747784829 -0800
-+++ b/Source/D2Client/UI/dialog.cpp	2026-12-02 03:08:23.401463028 -0800
+--- a/Source/D2Client/UI/dialog.cpp	2026-12-04 11:50:41.988154500 -0800
++++ b/Source/D2Client/UI/dialog.cpp	2026-12-04 11:50:36.034257732 -0800
 @@ -101,6 +101,17 @@
  
  extern int gnGlobal_00727400; // 0x00727400
@@ -157,33 +157,9 @@ diff -ruN a/Source/D2Client/UI/dialog.cpp b/Source/D2Client/UI/dialog.cpp
      { 0x0, 0x201, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_LButtonDownMsg },
      { 0x0, 0x205, (decltype(+(((D2MsgHandlerEntryStrc*)0)->pfnHandler)))(const void*)(D2_UINTPTR)&DIALOG_LButtonUpMsg },
 diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
---- a/Source/D2Client/UI/inv.cpp	2026-12-02 04:20:20.812535368 -0800
-+++ b/Source/D2Client/UI/inv.cpp	2026-12-02 03:22:49.877615356 -0800
-@@ -98,7 +98,11 @@
- 
- extern int gbPopupDismissed; // 0x007A5254
- 
-+#ifdef _WIN64
-+extern D2UnitStrc* gpHoverItem; // 0x007BCBF4 (x64: the copy in D2Client/UI/inv_0048DD90.cpp; on x86 both are this address)
-+#else
- static D2UnitStrc* gpHoverItem; // 0x007BCBF4
-+#endif
- 
- extern "C" const char gszEmptyAssertText; // 0x006CC837
- 
-@@ -182,7 +186,11 @@
- 
- extern unsigned char gnGlobal_007BB5E0; // 0x007BB5E0
- 
-+#ifdef _WIN64
-+extern int gbHoverInGrid; // 0x007BCBE4 (x64: the copy in D2Client/UI/inv_0048DD90.cpp; on x86 both are this address)
-+#else
- static int gbHoverInGrid; // 0x007BCBE4
-+#endif
- 
- extern int gnRecipeScrollColor; // 0x007BCEA4
- 
-@@ -732,7 +740,11 @@
+--- a/Source/D2Client/UI/inv.cpp	2026-12-04 11:50:41.935255579 -0800
++++ b/Source/D2Client/UI/inv.cpp	2026-12-04 11:50:41.654036084 -0800
+@@ -742,7 +742,11 @@
  
  static int gbStashGoldButtonDown; // 0x007BCE34
  
@@ -195,7 +171,7 @@ diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
  
  static int gbStashButtonClicked; // 0x007BCE3C
  
-@@ -824,7 +836,11 @@
+@@ -826,7 +830,11 @@
  
  void* gpCelNpcInv; // 0x007BCE88
  
@@ -207,7 +183,7 @@ diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
  
  void __cdecl INV_SetupPanelButtons();
  
-@@ -834,7 +850,11 @@
+@@ -836,7 +844,11 @@
  
  int gbTradeAcceptedOther; // 0x007BCE14
  
@@ -219,7 +195,7 @@ diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
  
  int gbTradeCancelClicked; // 0x007BCE1C
  
-@@ -862,11 +882,19 @@
+@@ -864,11 +876,19 @@
  
  void* gArchiveB; // 0x007BCC3C
  
@@ -239,94 +215,9 @@ diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
  
  static int gbCubeCloseClicked; // 0x007BCE4C
  
-diff -ruN a/Source/D2Client/UI/inv_0048DD90.cpp b/Source/D2Client/UI/inv_0048DD90.cpp
---- a/Source/D2Client/UI/inv_0048DD90.cpp	2026-12-02 04:20:20.656657211 -0800
-+++ b/Source/D2Client/UI/inv_0048DD90.cpp	2026-12-02 03:22:49.875920331 -0800
-@@ -374,11 +374,26 @@
- 
- extern D2CelFileStrc* gpMiniConvertCel; // 0x007BCC28
- 
-+#ifdef _WIN64
-+extern void* gArchiveA; // 0x007BCC2C (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
-+#define gArchiveA (*(D2CelFileStrc**)&gArchiveA)
-+#else
- static D2CelFileStrc* gArchiveA;                                                                           // 0x007BCC2C
-+#endif
- 
-+#ifdef _WIN64
-+extern void* gUiArchive; // 0x007BCC30 (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
-+#define gUiArchive (*(D2CelFileStrc**)&gUiArchive)
-+#else
- static D2CelFileStrc* gUiArchive;                                                                           // 0x007BCC30
-+#endif
- 
-+#ifdef _WIN64
-+extern void* gArchiveB; // 0x007BCC3C (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
-+#define gArchiveB (*(D2CelFileStrc**)&gArchiveB)
-+#else
- static D2CelFileStrc* gArchiveB;                                                                           // 0x007BCC3C
-+#endif
- 
- static int gbWeaponSwitch;                                                                               // 0x007BCC4C
- 
-@@ -426,17 +441,33 @@
- 
- extern int gbTradeAcceptedOther; // 0x007BCE14
- 
-+#ifdef _WIN64
-+extern int gbTradeAccepted; // 0x007BCE18 (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
-+#else
- static int gbTradeAccepted;                                                                               // 0x007BCE18
-+#endif
- 
- extern int gbTradeCancelClicked;                                                                               // 0x007BCE1C
- 
- static int gbTradeFlag;                                                                                 // 0x007BCE28
- 
-+#ifdef _WIN64
-+extern int gbStashButtonDown; // 0x007BCE38 (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
-+#else
- static int gbStashButtonDown;                                                                               // 0x007BCE38
-+#endif
- 
-+#ifdef _WIN64
-+extern int gbCubeButtonDown; // 0x007BCE40 (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
-+#else
- static int gbCubeButtonDown;                                                                               // 0x007BCE40
-+#endif
- 
-+#ifdef _WIN64
-+extern int gbCubeCloseButtonDown; // 0x007BCE48 (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
-+#else
- static int gbCubeCloseButtonDown;                                                                               // 0x007BCE48
-+#endif
- 
- extern void* gpCelInvArmor; // 0x007BCE68
- 
-@@ -497,12 +528,20 @@
- 
- extern int gnGlobal_007BCA40; // 0x007BCA40
- 
-+#ifdef _WIN64
-+extern int gnInvMouseX; // 0x007BCA4C (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
-+#else
- static int gnInvMouseX; // 0x007BCA4C
-+#endif
- 
- extern D2InvRectStrc gtPlayerInvRect; // 0x007BCAA0
- 
- 
-+#ifdef _WIN64
-+extern int gnInvMouseY; // 0x007BCBD8 (x64: the copy in D2Client/UI/inv.cpp; on x86 both are this address)
-+#else
- static int gnInvMouseY; // 0x007BCBD8
-+#endif
- 
- extern int gnInvPanelMode; // 0x007BCBF0
- 
 diff -ruN a/Source/D2Client/UI/text.cpp b/Source/D2Client/UI/text.cpp
---- a/Source/D2Client/UI/text.cpp	2026-12-02 04:20:20.765543958 -0800
-+++ b/Source/D2Client/UI/text.cpp	2026-12-02 03:22:49.878911865 -0800
+--- a/Source/D2Client/UI/text.cpp	2026-12-04 11:50:41.996525476 -0800
++++ b/Source/D2Client/UI/text.cpp	2026-12-04 11:50:36.036568851 -0800
 @@ -505,7 +505,12 @@
  extern D2WaypointLayoutStrc gaLayouts[9]; // 0x007224E8
  
@@ -341,8 +232,8 @@ diff -ruN a/Source/D2Client/UI/text.cpp b/Source/D2Client/UI/text.cpp
  static int gnWaypointSelected;                                                                       // 0x007BF06D
  
 diff -ruN a/Source/D2Client/UI/text_004A10E0.cpp b/Source/D2Client/UI/text_004A10E0.cpp
---- a/Source/D2Client/UI/text_004A10E0.cpp	2026-12-01 14:38:53.340141536 -0800
-+++ b/Source/D2Client/UI/text_004A10E0.cpp	2026-12-02 03:22:49.879991331 -0800
+--- a/Source/D2Client/UI/text_004A10E0.cpp	2026-12-04 11:21:39.649882793 -0800
++++ b/Source/D2Client/UI/text_004A10E0.cpp	2026-12-04 11:50:36.037165538 -0800
 @@ -27,7 +27,12 @@
  extern unsigned char gaTextMsgHandlers[]; // 0x00722600
  extern D2TextBoxStrc* gpTextBox; // 0x007BF0A4
@@ -357,8 +248,8 @@ diff -ruN a/Source/D2Client/UI/text_004A10E0.cpp b/Source/D2Client/UI/text_004A1
  // 0x0049D370
  static void TEXT_FreeTextLines(D2SplittedTextStrc* pLine)
 diff -ruN a/Source/D2Client/UNIT/Object.cpp b/Source/D2Client/UNIT/Object.cpp
---- a/Source/D2Client/UNIT/Object.cpp	2026-12-02 04:20:20.663605756 -0800
-+++ b/Source/D2Client/UNIT/Object.cpp	2026-12-02 03:22:49.874522246 -0800
+--- a/Source/D2Client/UNIT/Object.cpp	2026-12-04 11:50:41.940703694 -0800
++++ b/Source/D2Client/UNIT/Object.cpp	2026-12-04 11:50:36.037356546 -0800
 @@ -28,9 +28,17 @@
  
  int gaAutomapCellTable[0x800]; // 0x007A3150
@@ -378,8 +269,8 @@ diff -ruN a/Source/D2Client/UNIT/Object.cpp b/Source/D2Client/UNIT/Object.cpp
  struct D2R01LightStrc;
  
 diff -ruN a/Source/D2Client/Unknown_0047CC90.cpp b/Source/D2Client/Unknown_0047CC90.cpp
---- a/Source/D2Client/Unknown_0047CC90.cpp	2026-12-02 04:20:20.613646476 -0800
-+++ b/Source/D2Client/Unknown_0047CC90.cpp	2026-12-02 03:06:20.411803164 -0800
+--- a/Source/D2Client/Unknown_0047CC90.cpp	2026-12-04 11:50:41.918093006 -0800
++++ b/Source/D2Client/Unknown_0047CC90.cpp	2026-12-04 11:50:36.037890956 -0800
 @@ -2344,7 +2344,12 @@
      { 0, 0, 0, "Previous", 0, (void (__fastcall *)(D2OptionEntryStrc *, SMSGHANDLER_PARAMS *))&MINIPANEL_ShowPage0 }
  }; // 0x00714238
@@ -442,8 +333,8 @@ diff -ruN a/Source/D2Client/Unknown_0047CC90.cpp b/Source/D2Client/Unknown_0047C
  extern "C" struct d2data_0071D738_t gData_0071D738 = {
      { 0x2D, 0x00, 0x00, 0x00, 0x22, 0x00, 0x00, 0x00, 0x31, 0x00, 0x00, 0x00, 0x24 }
 diff -ruN a/Source/D2Client/WARDEN/WardenClient.cpp b/Source/D2Client/WARDEN/WardenClient.cpp
---- a/Source/D2Client/WARDEN/WardenClient.cpp	2026-12-02 04:20:20.617948630 -0800
-+++ b/Source/D2Client/WARDEN/WardenClient.cpp	2026-12-02 03:22:49.879483942 -0800
+--- a/Source/D2Client/WARDEN/WardenClient.cpp	2026-12-04 11:50:41.919558018 -0800
++++ b/Source/D2Client/WARDEN/WardenClient.cpp	2026-12-04 11:50:36.038531207 -0800
 @@ -243,7 +243,11 @@
  
  int gnTextLeft; // 0x007BF278
@@ -457,8 +348,8 @@ diff -ruN a/Source/D2Client/WARDEN/WardenClient.cpp b/Source/D2Client/WARDEN/War
  int gnGlobal_007BEED4; // 0x007BEED4
  
 diff -ruN a/Source/D2Common/DATATBLS/ItemTbls.cpp b/Source/D2Common/DATATBLS/ItemTbls.cpp
---- a/Source/D2Common/DATATBLS/ItemTbls.cpp	2026-12-02 04:20:20.455734369 -0800
-+++ b/Source/D2Common/DATATBLS/ItemTbls.cpp	2026-12-02 03:07:32.374692518 -0800
+--- a/Source/D2Common/DATATBLS/ItemTbls.cpp	2026-12-04 11:50:41.830371923 -0800
++++ b/Source/D2Common/DATATBLS/ItemTbls.cpp	2026-12-04 11:50:36.039144793 -0800
 @@ -258,6 +258,16 @@
  
  int gnMiscTxtRecordCount; // 0x0096CA74
@@ -477,8 +368,8 @@ diff -ruN a/Source/D2Common/DATATBLS/ItemTbls.cpp b/Source/D2Common/DATATBLS/Ite
  
  struct D2ItemStatCostTxt;
 diff -ruN a/Source/Fog/D2QServer.h b/Source/Fog/D2QServer.h
---- a/Source/Fog/D2QServer.h	2026-12-01 14:38:53.441433925 -0800
-+++ b/Source/Fog/D2QServer.h	2026-12-02 02:48:03.913061418 -0800
+--- a/Source/Fog/D2QServer.h	2026-12-04 11:21:39.740675849 -0800
++++ b/Source/Fog/D2QServer.h	2026-12-04 11:50:36.039609298 -0800
 @@ -20,7 +20,11 @@
  // One per-bucket client lock (0x18 bytes).
  struct D2QLockStrc
@@ -492,8 +383,8 @@ diff -ruN a/Source/Fog/D2QServer.h b/Source/Fog/D2QServer.h
  
  // Connection count per address (server buckets at 0x40).
 diff -ruN a/Source/Fog/Src/QServer/QServer.cpp b/Source/Fog/Src/QServer/QServer.cpp
---- a/Source/Fog/Src/QServer/QServer.cpp	2026-12-02 04:20:20.472072633 -0800
-+++ b/Source/Fog/Src/QServer/QServer.cpp	2026-12-02 03:59:02.245455824 -0800
+--- a/Source/Fog/Src/QServer/QServer.cpp	2026-12-04 11:50:41.835859523 -0800
++++ b/Source/Fog/Src/QServer/QServer.cpp	2026-12-04 11:50:36.039994365 -0800
 @@ -1496,12 +1496,23 @@
      DeleteCriticalSection(&pServer->tRecordLock);
      DeleteCriticalSection(&pServer->tClientLock);
@@ -519,8 +410,8 @@ diff -ruN a/Source/Fog/Src/QServer/QServer.cpp b/Source/Fog/Src/QServer/QServer.
      while (pServer->pFreeRecords)
      {
 diff -ruN a/Source/Fog/Src/QServer/QServerNT.cpp b/Source/Fog/Src/QServer/QServerNT.cpp
---- a/Source/Fog/Src/QServer/QServerNT.cpp	2026-12-02 04:20:20.472716933 -0800
-+++ b/Source/Fog/Src/QServer/QServerNT.cpp	2026-12-02 03:53:00.347304913 -0800
+--- a/Source/Fog/Src/QServer/QServerNT.cpp	2026-12-04 11:50:41.836079623 -0800
++++ b/Source/Fog/Src/QServer/QServerNT.cpp	2026-12-04 11:50:36.040469674 -0800
 @@ -25,7 +25,7 @@
  
  
@@ -599,8 +490,8 @@ diff -ruN a/Source/Fog/Src/QServer/QServerNT.cpp b/Source/Fog/Src/QServer/QServe
              }
              else
 diff -ruN a/Source/Include/D2NetTypes.h b/Source/Include/D2NetTypes.h
---- a/Source/Include/D2NetTypes.h	2026-12-02 04:20:20.577631093 -0800
-+++ b/Source/Include/D2NetTypes.h	2026-12-02 01:31:10.183211426 -0800
+--- a/Source/Include/D2NetTypes.h	2026-12-04 11:50:41.898403919 -0800
++++ b/Source/Include/D2NetTypes.h	2026-12-04 11:50:36.040897061 -0800
 @@ -43,7 +43,7 @@
  struct D2FdSetStrc
  {

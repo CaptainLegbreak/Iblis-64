@@ -544,7 +544,7 @@ void __cdecl sub_004972B0_InitializePalette(); // 0x004972B0
 void INV_DrawSlotFrame(D2InvCompGridStrc* pCompGrid, int nColor); // 0x00483A70
 
 
-int __cdecl INV_GetPanelY(); // 0x00486B00
+int __stdcall INV_GetPanelY(); // 0x00486B00
 
 
 void __stdcall sub_E05_Emit_00486E60(SMSGHANDLER_PARAMS* pMsg); // 0x00486E60

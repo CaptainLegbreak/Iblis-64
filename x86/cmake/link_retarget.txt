@@ -15,6 +15,7 @@
 ?gTextureCache_00970F00@@3UD2TextureCacheStrc@@A _iblis_bss_image 0x224F00
 ?gTilePool@@3UBufferPool@@A _iblis_bss_image 0x223C9C
 ?gaClientState_007A0480@@3PADA _iblis_bss_image 0x54480
+?gaCompGrids@@3PAUD2InvCompGridStrc@@A _iblis_bss_image 0x70C58
 ?gaGames@@3PAUD2LaunchGameRecStrc@@A _iblis_bss_image 0x3E440
 ?gaGridIndices@@3PAGA _iblis_bss_image 0x2256B0
 ?gaNewGames@@3PAUD2LaunchGameRecStrc@@A _iblis_bss_image 0x2FDC8
@@ -46,6 +47,7 @@
 ?gbTextBoxPending@@3HA _iblis_bss_image 0x731C4
 ?gbWaypointClosePressed@@3EA _iblis_bss_image 0x7306C
 ?gbWaypointClosePressed@@3_NA _iblis_bss_image 0x7306C
+?gbWeaponSwitch@@3HA _iblis_bss_image 0x70C4C
 ?gdwBitMask5@@3HB ?gdwBitMasks@@3QBIB 0x14
 ?gdwBitMask7@@3IB ?gdwBitMasks@@3QBIB 0x1C
 ?gdwGlobal_00799108@@3HA _iblis_bss_image 0x4D108
@@ -69,14 +71,12 @@
 ?gnGatewayValue_007795BC@@3HA _iblis_bss_image 0x2D5BC
 ?gnGlideHandle@@3PAXA _iblis_bss_image 0x132B94
 ?gnGlobal_00779DD8@@3HA _iblis_bss_image 0x2DDD8
-?gnGlobal_007BCA34@@3HA _iblis_bss_image 0x70A34
-?gnGlobal_007BCA38@@3HA _iblis_bss_image 0x70A38
-?gnGlobal_007BCA3C@@3HA _iblis_bss_image 0x70A3C
-?gnGlobal_007BCA40@@3HA _iblis_bss_image 0x70A40
 ?gnHeight@@3KA _iblis_bss_image 0x7D13C
 ?gnInventoryTxtRecordCount@@3HA _iblis_bss_image 0x2214F0
 ?gnLoopValueIn_0077BC18@@3HA _iblis_bss_image 0x2FC18
 ?gnMouseX_007D55A4@@3HA _iblis_bss_image 0x895A4
+?gnPanelOffsetX@@3HA _iblis_bss_image 0x56858
+?gnPanelOffsetY@@3HA _iblis_bss_image 0x5685C
 ?gnPreviousTextActive_007BF1C4@@3HA _iblis_bss_image 0x731C4
 ?gnRecipeScrollColor@@3HA _iblis_bss_image 0x70EA4
 ?gnTexAlign@@3IA _iblis_bss_image 0x132FBC
@@ -155,7 +155,6 @@
 ?gwGlobal_007C02C4@@3GA _iblis_bss_image 0x742C4
 ?gwTreasureClassItemTypes@@3GA _iblis_bss_image 0x2214B0
 ?gwValue_0077905C@@3GA _iblis_bss_image 0x2D05C
-?gwszRecipeScrollText@@3PAGA _iblis_bss_image 0x70EA8
 ?sgpfnAssertHandler@@3P6GXPBDI0@ZA _iblis_bss_image 0x135834
 _gContext _iblis_bss_image 0x54634
 _gData_007A28A0 _iblis_bss_image 0x568A0

@@ -8,7 +8,7 @@ crash (0043-cursor-cel, since fixed in Codex).
 
 Codex is fixing them at the source (tools/split_globals.py is in Codex too). At f16449d (#575) it had joined 7: the
 cursor cel, the message-record chunk, the urn cluster count, character select's selection, the two expansion flags
-and the frame rate. On the synced source the tool reports 73.
+and the frame rate. At ef352f8 (#576) it joined inv_0048BC10.cpp and inv_0048DD90.cpp back into inv.cpp, which removes the inventory splits with the files. On the synced source the tool reports 49.
 
     python3 tools/split_globals.py --x64        # the patched x64 tree (x64/tree/Source)
     python3 tools/split_globals.py Source       # the synced source
@@ -27,7 +27,7 @@ note), for any that are checked and left as they are.
 
 ## The fix: x64/patches/0044-split-globals
 
-0044 joins every split the tool still finds on x64 (58 addresses, 26 files at Codex f16449d) into one variable under `_WIN64`. The copy
+0044 joins every split the tool still finds on x64 (53 addresses, 25 files at Codex ef352f8) into one variable under `_WIN64`. The copy
 that keeps the definition is the one with an initializer (1.14d's data), else a non-`static` one. A `static` that
 keeps the definition becomes global. Each other copy becomes `extern` and a `#define` to the kept name if its name
 differs. Where its type differs too (one case: the weather particle array), it's a cast of the kept variable to its

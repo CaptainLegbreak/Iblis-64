@@ -12,10 +12,6 @@
 ?gnFlagClear0@@3HB ?gdwInvBitMasks@@3QBIB 0x10
 ?gnFlagClear1@@3HB ?gdwInvBitMasks@@3QBIB 0x14
 ?gnFlagSet0_006CE278@@3HB ?gdwBitMasks@@3QBIB 0x10
-?gnGlobal_007BCA34@@3HA ?gtTradePage2Grid@@3UD2InventoryGridInfoStrc@@A 0x4
-?gnGlobal_007BCA38@@3HA ?gtTradePage2Grid@@3UD2InventoryGridInfoStrc@@A 0x8
-?gnGlobal_007BCA3C@@3HA ?gtTradePage2Grid@@3UD2InventoryGridInfoStrc@@A 0xC
-?gnGlobal_007BCA40@@3HA ?gtTradePage2Grid@@3UD2InventoryGridInfoStrc@@A 0x10
 ?gtGameList_0077BDC9@@3PAUD2GameListRecordStrc@@A iblis_bss_0077BDC4 0x5
 gData_007A2938 iblis_bss_007A28A0 0x98
 gData_007A29D0 iblis_bss_007A28A0 0x130

@@ -22,6 +22,16 @@ struct D2NpcButtonStrc;
 // Its definition stays below. Add or remove nothing above it.
 extern D2NpcButtonStrc gaNpcButtons[4]; // 0x007BC9E0
 
+int __stdcall UNITS_GetStashGoldLimit(D2UnitStrc* pUnit); // 0x00623460
+Unicode* __cdecl MONSTER_GetTradePartnerName(); // 0x004B9060
+int __cdecl MONSTER_GetSecondaryTradeGold(); // 0x004B90F0
+int __cdecl MONSTER_GetPrimaryTradeGold(); // 0x004B9100
+char* __fastcall ROSTER_GetUnitName(D2UnitStrc* pUnit); // 0x0047A210
+
+// Pinned above the includes: INV_DrawItemTooltip (0x0048DD90) is equal with 17 to 33 names (mod 64) ahead of
+// gszEmptyAssertText; 23 are. Add or remove nothing above it.
+extern "C" const char gszEmptyAssertText; // 0x006CC837
+
 #include "D2ClientUi.h"
 #include "D2Txt.h"
 #include "D2Unicode.h"
@@ -92,8 +102,6 @@ struct D2UnitGfxDataStrc;
 extern int gbPopupDismissed; // 0x007A5254
 
 static D2UnitStrc* gpHoverItem; // 0x007BCBF4
-
-extern "C" const char gszEmptyAssertText; // 0x006CC837
 
 
 
@@ -207,10 +215,6 @@ int __stdcall ENVIRONMENT_GetPeriodOfDayFromAct(D2DrlgActStrc* pAct, int* pBaseT
 
 int __fastcall DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor); // 0x00483360
 
-void __stdcall sub_Z12_EmitUse(int nMin, int nMax, int bModified);
-
-void __stdcall sub_Z12_EmitUse1(int nValue);
-
 Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(); // 0x006CC260
@@ -237,9 +241,9 @@ extern int gnStashObjectId; // 0x00721E54
 
 extern int gnButtonCount; // 0x00722160
 
-int gnInvMouseX;                                                                                      // 0x007BCA4C
+static int gnInvMouseX; // 0x007BCA4C
 
-int gnInvMouseY;                                                                                      // 0x007BCBD8
+static int gnInvMouseY; // 0x007BCBD8
 
 static int gbHoverInBodyLoc; // 0x007BCBE8
 
@@ -281,8 +285,6 @@ unsigned int __stdcall ITEMS_GetTransmogrify(D2UnitStrc* pItem); // 0x0062A0A0
 
 
 int __fastcall NPCMENU_HandleTradeClick(D2UnitStrc* pPlayer, D2UnitStrc* pItem, int nMode, int nX, int nY, int nArg, int bCheckTick, int bRepairAll); // 0x004B3870
-
-void __cdecl sub_K04_EmitUse(int nValue);
 
 int __cdecl NPCMENU_IsGambleShop(); // 0x004B3500
 
@@ -362,8 +364,6 @@ int __fastcall ROSTERPETS_GetHirelingClassId(int nUnitId); // 0x00479120
 
 
 
-void __stdcall sub_Z12_EmitUse2(int nValue1, int nValue2);
-
 
 
 void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, unsigned char nColor, int nFlags); // 0x0046EFD0
@@ -439,6 +439,9 @@ extern "C" int __cdecl sscanf(const char* szSource, const char* szFormat, ...); 
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468
 
+// Declared ahead of its definition for INV_DrawItemTooltip (0x0048DD90), which is equal only with this name counted
+// before INV_GetClassNameText's definition (docs/declaration-order.md).
+static const Unicode* INV_GetClassNameText(unsigned int nClass); // 0x00484A70
 static void __stdcall INV_GetItemDamageRange(D2UnitStrc* pItem, D2UnitStrc* pUnit, int nStatMin, int nStatMax, int* pnMin, int* pnMax, int* pbModified);
 
 Unicode* __fastcall sub_00526F20(Unicode* pDst, const char* szSrc, int nMaxLength); // 0x00526F20
@@ -706,6 +709,14 @@ extern void* gpCelInvWeapons; // 0x007BCE7C
 
 
 extern D2CoordStrc gtOffsetTorso; // 0x007220B0
+extern D2CoordStrc gtOffsetBelt; // 0x007220B8
+extern D2CoordStrc gtOffsetRArmTab; // 0x00722100
+extern D2CoordStrc gtOffsetLArmTab; // 0x00722108
+extern D2CoordStrc gtOffsetFeet; // 0x007220C0
+extern D2CoordStrc gtOffsetGloves; // 0x007220D0
+extern D2CoordStrc gtOffsetNeck; // 0x007220D8
+extern D2CoordStrc gtOffsetLRing; // 0x007220E0
+extern D2CoordStrc gtOffsetRRing; // 0x007220E8
 extern D2CoordStrc gtOffsetHead; // 0x007220C8
 extern D2CoordStrc gtOffsetRArm; // 0x007220F0
 extern D2CoordStrc gtOffsetLArm; // 0x007220F8
@@ -752,24 +763,16 @@ void INV_DrawSlotFrame(D2InvCompGridStrc* pCompGrid, int nColor); // 0x00483A70
 
 int __cdecl INV_GetPanelX();
 
-int __cdecl INV_GetPanelY();
+int __stdcall INV_GetPanelY();
 
 int __fastcall INV_IsInNpcPanelRect(int nX, int nY); // 0x00486E10
 static int INV_IsInNpcPanelRectInline(int nX, int nY);
-
-void __stdcall sub_E05_Emit_00486E60(SMSGHANDLER_PARAMS* pMsg); // 0x00486E60
 
 int __cdecl INV_ResetNpcButtons(); // 0x00487BE0
 
 int __cdecl INV_CanUseCursor(); // 0x004888C0
 
 void __cdecl INV_RestoreSelectedShopButton(); // 0x00488F10
-
-void __stdcall sub_E05_Emit_004844A0(D2InventoryStrc* pInventory, Unicode* pText, int nSetItemId); // 0x004844A0
-
-int __cdecl sub_E05_Emit_00486860(); // 0x00486860
-
-int __cdecl sub_E05_Emit_00489FB0(int nX, int nY); // 0x00489FB0
 
 unsigned char gbFlag_007BCC06; // 0x007BCC06
 
@@ -990,8 +993,6 @@ extern D2BodyClickFn gaBodyClick[]; // 0x00721E58
 
 static void __stdcall INV_DrawGridCells(D2InventoryGridInfoStrc* pGrid, int nX, int nY, unsigned char nWidth, unsigned char nHeight, int nColor); // 0x004839D0
 
-int __fastcall INV_IsInPlayerInvRect(int nX, int nY); // 0x00483AB0
-static int INV_IsInPlayerInvRectInline(int nX, int nY);
 
 static int INV_IsOverWeaponSwapTab(int nX, int nY); // 0x00486860
 
@@ -1741,6 +1742,24 @@ static int INV_IsInTradeOtherGrid(int nX, int nY)
     return 0;
 }
 
+// The image has this test both as the function 0x00483AB0 (called by the six large callers, which rely on it leaving
+// ecx and edx alone) and expanded in the small ones. /Ob2 gives both from one plain function; at /Ob1 the expanded
+// sites need this inline copy.
+static inline int INV_IsInPlayerInvRectInline(int nX, int nY)
+{
+    if (nX >= gtPlayerInvRect.nLeft && nX < gtPlayerInvRect.nRight && nY >= gtPlayerInvRect.nTop && nY <= gtPlayerInvRect.nBottom)
+    {
+        return 1;
+    }
+    return 0;
+}
+
+// 0x00483AB0
+int __fastcall INV_IsInPlayerInvRect(int nX, int nY)
+{
+    return INV_IsInPlayerInvRectInline(nX, nY);
+}
+
 // 0x00483B10
 static inline int INV_IsInTradeGrid(int nX, int nY)
 {
@@ -1806,7 +1825,7 @@ static int INV_IsInCubeRect(int nX, int nY)
 
 
 // 0x00483C20
-static int INV_IsInSidePanelRect(int nX, int nY)
+static inline int INV_IsInSidePanelRect(int nX, int nY)
 {
     if (nX >= gnGlobal_007BCB30 && nX < gnGlobal_007BCB34 && nY >= 0 && nY <= gnGlobal_007BCB3C)
     {
@@ -3182,24 +3201,10 @@ static D2UnitStrc* INV_FindSetItem(D2InventoryStrc* pInventory, int nSetItemId)
     return 0;
 }
 
-void __stdcall sub_E05_Emit_004844A0(D2InventoryStrc* pInventory, Unicode* pText, int nSetItemId)
-{
-    for (int i = 0; i < 11; ++i)
-    {
-        INVENTORY_GetItemFromBodyLoc(pInventory, i);
-    }
-    INV_DrawBodyLocPlacement(pInventory);
-    INV_AppendBookCharges(pText);
-    INV_FindSetItem(pInventory, nSetItemId);
-}
 
-int __cdecl sub_E05_Emit_00489FB0(int nX, int nY)
-{
-    return INV_IsOverButtonC(nX, nY);
-}
 
 // 0x00486820
-static int __stdcall INV_IsMouseInBox(int nLeft, int nBottom, int nWidth, int nHeight)
+static inline int __stdcall INV_IsMouseInBox(int nLeft, int nBottom, int nWidth, int nHeight)
 {
     const int nMouseX = sub_00468730();
     const int nMouseY = sub_00468740();
@@ -3320,10 +3325,7 @@ void __cdecl INV_FreeInvPanelCels()
     gpGoldButtonCel = 0;
 }
 
-void __fastcall sub_M112_Emit_00486640(Unicode* pText)
-{
-    INV_AppendStringLine(pText);
-}
+
 
 // 0x00486AD0
 void __cdecl INV_ToggleFlag()
@@ -3342,7 +3344,7 @@ inline int __cdecl INV_GetPanelX()
 }
 
 // 0x00486B00
-inline int __cdecl INV_GetPanelY()
+inline int __stdcall INV_GetPanelY()
 {
     if (!GAME_IsExpansion())
     {
@@ -3395,12 +3397,6 @@ int __cdecl INV_IsNpcStateB()
     return 0;
 }
 
-void __stdcall sub_Q05_Emit_00486370(D2ItemsTxt* pRecord, Unicode* pOut)
-{
-    Unicode wszBuffer[0x400];
-    INV_AppendItemFormulaText(gpHoverItem, pRecord, wszBuffer);
-    sub_005267E0(pOut, wszBuffer);
-}
 
 // 0x00486BD0
 static void __stdcall INV_GetPlacementCell(D2UnitStrc* pItem, D2InventoryGridInfoStrc* pGrid, unsigned int nX, unsigned int nY, int* pCellX, int* pCellY)
@@ -3563,10 +3559,6 @@ static void __stdcall INV_ClickOutsidePanel(int nY, SMSGHANDLER_PARAMS* pMsg, in
     SMsgBreakHandlerChain(pMsg);
 }
 
-void __stdcall sub_E05_Emit_00486E60(SMSGHANDLER_PARAMS* pMsg)
-{
-    INV_ClickOutsidePanel(pMsg->nYpos, pMsg, pMsg->nXpos);
-}
 
 // 0x00486EF0
 void __stdcall INV_NpcPanelMouseMove(SMSGHANDLER_PARAMS* pMsg)
@@ -4208,7 +4200,7 @@ void __cdecl INV_ResetButtonsFromMenuReturn()
 
 
 // 0x00487DA0
-static void INV_SetRepairAllButton(int nButton)
+static inline void INV_SetRepairAllButton(int nButton)
 {
     gaNpcButtons[nButton].nTextId = 0x276F;
     gaNpcButtons[nButton].nMode = 1;
@@ -4218,7 +4210,7 @@ static void INV_SetRepairAllButton(int nButton)
 }
 
 // 0x00487DE0
-static void INV_SetRepairButton(int nButton)
+static inline void INV_SetRepairButton(int nButton)
 {
     gaNpcButtons[nButton].nTextId = 0xD0A;
     gaNpcButtons[nButton].nMode = 4;
@@ -4227,11 +4219,7 @@ static void INV_SetRepairButton(int nButton)
     gaNpcButtons[nButton].bEnabled = 1;
 }
 
-void __cdecl sub_M214_Emit_00487ED0()
-{
-    INV_SetRepairButton(2);
-    INV_SetRepairAllButton(3);
-}
+
 
 // 0x00487E20
 static void INV_SetBuyButton(int nButton)
@@ -4254,7 +4242,7 @@ static void INV_SetSellButton(int nButton)
 }
 
 // 0x00487EA0
-static void INV_ClearButton(int nButton)
+static inline void INV_ClearButton(int nButton)
 {
     gaNpcButtons[nButton].nTextId = 0;
     gaNpcButtons[nButton].nMode = 1;
@@ -4263,10 +4251,6 @@ static void INV_ClearButton(int nButton)
     gaNpcButtons[nButton].bEnabled = 0;
 }
 
-void __stdcall sub_00486BD0_Emit(D2UnitStrc* pItem, D2InventoryGridInfoStrc* pGrid, unsigned int nX, unsigned int nY, int* pCellX, int* pCellY)
-{
-    INV_GetPlacementCell(pItem, pGrid, nX, nY, pCellX, pCellY);
-}
 
 static inline int UNITS_GetWeaponClass(D2UnitStrc* pUnit)
 {
@@ -4295,11 +4279,7 @@ void __cdecl INV_SetupPanelButtons()
         gnMaxTab = 1;
         INV_SetBuyButton(0);
         INV_SetSellButton(1);
-        gaNpcButtons[2].nTextId = 0;
-        gaNpcButtons[2].nMode = 1;
-        gaNpcButtons[2].nArg = 1;
-        gaNpcButtons[2].nKey = 0;
-        gaNpcButtons[2].bEnabled = 0;
+        INV_ClearButton(2);
     }
     else
     {
@@ -4330,15 +4310,8 @@ void __cdecl INV_SetupPanelButtons()
             gnMaxTab = 3;
             INV_SetBuyButton(0);
             INV_SetSellButton(1);
-            gaNpcButtons[2].nTextId = 0xD0A;
-            gaNpcButtons[2].nMode = 4;
-            gaNpcButtons[2].nArg = 1;
-            gaNpcButtons[2].nKey = 6;
-            gaNpcButtons[2].bEnabled = 1;
-            gaNpcButtons[3].nTextId = 0x276F;
-            gaNpcButtons[3].nMode = 1;
-            gaNpcButtons[3].nArg = 8;
-            gaNpcButtons[3].nKey = 0x12;
+            INV_SetRepairButton(2);
+            INV_SetRepairAllButton(3);
             gnButtonCount = 4;
             bButton3Set = 1;
             break;
@@ -5423,12 +5396,6 @@ void __fastcall INV_RecordStashUnitId(D2UnitStrc* pUnit)
     }
 }
 
-void __cdecl sub_J08_Emit_0048B540(D2UnitStrc* pUnit)
-{
-    INV_DrawMercEmptyBodyLocs(pUnit);
-    INV_DrawUnitEquippedItems(pUnit);
-    INV_DrawMercEquipHighlights(pUnit);
-}
 
 // 0x00489E00
 void __cdecl INV_OpenStashPanel()
@@ -5968,19 +5935,6 @@ void __cdecl INV_DrawPanelLabels()
     D2Win_10127_SetFont(nOldFont);
 }
 
-void __stdcall sub_E05_Emit_Tooltip(D2UnitStrc* pItem, D2ItemsTxt* pItemsTxt, int nValue, Unicode* pText)
-{
-    INV_AppendEtherealSocketed(pItem, pText);
-    INV_AppendQuantity(pItemsTxt, pItem, pText + 0x100);
-    INV_AppendDurability(pItem, pText + 0x200);
-    INV_AppendLabeledNumber(nValue, pText + 0x300);
-    INV_AppendReqStr(pItemsTxt, nValue, pText + 0x400);
-    INV_AppendReqDex(pItemsTxt, nValue, pText + 0x500);
-    INV_AppendThrowDamage(pItem, pItemsTxt, pText + 0x600);
-    INV_AppendStackQuantity(pItem, pText + 0x700);
-    INV_AppendBlockChance(pText + 0x800, pItemsTxt, pItem);
-    INV_AppendAttackSpeed(pText + 0x900, pItem);
-}
 
 struct D2SkillStrc;
 
@@ -7275,13 +7229,6 @@ void __cdecl INV_DrawBookTooltip()
     }
 }
 
-void __cdecl sub_19F4_Emit_0048A990(D2UnitStrc* pUnit)
-{
-    INV_DrawUnitName(pUnit);
-    INV_DrawPanelLabels();
-    INV_DrawMercStats(pUnit);
-    INV_DrawMercEmptyBodyLocs(pUnit);
-}
 
 // 0x0048D1D0
 void __fastcall INV_DrawSetItemTooltip(D2UnitStrc* pUnit)
@@ -7611,6 +7558,889 @@ void __cdecl INV_DrawTransmogrifyTooltip()
     }
 }
 
+// 0x0048DD90
+void __stdcall INV_DrawItemTooltip(D2UnitStrc* pUnit, int nFlag)
+{
+    Unicode wszText[0x400];
+    Unicode wszTooltip[0x400];
+    Unicode wszBookCharges[0x200];
+    Unicode wszMisc[0x100];
+    Unicode wszGems[0x100];
+    Unicode wszDurability[0x100];
+    Unicode wszLevelReq[0x100];
+    Unicode wszReqStr[0x100];
+    Unicode wszReqDex[0x100];
+    Unicode wszDamage[0x100];
+    Unicode wszBlock[0x100];
+    Unicode wszThrowDamage[0x100];
+    Unicode wszDefense[0x100];
+    Unicode wszUnidentified[0x100];
+    Unicode wszClassReq[0x100];
+    Unicode wszEthSock[0x100];
+    Unicode wszFormula[0x100];
+    Unicode wszAttackSpeed[0x400];
+    int nPopupArg = 0;
+    Unicode wszName[0x400];
+    Unicode wszProps[0x1000];
+    int nColor = 0;
+    int bRedLevel = 0;
+    int bRedStr = 0;
+    int bRedDex = 0;
+    int bRedClass = 0;
+    const Unicode* pColorEnd = D2LANG_GetStringFromTblIndex(0xF9E);
+    D2UnitStrc* pPlayer = pUnit;
+    if (nFlag && CUNIT_GetPlayerUnit())
+    {
+        pPlayer = CUNIT_GetPlayerUnit();
+    }
+
+    const int bHoverBlocked = HIREABLES_AreBeltRowsShown();
+    if (!bHoverBlocked)
+    {
+        if (GAME_GetUIVarState(0x24))
+        {
+            if (INV_IsMouseInBox(gnPanelOffsetX + 0x110, gnScreenHeight + gnPanelOffsetY - 0x3F, 0x20, 0x20))
+            {
+                D2Win_10129_DrawFramedText(D2LANG_GetStringFromTblIndex(0x1030), gnPanelOffsetX + 0x11F, gnPanelOffsetY + gnScreenHeight - 0x62, 0, 1);
+            }
+        }
+
+        if (GAME_GetUIVarState(1) || GAME_GetUIVarState(0x17) || GAME_GetUIVarState(0x19) || GAME_GetUIVarState(0xC) || GAME_GetUIVarState(0xE) || GAME_GetUIVarState(0x1A))
+        {
+            if (INV_IsMouseInBox(gnScreenWidth - gnPanelOffsetX - 0x12E, gnScreenHeight + gnPanelOffsetY - 0x40, 0x20, 0x20))
+            {
+                D2Win_10129_DrawFramedText(D2LANG_GetStringFromTblIndex(0x1030), gnScreenWidth - gnPanelOffsetX - 0x11F, gnScreenHeight + (gnPanelOffsetY - 0x63), 0, 1);
+            }
+
+            if (INV_IsMouseInBox(gnScreenWidth - gnPanelOffsetX - 0xED, gnPanelOffsetY + gnScreenHeight - 0x45, 0x14, 0x12) && !NPCMENU_IsAnyDialogOpen())
+            {
+                int nStr = 0x101D;
+                switch (gnInvPanelMode)
+                {
+                case 1:
+                    nStr = 0x1003;
+                    break;
+                case 12:
+                case 13:
+                case 15:
+                    nStr = 0x101E;
+                    break;
+                case 11:
+                    nStr = 0x1021;
+                    break;
+                }
+                D2Win_10129_DrawFramedText(D2LANG_GetStringFromTblIndex(nStr), gnScreenWidth - gnPanelOffsetX - 0xDE, gnScreenHeight + (gnPanelOffsetY - 0x59), 0, 1);
+            }
+
+            if (FOG_IsExpansion() && GAME_IsExpansion() && INV_IsOverWeaponSwapTab(sub_00468730(), sub_00468740()))
+            {
+                Unicode wszSwap[0x200];
+                sub_005267E0(wszSwap, D2LANG_GetStringFromTblIndex(0x58C6));
+                if (CUNIT_GetHotkeyBinding(0x2C, 1) != 0xFFFF)
+                {
+                    Unicode::strcat(wszSwap, D2LANG_GetStringFromTblIndex(0xF9D));
+                    Unicode::strcat(wszSwap, CMDTBL_GetKeyName(0x2C, 1));
+                }
+                else if (CUNIT_GetHotkeyBinding(0x2C, 0) != 0xFFFF)
+                {
+                    Unicode::strcat(wszSwap, D2LANG_GetStringFromTblIndex(0xF9D));
+                    Unicode::strcat(wszSwap, CMDTBL_GetKeyName(0x2C, 0));
+                }
+                int nOffset = 0x170;
+                if (sub_00468730() > gnPanelOffsetX + 0x1F4)
+                {
+                    nOffset = 0x258;
+                }
+                D2Win_10129_DrawFramedText(wszSwap, nOffset + gnPanelOffsetX, 0x15 - gnPanelOffsetY, 0, 1);
+            }
+        }
+    }
+
+    if ((gbHoverInBodyLoc || gbHoverInGrid) && gpHoverItem)
+    {
+        if (pUnit->pInventory && !INVENTORY_GetCursorItem(pUnit->pInventory))
+        {
+            D2InventoryStrc* pInventory = pUnit->pInventory;
+            if (!GAME_GetUIVarState(0x17) && pInventory && gpHoverItem && !INVENTORY_CompareWithItemsParentInventory(pInventory, gpHoverItem))
+            {
+                return;
+            }
+
+            int nWidth;
+            int nHeight;
+            if (gbHoverInGrid && !gbHoverPlayerItem && NPCMENU_IsGambleShop() && (unsigned int)(gnInvPanelMode - 1) <= 8)
+            {
+                INV_BuildItemName(gpHoverItem, wszName, 0x80);
+                sub_005267E0(wszUnidentified, D2LANG_GetStringFromTblIndex(0xD7F));
+                Unicode::strcat(wszUnidentified, pColorEnd);
+                Unicode::strcat(wszText, wszUnidentified);
+                switch (ITEMS_GetItemType(gpHoverItem))
+                {
+                case 0x3C:
+                case 0x55:
+                case 0x56:
+                case 0x57:
+                    Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0x2AA5));
+                    Unicode::strcat(wszText, pColorEnd);
+                    break;
+                case 0x3D:
+                case 0x47:
+                    Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0x2AA9));
+                    Unicode::strcat(wszText, pColorEnd);
+                    break;
+                case 0x3E:
+                case 0x45:
+                    Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0x2AA7));
+                    Unicode::strcat(wszText, pColorEnd);
+                    break;
+                case 0x3F:
+                case 0x46:
+                    Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0x2AA8));
+                    Unicode::strcat(wszText, pColorEnd);
+                    break;
+                case 0x40:
+                case 0x44:
+                    Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0x2AA6));
+                    Unicode::strcat(wszText, pColorEnd);
+                    break;
+                case 0x41:
+                case 0x43:
+                case 0x58:
+                    Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0x2AAB));
+                    Unicode::strcat(wszText, pColorEnd);
+                    break;
+                case 0x42:
+                case 0x48:
+                case 0x49:
+                    Unicode::strcat(wszText, D2LANG_GetStringFromTblIndex(0x2AAA));
+                    Unicode::strcat(wszText, pColorEnd);
+                    break;
+                }
+                Unicode::strcat(wszText, wszName);
+                INV_PrefixColorCode(wszText, 0);
+                INV_AppendShopPriceText(wszText, wszTooltip);
+                D2Win_10131_GetTextDimensions(wszTooltip, &nWidth, &nHeight);
+                if (gnHoverTopY - nHeight > 0)
+                {
+                    D2Win_10129_DrawFramedText(wszTooltip, gnHoverTopX, gnHoverTopY, 0, 1);
+                }
+                else
+                {
+                    D2Win_10129_DrawFramedText(wszTooltip, gnHoverBottomX, gnHoverBottomY + nHeight, 0, 1);
+                }
+                return;
+            }
+
+            const int nQuality = ITEMS_GetItemQuality(gpHoverItem);
+            if (CURSOR_GetCursorState() == 8 || ITEMS_GetTransmogrify(gpHoverItem))
+            {
+                INV_DrawTransmogrifyTooltip();
+                return;
+            }
+            if (nQuality == 5 && ITEMS_CheckItemFlag(gpHoverItem, 0x10, 0xF9F, ".\\UI\\inv.cpp"))
+            {
+                INV_DrawSetItemTooltip(pUnit);
+                return;
+            }
+            if (ITEMS_GetItemType(gpHoverItem) == 0x12)
+            {
+                INV_DrawBookTooltip();
+                return;
+            }
+
+            const int nClass = ITEMS_GetClassOfClassSpecificItem(gpHoverItem);
+            if (nClass != 7)
+            {
+                Unicode::strcat(wszClassReq, D2LANG_GetStringFromTblIndex(nClass + 0x2AA5));
+                Unicode::strcat(wszClassReq, pColorEnd);
+                if ((!pPlayer ? -1 : pPlayer->dwClassId) != nClass)
+                {
+                    bRedClass = 1;
+                }
+            }
+
+            D2ItemsTxt* pItemsTxt = DATATBLS_GetItemsTxtRecord(!gpHoverItem ? -1 : gpHoverItem->dwClassId);
+            D2_ASSERT(pItemsTxt, 0xFC2);
+
+            if (ITEMS_GetQuiverType(gpHoverItem))
+            {
+                INV_AppendQuantity(pItemsTxt, gpHoverItem, wszText);
+            }
+            else
+            {
+                INV_AppendDurability(gpHoverItem, wszDurability);
+            }
+
+            int bStr;
+            int bDex;
+            ITEMS_CheckRequirements(gpHoverItem, pPlayer, 0, &bStr, &bDex, &nFlag);
+            if (ITEMS_CheckItemFlag(gpHoverItem, 0x10, 0xFD6, ".\\UI\\inv.cpp"))
+            {
+                const int nLevelReq = ITEMS_GetLevelRequirement(gpHoverItem, pPlayer);
+                if (nLevelReq > 1)
+                {
+                    if (!nFlag)
+                    {
+                        bRedLevel = 1;
+                    }
+                    INV_AppendLabeledNumber(nLevelReq, wszLevelReq);
+                }
+            }
+            if (ITEMSIsA(gpHoverItem, 0x35))
+            {
+                INV_AppendBookCharges(wszBookCharges);
+            }
+            if (ITEMS_CheckIfSocketable(gpHoverItem))
+            {
+                INV_AppendSocketedGemLetters(wszGems, gpHoverItem);
+            }
+            if (ITEMSIsA(gpHoverItem, 0xD))
+            {
+                INV_AppendStringLine(wszMisc);
+            }
+
+            if (ITEMSIsA(gpHoverItem, 0x2D) || ITEMSIsA(gpHoverItem, 0x32))
+            {
+                INV_AppendEtherealSocketed(gpHoverItem, wszEthSock);
+                int nStrBonus = 0;
+                int nDexBonus = 0;
+                const int nPercent = STATLIST_UnitGetItemStatOrSkillStatValue(gpHoverItem, STAT_ITEM_REQ_PERCENT, 0);
+                if (nPercent)
+                {
+                    nStrBonus = DATATBLS_ApplyRatio(pItemsTxt->wReqStr, nPercent, 100);
+                    nDexBonus = DATATBLS_ApplyRatio(pItemsTxt->wReqDex, nPercent, 100);
+                }
+                if (ITEMS_CheckItemFlag(gpHoverItem, 0x400000, 0xFFA, ".\\UI\\inv.cpp"))
+                {
+                    nStrBonus -= 10;
+                    nDexBonus -= 10;
+                }
+                if (pItemsTxt->wReqDex > 0)
+                {
+                    if (!bDex)
+                    {
+                        bRedDex = 1;
+                    }
+                    INV_AppendReqDex(pItemsTxt, nDexBonus, wszReqDex);
+                }
+                if (pItemsTxt->wReqStr > 0)
+                {
+                    if (!bStr)
+                    {
+                        bRedStr = 1;
+                    }
+                    INV_AppendReqStr(pItemsTxt, nStrBonus, wszReqStr);
+                }
+                if (ITEMSIsA(gpHoverItem, 0x2D))
+                {
+                    if (STATLIST_GetMinDamageFromUnit(gpHoverItem, 0) >= 0 && STATLIST_GetMaxDamageFromUnit(gpHoverItem, 0) >= 0)
+                    {
+                        INV_BuildItemDamageText(gpHoverItem, wszDamage);
+                    }
+                    INV_AppendAttackSpeed(wszAttackSpeed, gpHoverItem);
+                }
+                if (ITEMSIsA(gpHoverItem, 0x33))
+                {
+                    if (pPlayer && pPlayer->dwClassId == 3 && (!ITEMS_IsClassValid(gpHoverItem) || ITEMS_GetClassOfClassSpecificItem(gpHoverItem) == 3))
+                    {
+                        INV_AppendThrowDamage(gpHoverItem, pItemsTxt, wszThrowDamage);
+                    }
+                    INV_AppendBlockChance(wszBlock, pItemsTxt, gpHoverItem);
+                }
+                else if (ITEMSIsA(gpHoverItem, 0xF) && pPlayer && pPlayer->dwClassId == 6)
+                {
+                    INV_AppendThrowDamage(gpHoverItem, pItemsTxt, wszThrowDamage);
+                }
+                if (ITEMSIsA(gpHoverItem, 0x32) && STATLIST_GetDefenseFromUnit(gpHoverItem) > 0)
+                {
+                    INV_AppendDefense(pPlayer, gpHoverItem, wszDefense);
+                }
+            }
+
+            switch (nQuality)
+            {
+            case 7:
+                nColor = 4;
+                break;
+            case 4:
+                nColor = 3;
+                break;
+            case 6:
+                nColor = 9;
+                break;
+            case 8:
+                nColor = 8;
+                break;
+            case 9:
+                nColor = 10;
+                break;
+            case 5:
+                nColor = 2;
+                break;
+            default:
+                if (ITEMS_CheckItemFlag(gpHoverItem, 0x800, 0x1050, ".\\UI\\inv.cpp"))
+                {
+                    nColor = 5;
+                }
+                else if (ITEMS_CheckItemFlag(gpHoverItem, 0x400000, 0x1054, ".\\UI\\inv.cpp"))
+                {
+                    nColor = 5;
+                }
+                break;
+            }
+
+            if (!ITEMS_CheckItemFlag(gpHoverItem, 0x10, 0x105D, ".\\UI\\inv.cpp") && (unsigned int)(gnInvPanelMode - 1) <= 8 && !gbHoverPlayerItem)
+            {
+                nColor = 0;
+            }
+
+            if (ITEMS_CheckItemFlag(gpHoverItem, 0x10, 0x1069, ".\\UI\\inv.cpp"))
+            {
+                if (!ITEMS_CheckItemFlag(gpHoverItem, 0x800, 0x106C, ".\\UI\\inv.cpp"))
+                {
+                    INV_AppendStackQuantity(gpHoverItem, wszFormula);
+                }
+                SKILLDESC_BuildPropText(gpHoverItem, wszProps, 0x1000, 1, 0);
+            }
+            else
+            {
+                sub_005267E0(wszUnidentified, D2LANG_GetStringFromTblIndex(0xD7F));
+                Unicode::strcat(wszUnidentified, pColorEnd);
+            }
+            INV_AppendItemFormulaText(gpHoverItem, pItemsTxt, wszFormula);
+            INV_BuildItemName(gpHoverItem, wszName, 0x100);
+            sub_005267E0(wszText, INV_PrefixColorCode(wszEthSock, 3));
+
+            const unsigned int dwCode = pItemsTxt->dwCode;
+            if (dwCode == 0x20686563 || dwCode == 0x20746562 || dwCode == 0x20736574 || dwCode == 0x20646566
+                || dwCode == 0x20616F74 || dwCode == 0x206E6864 || dwCode == 0x20796562 || dwCode == 0x2072626D
+                || dwCode == 0x20316B70 || dwCode == 0x20326B70 || dwCode == 0x20336B70
+                || ITEMSIsA(gpHoverItem, 0x4A))
+            {
+                nColor = 8;
+            }
+
+            Unicode::strcat(wszText, INV_PrefixColorCode(wszProps, 3));
+            Unicode::strcat(wszText, INV_PrefixColorCode(wszUnidentified, 1));
+            Unicode::strcat(wszText, INV_PrefixColorCode(wszAttackSpeed, 0));
+            Unicode::strcat(wszText, INV_PrefixColorCode(wszLevelReq, bRedLevel));
+            Unicode::strcat(wszText, INV_PrefixColorCode(wszReqStr, bRedStr));
+            Unicode::strcat(wszText, INV_PrefixColorCode(wszReqDex, bRedDex));
+            Unicode::strcat(wszText, INV_PrefixColorCode(wszClassReq, bRedClass));
+            Unicode::strcat(wszText, INV_PrefixColorCode(wszDurability, 0));
+            Unicode::strcat(wszText, INV_PrefixColorCode(wszBookCharges, 0));
+            Unicode::strcat(wszText, INV_PrefixColorCode(wszMisc, 0));
+            Unicode::strcat(wszText, INV_PrefixColorCode(wszFormula, 0));
+            Unicode::strcat(wszText, INV_PrefixColorCode(wszDamage, 0));
+            Unicode::strcat(wszText, INV_PrefixColorCode(wszThrowDamage, 0));
+            Unicode::strcat(wszText, INV_PrefixColorCode(wszBlock, 0));
+            Unicode::strcat(wszText, INV_PrefixColorCode(wszDefense, 0));
+            Unicode::strcat(wszText, INV_PrefixColorCode(wszGems, 4));
+            if (ITEMS_CheckItemFlag(gpHoverItem, 0x100, 0x10A7, ".\\UI\\inv.cpp"))
+            {
+                nColor = 1;
+            }
+            Unicode::strcat(wszText, INV_PrefixColorCode(wszName, nColor));
+
+            if (gnInvPanelMode && (unsigned int)(gnInvPanelMode - 1) <= 8)
+            {
+                INV_AppendShopPriceText(wszText, wszTooltip);
+            }
+            else
+            {
+                sub_005267E0(wszTooltip, wszText);
+            }
+
+            if (pItemsTxt->nQuest && pItemsTxt->dwCode != 0x2067656C)
+            {
+                if (!gnInvPanelMode && (!gpHoverItem || !gpHoverItem->dwAnimMode))
+                {
+                    if (pItemsTxt->dwCode == 0x20646B62)
+                    {
+                        sub_005267E0(wszText, wszTooltip);
+                        sub_005267E0(wszTooltip, D2LANG_GetStringFromTblIndex(0x89D));
+                        Unicode::strcat(wszTooltip, pColorEnd);
+                        Unicode::strcat(wszTooltip, wszText);
+                    }
+                    else if (pItemsTxt->dwCode == 0x20786F62)
+                    {
+                        sub_005267E0(wszText, wszTooltip);
+                        sub_005267E0(wszTooltip, D2LANG_GetStringFromTblIndex(0x89C));
+                        Unicode::strcat(wszTooltip, pColorEnd);
+                        Unicode::strcat(wszTooltip, wszText);
+                    }
+                }
+                nPopupArg = 4;
+                INV_PrefixColorCode(wszTooltip, nPopupArg);
+            }
+            sub_00452170_ReturnText(wszTooltip);
+            if (UNICODE_StrLen(wszTooltip) >= sizeof(wszTooltip) / sizeof(wszTooltip[0]) - 1)
+            {
+                wszTooltip[sizeof(wszTooltip) / sizeof(wszTooltip[0]) - 1].wChar = 0;
+            }
+            D2Win_10131_GetTextDimensions(wszTooltip, &nWidth, &nHeight);
+            if (gnHoverTopY - nHeight > 0)
+            {
+                D2Win_10129_DrawFramedText(wszTooltip, gnHoverTopX, gnHoverTopY, nPopupArg, 1);
+            }
+            else
+            {
+                D2Win_10129_DrawFramedText(wszTooltip, gnHoverBottomX, gnHoverBottomY + nHeight, nPopupArg, 1);
+            }
+        }
+    }
+}
+
+// 0x0048EDF0
+void __cdecl INV_DrawInventoryPanel()
+{
+    int nMouseX = sub_00468730();
+    int nMouseY = sub_00468740();
+    if (gnInvPanelMode == 10)
+    {
+        return;
+    }
+
+    if (gnInvPanelMode >= 1 && gnInvPanelMode <= 9)
+    {
+        if (GetTickCount() > gdwNpcPanelDelayTick)
+        {
+            gdwNpcPanelDelayTick = 0;
+        }
+        int nTick;
+        if (gRequest == 1 && !gdwNpcPanelDelayTick && NPCMENU_GetInteractNpcId(&nTick))
+        {
+            INV_SelectItemPageTab(gnSelectedTab);
+            gRequest = 0;
+        }
+        INV_DrawNpcShopPanel();
+        INV_DrawGold(2);
+    }
+
+    D2GfxDataStrc tContext;
+    memset(&tContext, 0, sizeof(tContext));
+    tContext.nDirection = 0;
+
+    switch (gnInvPanelMode)
+    {
+    case 14:
+        if (!GAME_IsExitPending() && !CUNIT_IsPlayerDeadOrMissing())
+        {
+            if (gUiArchive)
+            {
+                tContext.pCelFile = gUiArchive;
+                tContext.nFrame = 0;
+                TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
+                tContext.nFrame = 1;
+                TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x100, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
+                tContext.nFrame = 2;
+                TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
+                tContext.nFrame = 3;
+                TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x100, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
+            }
+
+            const unsigned char nOldTab = gnSelectedTab;
+            if (!gbQuestTimerActive || gnQuestTimerValue >= 14)
+            {
+                gnSelectedTab = 3;
+                INV_DrawUnitInventory(CUNIT_GetPlayerUnit());
+                gnSelectedTab = nOldTab;
+            }
+
+            tContext.pCelFile = GAME_GetBuySellButtonCells();
+            tContext.nFrame = gbCubeButtonDown + 10;
+            TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x113, gnScreenHeight + gnPanelOffsetY - 0x41, -1, 5, 0);
+
+            tContext.pCelFile = gpMiniConvertCel;
+            tContext.nFrame = gbCubeCloseButtonDown;
+            TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x90, gnScreenHeight + gnPanelOffsetY - 0xBC, -1, 5, 0);
+
+            if (gbQuestTimerActive)
+            {
+                const unsigned long dwTick = GetTickCount();
+                if (dwTick - gdwQuestTimerTicks > 70)
+                {
+                    gdwQuestTimerTicks = dwTick;
+                    if (++gnQuestTimerValue >= 30)
+                    {
+                        gbQuestTimerActive = 0;
+                        if (gpHoradricCel)
+                        {
+                            ARCHIVE_FreeClientCellFile(gpHoradricCel);
+                            gpHoradricCel = 0;
+                        }
+                        goto timer_done;
+                    }
+                }
+                tContext.pCelFile = gpHoradricCel;
+                tContext.nFrame = gnQuestTimerValue;
+                TEXTURE_CelDraw(&tContext, gnScreenWidth / 2, gnScreenHeight / 2 - 1, -1, 3, 0);
+            }
+timer_done:
+            D2Win_10127_SetFont(1);
+
+            if (INV_IsOverButtonC(nMouseX, nMouseY))
+            {
+                const Unicode* wszText = D2LANG_GetStringFromTblIndex(0x1030);
+                D2Win_10129_DrawFramedText(wszText, gnPanelOffsetX - D2Win_10121_GetTextWidth(wszText) / 2 + 0x121, gnScreenHeight + gnPanelOffsetY - 0x64, 0, 0);
+            }
+            else if (INV_IsOverCubeButton(nMouseX, nMouseY))
+            {
+                const Unicode* wszText = D2LANG_GetStringFromTblIndex(0xD0D);
+                D2Win_10129_DrawFramedText(wszText, gnPanelOffsetX - D2Win_10121_GetTextWidth(wszText) / 2 + 0x9E, gnScreenHeight + gnPanelOffsetY - 0xDF, 0, 0);
+            }
+        }
+        else
+        {
+            UI_SetUIVar(0x1A, 1, 0);
+            MSG_SendShorts(0x4F, 0x17, 0, 0);
+            return;
+        }
+        break;
+
+    case 12:
+    case 13:
+    {
+        if (gArchiveA)
+        {
+            if (GAME_IsExpansion())
+            {
+                tContext.pCelFile = gArchiveB;
+            }
+            else
+            {
+                tContext.pCelFile = gArchiveA;
+            }
+            tContext.nFrame = 0;
+            TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
+            tContext.nFrame = 1;
+            TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x100, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
+            tContext.nFrame = 2;
+            TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
+            tContext.nFrame = 3;
+            TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x100, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
+        }
+
+        const int nGoldLimit = UNITS_GetStashGoldLimit(CUNIT_GetPlayerUnit());
+        Unicode wszGold[100];
+        UNICODE_Sprintf(100, wszGold, D2LANG_GetStringFromTblIndex(0xFD3), nGoldLimit);
+        if (GAME_IsExpansion())
+        {
+            D2Win_10117_DrawText(wszGold, gnPanelOffsetX + 0x4E, gnScreenHeight + gnPanelOffsetY - 0x19F, 0, 0);
+        }
+        else
+        {
+            D2Win_10117_DrawText(wszGold, gnPanelOffsetX + 0x4E, gnScreenHeight + gnPanelOffsetY - 0xDB, 0, 0);
+        }
+
+        const unsigned char nOldTab = gnSelectedTab;
+        gnSelectedTab = 4;
+        INV_DrawUnitInventory(CUNIT_GetPlayerUnit());
+        gnSelectedTab = nOldTab;
+
+        tContext.pCelFile = GAME_GetBuySellButtonCells();
+        tContext.nFrame = gbStashButtonDown + 10;
+        TEXTURE_CelDraw(&tContext, INV_GetPanelX(), INV_GetPanelY(), -1, 5, 0);
+
+        INV_DrawGold(0);
+        const int nCursorX = sub_00468730();
+        const int nCursorY = sub_00468740();
+        if (nCursorX >= INV_GetPanelX() && nCursorX <= INV_GetPanelX() + 0x28
+            && nCursorY >= INV_GetPanelY() - 0x23 && nCursorY <= INV_GetPanelY() + 5)
+        {
+            const Unicode* wszText = D2LANG_GetStringFromTblIndex(0x1030);
+            D2Win_10129_DrawFramedText(wszText, INV_GetPanelX() - D2Win_10121_GetTextWidth(wszText) / 2 + 12, INV_GetPanelY() - 0x23, 0, 0);
+        }
+        break;
+    }
+    }
+
+    tContext.pCelFile = gpInvCharCel;
+    tContext.nFrame = 4;
+    TEXTURE_CelDraw(&tContext, gnScreenWidth - gnPanelOffsetX - 0x140, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
+    tContext.nFrame = 5;
+    TEXTURE_CelDraw(&tContext, gnScreenWidth - gnPanelOffsetX - 0x40, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
+    tContext.nFrame = 6;
+    TEXTURE_CelDraw(&tContext, gnScreenWidth - gnPanelOffsetX - 0x140, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
+    tContext.nFrame = 7;
+    TEXTURE_CelDraw(&tContext, gnScreenWidth - gnPanelOffsetX - 0x40, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
+
+    INV_LoadUiRecords();
+
+    if (gbWeaponSwitch && FOG_IsExpansion() && GAME_IsExpansion())
+    {
+        tContext.pCelFile = gpCelInvChar6Tab;
+        tContext.nFrame = 0;
+        TEXTURE_CelDraw(&tContext, gaCompGrids[5].rect.nLeft + gtOffsetLArmTab.nX, gaCompGrids[5].rect.nBottom + gtOffsetLArmTab.nY, -1, 5, 0);
+        tContext.pCelFile = gpCelInvChar6Tab;
+        tContext.nFrame = 1;
+        TEXTURE_CelDraw(&tContext, gaCompGrids[4].rect.nLeft + gtOffsetRArmTab.nX, gaCompGrids[4].rect.nBottom + gtOffsetRArmTab.nY, -1, 5, 0);
+    }
+
+    D2UnitStrc* pPlayer = CUNIT_GetPlayerUnit();
+    D2InventoryStrc* pInventory = pPlayer->pInventory;
+
+    if (!INVENTORY_GetItemFromBodyLoc(pInventory, 3))
+    {
+        tContext.pCelFile = gpCelInvArmor;
+        tContext.nFrame = 0;
+        TEXTURE_CelDraw(&tContext, gaCompGrids[3].rect.nLeft + gtOffsetTorso.nX, gaCompGrids[3].rect.nBottom + gtOffsetTorso.nY, -1, 5, 0);
+    }
+    if (!INVENTORY_GetItemFromBodyLoc(pInventory, 8))
+    {
+        tContext.pCelFile = gpCelInvBelt;
+        tContext.nFrame = 0;
+        TEXTURE_CelDraw(&tContext, gaCompGrids[8].rect.nLeft + gtOffsetBelt.nX, gaCompGrids[8].rect.nBottom + gtOffsetBelt.nY, -1, 5, 0);
+    }
+    if (!INVENTORY_GetItemFromBodyLoc(pInventory, 9))
+    {
+        tContext.pCelFile = gpCelInvBoots;
+        tContext.nFrame = 0;
+        TEXTURE_CelDraw(&tContext, gaCompGrids[9].rect.nLeft + gtOffsetFeet.nX, gaCompGrids[9].rect.nBottom + gtOffsetFeet.nY, -1, 5, 0);
+    }
+    if (!INVENTORY_GetItemFromBodyLoc(pInventory, 1))
+    {
+        tContext.pCelFile = gpCelInvHelmGlove;
+        tContext.nFrame = 1;
+        TEXTURE_CelDraw(&tContext, gaCompGrids[1].rect.nLeft + gtOffsetHead.nX, gaCompGrids[1].rect.nBottom + gtOffsetHead.nY, -1, 5, 0);
+    }
+    if (!INVENTORY_GetItemFromBodyLoc(pInventory, 10))
+    {
+        tContext.pCelFile = gpCelInvHelmGlove;
+        tContext.nFrame = 0;
+        TEXTURE_CelDraw(&tContext, gaCompGrids[10].rect.nLeft + gtOffsetGloves.nX, gaCompGrids[10].rect.nBottom + gtOffsetGloves.nY, -1, 5, 0);
+    }
+    if (!INVENTORY_GetItemFromBodyLoc(pInventory, 2))
+    {
+        tContext.pCelFile = gpCelInvRingAmulet;
+        tContext.nFrame = 0;
+        TEXTURE_CelDraw(&tContext, gaCompGrids[2].rect.nLeft + gtOffsetNeck.nX, gaCompGrids[2].rect.nBottom + gtOffsetNeck.nY, -1, 5, 0);
+    }
+    if (!INVENTORY_GetItemFromBodyLoc(pInventory, 6))
+    {
+        tContext.pCelFile = gpCelInvRingAmulet;
+        tContext.nFrame = 1;
+        TEXTURE_CelDraw(&tContext, gaCompGrids[6].rect.nLeft + gtOffsetRRing.nX, gaCompGrids[6].rect.nBottom + gtOffsetRRing.nY, -1, 5, 0);
+    }
+    if (!INVENTORY_GetItemFromBodyLoc(pInventory, 7))
+    {
+        tContext.pCelFile = gpCelInvRingAmulet;
+        tContext.nFrame = 1;
+        TEXTURE_CelDraw(&tContext, gaCompGrids[7].rect.nLeft + gtOffsetLRing.nX, gaCompGrids[7].rect.nBottom + gtOffsetLRing.nY, -1, 5, 0);
+    }
+
+    int nOffsetX = 0;
+    int nOffsetY = 0;
+    if (GAME_IsExpansion() && gbWeaponSwitch)
+    {
+        nOffsetX = 4;
+        nOffsetY = -4;
+    }
+    const int bRightHand = (int)INVENTORY_GetItemFromBodyLoc(pInventory, 4);
+    const int bLeftHand = (int)INVENTORY_GetItemFromBodyLoc(pInventory, 5);
+    const int bTwoHanded = INVENTORY_GetWieldType(pPlayer, pInventory) == 2;
+
+    if (!INVENTORY_GetItemFromBodyLoc(pInventory, 5))
+    {
+        tContext.pCelFile = gpCelInvWeapons;
+        tContext.nFrame = 0;
+        if (bRightHand)
+        {
+            if (!bTwoHanded)
+            {
+                TEXTURE_CelDraw(&tContext, gaCompGrids[5].rect.nLeft + gtOffsetLArm.nX + nOffsetX, gaCompGrids[5].rect.nBottom + gtOffsetLArm.nY + nOffsetY, -1, 5, 0);
+            }
+        }
+        else
+        {
+            TEXTURE_CelDraw(&tContext, gaCompGrids[5].rect.nLeft + gtOffsetLArm.nX + nOffsetX, gaCompGrids[5].rect.nBottom + gtOffsetLArm.nY + nOffsetY, -1, 5, 0);
+        }
+    }
+    if (!INVENTORY_GetItemFromBodyLoc(pInventory, 4))
+    {
+        tContext.pCelFile = gpCelInvWeapons;
+        tContext.nFrame = 0;
+        if (bLeftHand)
+        {
+            if (!bTwoHanded)
+            {
+                TEXTURE_CelDraw(&tContext, gaCompGrids[4].rect.nLeft + gtOffsetRArm.nX + nOffsetX, gaCompGrids[4].rect.nBottom + gtOffsetRArm.nY + nOffsetY, -1, 5, 0);
+            }
+        }
+        else
+        {
+            TEXTURE_CelDraw(&tContext, gaCompGrids[4].rect.nLeft + gtOffsetRArm.nX + nOffsetX, gaCompGrids[4].rect.nBottom + gtOffsetRArm.nY + nOffsetY, -1, 5, 0);
+        }
+    }
+
+    tContext.pCelFile = gpCelInvWeapons;
+    tContext.nFrame = 0;
+    if (bRightHand && bLeftHand)
+    {
+        if (!bTwoHanded)
+        {
+            if (!INVENTORY_GetItemFromBodyLoc(pInventory, 5))
+            {
+                TEXTURE_CelDraw(&tContext, gaCompGrids[5].rect.nLeft + gtOffsetLArm.nX, gaCompGrids[5].rect.nBottom + gtOffsetLArm.nY, -1, 5, 0);
+            }
+            if (!INVENTORY_GetItemFromBodyLoc(pInventory, 4))
+            {
+                TEXTURE_CelDraw(&tContext, gaCompGrids[4].rect.nLeft + gtOffsetRArm.nX, gaCompGrids[4].rect.nBottom + gtOffsetRArm.nY, -1, 5, 0);
+            }
+        }
+    }
+    else if (!bRightHand && bLeftHand)
+    {
+        if (!INVENTORY_GetItemFromBodyLoc(pInventory, 5))
+        {
+            TEXTURE_CelDraw(&tContext, gaCompGrids[5].rect.nLeft + gtOffsetLArm.nX, gaCompGrids[5].rect.nBottom + gtOffsetLArm.nY, -1, 5, 0);
+        }
+    }
+    else if (bRightHand && !bLeftHand)
+    {
+        if (!INVENTORY_GetItemFromBodyLoc(pInventory, 4))
+        {
+            TEXTURE_CelDraw(&tContext, gaCompGrids[4].rect.nLeft + gtOffsetRArm.nX, gaCompGrids[4].rect.nBottom + gtOffsetRArm.nY, -1, 5, 0);
+        }
+    }
+
+    if (gnInvPanelMode == 11 && gpTradePanelCel)
+    {
+        tContext.pCelFile = gpTradePanelCel;
+        tContext.nFrame = 0;
+        TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
+        tContext.nFrame = 1;
+        TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x100, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
+        tContext.nFrame = 2;
+        TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
+        tContext.nFrame = 3;
+        TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x100, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
+
+        tContext.pCelFile = GAME_GetBuySellButtonCells();
+        if (gbTradeAcceptedOther)
+        {
+            tContext.nFrame = 17;
+            TEXTURE_CelDrawColor(&tContext, gnPanelOffsetX + 0x113, gnScreenHeight + gnPanelOffsetY - 0x116, -1, 5, 2);
+        }
+        else
+        {
+            tContext.nFrame = 16;
+            TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x113, gnScreenHeight + gnPanelOffsetY - 0x116, -1, 5, 0);
+        }
+
+        if (gbTradeFlag)
+        {
+            tContext.nFrame = 16;
+            TEXTURE_CelDrawColor(&tContext, gnPanelOffsetX + 0xDF, gnScreenHeight + gnPanelOffsetY - 0x40, -1, 5, 1);
+        }
+        else if (!gbTradeAcceptedSelf && !gbTradeAccepted)
+        {
+            tContext.nFrame = 16;
+            TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0xDF, gnScreenHeight + gnPanelOffsetY - 0x40, -1, 5, 0);
+        }
+        else
+        {
+            tContext.nFrame = 17;
+            TEXTURE_CelDrawColor(&tContext, gnPanelOffsetX + 0xDF, gnScreenHeight + gnPanelOffsetY - 0x40, -1, 5, 2);
+        }
+
+        int nFrame = 10;
+        if (gbTradeCancelClicked == 1)
+        {
+            nFrame = 11;
+        }
+        tContext.nFrame = nFrame;
+        TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x113, gnScreenHeight + gnPanelOffsetY - 0x40, -1, 5, 0);
+
+        const unsigned char nOldTab = gnSelectedTab;
+        gnSelectedTab = 1;
+        INV_DrawUnitInventory(CUNIT_GetPlayerUnit());
+        gnSelectedTab = 2;
+        INV_DrawUnitInventory(CUNIT_GetPlayerUnit());
+        gnSelectedTab = nOldTab;
+        D2Win_10127_SetFont(1);
+
+        Unicode wszName[0x17];
+        D2UnitStrc* pUnit = CUNIT_GetPlayerUnit();
+        if (pUnit)
+        {
+            const char* szName = ROSTER_GetUnitName(pUnit);
+            if (szName)
+            {
+                Unicode::win2Unicode(wszName, szName, 0x17);
+            }
+        }
+
+        Unicode wszText[0x17];
+        sub_005267E0(wszText, MONSTER_GetTradePartnerName());
+        int nLength = UNICODE_StrLen(wszText);
+        while (D2Win_10121_GetTextWidth(wszText) > 0x70)
+        {
+            wszText[nLength].wChar = 0;
+            --nLength;
+        }
+        D2Win_10117_DrawText(wszText, gnPanelOffsetX + 0x19, 0x1B - gnPanelOffsetY, 0, 0);
+
+        sub_005267E0(wszText, wszName);
+        nLength = UNICODE_StrLen(wszText);
+        while (D2Win_10121_GetTextWidth(wszText) > 0x70)
+        {
+            wszText[nLength].wChar = 0;
+            --nLength;
+        }
+        D2Win_10117_DrawText(wszText, gnPanelOffsetX + 0x19, 0xF2 - gnPanelOffsetY, 0, 0);
+
+        D2Win_10117_DrawText(D2LANG_GetStringFromTblIndex(0x8A7), gnPanelOffsetX - D2Win_10121_GetTextWidth(D2LANG_GetStringFromTblIndex(0x8A7)) / 2 + 0xBB, 0x1B - gnPanelOffsetY, 0, 0);
+
+        Unicode wszNumber[0x0F];
+        int aNumber[4];
+        char* szNumber = (char*)aNumber;
+        SStrPrintf(szNumber, 0x0F, "%d", MONSTER_GetSecondaryTradeGold());
+        Unicode::win2Unicode(wszNumber, szNumber, 0x0F);
+        D2Win_10117_DrawText(wszNumber, gnPanelOffsetX - D2Win_10121_GetTextWidth(wszNumber) + 0x124, 0x1B - gnPanelOffsetY, 0, 0);
+
+        D2Win_10117_DrawText(D2LANG_GetStringFromTblIndex(0x8A7), gnPanelOffsetX - D2Win_10121_GetTextWidth(D2LANG_GetStringFromTblIndex(0x8A7)) / 2 + 0xBB, 0xF2 - gnPanelOffsetY, 0, 0);
+
+        SStrPrintf(szNumber, 0x0F, "%d", MONSTER_GetPrimaryTradeGold());
+        Unicode::win2Unicode(wszNumber, szNumber, 0x0F);
+        D2Win_10117_DrawText(wszNumber, gnPanelOffsetX - D2Win_10121_GetTextWidth(wszNumber) + 0x124, 0xF2 - gnPanelOffsetY, 0, 0);
+    }
+
+    const unsigned char nOldTab = gnSelectedTab;
+    gnSelectedTab = 0;
+    INV_DrawUnitInventory(CUNIT_GetPlayerUnit());
+    gnSelectedTab = nOldTab;
+
+    INV_DrawEquippedItems();
+    if (gnInvPanelMode >= 1 && gnInvPanelMode <= 9)
+    {
+        INV_DrawButtonHoverText();
+    }
+    INV_DrawGold(1);
+
+    tContext.pCelFile = GAME_GetBuySellButtonCells();
+    tContext.nFrame = (gbPanelButtonDown != 0) + 10;
+    TEXTURE_CelDraw(&tContext, gnScreenWidth - gnPanelOffsetX - 0x12E, gnScreenHeight + gnPanelOffsetY - 0x40, -1, 5, 0);
+
+    D2UnitStrc* pPanelUnit = CUNIT_GetPlayerUnit();
+    int bOther = 0;
+    if (gnInvPanelMode >= 1 && gnInvPanelMode <= 9 && nMouseX < gnScreenWidth / 2)
+    {
+        int nUnitId;
+        if (NPCMENU_GetInteractNpcId(&nUnitId))
+        {
+            D2UnitStrc* pUnit = CUNIT_FindClientUnit(nUnitId, 1);
+            if (pUnit)
+            {
+                pPanelUnit = pUnit;
+                bOther = 1;
+            }
+        }
+    }
+    INV_DrawItemTooltip(pPanelUnit, bOther);
+}
+
+
 // 0x0048FFE0
 static int __stdcall INV_ClickInvGrid(D2UnitStrc* pUnit, D2InventoryStrc* pInventory, unsigned int nX, unsigned int nY, int nFlags, D2InventoryGridInfoStrc* pGrid, unsigned char nPage)
 {
@@ -7837,20 +8667,6 @@ LBL_DONE:
 }
 
 
-static inline int INV_IsInPlayerInvRectInline(int nX, int nY)
-{
-    if (nX >= gtPlayerInvRect.nLeft && nX < gtPlayerInvRect.nRight && nY >= gtPlayerInvRect.nTop && nY <= gtPlayerInvRect.nBottom)
-    {
-        return 1;
-    }
-    return 0;
-}
-
-// 0x00483AB0
-int __fastcall INV_IsInPlayerInvRect(int nX, int nY)
-{
-    return INV_IsInPlayerInvRectInline(nX, nY);
-}
 
 #define MV(x) (x)
 
@@ -8637,6 +9453,122 @@ OUTSIDE:
     INV_HandlePanelClick(msg);
 }
 
+// 0x004922A0
+int __stdcall WARDENCLIENT_HandlePanelAreaClick(SMSGHANDLER_PARAMS* pMsg)
+{
+    const int nX = pMsg->nXpos;
+    const int nY = pMsg->nYpos;
+    gnInvMouseX = nX;
+    gnInvMouseY = nY;
+    pMsg->bReturn = 1;
+    pMsg->lResult = 0;
+    SMsgBreakHandlerChain(pMsg);
+    if (INV_IsInPlayerInvRectInline(nX, nY))
+    {
+        INV_HandlePanelClick(pMsg);
+        return 1;
+    }
+    return 0;
+}
+
+
+// 0x00492310
+void __stdcall INV_OnStashButtonUp(SMSGHANDLER_PARAMS* pMsg)
+{
+    if (gnInvPanelMode != 0xB)
+        return;
+    const int nX = pMsg->nXpos;
+    const int nY = pMsg->nYpos;
+    gnInvMouseX = nX;
+    gnInvMouseY = nY;
+    if (!AUTOMAP_IsCursorOverMiniPanelButton(pMsg) && INV_IsInNpcPanelRect(nX, nY))
+    {
+        gbPanelButtonDown = 1;
+        pMsg->bReturn = 1;
+        pMsg->lResult = 0;
+        SOUNDINST_PlaySound(4, 0, 0, 0, 0);
+        SMsgBreakHandlerChain(pMsg);
+        return;
+    }
+    if (AUTOMAP_IsCursorOverMiniPanelButton(pMsg) == 1)
+        return;
+    if (INV_IsInPlayerInvRectInline(nX, nY))
+    {
+        INV_HandlePanelClick(pMsg);
+        return;
+    }
+    if (INV_IsInTradeGrid(nX, nY))
+    {
+        INV_HandlePanelClick(pMsg);
+        return;
+    }
+    if (INVENTORY_GetCursorItem(CUNIT_GetPlayerUnit()->pInventory))
+    {
+        gbTradeAcceptButtonDown = 0;
+        gbTradeAccepted = 0;
+        gbPanelButtonClicked = 0;
+        gbTradeCancelClicked = 0;
+        MONSTER_SendState();
+        pMsg->bReturn = 1;
+        pMsg->lResult = 0;
+        SMsgBreakHandlerChain(pMsg);
+        return;
+    }
+    if (INV_IsOverTradeButtonLeft(nX, nY))
+    {
+        gbTradeAcceptButtonDown = 1;
+        if (gbTradeAccepted == 1)
+        {
+            gbTradeAccepted = 0;
+            MONSTER_SendState();
+        }
+        else
+        {
+            gbTradeAccepted = 1;
+            gbPanelButtonClicked = 1;
+            SOUNDINST_PlaySound(4, 0, 0, 0, 0);
+        }
+        pMsg->bReturn = 1;
+        pMsg->lResult = 0;
+        SMsgBreakHandlerChain(pMsg);
+        return;
+    }
+    if (INV_IsOverTradeButtonRight(nX, nY))
+    {
+        gbTradeCancelButtonDown = 1;
+        gbTradeCancelClicked = 1;
+        gbPanelButtonClicked = 1;
+        pMsg->bReturn = 1;
+        pMsg->lResult = 0;
+        SOUNDINST_PlaySound(4, 0, 0, 0, 0);
+        SMsgBreakHandlerChain(pMsg);
+        return;
+    }
+    if (INV_IsOverGoldButton(nX, nY))
+    {
+        gbInvGoldButtonDown = 1;
+        gbTradeAcceptButtonDown = 0;
+        gbTradeAccepted = 0;
+        gbPanelButtonClicked = 0;
+        gbTradeCancelClicked = 0;
+        SOUNDINST_PlaySound(4, 0, 0, 0, 0);
+    }
+    else if (AUTOMAP_IsCursorOverMiniPanelButton(pMsg) == 1)
+    {
+        gbTradeAccepted = 0;
+        gbPanelButtonClicked = 0;
+        gbTradeCancelClicked = 0;
+        gbTradeAcceptButtonDown = 0;
+        return;
+    }
+    pMsg->bReturn = 1;
+    pMsg->lResult = 0;
+    SMsgBreakHandlerChain(pMsg);
+    gbTradeCancelButtonDown = 0;
+    gbTradeAcceptButtonDown = 0;
+}
+
+
 // 0x00492510
 void __stdcall INV_StashButtonDownMsg(SMSGHANDLER_PARAMS* pMsg)
 {
@@ -8893,7 +9825,7 @@ void __stdcall INV_CubeButtonUpMsg(SMSGHANDLER_PARAMS* pMsg)
         SOUNDINST_PlaySound(4, 0, 0, 0, 0);
         SMsgBreakHandlerChain(pMsg);
     }
-    else if (nX >= gnGlobal_007BCB30 && nX < gnGlobal_007BCB34 && nY >= 0 && nY <= gnGlobal_007BCB3C)
+    else if (INV_IsInSidePanelRect(nX, nY))
     {
         gbTradeAcceptButtonDown = 0;
         gbTradeAccepted = 0;
@@ -8937,14 +9869,93 @@ extern int gbSkillSelectRight;                                                  
 
 void __fastcall SPELLSEL_BuildSkillRows(D2UnitStrc* pUnit, int nStartX, int bLeft, int bNoSlots, int bNoDraw); // 0x004AA3A0
 
-int __cdecl sub_M133_Emit_00483C20(int nX, int nY)
+
+
+
+// 0x004929F0
+void __cdecl INV_DrawMercPanel()
 {
-    return INV_IsInSidePanelRect(nX, nY);
+    if (!GAME_IsExpansion())
+    {
+        return;
+    }
+
+    const int nPetId = ROSTERPETS_FindPetIdByOwner(CUNIT_GetPlayerUnit(), 7, 0);
+    if ((unsigned int)nPetId == 0xFFFFFFFF)
+    {
+        UI_SetUIVar(0x24, 2, 0);
+        return;
+    }
+
+    D2UnitStrc* pMerc = CUNIT_FindClientUnit(nPetId, 1);
+    if (!pMerc)
+    {
+        UI_SetUIVar(0x24, 2, 0);
+        return;
+    }
+
+    INV_LoadUiRecords();
+
+    D2GfxDataStrc tContext;
+    memset(&tContext, 0, sizeof(tContext));
+    tContext.pCelFile = gpCelNpcInv;
+    tContext.nDirection = 0;
+    tContext.nFrame = 0;
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
+    tContext.nFrame = 1;
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x100, gnScreenHeight + gnPanelOffsetY - 0xE0, -1, 5, 0);
+    tContext.nFrame = 2;
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
+    tContext.nFrame = 3;
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x100, gnScreenHeight + gnPanelOffsetY - 0x30, -1, 5, 0);
+
+    tContext.pCelFile = GAME_GetBuySellButtonCells();
+    tContext.nFrame = (gbBuySellPressed != 0) + 10;
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 0x110, gnScreenHeight + gnPanelOffsetY - 0x3F, -1, 5, 0);
+
+    INV_DrawUnitName(pMerc);
+    INV_DrawPanelLabels();
+    INV_DrawMercStats(pMerc);
+    INV_DrawMercEmptyBodyLocs(pMerc);
+    INV_DrawUnitEquippedItems(pMerc);
+    INV_DrawMercEquipHighlights(pMerc);
+    INV_DrawItemTooltip(pMerc, 0);
 }
 
-void __stdcall sub_P09_Emit_00486670(Unicode* pText)
+// 0x0048BC10
+void __stdcall INV_DrawRecipeScroll()
 {
-    INV_AppendSocketedGemLetters(pText, gpHoverItem);
+    D2GfxDataStrc tContext;
+
+    if (!GAME_IsExpansion() || !GAME_GetUIVarState(UI_RECIPESCROLL))
+    {
+        return;
+    }
+
+    if (!gpRecipeScrollCel)
+    {
+        gpRecipeScrollCel = GAME_LoadUiCelFile("menu\\recipescroll");
+        if (!gpRecipeScrollCel)
+        {
+            return;
+        }
+    }
+
+    memset(&tContext, 0, sizeof(tContext));
+    tContext.pCelFile = gpRecipeScrollCel;
+    tContext.nDirection = 0;
+    tContext.nFrame = 0;
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 224, -1, DRAWMODE_NORMAL, 0);
+    tContext.nFrame = 1;
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 256, gnScreenHeight + gnPanelOffsetY - 224, -1, DRAWMODE_NORMAL, 0);
+    tContext.nFrame = 2;
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX, gnScreenHeight + gnPanelOffsetY - 48, -1, DRAWMODE_NORMAL, 0);
+    tContext.nFrame = 3;
+    TEXTURE_CelDraw(&tContext, gnPanelOffsetX + 256, gnScreenHeight + gnPanelOffsetY - 48, -1, DRAWMODE_NORMAL, 0);
+
+    const int nOldSize = D2Win_10127_SetFont(4);
+    D2Win_10117_DrawText(gwszRecipeScrollText, gnPanelOffsetX + 80, 130 - gnPanelOffsetY, gnRecipeScrollColor, 0);
+    D2Win_10127_SetFont(nOldSize);
 }
 
 #pragma pack(push, 1)
@@ -9297,6 +10308,30 @@ extern const D2PanelLabelStrc gaPanelLabels[12] = {
     { 180, 245, 353, 0xFEA },
     { 180, 0, 214, 0xFE4 }
 }; // 0x006D9AE8
+
+extern D2CoordStrc gtOffsetTorso = { 2, -2 }; // 0x007220B0
+
+extern D2CoordStrc gtOffsetBelt = { 0, -1 }; // 0x007220B8
+
+extern D2CoordStrc gtOffsetFeet = { -1, -4 }; // 0x007220C0
+
+extern D2CoordStrc gtOffsetHead = { 0, -1 }; // 0x007220C8
+
+extern D2CoordStrc gtOffsetGloves = { -1, -2 }; // 0x007220D0
+
+extern D2CoordStrc gtOffsetNeck = { 0, -1 }; // 0x007220D8
+
+extern D2CoordStrc gtOffsetLRing = { 0, -1 }; // 0x007220E0
+
+extern D2CoordStrc gtOffsetRRing = { 0, -1 }; // 0x007220E8
+
+extern D2CoordStrc gtOffsetRArm = { 0, -2 }; // 0x007220F0
+
+extern D2CoordStrc gtOffsetLArm = { 0, -2 }; // 0x007220F8
+
+extern D2CoordStrc gtOffsetRArmTab = { -5, 4 }; // 0x00722100
+
+extern D2CoordStrc gtOffsetLArmTab = { -5, 4 }; // 0x00722108
 
 extern D2BodyClickFn gaBodyClick[12] = { 0, (D2BodyClickFn)&INV_ClickBodyLoc, (D2BodyClickFn)&INV_ClickBodyLoc, (D2BodyClickFn)&INV_ClickBodyLoc, (D2BodyClickFn)&INV_ClickRightArm, (D2BodyClickFn)&INV_ClickLeftArm, (D2BodyClickFn)&INV_ClickBodyLoc, (D2BodyClickFn)&INV_ClickBodyLoc, (D2BodyClickFn)&INV_ClickBodyLoc, (D2BodyClickFn)&INV_ClickBodyLoc, (D2BodyClickFn)&INV_ClickBodyLoc }; // 0x00721E58
 

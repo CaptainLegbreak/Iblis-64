@@ -513,25 +513,6 @@ diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
  
  int __cdecl NPCMENU_IsAnyDialogOpen();                                                                                 // 0x004B34A0
  
-diff -ruN a/Source/D2Client/UI/inv_0048DD90.cpp b/Source/D2Client/UI/inv_0048DD90.cpp
---- a/Source/D2Client/UI/inv_0048DD90.cpp	2026-12-02 17:09:07.309439845 -0800
-+++ b/Source/D2Client/UI/inv_0048DD90.cpp	2026-12-02 17:08:51.578625798 -0800
-@@ -1,3 +1,6 @@
-+#ifndef D2_UINTPTR
-+#define D2_UINTPTR unsigned int
-+#endif
- // These five functions stay out of inv.cpp. Joined there (with D2ItemsTxt for the formula record, the class check written
- // inline, an unsigned length compare and gnInvMouseX/gnInvMouseY static), 0x004922A0 and 0x004929F0 match but three do not:
- // INV_DrawItemTooltip (0x0048DD90) flips the operands of four gnScreenHeight + gnPanelOffsetY leas and
-@@ -149,7 +152,7 @@
- 
- #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt(&gszEmptyAssertText, FOG_GetReturnAddress(), line); exit(-1); }
- 
--void __stdcall sub_00403040_VectorCtor(void* pArray, unsigned int nSize, int nCount, void (__fastcall* pfnCtor)(void*)); // 0x00403040
-+void __stdcall sub_00403040_VectorCtor(void* pArray, D2_UINTPTR nSize, D2_INTPTR nCount, void (__fastcall* pfnCtor)(void*)); // 0x00403040
- 
- 
- const Unicode* __fastcall CMDTBL_GetKeyName(int nA, int nB);                                         // 0x0046A530
 diff -ruN a/Source/D2Client/UI/panel.cpp b/Source/D2Client/UI/panel.cpp
 --- a/Source/D2Client/UI/panel.cpp	2026-12-02 17:09:07.163838980 -0800
 +++ b/Source/D2Client/UI/panel.cpp	2026-12-02 17:08:51.579248466 -0800

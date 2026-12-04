@@ -4,7 +4,7 @@
 // address the reference's declaration names, as Iblis Codex's linker does, where the call keeps x64's
 // registers, widths and return right (tools/abi64.py). Names are the x64 build's (tools/x64names.py).
 //
-// 945 aliases. Not aliased, by reason: abi: argument 3 1, abi: argument 5 1, address_from_map 6, address_from_name 5, bss_block 16, by_map_name 36, definition_not_one_symbol 2, emit_sink_trap 18, inside_a_global 6, no_address 18, retarget 19, runtime_routine 54, same_address_in_map 8, source_constant 10
+// 942 aliases. Not aliased, by reason: abi: argument 3 1, abi: argument 5 1, address_from_map 6, address_from_name 5, bss_block 16, by_map_name 34, definition_not_one_symbol 1, emit_sink_trap 18, inside_a_global 2, no_address 18, renamed_definition 2, retarget 15, runtime_routine 54, same_address_in_map 8, source_constant 10, unsourced_data 19, x64: inside a global of another size 17
 
 // String literals of the C runtime that the game's data points at (named by the runtime's symbol).
 extern "C" const char iblis_runtime_literal_0[] = ""; // ??_C@_00CNPNBAHC@?$AA@
@@ -181,7 +181,6 @@ extern "C" __declspec(noreturn) void __cdecl iblis_unreachable_emit() { __fastfa
 #pragma comment(linker, "/alternatename:?D2Win_10042_TEXTBOX_Create@@YAPEAUD2WinControlStrc@@HHHHHHPEAUD2CelFileStrc@@_JH11@Z=?D2Win_10042_TEXTBOX_Create@@YAPEAUD2WinTextBoxStrc@@HHHHHHPEAUD2CelFileStrc@@P6AHPEAUSMSGHANDLER_PARAMS@@@ZIPEAH3@Z")
 #pragma comment(linker, "/alternatename:?D2Win_10050_TEXTBOX_SetLine@@YAXPEAUD2WinControlStrc@@H@Z=?D2Win_10050_TEXTBOX_SetLine@@YAXPEAUD2WinTextBoxStrc@@H@Z")
 #pragma comment(linker, "/alternatename:?D2Win_10070_EDITBOX_Create@@YAPEAUD2WinControlStrc@@HHHHHHPEAUD2CelFileStrc@@_J1H1@Z=?D2Win_10070_EDITBOX_Create@@YAPEAUD2WinEditBoxStrc@@HHHHHHPEAUD2CelFileStrc@@_JP6AHPEAUSMSGHANDLER_PARAMS@@@ZHPEAUD2WinFontAndColorStrc@@@Z")
-#pragma comment(linker, "/alternatename:?D2Win_10117_DrawText@@YAXPEBGHHHH@Z=?D2Win_10117_DrawText@@YAXPEBUUnicode@@HHHH@Z")
 #pragma comment(linker, "/alternatename:?D3DCORE_CopySurface@@YAXPEAXPEAUD2DDSurfaceStrc@@H@Z=?D3DCORE_CopySurface@@YAXPEAUD2DDSurfaceStrc@@0I@Z")
 #pragma comment(linker, "/alternatename:?D3DCORE_CreateDeviceTexture@@YAHPEAPEAXPEAPEAUD2D3DTextureStrc@@HH@Z=?D3DCORE_CreateDeviceTexture@@YAHPEAPEAUD2DDSurfaceStrc@@PEAPEAUD2D3DTextureStrc@@II@Z")
 #pragma comment(linker, "/alternatename:?D3DCORE_CreateMemoryTexture@@YAHPEAPEAX0HH@Z=?D3DCORE_CreateMemoryTexture@@YAHPEAPEAUD2DDSurfaceStrc@@PEAPEAUD2D3DTextureStrc@@II@Z")
@@ -316,7 +315,6 @@ extern "C" __declspec(noreturn) void __cdecl iblis_unreachable_emit() { __fastfa
 #pragma comment(linker, "/alternatename:?MONSTER_SetValue@@YAXHE@Z=?MONSTER_SetValue@@YAXK_N@Z")
 #pragma comment(linker, "/alternatename:?MonitorFullness@D2GameDataTableStrc@@QEAAHI@Z=?MonitorFullness@D2StormHashTable00530600Strc@@QEAAHI@Z")
 #pragma comment(linker, "/alternatename:?NPCMENU_ClearUnicode@@YAXPEAUUnicode@@@Z=??_FUnicode@@QEAAXXZ")
-#pragma comment(linker, "/alternatename:?NPCMENU_ClearUnicode@@YAXPEAX@Z=??_FUnicode@@QEAAXXZ")
 #pragma comment(linker, "/alternatename:?NPCMENU_CopyQuestBuffer@@YAXPEBE@Z=?NPCMENU_CopyQuestBuffer@@YAXPEAE@Z")
 #pragma comment(linker, "/alternatename:?NPCMENU_GetMonsterTypeFlags@@YAHPEAUD2UnitStrc@@H@Z=NPCMENU_GetMonsterTypeFlags")
 #pragma comment(linker, "/alternatename:?Name@@YAPEBDPEAUD2FuncRecordStrc@@H@Z=?Name@BNGatewayAccess@@QEAAPEBDH@Z")
@@ -449,7 +447,6 @@ extern "C" __declspec(noreturn) void __cdecl iblis_unreachable_emit() { __fastfa
 #pragma comment(linker, "/alternatename:?TileLibraryGetTiles@@YAHPEAPEAUD2TileLibraryHeaderStrc@@HHHPEAPEAUD2TileLibraryEntryStrc@@H@Z=?TileLibraryGetTiles@@YAHPEAPEAUD2TileLibraryHashStrc@@HHHPEAPEAUD2TileLibraryEntryStrc@@H@Z")
 #pragma comment(linker, "/alternatename:?UI_DrawFrame@@YAXH@Z=?UI_DrawFrame@@YAXXZ")
 #pragma comment(linker, "/alternatename:?UI_ToggleListDialog@@YAXH@Z=?UI_ToggleListDialog@@YAXXZ")
-#pragma comment(linker, "/alternatename:?UNICODE_StrLen@@YAIPEBUUnicode@@@Z=?UNICODE_StrLen@@YAHPEBUUnicode@@@Z")
 #pragma comment(linker, "/alternatename:?UNITFINDS_InitializeUnitFindData@@YAXPEAUD2PoolSystemStrc@@PEAUD2UnitFindDataStrc@@PEAUD2ActiveRoomStrc@@HHHP6AHPEAUD2UnitStrc@@@ZPEAUD2UnitFindArgStrc@@@Z=?UNITFINDS_InitializeUnitFindData@@YAXPEAUD2PoolSystemStrc@@PEAUD2UnitFindDataStrc@@PEAUD2ActiveRoomStrc@@HHHP6AHPEAUD2UnitStrc@@PEAUD2UnitFindArgStrc@@@Z4@Z")
 #pragma comment(linker, "/alternatename:?UNITFINDS_InitializeUnitFindData@@YAXPEAUD2PoolSystemStrc@@PEAUD2UnitFindDataStrc@@PEAUD2ActiveRoomStrc@@HHHP6AHPEAUD2UnitStrc@@PEAX@ZPEAUD2UnitFindArgStrc@@@Z=?UNITFINDS_InitializeUnitFindData@@YAXPEAUD2PoolSystemStrc@@PEAUD2UnitFindDataStrc@@PEAUD2ActiveRoomStrc@@HHHP6AHPEAUD2UnitStrc@@PEAUD2UnitFindArgStrc@@@Z4@Z")
 #pragma comment(linker, "/alternatename:?UNITFINDS_InitializeUnitFindData@@YAXPEAUD2PoolSystemStrc@@PEAUD2UnitFindDataStrc@@PEAUD2ActiveRoomStrc@@HHHPEAXPEAUD2UnitFindArgStrc@@@Z=?UNITFINDS_InitializeUnitFindData@@YAXPEAUD2PoolSystemStrc@@PEAUD2UnitFindDataStrc@@PEAUD2ActiveRoomStrc@@HHHP6AHPEAUD2UnitStrc@@PEAUD2UnitFindArgStrc@@@Z4@Z")
@@ -530,6 +527,7 @@ extern "C" __declspec(noreturn) void __cdecl iblis_unreachable_emit() { __fastfa
 #pragma comment(linker, "/alternatename:?gawCrc16Table@@3QBGB=?gwCrc16Table_007301D8@@3PAGA")
 #pragma comment(linker, "/alternatename:?gbChatSetup@@3HA=?gdwGlobal_0077BBF8@@3HA")
 #pragma comment(linker, "/alternatename:?gbGatewayFlag@@3HA=?s_bGatewayFlag_00779954@@3HA")
+#pragma comment(linker, "/alternatename:?gbHoverInGrid@@3HA=?gbHoverInGrid@@3HA")
 #pragma comment(linker, "/alternatename:?gbSystemInfoCaptured@@3UD2FogSystemInfoStrc@@A=?gbSystemInfoCaptured@@3HA")
 #pragma comment(linker, "/alternatename:?gbTextBoxPending@@3HA=iblis_bss_007BF1C4")
 #pragma comment(linker, "/alternatename:?gbWaypointClosePressed@@3EA=?gbGlobal_007BF06C@@3DA")
@@ -604,6 +602,7 @@ extern "C" __declspec(noreturn) void __cdecl iblis_unreachable_emit() { __fastfa
 #pragma comment(linker, "/alternatename:?gpGlideSpriteBufferB_0087F0CC@@3PEAEEA=?gpGlideSpriteBufferB@@3PEAXEA")
 #pragma comment(linker, "/alternatename:?gpGlobal_007A0634@@3PEAXEA=?gpAct@@3PEAUD2DrlgActStrc@@EA")
 #pragma comment(linker, "/alternatename:?gpHirelingRecords_007BEEAC@@3PEAUD2HirelingIconRecordStrc@@EA=?gpHirelingRecords@@3PEAPEAXEA")
+#pragma comment(linker, "/alternatename:?gpHoverItem@@3PEAUD2UnitStrc@@EA=?gpHoverItem@@3PEAUD2UnitStrc@@EA")
 #pragma comment(linker, "/alternatename:?gpIDirect3D3_00970E64@@3PEAUIDirect3D3@@EA=?gpObject_00970E64@@3PEAUD2ComObject006B5550Strc@@EA")
 #pragma comment(linker, "/alternatename:?gpIDirectDraw4_00970E60@@3PEAUIDirectDraw4@@EA=?gpDirectDraw4_00970E60@@3PEAUD2ComObjectStrc@@EA")
 #pragma comment(linker, "/alternatename:?gpInterface_00970E78@@3PEAUD2ComObjectStrc@@EA=?gpD3DDevice@@3PEAUD2D3DDeviceStrc@@EA")
@@ -659,12 +658,10 @@ extern "C" __declspec(noreturn) void __cdecl iblis_unreachable_emit() { __fastfa
 #pragma comment(linker, "/alternatename:?gwGlobal_007C02C4@@3GA=?gnMessage@@3HA")
 #pragma comment(linker, "/alternatename:?gwTreasureClassItemTypes@@3GA=?gnTreasureClassItemTypes@@3HA")
 #pragma comment(linker, "/alternatename:?gwValue_0077905C@@3GA=?gwLocale_0077905C@@3GA")
-#pragma comment(linker, "/alternatename:?gwszRecipeScrollText@@3PAGA=?gwszRecipeScrollText@@3PAUUnicode@@A")
 #pragma comment(linker, "/alternatename:?sITEMSAddStatsList@@YAXPEAUGame@@PEAUUnit@@1H@Z=?sITEMSAddStatsList@@YAXPEAUD2GameStrc@@PEAUD2UnitStrc@@1H@Z")
 #pragma comment(linker, "/alternatename:?sgpfnAssertHandler@@3P6AXPEBDI0@ZEA=gpfnRecordHandler")
 #pragma comment(linker, "/alternatename:?strncpy@@YAPEAUUnicode@@PEAU1@PEBU1@H@Z=?strncpy@Unicode@@SAPEAU1@PEAU1@PEBU1@H@Z")
 #pragma comment(linker, "/alternatename:?sub_00403040_VectorConstructor@@YAXPEAX_K_JP6AXPEAUUnicode@@@Z@Z=??_H@YAXPEAX_K1P6APEAX0@Z@Z")
-#pragma comment(linker, "/alternatename:?sub_00403040_VectorCtor@@YAXPEAX_K_JP6AX0@Z@Z=??_H@YAXPEAX_K1P6APEAX0@Z@Z")
 #pragma comment(linker, "/alternatename:?sub_0040B480@@YAXPEAX0PEBDHH@Z=?FOG_FreePool@@YAHPEAUD2PoolSystemStrc@@PEAXPEBDHH@Z")
 #pragma comment(linker, "/alternatename:?sub_00410A80_GetTime@@YAHXZ=?SYSTEM_GetSyncTime@@YAJXZ")
 #pragma comment(linker, "/alternatename:?sub_00413020_Alloc@@YAPEAXIPEBDHI@Z=SMemAlloc")
