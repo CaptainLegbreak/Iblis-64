@@ -2,8 +2,8 @@
 // prints what they computed, one fact per line.
 #include "entry_points.h"
 #include "crt_points.h"
-#include "../../../Source/Include/D2LevelTxt.h"
-#include "../../../Source/Include/D2UnitData.h"
+#include "../../Source/Include/D2LevelTxt.h"
+#include "../../Source/Include/D2UnitData.h"
 
 #include <stdio.h>
 #include <string.h>

@@ -1,6 +1,6 @@
 # Replay tests (M2)
 
-> The 32-bit 1:1 port, the x86 build of this repo (`x86/build.cmake`, configured with `-A Win32`). It moved here from Iblis-Engine on 2026-12-02, and "the engine" below means this 32-bit build.
+> A record of the 32-bit 1:1 port this repo built until 2026-12-05, when the owner dropped it to make Iblis 64 the 64-bit build alone. The `x86/` files it names are gone (git history keeps them); the stock oracle lives on in `tools/oracle`, and its `crt` and `eax` cases still run there.
 
 How the engine proves it plays like 1.14d: the same inputs, run through stock 1.14d and through the engine, give
 the same results. This is the design and the state of `x86/tools/replay/`, a developer tool. The engine never needs
