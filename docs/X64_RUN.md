@@ -80,3 +80,15 @@ Under Wine on Xvfb, DirectDraw lists only the X screen's own size, so 1.14d's re
 the usual modes. Set `HKCU\Software\Wine\Explorer` `Desktop` = `Default`, and `HKCU\Software\Wine\Explorer\Desktops`
 `Default` = the screen size. The game then draws at 800x600 in the desktop's top-left corner. x64/patches/0051 makes
 it run: the menus, the intro movies, the town, panels, and Perspective on and off in Video Options.
+
+On real 64-bit Windows, `-d3d` stops at "Failed to get D3D interface" (0x80004002). Windows ships the DirectX 6/7
+Direct3D that 1.14d uses only for 32-bit programs.
+
+## Glide (`-3dfx`)
+
+x64/patches/0052 loads a 64-bit Glide from `Iblis64\glide3x.dll` next to the exe. On Windows that is dgVoodoo2's
+`3Dfx\x64\Glide3x.dll` (dgVoodoo2's own `dgVoodoo.conf` sets its options; `3DfxWatermark = false` hides its logo).
+Under Wine, dgVoodoo2's D3D11 output faults inside Wine's d3d11 (a dgVoodoo test program does the same), so the check
+here uses `x64/glide/test/glide3x_stub.cpp`. That is a 64-bit Glide that draws nothing and counts what it is given.
+With it, the menus, the intro, a single-player game, panels and walking run without a fault. In town it receives about
+1,000 draw calls a frame, plus texture downloads.
