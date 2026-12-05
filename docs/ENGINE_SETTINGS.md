@@ -1,0 +1,45 @@
+# The settings file: IblisEngine.ini
+
+`IblisEngine.ini` sits next to the exe and holds command-line flags to use whenever the game starts, so the engine
+can run with a double-click instead of a shortcut or a .bat.
+
+```
+# IblisEngine.ini
+-sdl          # the SDL renderer
+-hud          # the 800-wide control panel, scaled to fill the screen (docs/DIFFERENCES.md)
+```
+
+How the file is read:
+
+- Flags can sit on one line or many. Text after `#` is a comment.
+- Any flag the engine or the game reads works. That includes the engine's own (`-sdl`, `-hud [HEIGHT]`,
+  `-res WxH`) and the game's (`-w`, `-ns`, `-direct`, `-txt`, ...).
+- The file's flags go after the real command line's, and every parser takes the first match. So a flag given on the
+  command line wins over the file's, as with `-res 1280x720` against a file that says `-res 1920x1080`.
+- With no file, nothing changes: the game starts as 1.14d, and the replays don't read one.
+
+`engine/platform/Settings.cpp` reads the file once. Two functions expose the result:
+
+- `IBLIS_CommandLine()`: the command line with the file's flags. The engine's parsers use it (SdlVideo.cpp, and
+  D2Gfx's `-res`/`-hud` in x64/patches/0054).
+- `IBLIS_CommandLineArgs()`: WinMain's argument line with the file's flags, for the game's own flags (Main.cpp,
+  x64/patches/0054).
+
+## The Resolution option
+
+With `-sdl` or `-res`, the Resolution entry in Video Options steps through a list of sizes. Clicking it or pressing
+the right arrow steps forward; the left arrow steps back.
+
+- **The list** is 1.14d's 640x480 and 800x600, then the common sizes that fit the desktop: 1024x768, 1280x720,
+  1280x800, 1280x1024, 1366x768, 1440x900, 1600x900, 1680x1050, 1920x1080, 1920x1200, 2560x1080, 2560x1440,
+  2560x1600, 3440x1440 and 3840x2160. After those come the desktop's own size and, with `-hud`, its 600-row size.
+- **The value** is drawn as text ("1920x1080") instead of 1.14d's two value pictures.
+- **A new size applies at once.** Sizes above 800x600 are the high-resolution mode, which is changed through 800x600
+  so the mode switch runs again. In fullscreen, a size smaller than the desktop is scaled up with its shape kept.
+- **The choice is saved** in the registry next to 1.14d's own "Resolution", as "Iblis Resolution": the width
+  times 65536 plus the height, or 1 for 800x600. The next start uses it unless `-res` is given.
+
+With `-nosdl` and no `-res` the entry is 1.14d's 640x480/800x600 toggle, and nothing is saved besides 1.14d's own value.
+
+Code: D2Gfx's `IBLIS_GetResolutionChoices`/`IBLIS_SetHighResolution` (x64/patches/0054, Window.cpp) and the
+entry's callbacks and value drawing in D2Client's Unknown_0047CC90.cpp.
