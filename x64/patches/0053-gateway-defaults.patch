@@ -1,0 +1,39 @@
+diff -ruN a/Source/D2BNClient/BNetGW.cpp b/Source/D2BNClient/BNetGW.cpp
+--- a/Source/D2BNClient/BNetGW.cpp	2026-12-05 00:14:04.548144285 -0800
++++ b/Source/D2BNClient/BNetGW.cpp	2026-12-05 00:14:04.480922624 -0800
+@@ -249,7 +249,7 @@
+             ++p;
+         D2_ASSERT(*p, 0x246);
+         if (!_strnicmp(p + 1, szSection, nSectionLength))
+-            return SkipEOL(SkipToEOL(p + nSectionLength + 2, pText + nTextLength), pText + nTextLength);
++            return (char*)::SkipEOL(::SkipToEOL(p + nSectionLength + 2, pText + nTextLength), pText + nTextLength);
+         p += nSectionLength;
+     }
+     return 0;
+@@ -450,7 +450,7 @@
+                 {
+                     while (1)
+                     {
+-                        int nLen = SkipToEOL((tLocals.pLine), pEnd) - tLocals.pLine;
++                        int nLen = ::SkipToEOL((tLocals.pLine), pEnd) - tLocals.pLine;
+                         SStrCopy(pDest, (tLocals.pLine), nLen + 1);
+                         pName = pDest;
+                         char* pSection = FindSection(tLocals.szTextCopy, pName);
+@@ -462,7 +462,7 @@
+                             char* pZone = FindKey(pSection, "ZONE");
+                             if (pZone)
+                             {
+-                                nLen = SkipToEOL(pZone, pEnd) - pZone;
++                                nLen = ::SkipToEOL(pZone, pEnd) - pZone;
+                                 SStrCopy(pDest, pZone, nLen + 1);
+                             }
+                             else
+@@ -476,7 +476,7 @@
+                             pZone = FindKey(pSection, "ENU");
+                             if (pZone)
+                             {
+-                                nLen = SkipToEOL(pZone, pEnd) - pZone;
++                                nLen = ::SkipToEOL(pZone, pEnd) - pZone;
+                                 SStrCopy(pDest, pZone, nLen + 1);
+                             }
+                             else
