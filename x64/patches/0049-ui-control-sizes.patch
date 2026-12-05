@@ -1,0 +1,40 @@
+diff -ruN a/Source/D2Client/UI/ui.cpp b/Source/D2Client/UI/ui.cpp
+--- a/Source/D2Client/UI/ui.cpp	2026-12-04 18:00:05.017492405 -0800
++++ b/Source/D2Client/UI/ui.cpp	2026-12-04 17:59:57.502540296 -0800
+@@ -450,6 +450,9 @@
+ 
+ extern "C" const char gszNew[];                                                                    // 0x006CC82C
+ 
++// The gold dialog's spinner, edit box and buttons are the D2Client widgets SpinnerWrapper, EditBoxWrapper and
++// ButtonWrapper (the link lists join their constructors). Each is a UIWidget (its vtable and nFilterProc) and pImpl:
++// unk0x04 stands for those two, pointer-sized so that new allocates the widget's size (x64: 24 bytes, not 16).
+ struct D2UiControlBaseStrc
+ {
+     static void* operator new(D2_SIZE_T nSize)
+@@ -460,7 +463,7 @@
+ 
+ struct D2UiControlAStrc : D2UiControlBaseStrc
+ {
+-    int unk0x04[2];
++    D2_INTPTR unk0x04[2];
+ 
+     D2UiControlAStrc(int nX, int nY, int nFlag, int (__cdecl* pfnCallback)());                              // 0x004BC480
+     virtual ~D2UiControlAStrc();
+@@ -480,7 +483,7 @@
+ 
+ struct D2UiControlBStrc : D2UiControlBaseStrc
+ {
+-    int unk0x04[2];
++    D2_INTPTR unk0x04[2];
+ 
+     D2UiControlBStrc(int nX, int nY, int nWidth, int nArg4, int nValue, int nArg6, int (__cdecl* pfnCallback)(), int nArg8); // 0x004BBD80
+     virtual ~D2UiControlBStrc();
+@@ -505,7 +508,7 @@
+ 
+ struct D2UiControlCStrc : D2UiControlBaseStrc
+ {
+-    int unk0x04[2];
++    D2_INTPTR unk0x04[2];
+ 
+     D2UiControlCStrc(int nX, int nY, int nFlag, int (__cdecl* pfnCallback)());                              // 0x004BB0F0
+     virtual ~D2UiControlCStrc();
