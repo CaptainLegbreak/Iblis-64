@@ -1,0 +1,432 @@
+diff -ruN a/Source/D2Direct3D/Src/d3dCore.cpp b/Source/D2Direct3D/Src/d3dCore.cpp
+--- a/Source/D2Direct3D/Src/d3dCore.cpp	2026-12-04 19:43:04.246913718 -0800
++++ b/Source/D2Direct3D/Src/d3dCore.cpp	2026-12-04 19:43:03.797270531 -0800
+@@ -591,9 +591,11 @@
+ 
+ 
+ 
++// A view of a texture pool (D2TexPoolStrc), only passed by address; pointer-sized like the pool (x64 0x30).
+ struct D2Cache006BA830Strc
+ {
+-    int unk0x00[7];
++    int unk0x00[2];
++    void* unk0x08[5];
+ };
+ 
+ 
+@@ -1665,7 +1667,7 @@
+     unsigned int flags=0;
+     long result;
+     if(!context) goto done;
+-    if(!mode || mode->dwSize!=0x7c) return 0;
++    if(!mode || mode->dwSize!=sizeof(D2DDSurfaceDesc2Strc)) return 0;   // x86: 0x7C; x64: 0x88 (lpSurface is 8 bytes, aligned)
+     if(context->count>=32) {
+         LOGMANAGER_WriteLogLine(gszTooMany,context->count,32);
+         if(device) { device->Release(); device=0; }
+@@ -2100,7 +2102,8 @@
+ }
+ 
+ // 0x006B56C0
+-void __fastcall D3DCORE_OpenSmackCutscene(int a, int b, int c)
++// x64: the movie's file name and frame callback (gtD3DGraphicsInterface's pfOpenSmackCutscene) are pointers.
++void __fastcall D3DCORE_OpenSmackCutscene(D2_INTPTR a, int b, D2_INTPTR c)
+ {
+     if (!gbRenderPaused)
+     {
+@@ -2487,7 +2490,9 @@
+ struct D2TileLibraryEntryStrc;
+ struct D2ComObjectStrc;
+ struct BufferPool;
+-struct BufferPool { unsigned int count; char unknown[24]; };
++// The texture pools (Include/D2D3DTypes.h's D2TexPoolStrc): the count, then the in-use count and five pointers,
++// pointer-sized here so x64 defines gLargePool, gMediumPool and gSmallPool at their 48 bytes (x86 0x1C).
++struct BufferPool { unsigned int count; unsigned int nInUse; void* unknown[5]; };
+ extern unsigned long gdwRenderFlags; // 0x0096F3A8
+ int gnFloorTextureWidth; // 0x0096F4DC
+ int gnFloorTextureHeight; // 0x009702B8
+@@ -2609,12 +2614,12 @@
+ int __fastcall D3D_TileDrawTrans(D2TileLibraryEntryStrc*, int, int, unsigned int*, int, unsigned char); // 0x006B8E60
+ int __fastcall D3D_TileDrawLit(D2TileLibraryEntryStrc*, int, int, unsigned int*, int); // 0x006B8E90
+ struct D2GridPointStrc;
+-void __fastcall D3D_FloorTileDraw(D2TileLibraryEntryStrc*, D2GridPointStrc*, int, int, int, int, unsigned char, int, int); // 0x006B9170
++void __fastcall D3D_FloorTileDraw(D2TileLibraryEntryStrc*, D2GridPointStrc*, int, int, int, int, unsigned char, int, D2_INTPTR); // 0x006B9170
+ void __fastcall D3D_UpdatePerspective(int, int); // 0x006B9850
+ void __fastcall D3D_PerspectiveTransform(int, int, int, int*, int*); // 0x006B9860
+ void __fastcall D3D_PerspectiveTransformScale(int, int, int, int*, int*, int); // 0x006B9910
+ void __cdecl D3D_PerspectiveClearScale(void); // 0x006B9A00
+-int __fastcall D3DSPRITE_CelDraw(D2GfxDataStrc*, int, int, unsigned int, int, int); // 0x006B6B40
++int __fastcall D3DSPRITE_CelDraw(D2GfxDataStrc*, int, int, unsigned int, int, D2_INTPTR); // 0x006B6B40
+ int __fastcall D3DSPRITE_CelDrawColor(D2GfxDataStrc*, int, int, unsigned int, int, int); // 0x006B6BF0
+ 
+ extern "C" const unsigned char gData_006FADC2[2] = { 0 }; // 0x006FADC2
+@@ -3130,7 +3135,7 @@
+ void __fastcall D3D_PerspectiveTransform(int, int, int, int*, int*); // 0x006B9860
+ void __fastcall D3D_PerspectiveTransformScale(int, int, int, int*, int*, int); // 0x006B9910
+ void __cdecl D3D_PerspectiveClearScale(); // 0x006B9A00
+-int __fastcall D3DSPRITE_CelDraw(D2GfxDataStrc*, int, int, unsigned int, int, int); // 0x006B6B40
++int __fastcall D3DSPRITE_CelDraw(D2GfxDataStrc*, int, int, unsigned int, int, D2_INTPTR); // 0x006B6B40
+ int __fastcall D3DSPRITE_CelDrawColor(D2GfxDataStrc*, int, int, unsigned int, int, int); // 0x006B6BF0
+ 
+ extern const char gszCutscene[47] = "Failed to create primary surface for cutscenes"; // 0x006DE0F4
+diff -ruN a/Source/D2Direct3D/Src/d3dSprite.cpp b/Source/D2Direct3D/Src/d3dSprite.cpp
+--- a/Source/D2Direct3D/Src/d3dSprite.cpp	2026-12-04 19:43:04.106070743 -0800
++++ b/Source/D2Direct3D/Src/d3dSprite.cpp	2026-12-04 19:36:42.500943697 -0800
+@@ -88,24 +88,58 @@
+ 
+ struct D2CelStrc;
+ 
++// Views of Include/D2D3DTypes.h's D2TexPoolEntryStrc and D2TexPoolStrc. The palette key (nArg) and the pool links
++// are pointer-sized, so x64 has the texture cache's own layout (x64: 0x40 and 0x30 bytes; x86 0x20 and 0x1C).
+ struct D2TexturePoolEntryStrc
+ {
+     int unk0x00;
+     int* pSlots;
+     int nMode;
+-    int nArg;
++    D2_INTPTR nArg;
+     void* pTarget;
+     D2D3DTextureStrc* pTexture;
+-    int unk0x18;
+-    int unk0x1C;
++    void* unk0x18;
++    void* unk0x1C;
+ };
+ 
+ struct D2TexturePoolStrc
+ {
+     int nCount;
+-    int unk0x04[5];
++    int unk0x04;
++    void* unk0x08[4];
+     D2TexturePoolEntryStrc* pEntries;
+ };
++#ifdef _WIN64
++typedef char check_pool_size64[(sizeof(D2TexturePoolStrc) == sizeof(D2TexPoolStrc)) ? 1 : -1];
++typedef char check_entry_size64[(sizeof(D2TexturePoolEntryStrc) == sizeof(D2TexPoolEntryStrc)) ? 1 : -1];
++
++// x64: 1.14d reaches the three pools, their textures and their surfaces by cache index (1 large, 2 medium, 3 small)
++// through arrays laid over the consecutive globals (gaTexturePools at 0x00970EAC with a 0x1C stride, gapTextures
++// at 0x00970F18, gapSurfaces_00970F24, gapSpriteTextures, gapSpriteSurfaces, gaResourceGroups at 0x00970EE0).
++// The globals are pointer-sized and the pools larger on x64, so each index goes to its global here.
++struct BufferPool;
++extern BufferPool gLargePool; // 0x00970EC8
++extern BufferPool gMediumPool; // 0x00970EE4
++extern BufferPool gSmallPool; // 0x00970F00
++extern void* gpTexture_00970F1C; // 0x00970F1C
++extern void* gpSpriteTexture128; // 0x00970F20
++extern void* gpSpriteTexture32; // 0x00970F24
++extern void* gpSurface_00970F28; // 0x00970F28
++extern void* gpSpriteSurface128; // 0x00970F2C
++extern void* gpSpriteSurface32; // 0x00970F30
++static D2TexturePoolStrc* IBLIS_TexturePool(int nCache)
++{
++    return (D2TexturePoolStrc*)(nCache == 1 ? &gLargePool : nCache == 2 ? &gMediumPool : &gSmallPool);
++}
++static void** IBLIS_PoolTexture(int nCache)
++{
++    return nCache == 1 ? &gpTexture_00970F1C : nCache == 2 ? &gpSpriteTexture128 : &gpSpriteTexture32;
++}
++static void** IBLIS_PoolSurface(int nCache)
++{
++    return nCache == 1 ? &gpSurface_00970F28 : nCache == 2 ? &gpSpriteSurface128 : &gpSpriteSurface32;
++}
++#endif
+ 
+ #ifndef D2_LAYOUT_CHECK_FAIL
+ #define D2_LAYOUT_CHECK_FAIL -1
+@@ -228,6 +262,23 @@
+         gpSpriteOutlineBuffer = 0;
+     }
+ 
++#ifdef _WIN64
++    for (int i = 1; i <= 3; ++i)
++    {
++        D2D3DObjStrc** ppTexture = (D2D3DObjStrc**)IBLIS_PoolTexture(i);
++        D2D3DObjStrc** ppSurface = (D2D3DObjStrc**)IBLIS_PoolSurface(i);
++        if (*ppTexture)
++        {
++            (*ppTexture)->lpVtbl->Release(*ppTexture);
++            *ppTexture = 0;
++        }
++        if (*ppSurface)
++        {
++            (*ppSurface)->lpVtbl->Release(*ppSurface);
++            *ppSurface = 0;
++        }
++    }
++#else
+     for (int i = 0; i < 3; ++i)
+     {
+         if (gapSpriteTextures[i])
+@@ -242,6 +293,7 @@
+             gapSpriteSurfaces[i] = 0;
+         }
+     }
++#endif
+ }
+ 
+ struct D2ResourceEntryStrc { int value0; int value4; int rest[6]; };
+@@ -260,7 +312,11 @@
+         {
+             int entry = set->pairs[i].entry - 1;
+             if (entry >= 0)
++#ifdef _WIN64
++                IBLIS_TexturePool(group + 1)->pEntries[entry].pSlots = 0; // value4: the entry's owner slots
++#else
+                 gaResourceGroups[group].entries[entry].value4 = 0;
++#endif
+         }
+     }
+ }
+@@ -345,7 +401,11 @@
+         }
+     }
+ 
++#ifdef _WIN64
++    D2TexturePoolStrc* pPool = IBLIS_TexturePool(tLocation->nCache);
++#else
+     D2TexturePoolStrc* pPool = &gaTexturePools[tLocation->nCache];
++#endif
+     long hResult;
+     if (((D2TexLocationStrc*)pSlots)[nMode].nIndex && (pPool->pEntries[((D2TexLocationStrc*)pSlots)[nMode].nIndex - 1].nArg == nArg3 || nOrigMode == 4))
+     {
+@@ -360,8 +420,13 @@
+     }
+ 
+     {
++#ifdef _WIN64
++    D2DDSurfaceStrc* pSurface = (D2DDSurfaceStrc*)*IBLIS_PoolSurface(tLocation->nCache);
++    D2D3DTextureStrc* pSource = (D2D3DTextureStrc*)*IBLIS_PoolTexture(tLocation->nCache);
++#else
+     D2DDSurfaceStrc* pSurface = gapSurfaces_00970F24[tLocation->nCache];
+     D2D3DTextureStrc* pSource = gapTextures[tLocation->nCache];
++#endif
+     if (!((D2TexLocationStrc*)pSlots)[nMode].nIndex)
+     {
+         tLocation->nIndex = D3DTEXTURECACHE_AllocOrEvict(pPool);
+@@ -793,7 +858,8 @@
+ }
+ 
+ // 0x006B6B40
+-int __fastcall D3DSPRITE_CelDraw(D2GfxDataStrc* pContext, int nX, int nY, unsigned int nColor, int nBlendMode, int nArg)
++// x64: nArg is the palette (gtD3DGraphicsInterface's pfCelDraw passes a pointer), the texture's palette key.
++int __fastcall D3DSPRITE_CelDraw(D2GfxDataStrc* pContext, int nX, int nY, unsigned int nColor, int nBlendMode, D2_INTPTR nArg)
+ {
+     D2SpriteInfoStrc tInfo;
+ 
+diff -ruN a/Source/D2Direct3D/Src/d3dSubtileCache.cpp b/Source/D2Direct3D/Src/d3dSubtileCache.cpp
+--- a/Source/D2Direct3D/Src/d3dSubtileCache.cpp	2026-12-04 19:43:04.190069982 -0800
++++ b/Source/D2Direct3D/Src/d3dSubtileCache.cpp	2026-12-04 19:36:42.501374635 -0800
+@@ -29,23 +29,26 @@
+ extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+ 
+ 
+-struct D2SubtileEntryStrc { char unknown[8]; D2DDSurfaceStrc* surface; char tail[12]; };
++// Views of Include/D2D3DTypes.h's D2SubtilePoolEntryStrc and D2SubtilePoolStrc, pointer slots pointer-sized (x64).
++struct D2SubtileEntryStrc { int nIndex; void* pOwner; D2DDSurfaceStrc* surface; void* tail[3]; };
+ 
+-struct D2SubtileSetStrc { int count; char unknown[20]; D2SubtileEntryStrc* entries; };
++struct D2SubtileSetStrc { int count; int nInUse; void* unknown[4]; D2SubtileEntryStrc* entries; };
+ 
+ struct D2Node006BABD0Strc
+ {
+-    unsigned char unk_00[0x10];
++    int nIndex;
++    void* unk_04[3]; // pOwner, pSurface, pTexture
+     D2Node006BABD0Strc* pNext10;
+     D2Node006BABD0Strc* pPrev14;
+ };
+ 
+ struct D2List006BABD0Strc
+ {
+-    unsigned char unk_00[8];
++    int nCapacity;
++    int nInUse;
+     D2Node006BABD0Strc* pHead8;
+     D2Node006BABD0Strc* pTailC;
+-    unsigned char unk_10[8];
++    void* unk_10[2];
+     D2Node006BABD0Strc* pNodes18;
+ };
+ 
+diff -ruN a/Source/D2Direct3D/Src/d3dTextureCache.cpp b/Source/D2Direct3D/Src/d3dTextureCache.cpp
+--- a/Source/D2Direct3D/Src/d3dTextureCache.cpp	2026-12-04 19:43:04.190403866 -0800
++++ b/Source/D2Direct3D/Src/d3dTextureCache.cpp	2026-12-04 19:36:49.113253786 -0800
+@@ -24,9 +24,10 @@
+ extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
+ 
+ 
+-struct D2TextureEntryStrc { char unknown[16]; D2DDSurfaceStrc* surface; char tail[12]; };
++// Views of Include/D2D3DTypes.h's D2TexPoolEntryStrc and D2TexPoolStrc, with their pointer slots pointer-sized (x64).
++struct D2TextureEntryStrc { int nIndex; void* pOwnerSlots; int nOwnerSlot; D2_INTPTR nKey; D2DDSurfaceStrc* surface; void* tail[3]; };
+ 
+-struct D2TextureSetStrc { int count; char unknown[20]; D2TextureEntryStrc* entries; };
++struct D2TextureSetStrc { int count; int nInUse; void* unknown[4]; D2TextureEntryStrc* entries; };
+ 
+ static void D3DTEXTURECACHE_Append(D2TexPoolStrc* pList, D2TexPoolEntryStrc* pNode); // 0x006BA5C0
+ 
+@@ -49,10 +50,11 @@
+ 
+ struct D2Node006BA7C0Strc
+ {
+-    unsigned char unk_00[4];
++    int unk_00;
+     D2OwnerSlot006BA7C0Strc* pOwnerSlots;
+     int nOwnerIndex;
+-    unsigned char unk_0C[0x0C];
++    D2_INTPTR unk_0C; // D2TexPoolEntryStrc's nKey, pSurface and pTexture (pointer-sized on x64)
++    void* unk_10[2];
+     D2Link006BA7C0Strc tLink;
+ };
+ 
+@@ -336,8 +338,8 @@
+ 		{
+ 			if (pEntry->pOwnerSlots)
+ 			{
+-				pEntry->pOwnerSlots[pEntry->nOwnerSlot].pTexture = 0;
+-				pEntry->pOwnerSlots[pEntry->nOwnerSlot].pInfo = 0;
++				pEntry->pOwnerSlots[pEntry->nOwnerSlot].nCache = 0;
++				pEntry->pOwnerSlots[pEntry->nOwnerSlot].nIndex = 0;
+ 				pEntry->pOwnerSlots = 0;
+ 			}
+ 			D3DTEXTURECACHE_AppendSpare(pPool, pEntry);
+diff -ruN a/Source/D2Direct3D/Unknown_006B7FD0.cpp b/Source/D2Direct3D/Unknown_006B7FD0.cpp
+--- a/Source/D2Direct3D/Unknown_006B7FD0.cpp	2026-12-04 19:43:04.151844119 -0800
++++ b/Source/D2Direct3D/Unknown_006B7FD0.cpp	2026-12-04 19:36:42.501937626 -0800
+@@ -667,7 +667,7 @@
+ }
+ 
+ // 0x006B9170
+-void __fastcall D3D_FloorTileDraw(D2TileLibraryEntryStrc* pTexture,D2GridPointStrc* pPoints,int nArg1,int nArg2,int nArg3,int nArg4,unsigned char nAlphaInput,int nArg6,int nFilter)
++void __fastcall D3D_FloorTileDraw(D2TileLibraryEntryStrc* pTexture,D2GridPointStrc* pPoints,int nArg1,int nArg2,int nArg3,int nArg4,unsigned char nAlphaInput,int nArg6,D2_INTPTR nFilter)
+ {
+     if(!D3DFLOORCACHE_BindFloorTileTexture(pTexture)) return;
+     {
+diff -ruN a/Source/D2Gdi/Src/gdiCore.cpp b/Source/D2Gdi/Src/gdiCore.cpp
+--- a/Source/D2Gdi/Src/gdiCore.cpp	2026-12-04 19:43:04.214985290 -0800
++++ b/Source/D2Gdi/Src/gdiCore.cpp	2026-12-04 19:42:13.067733384 -0800
+@@ -165,7 +165,7 @@
+ int __fastcall GDICORE_ChangeRes(int nUnused, int nMode); // 0x006C80B0
+ void __fastcall GDICORE_GetScreenSize(int* width, int* height); // 0x006C7F90
+ void __fastcall GDICORE_SetPalette(tagPALETTEENTRY* pEntries); // 0x006C7FA0
+-int __fastcall GDICORE_ForwardDraw(void* context, int second, int third, int fourth, int fifth, int unused, int last); // 0x006C8910
++int __fastcall GDICORE_ForwardDraw(void* context, int second, int third, int fourth, int fifth, int unused, D2_INTPTR last); // 0x006C8910
+ int __fastcall GDICORE_CelDrawColor(void* pData, int nX, int nY, unsigned int dwGamma, int nDrawMode, int nPalette); // 0x006C85A0
+ void __fastcall GDICORE_DrawImageRows(D2GfxDataStrc* pContext, int nX, int nY, int nSkipTop, int nDrawHeight, int nDrawMode); // 0x006C86A0
+ void __fastcall GDICORE_DrawShadow(void* pData, int nX, int nY); // 0x006C87E0
+@@ -827,7 +827,7 @@
+ }
+ 
+ // 0x006C8910
+-int __fastcall GDICORE_ForwardDraw(void* context, int second, int third, int fourth, int fifth, int unused, int last)
++int __fastcall GDICORE_ForwardDraw(void* context, int second, int third, int fourth, int fifth, int unused, D2_INTPTR last) // x64: last is the palette (pfDrawFlatSprite passes a pointer)
+ {
+     return GDICORE_DrawImage(context, second, third, fourth, fifth, last);
+ }
+diff -ruN a/Source/Include/D2D3DTypes.h b/Source/Include/D2D3DTypes.h
+--- a/Source/Include/D2D3DTypes.h	2026-12-04 19:43:04.115745517 -0800
++++ b/Source/Include/D2D3DTypes.h	2026-12-04 19:36:42.502307877 -0800
+@@ -155,10 +155,12 @@
+     D2D3DObjVtblStrc* lpVtbl; // 0x00
+ };
+ 
++// A cel's texture slot for one draw mode (d3dSprite.cpp's D2TexLocationStrc): which pool, and the 1-based entry in it.
++// Two ints on both targets (the cel's slots are 8 bytes each).
+ struct D2TexOwnerSlotStrc
+ {
+-    void* pTexture; // 0x00
+-    void* pInfo; // 0x04
++    int nCache; // 0x00
++    int nIndex; // 0x04
+ };
+ 
+ struct D2TexPoolEntryStrc
+@@ -166,7 +168,7 @@
+     int nIndex; // 0x00
+     D2TexOwnerSlotStrc* pOwnerSlots; // 0x04
+     int nOwnerSlot; // 0x08
+-    int unused0x0C; // 0x0C
++    D2_INTPTR nKey; // 0x0C: d3dSprite's palette key (the palette pointer, x64 8 bytes)
+     D2DDSurfaceStrc* pSurface; // 0x10
+     D2D3DTextureStrc* pTexture; // 0x14
+     D2TexPoolEntryStrc* pNext; // 0x18
+@@ -243,4 +245,10 @@
+ D2_CHECK_MEM_SIZE(D2FloorPoolEntryStrc, 0x18);
+ D2_CHECK_MEM_SIZE(D2FloorPoolStrc, 0x1C);
+ D2_CHECK_MEM_SIZE(D2SubtilePoolEntryStrc, 0x18);
++#ifdef _WIN64
++// x64: the sizes the views in d3dSprite.cpp, d3dTextureCache.cpp, d3dSubtileCache.cpp and d3dCore.cpp are built to.
++typedef char D2SizeCheck_D2TexPoolEntryStrc64[(sizeof(D2TexPoolEntryStrc) == 0x40) ? 1 : -1];
++typedef char D2SizeCheck_D2TexPoolStrc64[(sizeof(D2TexPoolStrc) == 0x30) ? 1 : -1];
++typedef char D2SizeCheck_D2SubtilePoolEntryStrc64[(sizeof(D2SubtilePoolEntryStrc) == 0x30) ? 1 : -1];
++#endif
+ D2_CHECK_MEM_SIZE(D2SubtilePoolStrc, 0x1C);
+diff -ruN a/Source/Include/D2DDrawTypes.h b/Source/Include/D2DDrawTypes.h
+--- a/Source/Include/D2DDrawTypes.h	2026-12-04 19:43:04.115873540 -0800
++++ b/Source/Include/D2DDrawTypes.h	2026-12-04 19:36:42.502663566 -0800
+@@ -88,6 +88,8 @@
+     unsigned int dwTextureStage; // 0x78
+ };
+ 
++// DDBLTFX. Five of its fields share a union with a surface pointer (lpDDSZBufferDest, lpDDSZBufferSrc,
++// lpDDSAlphaDest, lpDDSAlphaSrc, lpDDSPattern): pointer-sized here, so x64 has Windows' 0x80-byte layout (x86 0x64).
+ struct D2DDBltFxStrc
+ {
+     unsigned int dwSize; // 0x00
+@@ -100,17 +102,17 @@
+     unsigned int dwZBufferHigh; // 0x1C
+     unsigned int dwZBufferBaseDest; // 0x20
+     unsigned int dwZDestConstBitDepth; // 0x24
+-    unsigned int dwZDestConst; // 0x28
++    D2_UINTPTR dwZDestConst; // 0x28
+     unsigned int dwZSrcConstBitDepth; // 0x2C
+-    unsigned int dwZSrcConst; // 0x30
++    D2_UINTPTR dwZSrcConst; // 0x30
+     unsigned int dwAlphaEdgeBlendBitDepth; // 0x34
+     unsigned int dwAlphaEdgeBlend; // 0x38
+     unsigned int dwReserved; // 0x3C
+     unsigned int dwAlphaDestConstBitDepth; // 0x40
+-    unsigned int dwAlphaDestConst; // 0x44
++    D2_UINTPTR dwAlphaDestConst; // 0x44
+     unsigned int dwAlphaSrcConstBitDepth; // 0x48
+-    unsigned int dwAlphaSrcConst; // 0x4C
+-    unsigned int dwFillColor; // 0x50
++    D2_UINTPTR dwAlphaSrcConst; // 0x4C
++    D2_UINTPTR dwFillColor; // 0x50
+     D2DDColorKeyStrc ddckDestColorkey; // 0x54
+     D2DDColorKeyStrc ddckSrcColorkey; // 0x5C
+ };
+@@ -248,7 +250,11 @@
+ 
+ D2_CHECK_MEM_SIZE(D2DDSurfaceDescStrc, 0x6C);
+ D2_CHECK_MEM_SIZE(D2DDSurfaceDesc2Strc, 0x7C);
+-D2_CHECK_SIZE(D2DDBltFxStrc, 0x64);
++D2_CHECK_MEM_SIZE(D2DDBltFxStrc, 0x64);
++#ifdef _WIN64
++typedef char D2SizeCheck_D2DDBltFxStrc64[(sizeof(D2DDBltFxStrc) == 0x80) ? 1 : -1]; // Windows' x64 DDBLTFX
++typedef char D2SizeCheck_D2DDSurfaceDesc2Strc64[(sizeof(D2DDSurfaceDesc2Strc) == 0x88) ? 1 : -1]; // and DDSURFACEDESC2
++#endif
+ D2_CHECK_MEM_SIZE(D2DDrawSurfaceVtblStrc, 0x90);
+ D2_CHECK_MEM_SIZE(D2DDrawSurfaceStrc, 0x4);
+ D2_CHECK_MEM_SIZE(D2DDSurfaceVtbl, 0xB4);
+diff -ruN a/Source/Include/D2Direct3DDecls.h b/Source/Include/D2Direct3DDecls.h
+--- a/Source/Include/D2Direct3DDecls.h	2026-12-04 19:43:04.205838436 -0800
++++ b/Source/Include/D2Direct3DDecls.h	2026-12-04 19:36:42.502934558 -0800
+@@ -30,7 +30,7 @@
+ void __fastcall D3DCORE_CopySurface(D2DDSurfaceStrc* pDst, D2DDSurfaceStrc* pSrc, unsigned int nRows); // 0x006B38A0
+ int __fastcall D3DCORE_CreateDeviceTexture(D2DDSurfaceStrc** ppSurface, D2D3DTextureStrc** ppTexture, unsigned int nWidth, unsigned int nHeight); // 0x006B58A0
+ int __fastcall D3DSPRITE_DrawFlatSprite(D2GfxDataStrc* pData, int nX, int nY, unsigned int dwGamma, int eDrawMode, int nScreenMode, unsigned char* pPalette); // 0x006B6730
+-int __fastcall D3DSPRITE_CelDraw(D2GfxDataStrc* pContext, int nX, int nY, unsigned int nColor, int nBlendMode, int nArg); // 0x006B6B40
++int __fastcall D3DSPRITE_CelDraw(D2GfxDataStrc* pContext, int nX, int nY, unsigned int nColor, int nBlendMode, D2_INTPTR nArg); // 0x006B6B40
+ int __fastcall D3DSPRITE_CelDrawColor(D2GfxDataStrc* pContext, int nX, int nY, unsigned int nColor, int nBlendMode, int nPaletteIndex); // 0x006B6BF0
+ void __fastcall D3DSPRITE_DrawSpriteRows(D2GfxDataStrc* pContext, int nX, int nY, unsigned int nSkip, unsigned int nRows, int nBlendMode); // 0x006B6C90
+ void __fastcall D3DSPRITE_DrawSpriteClipped(D2GfxDataStrc* pContext, int nX, int nY, const D2BoundsStrc* pBounds, int nBlendMode); // 0x006B6EE0
+@@ -53,7 +53,7 @@
+ int __fastcall D3D_TileDrawLit(D2TileStrc* pTile, int nPosX, int nPosY, unsigned int* pLight, int nScreenPanels); // 0x006B8E90
+ void __cdecl D3D_CreateGridVertexBuffer(); // 0x006B8F10
+ void __cdecl D3D_ReleaseGridBuffer(); // 0x006B9150
+-void __fastcall D3D_FloorTileDraw(D2TileLibraryEntryStrc* pTexture,D2GridPointStrc* pPoints,int nArg1,int nArg2,int nArg3,int nArg4,unsigned char nAlphaInput,int nArg6,int nFilter); // 0x006B9170
++void __fastcall D3D_FloorTileDraw(D2TileLibraryEntryStrc* pTexture,D2GridPointStrc* pPoints,int nArg1,int nArg2,int nArg3,int nArg4,unsigned char nAlphaInput,int nArg6,D2_INTPTR nFilter); // 0x006B9170
+ void __cdecl D3D_BuildScaleTable(); // 0x006B96C0
+ void __fastcall D3D_SetAmbientColor(unsigned char first, unsigned char second, unsigned char third); // 0x006B9710
+ void __fastcall D3D_SetColorPacked(D2Object006B9730Strc* pObject, unsigned int nPacked, unsigned char nAlpha); // 0x006B9780
