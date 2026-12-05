@@ -72,3 +72,11 @@ What is still wrong or unchecked there:
 `/alternatename` views): 119 have typed views; 52 hold pointers. The ones read as records with pointers are now typed
 x64 definitions (0026, 0027); the rest were already typed, are pure pointer arrays, or hold no pointers.
 `python3 tools/x64_blob.py VIEW[:COUNT]...` converts one more.
+
+## Direct3D (`-d3d`)
+
+Under Wine on Xvfb, DirectDraw lists only the X screen's own size, so 1.14d's renderer finds none of the 640x480 and
+800x600 modes it needs ("Couldn't find any valid display modes"). Run it in Wine's virtual desktop instead, which lists
+the usual modes. Set `HKCU\Software\Wine\Explorer` `Desktop` = `Default`, and `HKCU\Software\Wine\Explorer\Desktops`
+`Default` = the screen size. The game then draws at 800x600 in the desktop's top-left corner. x64/patches/0051 makes
+it run: the menus, the intro movies, the town, panels, and Perspective on and off in Video Options.

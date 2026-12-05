@@ -58,17 +58,20 @@ and open items below remain.
 - **`GAME_ClearGameBlock` (Unknown_0059F440.cpp).** Its `memset` of 0x7A00 bytes from `pUnitList[4]` runs past
   the struct even on x86, but nothing calls it.
 
-### Open: the Direct3D renderer
+### Fixed later: the Direct3D renderer (x64/patches/0051)
 
-D2Direct3D is not x64-safe. d3dCore.cpp's `BufferPool` (28 bytes, all `int`s) is the view of D2TexPoolStrc,
-D2SubtilePoolStrc and D2FloorPoolStrc, which are 48 bytes on x64. d3dCore.cpp *defines* `gLargePool`,
-`gMediumPool` and `gSmallPool` at that size, so the pool initialisers write past them. d3dSprite.cpp also reads
-the pools through `gaTexturePools[]`, an x86-stride (0x1C) array retargeted onto those globals, and its
-`D2TexturePoolStrc` puts `pEntries` at +24 where the real one has it at +40.
+The audit listed d3dCore.cpp's `BufferPool` and d3dSprite.cpp's pool views. Running `-d3d` under Wine then found the
+rest, and 0051 fixes them all. In order:
 
-None of this runs under `-sdl`, which draws through D2Gdi. It would run without `-sdl` if the video mode saved by
-D2VidTst is Direct3D. Fixing it means giving d3dCore.cpp and d3dSprite.cpp the real pool type, and replacing the
-retargeted array with an array of pool pointers.
+1. The display-mode check against x86's `DDSURFACEDESC2` size.
+2. The movie call's `int` file name.
+3. The pools and their entry, list and slot views.
+4. The arrays laid over consecutive globals.
+5. The palette key, and DirectDraw's `DDBLTFX`.
+
+The audit could not see the view arrays or the `int` arguments. A renderer's function table (`gtD3DGraphicsInterface`)
+casts each function to the interface's signature, so `int` where the interface passes a pointer compiles silently.
+Comparing each table entry's cast with the function's own parameters finds these.
 
 ## Other checks run, nothing found
 
