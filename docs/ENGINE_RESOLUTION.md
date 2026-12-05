@@ -72,3 +72,20 @@ mode 2 (800×600). The engine's helpers are in `Source/Include/IblisResolution.h
   - The NPC trade screen, the cube and the hireling panel are laid out by the same rules as the stash, but haven't
     been looked at at these sizes. The test character has no cube or hireling, and the trade screen needs a scripted
     walk to a merchant.
+
+## Framed side panels under -hud (2026-12-05)
+
+Under `-hud` the game is 600 rows tall at the screen's shape (1066×600 at 16:9), the height of 1.14d's 800×600 panel
+frame (`Panel\800BorderFrame`). 1.14d already draws that frame as two halves, one per side panel
+(`PANEL_DrawBorderFrameLeft` and `PANEL_DrawBorderFrameRight`, 400 columns each). With `-hud` the panels now sit inside
+those halves as at 800×600: the left half at the screen's left edge as 1.14d places it, the right half moved to the
+right edge (by the screen's width less 800), and the world drawn and playable between them, as Resurrected lays its
+panels out. `IBLIS_FramedPanels()` (IblisResolution.h) turns it on: `gnPanelOffsetX` is 1.14d's 0x50 again, the
+panels' click and hover edges are the frames' (400 from each edge, every row), and the frames are drawn with their own
+draw shifts inside the control panel's `IblisHudScope`. Without `-hud` (1:1 sizes such as `-res`), the panels stay at
+the screen's edges without the frame.
+
+Checked at 1920×1080 (1066×600 scaled 1.8×): the inventory alone, then with the character panel; walking by
+clicking the ground between them; picking a scroll up in the inventory and dropping it in another cell; all 14 replay
+cases identical.
+

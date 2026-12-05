@@ -16,7 +16,7 @@ shape and scaled up to fill the screen, so the HUD, panels and view keep 1.14d's
 
 | Switches | What you get |
 |---|---|
-| (none), or `-sdl -hud` | Fullscreen, the game scaled to fill the screen with the HUD at 1.14d's proportions. |
+| (none), or `-sdl -hud` | Fullscreen, the game scaled to fill the screen with the HUD at 1.14d's proportions. The side panels keep 1.14d's ornate 800×600 frame, each half at its own screen edge with the world showing between them, as Resurrected lays its panels out. |
 | `-hudlayer` | As above, with the world drawn at the screen's full resolution under the scaled HUD (docs/ENGINE_HUD_LAYER.md). |
 | `-res 1920x1080` | That size drawn 1:1: more of the world in view, panels at the screen's edges (docs/ENGINE_RESOLUTION.md). |
 | `-nosdl` (or `-d3d`, `-3dfx`, `-opengl`) | 1.14d's own renderers, as stock (800×600; `-3dfx` at the chosen size, docs/ENGINE_GLIDE.md). |
