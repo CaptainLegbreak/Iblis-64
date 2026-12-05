@@ -1,0 +1,113 @@
+diff -ruN a/Source/D2Glide/Src/glCore.cpp b/Source/D2Glide/Src/glCore.cpp
+--- a/Source/D2Glide/Src/glCore.cpp	2026-12-04 20:42:50.105571745 -0800
++++ b/Source/D2Glide/Src/glCore.cpp	2026-12-04 20:34:23.670618876 -0800
+@@ -354,9 +354,34 @@
+ 
+ extern D2GlideFloorCacheStrc gtGlideFloorCache;                                                     // 0x0087EB68
+ 
++#ifdef _WIN64
++#ifndef MAX_PATH
++#define MAX_PATH 260
++#endif
++extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void* hModule, char* szFileName, unsigned long nSize);
++extern "C" __declspec(dllimport) void* __stdcall LoadLibraryExA(const char* szLibFileName, void* hFile, unsigned long dwFlags);
++extern "C" char* __cdecl strrchr(const char* szString, int nChar);
++extern "C" char* __cdecl strcpy(char* szDest, const char* szSource);
++#endif
++
+ // 0x00508970
+ int __cdecl GLCORE_GlideLoadLibrary()
+ {
++#ifdef _WIN64
++    // x64: a 64-bit glide3x.dll (dgVoodoo2's 3Dfx\x64\Glide3x.dll) in the Iblis64 folder next to the exe; the game
++    // folder's own glide3x.dll is usually a 32-bit one (3dfx's, or a wrapper such as D2DX) for 1.14d's Game.exe.
++    {
++        char szPath[MAX_PATH];
++        const unsigned long nLength = GetModuleFileNameA(0, szPath, MAX_PATH);
++        char* pSlash = nLength && nLength < MAX_PATH ? strrchr(szPath, '\\') : 0;
++        if (pSlash && (D2_SIZE_T)(pSlash + 1 - szPath) + sizeof("Iblis64\\glide3x.dll") <= MAX_PATH)
++        {
++            strcpy(pSlash + 1, "Iblis64\\glide3x.dll");
++            ghGlideLibrary = LoadLibraryExA(szPath, 0, 8); // LOAD_WITH_ALTERED_SEARCH_PATH
++        }
++    }
++    if (!ghGlideLibrary)
++#endif
+     ghGlideLibrary = LoadLibraryA("glide3x.dll");
+     if (!ghGlideLibrary)
+     {
+@@ -1217,7 +1242,7 @@
+ void __fastcall GLSMACK_CloseSmacker(D2SmackRecordStrc* pRecord); // 0x0050E040
+ void __fastcall GLSMACK_DecodeSmacker(const char*, D2SmackRecordStrc*, unsigned char); // 0x0050E5D0
+ void __fastcall GLSMACK_PlaySmacker(D2SmackRecordStrc* pRecord); // 0x0050E7F0
+-int __fastcall GLSPRITE_CelDraw(D2GfxDataStrc*, int, int, unsigned int, int, int); // 0x0050B0D0
++int __fastcall GLSPRITE_CelDraw(D2GfxDataStrc*, int, int, unsigned int, int, D2_INTPTR); // 0x0050B0D0
+ void __fastcall GLSPRITE_CelDrawClipped(D2GfxDataStrc*, int, int, const D2BoundsStrc*, int); // 0x0050B500
+ int __fastcall GLSPRITE_CelDrawColor(D2GfxDataStrc*, int, int, unsigned int, int, int); // 0x0050B190
+ void __fastcall GLSPRITE_CelDrawEx(D2GfxDataStrc*, int, int, unsigned int, unsigned int, int); // 0x0050B230
+diff -ruN a/Source/D2Glide/Src/glSprite.cpp b/Source/D2Glide/Src/glSprite.cpp
+--- a/Source/D2Glide/Src/glSprite.cpp	2026-12-04 20:42:49.994147163 -0800
++++ b/Source/D2Glide/Src/glSprite.cpp	2026-12-04 20:34:23.670252677 -0800
+@@ -696,7 +696,7 @@
+ }
+ 
+ // 0x0050B0D0
+-int __fastcall GLSPRITE_CelDraw(D2GfxDataStrc* pContext, int nX, int nY, unsigned int dwColor, int nMode, int nPalette)
++int __fastcall GLSPRITE_CelDraw(D2GfxDataStrc* pContext, int nX, int nY, unsigned int dwColor, int nMode, D2_INTPTR nPalette)
+ {
+     D2GlideTexInfoStrc tInfo;
+     if (!GLSPRITE_InitTexInfo(pContext, &tInfo))
+@@ -983,7 +983,7 @@
+     GLSPRITE_DrawSpriteQuad(nX - 1, nY + 1, -1, 1, &tInfo, 0);
+ }
+ 
+-int __fastcall GLSPRITE_CelDraw(D2GfxDataStrc* pContext, int nX, int nY, unsigned int dwColor, int nMode, int nPalette); // 0x0050B0D0
++int __fastcall GLSPRITE_CelDraw(D2GfxDataStrc* pContext, int nX, int nY, unsigned int dwColor, int nMode, D2_INTPTR nPalette); // 0x0050B0D0
+ 
+ int __fastcall GLSPRITE_CelDrawColor(D2GfxDataStrc* pContext, int nX, int nY, unsigned int dwColor, int nMode, int nPaletteIndex); // 0x0050B190
+ 
+diff -ruN a/Source/D2Glide/Unknown_0050BD30.cpp b/Source/D2Glide/Unknown_0050BD30.cpp
+--- a/Source/D2Glide/Unknown_0050BD30.cpp	2026-12-04 20:42:49.994411619 -0800
++++ b/Source/D2Glide/Unknown_0050BD30.cpp	2026-12-04 20:34:23.669067217 -0800
+@@ -983,7 +983,7 @@
+ }
+ 
+ // 0x0050D6A0
+-void __fastcall GLIDE_FloorTileDraw(void* pTile, const D2TileVertexStrc* pVertices, int nPosX, int nPosY, int nWorldXpos, int nWorldYpos, unsigned char nAlpha, int nScreenPanels, int bDepth)
++void __fastcall GLIDE_FloorTileDraw(void* pTile, const D2TileVertexStrc* pVertices, int nPosX, int nPosY, int nWorldXpos, int nWorldYpos, unsigned char nAlpha, int nScreenPanels, D2_INTPTR bDepth)
+ {
+     if (!GLTEXTURECACHE_BindFloorTexture(pTile))
+         return;
+diff -ruN a/Source/Include/D2GlideDecls.h b/Source/Include/D2GlideDecls.h
+--- a/Source/Include/D2GlideDecls.h	2026-12-04 11:21:39.711793434 -0800
++++ b/Source/Include/D2GlideDecls.h	2026-12-04 20:34:23.669961959 -0800
+@@ -12,7 +12,7 @@
+ struct tagRECT;
+ 
+ int __fastcall GLSPRITE_CelFlatSpriteDraw(D2GfxDataStrc* pData, int nX, int nY, unsigned int dwGamma, int eDrawMode, int nScreenMode, unsigned char* pPalette); // 0x0050ACC0
+-int __fastcall GLSPRITE_CelDraw(D2GfxDataStrc* pContext, int nX, int nY, unsigned int dwColor, int nMode, int nPalette); // 0x0050B0D0
++int __fastcall GLSPRITE_CelDraw(D2GfxDataStrc* pContext, int nX, int nY, unsigned int dwColor, int nMode, D2_INTPTR nPalette); // 0x0050B0D0
+ int __fastcall GLSPRITE_CelDrawColor(D2GfxDataStrc* pContext, int nX, int nY, unsigned int dwColor, int nMode, int nPaletteIndex); // 0x0050B190
+ void __fastcall GLSPRITE_CelDrawEx(D2GfxDataStrc* pContext, int nX, int nY, unsigned int nSkip, unsigned int nRows, int nMode); // 0x0050B230
+ void __fastcall GLSPRITE_CelDrawClipped(D2GfxDataStrc* pContext, int nX, int nY, const D2BoundsStrc* pBounds, int nMode); // 0x0050B500
+@@ -23,7 +23,7 @@
+ void __fastcall GLIDE_UtilFilledRect(tagRECT* pRect, int nPaletteIndex); // 0x0050C5E0
+ void __fastcall GLIDE_UtilPoint(tagPOINT* pPoint, unsigned char nSize, int nPaletteIndex); // 0x0050C630
+ int __fastcall GLIDE_TileDrawTrans(D2TileLibraryEntryStrc* pTile, int nPosX, int nPosY, D2GfxLightStrc* pLight, int nScreenPanels, unsigned char nAlpha); // 0x0050D490
+-void __fastcall GLIDE_FloorTileDraw(void* pTile, const D2TileVertexStrc* pVertices, int nPosX, int nPosY, int nWorldXpos, int nWorldYpos, unsigned char nAlpha, int nScreenPanels, int bDepth); // 0x0050D6A0
++void __fastcall GLIDE_FloorTileDraw(void* pTile, const D2TileVertexStrc* pVertices, int nPosX, int nPosY, int nWorldXpos, int nWorldYpos, unsigned char nAlpha, int nScreenPanels, D2_INTPTR bDepth); // 0x0050D6A0
+ void __fastcall GLPERSPECTIVE_PerspectiveTransform(int nX, int nY, int nZ, int* pScreenX, int* pScreenY); // 0x0050DD60
+ int __fastcall GLSMACK_SetSmackTexAddresses(int nBase, int nAlign); // 0x0050DFE0
+ void __fastcall GLSMACK_CloseSmacker(D2SmackRecordStrc* pRecord); // 0x0050E040
+diff -ruN a/Source/Include/D2GlideTypes.h b/Source/Include/D2GlideTypes.h
+--- a/Source/Include/D2GlideTypes.h	2026-12-04 20:42:50.048278148 -0800
++++ b/Source/Include/D2GlideTypes.h	2026-12-04 20:34:23.670836682 -0800
+@@ -79,7 +79,7 @@
+     unsigned int nAddress; // 0x04
+     D2GlideTexSlotStrc* pOwner; // 0x08
+     int nOwnerIndex; // 0x0C
+-    int nPalette; // 0x10
++    D2_INTPTR nPalette; // 0x10: the palette the texture was drawn with (a pointer; x64 8 bytes)
+     D2GlideTexCacheEntryStrc* pNext; // 0x14
+     D2GlideTexCacheEntryStrc* pPrev; // 0x18
+ };
