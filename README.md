@@ -4,16 +4,13 @@ The raw 64-bit port of Diablo II 1.14d: the game code reconstructed in
 [Iblis-Codex](https://github.com/CaptainLegbreak/Iblis-Codex), built for x64 with nothing added. Same game, same
 rules, same results as stock 1.14d, as a 64-bit program.
 
-This repository holds two builds of the same game source:
-
-| Build | Where | What it is |
-|---|---|---|
-| **Raw 64-bit port** | `x64/`, `-A x64` | The game code for x64, nothing added: Source/ plus the patch layer in `x64/patches/`. |
-| 32-bit 1:1 port | `x86/build.cmake`, `-A Win32` | Source/ unpatched as a 32-bit Game.exe, 1:1 with stock 1.14d. The reference. |
+It builds one thing: the game for x64 (`-A x64`), Source/ plus the patch layer in `x64/patches/`, with the crash
+fixes the move to 64 bits needed and no mod code. The only 32-bit program is the replay oracle (`tools/oracle`,
+`-A Win32`), which runs the replay cases on the player's own stock Game.exe so the 64-bit build has stock's
+outputs to match. (Until 2026-12-05 this repository also built a 32-bit 1:1 port; git history keeps it.)
 
 [Iblis-Engine](https://github.com/CaptainLegbreak/Iblis-Engine), the engine the Iblis mods run on (platform layer,
-new renderer, resolutions, options, mod support), is based on this repository and pulls from it. Both builds here
-share the game source (from Codex, through a sync tool) and the replay tests' expected outputs from stock 1.14d.
+new renderer, resolutions, options, mod support), is based on this repository and pulls from it.
 
 ## Rules
 
@@ -23,9 +20,9 @@ share the game source (from Codex, through a sync tool) and the replay tests' ex
 - **Codex stays strictly the 1.14d source reconstruction.** Nothing 64-bit goes into it. This repository holds a
   synced, untouched copy of Codex's source and, on top of it, the 64-bit port's changes as a patch layer.
 
-See [docs/PLAN.md](docs/PLAN.md) for the steps. Building and the state of the x64 link: [docs/X64_LINK.md](docs/X64_LINK.md);
-the 32-bit port: [docs/PORT_LINK.md](docs/PORT_LINK.md) and [docs/PORT_RUN.md](docs/PORT_RUN.md); the replay tests:
-[docs/REPLAY.md](docs/REPLAY.md) and [docs/X64_REPLAY.md](docs/X64_REPLAY.md).
+See [docs/PLAN.md](docs/PLAN.md) for the steps. Building and the state of the x64 link: [docs/X64_LINK.md](docs/X64_LINK.md); running:
+[docs/X64_RUN.md](docs/X64_RUN.md); the replay tests: [docs/X64_REPLAY.md](docs/X64_REPLAY.md) (the cases:
+[docs/REPLAY.md](docs/REPLAY.md)).
 
 ## Source
 

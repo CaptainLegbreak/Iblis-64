@@ -1,6 +1,6 @@
 # The C runtime (R1)
 
-> The 32-bit 1:1 port, the x86 build of this repo (`x86/build.cmake`, configured with `-A Win32`). It moved here from Iblis-Engine on 2026-12-02, and "the engine" below means this 32-bit build.
+> A record of the 32-bit 1:1 port this repo built until 2026-12-05, when the owner dropped it to make Iblis 64 the 64-bit build alone. The `x86/` files it names are gone (git history keeps them); the stock oracle lives on in `tools/oracle`, and its `crt` and `eax` cases still run there.
 
 The stock 1.14d `Game.exe` carries its own C runtime: Visual C++ 2005's static libcmt, linked into the program.
 The engine is built with Visual Studio 2022 and links that compiler's runtime (the static UCRT and vcruntime). Where

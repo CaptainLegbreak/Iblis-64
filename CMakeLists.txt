@@ -1,29 +1,29 @@
-# Iblis 64: Diablo II 1.14d from Iblis Codex's source, as two builds of the same Source/.
+# Iblis 64: Diablo II 1.14d from Iblis Codex's source, built as a 64-bit program.
 #
-# The x64 build (this file): x64/tree, which is Source/ with x64/patches applied by tools/x64_apply.py.
+# The game: x64/tree, which is Source/ with x64/patches applied by tools/x64_apply.py.
 #   python3 tools/x64_apply.py
 #   cmake -G "Visual Studio 17 2022" -A x64 -S . -B build
 #   cmake --build build --config Release
 #   State of the link: docs/X64_LINK.md.
 #
-# The 32-bit 1:1 port (x86/build.cmake): Source/ unpatched, linked in 1.14d's layout.
+# The replay oracle (tools/oracle/oracle.cmake), the one 32-bit program: it runs the replay cases on the player's
+# stock 1.14d Game.exe, for comparison (docs/X64_REPLAY.md).
 #   cmake -G "Visual Studio 17 2022" -A Win32 -S . -B build32
-#   cmake --build build32 --config Release
-#   State of the port: docs/PORT_LINK.md.
+#   cmake --build build32 --config Release --target replay_oracle
 #
 # Each needs Visual Studio 2022 (v143) for its target, and nothing else: no game files, no Iblis Codex.
 cmake_minimum_required(VERSION 3.21)
 project(Iblis64 C CXX)
 
 if(NOT MSVC)
-  message(FATAL_ERROR "Iblis 64 builds with MSVC (Visual Studio 2022): -A x64, or -A Win32 for the 32-bit port.")
+  message(FATAL_ERROR "Iblis 64 builds with MSVC (Visual Studio 2022): -A x64, or -A Win32 for the replay oracle.")
 endif()
 if(CMAKE_SIZEOF_VOID_P EQUAL 4)
-  include(x86/build.cmake)
+  include(tools/oracle/oracle.cmake)
   return()
 endif()
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
-  message(FATAL_ERROR "Iblis 64 builds for x64 (-A x64) or 32-bit x86 (-A Win32).")
+  message(FATAL_ERROR "Iblis 64 builds for x64 (-A x64), or the replay oracle for 32-bit x86 (-A Win32).")
 endif()
 
 set(IBLIS_TREE "${CMAKE_SOURCE_DIR}/x64/tree")
