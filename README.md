@@ -5,7 +5,22 @@ The raw 64-bit port of Diablo II 1.14d: the game code reconstructed in
 rules, same results as stock 1.14d, as a 64-bit program.
 
 It builds one thing: the game for x64 (`-A x64`), Source/ plus the patch layer in `x64/patches/`, with the crash
-fixes the move to 64 bits needed and no mod code. The only 32-bit program is the replay oracle (`tools/oracle`,
+fixes the move to 64 bits needed, native resolutions, and no mod code.
+
+## Playing at your screen's size
+
+Without switches it is 1.14d at 800×600. With them (on the command line, or one per line in `IblisEngine.ini` next to
+`Game.exe` so they apply at every start, docs/ENGINE_SETTINGS.md):
+
+| Switches | What you get |
+|---|---|
+| `-sdl -hud` | Fullscreen at the desktop's size; the game is drawn 600 rows tall at the desktop's shape and scaled up to fill the screen, so the HUD, panels and view keep 1.14d's share of the screen at every size. |
+| `-sdl -hudlayer` | As `-hud`, with the world drawn at the full screen resolution under the scaled HUD (docs/ENGINE_HUD_LAYER.md). |
+| `-sdl` | Fullscreen at the desktop's size, the game's frame zoomed to fill it (docs/ENGINE_SDL.md). |
+| `-res 1920x1080` | That size drawn 1:1: more of the world in view, panels at the screen's edges (docs/ENGINE_RESOLUTION.md). |
+
+Video Options' Resolution entry then steps through the sizes that fit the desktop. These change only how the game is
+drawn and shown; the replay cases (game behaviour) stay identical to stock 1.14d. The only 32-bit program is the replay oracle (`tools/oracle`,
 `-A Win32`), which runs the replay cases on the player's own stock Game.exe so the 64-bit build has stock's
 outputs to match. (Until 2026-12-05 this repository also built a 32-bit 1:1 port; git history keeps it.)
 
@@ -23,6 +38,9 @@ new renderer, resolutions, options, mod support), is based on this repository an
 See [docs/PLAN.md](docs/PLAN.md) for the steps. Building and the state of the x64 link: [docs/X64_LINK.md](docs/X64_LINK.md); running:
 [docs/X64_RUN.md](docs/X64_RUN.md); the replay tests: [docs/X64_REPLAY.md](docs/X64_REPLAY.md) (the cases:
 [docs/REPLAY.md](docs/REPLAY.md)).
+
+`engine/platform/` holds the platform layer those switches use (SDL 3 presentation, the settings file); it is
+modern code built with its own options, and SDL 3 is fetched and built at configure time.
 
 ## Source
 
