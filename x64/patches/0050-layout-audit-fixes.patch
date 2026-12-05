@@ -1,0 +1,42 @@
+diff -ruN a/Source/D2Client/Unknown_004BABF0.cpp b/Source/D2Client/Unknown_004BABF0.cpp
+--- a/Source/D2Client/Unknown_004BABF0.cpp	2026-12-04 18:27:41.650635584 -0800
++++ b/Source/D2Client/Unknown_004BABF0.cpp	2026-12-04 18:27:41.561906243 -0800
+@@ -55,7 +55,7 @@
+     virtual int OnKeyLeft(SMSGHANDLER_PARAMS* pMsg) = 0;
+     virtual int GetValue() = 0;
+ 
+-    int unk0x04;
++    D2_INTPTR unk0x04; // Include/D2ClientUiWidget.h's nFilterProc, pointer-sized as there (x64: pImpl at +16, not +12)
+ };
+ 
+ // 0x004BAFD0
+diff -ruN a/Source/D2Game/UNIT/SUnitMsg.cpp b/Source/D2Game/UNIT/SUnitMsg.cpp
+--- a/Source/D2Game/UNIT/SUnitMsg.cpp	2026-12-04 18:27:41.902166209 -0800
++++ b/Source/D2Game/UNIT/SUnitMsg.cpp	2026-12-04 18:26:18.872736318 -0800
+@@ -170,7 +170,9 @@
+ 
+ #define ALLOC_LINE 709
+ 
+-#define MESSAGE_SIZE 24
++// The stat-change message: the list header and pStat (x86: 24 bytes; x64: pNext is 8 bytes, so pStat's last field ends
++// at 28, and the whole record is allocated as the other messages here are).
++#define MESSAGE_SIZE D2_X86_SIZE(D2UnitPacketListStrc, 24)
+ 
+ 
+ #define MESSAGE_HEADER 0xA1
+diff -ruN a/Source/D2Hell/SRC/Fault.cpp b/Source/D2Hell/SRC/Fault.cpp
+--- a/Source/D2Hell/SRC/Fault.cpp	2026-12-04 18:27:41.888736337 -0800
++++ b/Source/D2Hell/SRC/Fault.cpp	2026-12-04 18:26:18.873221213 -0800
+@@ -862,9 +862,11 @@
+     return this;
+ }
+ 
++// A view of gFaultHandlerList, a D2ListStrc (linkOffset, then its head link: previous, next). nHead is head.next:
++// x86 +8, x64 +16 (the 4-byte linkOffset is followed by the 8-byte previous pointer, aligned).
+ struct TMESSAGESOURCE {
+     int unk0;
+-    int unk4;
++    D2_INTPTR unk4;
+     D2_INTPTR nHead;
+     void __thiscall sub_005176B4_Destroy(int bFree); // 0x005176B4
+     void __thiscall Clear();
