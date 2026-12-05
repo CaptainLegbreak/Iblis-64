@@ -9,15 +9,17 @@ fixes the move to 64 bits needed, native resolutions, and no mod code.
 
 ## Playing at your screen's size
 
-Without switches it is 1.14d at 800×600. With them (on the command line, or one per line in `IblisEngine.ini` next to
-`Game.exe` so they apply at every start, docs/ENGINE_SETTINGS.md):
+By default the game presents through SDL 3: fullscreen at the desktop's size, drawn 600 rows tall at the desktop's
+shape and scaled up to fill the screen, so the HUD, panels and view keep 1.14d's share of the screen at every size
+(`-w` for a window). Switches change that, on the command line or one per line in `IblisEngine.ini` next to
+`Game.exe` (docs/ENGINE_SETTINGS.md):
 
 | Switches | What you get |
 |---|---|
-| `-sdl -hud` | Fullscreen at the desktop's size; the game is drawn 600 rows tall at the desktop's shape and scaled up to fill the screen, so the HUD, panels and view keep 1.14d's share of the screen at every size. |
-| `-sdl -hudlayer` | As `-hud`, with the world drawn at the full screen resolution under the scaled HUD (docs/ENGINE_HUD_LAYER.md). |
-| `-sdl` | Fullscreen at the desktop's size, the game's frame zoomed to fill it (docs/ENGINE_SDL.md). |
+| (none), or `-sdl -hud` | Fullscreen, the game scaled to fill the screen with the HUD at 1.14d's proportions. |
+| `-hudlayer` | As above, with the world drawn at the screen's full resolution under the scaled HUD (docs/ENGINE_HUD_LAYER.md). |
 | `-res 1920x1080` | That size drawn 1:1: more of the world in view, panels at the screen's edges (docs/ENGINE_RESOLUTION.md). |
+| `-nosdl` (or `-d3d`, `-3dfx`, `-opengl`) | 1.14d's own renderers, as stock (800×600; `-3dfx` at the chosen size, docs/ENGINE_GLIDE.md). |
 
 Video Options' Resolution entry then steps through the sizes that fit the desktop. These change only how the game is
 drawn and shown; the replay cases (game behaviour) stay identical to stock 1.14d. The only 32-bit program is the replay oracle (`tools/oracle`,
