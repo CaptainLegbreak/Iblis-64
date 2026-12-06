@@ -37,7 +37,9 @@ the right arrow steps forward; the left arrow steps back.
 - **A new size applies at once.** Sizes above 800x600 are the high-resolution mode, which is changed through 800x600
   so the mode switch runs again. In fullscreen, a size smaller than the desktop is scaled up with its shape kept.
 - **The choice is saved** in the registry next to 1.14d's own "Resolution", as "Iblis Resolution": the width
-  times 65536 plus the height, or 1 for 800x600. The next start uses it unless `-res` is given.
+  times 65536 plus the height, or 1 for 800x600. The next start uses it unless `-res` is given. Whether 640x480 or
+  a larger size was chosen goes in "Iblis Resolution Mode" (0 or 1), not in 1.14d's "Resolution", so a stock
+  Game.exe left at 640x480 doesn't make this build start at 640x480.
 
 With `-nosdl` and no `-res` the entry is 1.14d's 640x480/800x600 toggle, and nothing is saved besides 1.14d's own value.
 
