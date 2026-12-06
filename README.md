@@ -7,6 +7,20 @@ rules, same results as stock 1.14d, as a 64-bit program.
 It builds one thing: the game for x64 (`-A x64`), Source/ plus the patch layer in `x64/patches/`, with the crash
 fixes the move to 64 bits needed, native resolutions, and no mod code.
 
+## Download and play
+
+Get `Game64.exe` from [Releases](https://github.com/CaptainLegbreak/Iblis-64/releases), copy it into your Diablo II
+folder (the one with the stock `Game.exe` and the `.mpq` files; it replaces nothing) and double-click it. You need
+your own Diablo II: Lord of Destruction 1.14d install; nothing from Blizzard is included.
+
+- No shortcut or switches are needed: it starts fullscreen at your desktop's size.
+- It is DPI aware, so Windows display scaling (125%, 150%) doesn't hide your native resolution: 2560x1440 and the
+  other sizes your screen supports are all in Video Options.
+- Its resolution is kept apart from stock 1.14d's (registry value `Iblis Resolution Mode`), so running the stock
+  `Game.exe` doesn't change it. Characters are the normal 1.14d saves, shared with the stock game.
+- Battle.net doesn't work (its anti-cheat can't run in a 64-bit program); multiplayer is untested. The exe isn't
+  signed, so Windows may ask you to confirm the first time ("More info", then "Run anyway").
+
 ## Playing at your screen's size
 
 By default the game presents through SDL 3: fullscreen at the desktop's size, drawn 600 rows tall at the desktop's
