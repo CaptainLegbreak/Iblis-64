@@ -1,0 +1,24 @@
+diff -ruN a/Source/D2Game/D2GameFuncs.h b/Source/D2Game/D2GameFuncs.h
+--- a/Source/D2Game/D2GameFuncs.h	2026-12-06 11:01:42.791827131 -0800
++++ b/Source/D2Game/D2GameFuncs.h	2026-12-06 11:01:30.193956517 -0800
+@@ -533,7 +533,7 @@
+ void __fastcall D2GAME_AssignSkill(D2UnitStrc* pUnit, int bLeftSkill, int nSkillId, int nFlags); // 0x005701B0
+ void __fastcall SKILLS_ResetSkillsAndRefundPoints(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x00570360
+ void __fastcall PLAYERSTATS_SetStatsForStartingAct(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned char nAct); // 0x005706D0
+-void __fastcall PLAYERSTATS_OnPlayerLeveledUp(void* pUnused, D2UnitStrc* pUnit, int nArg); // 0x00570850
++void __fastcall PLAYERSTATS_OnPlayerLeveledUp(void* pUnused, D2UnitStrc* pUnit, D2_INTPTR nArg); // 0x00570850
+ void __fastcall PLAYERSTATS_LevelUp(D2GameStrc* game,D2UnitStrc* unit); // 0x00570880
+ void __fastcall PLAYERSTATS_ResetToBaseStats(D2GameStrc* pGame, D2UnitStrc* pUnit); // 0x00570C80
+ void __fastcall D2GAME_STATES_SendUnitStates(D2UnitStrc* pUnit, D2ClientStrc* pClient); // 0x00570E30
+diff -ruN a/Source/D2Game/OBJECTS/Objects.cpp b/Source/D2Game/OBJECTS/Objects.cpp
+--- a/Source/D2Game/OBJECTS/Objects.cpp	2026-12-06 11:01:42.902996057 -0800
++++ b/Source/D2Game/OBJECTS/Objects.cpp	2026-12-06 11:01:30.193273615 -0800
+@@ -2455,7 +2455,7 @@
+ }
+ 
+ // 0x00570850
+-void __fastcall PLAYERSTATS_OnPlayerLeveledUp(void* pUnused, D2UnitStrc* pUnit, int nArg)
++void __fastcall PLAYERSTATS_OnPlayerLeveledUp(void* pUnused, D2UnitStrc* pUnit, D2_INTPTR nArg)   // x64: nArg is the player who levelled (SUNIT_IterateLivingPlayers' pointer)
+ {
+     SCMD_Send0x75_PartyRosterUpdate(pUnit, nArg);
+ }
