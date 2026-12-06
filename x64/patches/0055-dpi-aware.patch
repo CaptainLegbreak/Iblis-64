@@ -1,0 +1,26 @@
+diff -ruN a/Source/Main/res/Game.manifest b/Source/Main/res/Game.manifest
+--- a/Source/Main/res/Game.manifest	2026-12-05 21:32:22.653712306 -0800
++++ b/Source/Main/res/Game.manifest	2026-12-05 21:32:22.654130124 -0800
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+-<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+-  <assemblyIdentity type="win32" name="IblisEngine.Game" version="0.1.0.0" processorArchitecture="x86"/>
++<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0" xmlns:asmv3="urn:schemas-microsoft-com:asm.v3">
++  <assemblyIdentity type="win32" name="IblisEngine.Game" version="0.1.0.0" processorArchitecture="amd64"/>
+   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
+     <security>
+       <requestedPrivileges>
+@@ -8,4 +8,13 @@
+       </requestedPrivileges>
+     </security>
+   </trustInfo>
++  <!-- Iblis 64: the game draws and reads the mouse in the screen's own pixels. Without this, Windows display scaling
++       (150% on a 2560x1440 screen, say) gives the game a smaller desktop and scaled mouse positions while SDL draws
++       in real pixels: clicks land off target, the cursor jumps, and the larger sizes are missing from Video Options. -->
++  <asmv3:application>
++    <asmv3:windowsSettings>
++      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware>
++      <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2, PerMonitor</dpiAwareness>
++    </asmv3:windowsSettings>
++  </asmv3:application>
+ </assembly>
