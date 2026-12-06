@@ -1,11 +1,15 @@
 # Iblis 64: rules for sessions working here
 
-- This repo is the 64-bit build of 1.14d (README.md): Source/ plus x64/patches, built from x64/tree. The 32-bit
-  1:1 port was dropped on 2026-12-05 (the owner's call); the only 32-bit program left is the replay oracle
-  (tools/oracle), which runs the cases on the player's stock Game.exe. Iblis-Engine bases on this repo and pulls
-  from it; engine features (renderer, options, mods) go there, not here. Native resolutions and the scaled HUD are
-  the exception, here since 2026-12-05 (the owner's call): x64/patches/0054-native-resolution.patch and the
+- This repo has two builds of the same Source/ (README.md): the 64-bit build (x64/, the main work: Source/ plus
+  x64/patches, built from x64/tree) and the 32-bit 1:1 port (x86/build.cmake, Source/ unpatched, the reference),
+  restored on 2026-12-06 after being dropped on 2026-12-05 (the owner's calls). The replay oracle (tools/oracle),
+  which runs the cases on the player's stock Game.exe, is built with the 32-bit port. Iblis-Engine bases on this repo
+  and pulls from it; engine features (renderer, options, mods) go there, not here. Native resolutions and the scaled
+  HUD are the exception, here since 2026-12-05 (the owner's call): x64/patches/0054-native-resolution.patch and the
   platform layer in engine/platform/ (SDL video, settings).
+- The 32-bit port gets no x64/patches. Its own files are x86/ and Source/Main/link_aliases.cpp (its link list,
+  written by x86/tools/link_aliases.py after a sync). Its replays (all 16 cases, crt and eax included) must stay as
+  they are.
 - Game behaviour stays 1.14d's. The replay cases and their expected outputs (from stock 1.14d) are the judge.
 - Iblis-Codex stays strictly the 1.14d source reconstruction (the owner's ruling): nothing 64-bit goes into it.
 - Source/ is a copy synced from Codex: don't hand-edit it. Every 64-bit change to the game source is a patch in

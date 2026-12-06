@@ -44,6 +44,6 @@ Among the joined copies:
 - the urn cluster count in D2Game's `Objects.cpp`, which was 0 instead of 1.14d's 5;
 - the help button's pressed frame.
 
-The 32-bit port (removed 2026-12-05) had the same splits: its link list (x86/tools/link_aliases.py) binds references by address but not
+The 32-bit port has the same splits: its link list (x86/tools/link_aliases.py) binds references by address but not
 static or duplicate definitions. It gets no x64 patches, so it's left as is. The fix belongs in the source
 reconstruction.

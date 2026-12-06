@@ -1,6 +1,6 @@
 # Replay tests (M2)
 
-> A record of the 32-bit 1:1 port this repo built until 2026-12-05, when the owner dropped it to make Iblis 64 the 64-bit build alone. The `x86/` files it names are gone (git history keeps them); the stock oracle lives on in `tools/oracle`, and its `crt` and `eax` cases still run there.
+> The 32-bit 1:1 port, the x86 build of this repo (`x86/build.cmake`, configured with `-A Win32`). It moved here from Iblis-Engine on 2026-12-02, was dropped on 2026-12-05 and restored on 2026-12-06 (the owner's calls); "the engine" below means this 32-bit build. The case code and the oracle live in `tools/oracle`, which the 64-bit replays share; `x86/tools/replay` holds the 32-bit runner.
 
 How the engine proves it plays like 1.14d: the same inputs, run through stock 1.14d and through the engine, give
 the same results. This is the design and the state of `x86/tools/replay/`, a developer tool. The engine never needs
@@ -14,7 +14,7 @@ own code, and writes what came out as text, one fact per line, in a canonical or
 - **The oracle**, `replay_oracle.exe`, runs the case against **stock 1.14d**. It maps the player's own `Game.exe`
   into its process (sections, relocations, imports from the DLLs next to it), without running the game's entry
   point, and calls the game's functions at their 1.14d addresses. The addresses, calling conventions and
-  signatures are listed in `x86/tools/replay/entry_points.h`: facts about 1.14d (from Iblis Codex, copied once),
+  signatures are listed in `tools/oracle/entry_points.h`: facts about 1.14d (from Iblis Codex, copied once),
   not bytes of it. Nothing of Game.exe is stored.
 - **The engine runner**, `replay_engine.exe`, runs the same case against the **engine's** code, calling the same
   functions by name.
@@ -59,7 +59,7 @@ each level of setup is one shared function on each side:
    `bitbuf` again: proves the level 1 setup.
 5. **`crt` (level 1, passing with the engine's runtime replacements).** Every C runtime function the game calls,
    once through Game.exe's own 2005 libcmt and once through the engine's runtime, on the game's inputs and sweeps
-   around them (`x86/tools/replay/crt_case.cpp`). docs/RUNTIME.md has the list, the results and what the engine does
+   around them (`tools/oracle/crt_case.cpp`). docs/RUNTIME.md has the list, the results and what the engine does
    where they differed.
 6. **`drlg` (level 3).** For each seed, each act and difficulty: allocate the act and its levels, initialise
    every level, and dump per level its id, size and position, its rooms (position, size, type, preset and file

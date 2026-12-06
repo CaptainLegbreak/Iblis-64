@@ -1,6 +1,6 @@
 # The C runtime (R1)
 
-> A record of the 32-bit 1:1 port this repo built until 2026-12-05, when the owner dropped it to make Iblis 64 the 64-bit build alone. The `x86/` files it names are gone (git history keeps them); the stock oracle lives on in `tools/oracle`, and its `crt` and `eax` cases still run there.
+> The 32-bit 1:1 port, the x86 build of this repo (`x86/build.cmake`, configured with `-A Win32`). It moved here from Iblis-Engine on 2026-12-02, was dropped on 2026-12-05 and restored on 2026-12-06 (the owner's calls); "the engine" below means this 32-bit build. The case code and the oracle live in `tools/oracle`, which the 64-bit replays share; `x86/tools/replay` holds the 32-bit runner.
 
 The stock 1.14d `Game.exe` carries its own C runtime: Visual C++ 2005's static libcmt, linked into the program.
 The engine is built with Visual Studio 2022 and links that compiler's runtime (the static UCRT and vcruntime). Where
@@ -8,9 +8,9 @@ the two runtimes give different results on what the game passes them, the engine
 This page lists every runtime function the game's code calls, says what was tested and how, and what the engine does
 where the results differ.
 
-How it was tested: the replay harness's `crt` case (`x86/tools/replay/crt_case.cpp`, docs/REPLAY.md) calls each function
+How it was tested: the replay harness's `crt` case (`tools/oracle/crt_case.cpp`, docs/REPLAY.md) calls each function
 on the same inputs twice. The oracle calls the stock `Game.exe`'s own libcmt at its 1.14d address (addresses from
-Iblis Codex's link map, in `x86/tools/replay/crt_points.h`), after Game.exe's own runtime has started as at a stock start.
+Iblis Codex's link map, in `tools/oracle/crt_points.h`), after Game.exe's own runtime has started as at a stock start.
 The engine runner calls the engine's runtime, as the game's code compiled by VS 2022 reaches it (`engine_crt.c`, with
 the engine's options). Results are printed exactly: integers in hex, doubles as their bits, strings and buffers byte
 for byte. The intrinsic helpers the compiler calls (`__CIsin` and the rest, `__ftol2`, the 64-bit arithmetic) are
