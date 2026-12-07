@@ -1,0 +1,12 @@
+diff -ruN a/Source/Include/D2Drlg.h b/Source/Include/D2Drlg.h
+--- a/Source/Include/D2Drlg.h	2026-12-07 12:37:26.371123539 -0800
++++ b/Source/Include/D2Drlg.h	2026-12-07 12:37:25.993430180 -0800
+@@ -134,7 +134,7 @@
+     unsigned int dwOtherFlags; // 0x60
+     D2DrlgLogicalRoomInfoStrc* pLogicalRoomInfo; // 0x64
+     D2TileLibraryHeaderStrc* pTiles; // 0x68
+-    int unused0x6C[31]; // 0x6C
++    D2TileLibraryHeaderStrc* unused0x6C[31]; // 0x6C: the rest of pTiles' 32 tile libraries (TileLibraryAddProject(&pTiles)), pointers on x64
+     D2DrlgRoomStrc* pStatusPrev; // 0xE8
+ };
+ 
