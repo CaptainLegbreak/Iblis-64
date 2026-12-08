@@ -10,7 +10,7 @@
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 ORACLE=$1; RUNNER=$(cd "$(dirname "${RUNNER:-$ROOT/build/replay_engine.exe}")" && pwd)/$(basename "${RUNNER:-$ROOT/build/replay_engine.exe}"); GAMEDIR=$(cd "$2" && pwd); OUT=$3; shift 3
-CASES=${*:-rng bitbuf startup sfile tables drlg sysinfo drops save movement combat skills roundtrip video}
+CASES=${*:-rng bitbuf startup sfile tables drlg sysinfo drops save movement combat skills roundtrip video state}
 mkdir -p "$OUT"; cd "$OUT"
 w() { echo "Z:${1//\//\\}"; }
 MPQS=""

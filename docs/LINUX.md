@@ -130,6 +130,7 @@ against stock 1.14d, natively on Linux.**
 | `skills` | 5,434 | identical |
 | `roundtrip` | 465 | identical |
 | `video` | 66 | identical |
+| `state` | 13,904 | identical |
 
 The stock outputs are the 32-bit oracle's (tools/x64_replay.sh under Wine: it runs the player's own Game.exe). What
 the cases found:

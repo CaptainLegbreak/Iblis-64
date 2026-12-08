@@ -7,6 +7,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -871,6 +872,208 @@ void CaseRuntime(const replay::Functions&)
     CaseCrt();
 }
 
+// Level 4: the whole server game's state, tick by tick (docs/ARCHITECTURE.md's F2, desync detection, in the
+// replays). Two players placed at the Blood Moor's entrance with six monsters spawned beside them; one attacks with
+// its left skill, the other casts its right skill, and every 60 ticks they walk and run to new places, for 500
+// ticks while the monsters' AI, missiles, deaths, drops and the area's own monsters and objects go on. After each
+// tick: every unit of the game (players, monsters, objects, missiles, items) is hashed from what the server keeps
+// of it (class, GUID, mode, position, random seed, animation, owner, flags, stats, item data). A unit's line is
+// printed when it appears, changes or goes, and the tick's line holds the game's seed and the hash of every unit,
+// so the first line that differs from 1.14d's names the tick and the unit where a build's game state left 1.14d's.
+static unsigned int StateHash(unsigned int h, unsigned int v)
+{
+    for (int i = 0; i < 4; ++i)
+        h = (h ^ ((v >> (8 * i)) & 0xFF)) * 16777619u;       // FNV-1a
+    return h;
+}
+
+static unsigned int StateStats(const D2StatsArrayStrc& tStats, unsigned int h)
+{
+    h = StateHash(h, (unsigned int)tStats.nStatCount);
+    for (int i = 0; tStats.pStat && i < tStats.nStatCount; ++i)
+    {
+        h = StateHash(h, ((unsigned int)tStats.pStat[i].nLayer << 16) | tStats.pStat[i].nStat);
+        h = StateHash(h, (unsigned int)tStats.pStat[i].nValue);
+    }
+    return h;
+}
+
+struct StateUnit
+{
+    int nType, nClass;
+    unsigned int nGUID;
+    int nMode, nX, nY;
+    unsigned int nStats, nHash;
+};
+
+static bool StateUnitLess(const StateUnit& a, const StateUnit& b)
+{
+    return a.nType != b.nType ? a.nType < b.nType : a.nGUID < b.nGUID;
+}
+
+static StateUnit StateOf(D2UnitStrc* p)
+{
+    StateUnit s;
+    s.nType = p->dwUnitType;
+    s.nClass = p->dwClassId;
+    s.nGUID = p->dwUnitId;
+    s.nMode = p->dwAnimMode;
+    const bool bDynamic = s.nType == 0 || s.nType == 1 || s.nType == 3;
+    s.nX = !p->pStaticPath ? 0 : bDynamic ? (int)p->pDynamicPath->dwPrecisionX : p->pStaticPath->nXPos;
+    s.nY = !p->pStaticPath ? 0 : bDynamic ? (int)p->pDynamicPath->dwPrecisionY : p->pStaticPath->nYPos;
+    s.nStats = 2166136261u;
+    if (p->pStatListEx)
+        s.nStats = StateStats(p->pStatListEx->FullStats, StateStats(p->pStatListEx->Stats, s.nStats));
+    unsigned int h = 2166136261u;
+    const unsigned int aFields[] = {(unsigned int)s.nType, (unsigned int)s.nClass, s.nGUID, (unsigned int)s.nMode,
+                                    (unsigned int)s.nX, (unsigned int)s.nY, p->pSeed.nLowSeed, p->pSeed.nHighSeed,
+                                    (unsigned int)p->dwSeqFrame, (unsigned int)p->nSeqCurrentFramePrecise,
+                                    (unsigned int)p->dwOwnerType, (unsigned int)p->dwOwnerGUID, p->dwFlags,
+                                    p->dwFlagEx, s.nStats};
+    for (unsigned int i = 0; i < sizeof(aFields) / sizeof(aFields[0]); ++i)
+        h = StateHash(h, aFields[i]);
+    if (s.nType == 4 && p->pItemData)
+    {
+        const D2ItemDataStrc* d = p->pItemData;
+        const unsigned int aItem[] = {(unsigned int)d->dwQualityNo, d->pSeed.nLowSeed, d->pSeed.nHighSeed,
+                                      d->dwInitSeed, d->dwItemFlags, (unsigned int)d->dwFileIndex,
+                                      (unsigned int)d->dwItemLevel, d->wMagicPrefix[0], d->wMagicSuffix[0],
+                                      d->nBodyLoc, (unsigned int)(unsigned char)d->nInvPage};
+        for (unsigned int i = 0; i < sizeof(aItem) / sizeof(aItem[0]); ++i)
+            h = StateHash(h, aItem[i]);
+    }
+    s.nHash = h;
+    return s;
+}
+
+static void StateTick(D2GameStrc* pGame, std::vector<StateUnit>& aLast)
+{
+    std::vector<StateUnit> aNow;
+    for (int t = 0; t < 5; ++t)
+        for (int i = 0; i < 128; ++i)
+            for (D2UnitStrc* p = pGame->pUnitList[t][i]; p; p = p->pListNext)
+                aNow.push_back(StateOf(p));
+    std::sort(aNow.begin(), aNow.end(), StateUnitLess);
+    unsigned int h = StateHash(StateHash(2166136261u, pGame->pGameSeed.nLowSeed), pGame->pGameSeed.nHighSeed);
+    size_t i = 0, k = 0;
+    while (i < aNow.size() || k < aLast.size())
+    {
+        if (k == aLast.size() || (i < aNow.size() && StateUnitLess(aNow[i], aLast[k])))
+        {
+            const StateUnit& s = aNow[i++];
+            printf("state tick %d new %d %d %u mode %d at %08X %08X stats %08X hash %08X\n", pGame->dwGameFrame,
+                   s.nType, s.nClass, s.nGUID, s.nMode, s.nX, s.nY, s.nStats, s.nHash);
+            h = StateHash(h, s.nHash);
+        }
+        else if (i == aNow.size() || StateUnitLess(aLast[k], aNow[i]))
+        {
+            const StateUnit& s = aLast[k++];
+            printf("state tick %d gone %d %d %u\n", pGame->dwGameFrame, s.nType, s.nClass, s.nGUID);
+        }
+        else
+        {
+            const StateUnit& s = aNow[i++];
+            if (s.nHash != aLast[k++].nHash)
+                printf("state tick %d unit %d %d %u mode %d at %08X %08X stats %08X hash %08X\n", pGame->dwGameFrame,
+                       s.nType, s.nClass, s.nGUID, s.nMode, s.nX, s.nY, s.nStats, s.nHash);
+            h = StateHash(h, s.nHash);
+        }
+    }
+    printf("state tick %d seed %08X %08X units %u hash %08X\n", pGame->dwGameFrame, pGame->pGameSeed.nLowSeed,
+           pGame->pGameSeed.nHighSeed, (unsigned int)aNow.size(), h);
+    aLast.swap(aNow);
+}
+
+void CaseState(const replay::Functions& f)
+{
+    if (!Level2(f))
+        return;
+    f.DATATBLS_LoadAllTxts(0, 1, 0);
+    static const unsigned int kSeeds[] = {1, 0x12345678};
+    static const int kClasses[][2] = {{0, 1}, {2, 4}, {5, 1}, {6, 3}};
+    static const int kMonsters[] = {2, 19, 5, 2, 19, 5};
+    static const int kWalk[][2] = {{6, 0}, {0, 6}, {-6, 0}, {0, -6}, {4, 4}, {-4, -4}, {8, -2}, {-2, 8}};
+    int nClientId = 400;
+    for (unsigned int s = 0; s < sizeof(kSeeds) / sizeof(kSeeds[0]); ++s)
+        for (unsigned int c = 0; c < 2; ++c)
+        {
+            const int* pClasses = kClasses[s * 2 + c];
+            D2GameStrc* pGame = Level4Game(f, 0, kSeeds[s] + c, 4);
+            printf("state seed %08X classes %d %d game %s\n", kSeeds[s] + c, pClasses[0], pClasses[1],
+                   pGame ? "created" : "none");
+            fflush(stdout);
+            if (!pGame || !pGame->pAct[0])
+                continue;
+            int nX = 0, nY = 0;
+            D2ActiveRoomStrc* pRoom = f.DUNGEON_FindActSpawnLocationEx(pGame->pAct[0], 2, 0, &nX, &nY, 2);
+            unsigned int anPlayer[2] = {0, 0};
+            for (int p = 0; p < 2; ++p)
+            {
+                D2ClientStrc* pClient =
+                    f.ClientAddToGame(pGame, ++nClientId, (unsigned char)pClasses[p], p ? "Second" : "Replay", "", 0, 0, 0, 0);
+                D2UnitStrc* pPlayer = 0;
+                if (pClient && pRoom)
+                    f.D2GAME_SAVE_GetUnitDataFromFile(pGame, pClient, p ? "Second" : "Replay", 0, &pPlayer, 0, 0, 0);
+                if (pPlayer)
+                    f.CLIENTS_SpawnPlayer(pClient, pPlayer, pGame, pRoom, nX + p, nY + 2 * p);
+                anPlayer[p] = pPlayer ? pPlayer->dwUnitId : 0;
+                printf("state player %d %s guid %u\n", p, pPlayer && pPlayer->pDynamicPath ? "placed" : "none", anPlayer[p]);
+            }
+            int anGUID[6];
+            for (int m = 0; m < 6; ++m)
+            {
+                D2UnitStrc* pMonster =
+                    f.D2GAME_SpawnMonster(pGame, pRoom, nX + 5 + 2 * (m % 3), nY + 2 * m - 5, kMonsters[m], 1, 4, 0);
+                anGUID[m] = pMonster ? (int)pMonster->dwUnitId : -1;
+                printf("state monster %d guid %d\n", kMonsters[m], anGUID[m]);
+            }
+            fflush(stdout);
+            std::vector<StateUnit> aLast;
+            for (int t = 0; t < 500; ++t)
+            {
+                for (int p = 0; p < 2; ++p)
+                {
+                    D2UnitStrc* pMe = anPlayer[p] ? f.SUNIT_GetServerUnit(pGame, 0, (int)anPlayer[p]) : 0;
+                    if (!pMe || !pMe->pDynamicPath)
+                        continue;
+                    if (t % 60 == 30 + 10 * p)
+                    {
+                        const int* d = kWalk[(t / 60 + 3 * p) % 8];
+                        const int nToX = nX + d[0], nToY = nY + d[1];
+                        unsigned char aPacket[5] = {(unsigned char)(p ? 3 : 1), (unsigned char)nToX,
+                                                    (unsigned char)(nToX >> 8), (unsigned char)nToY,
+                                                    (unsigned char)(nToY >> 8)};
+                        const int nResult = p ? f.D2GAME_PACKETCALLBACK_Rcv0x03_Run(pGame, pMe, aPacket, 5)
+                                              : f.D2GAME_PACKETCALLBACK_Rcv0x01_Walk(pGame, pMe, aPacket, 5);
+                        printf("state tick %d player %d %s to %d %d result %d\n", pGame->dwGameFrame, p,
+                               p ? "run" : "walk", nToX, nToY, nResult);
+                    }
+                    else if (t % 8 == 4 * p)
+                    {
+                        int nTarget = -1;
+                        for (int m = 0; m < 6 && nTarget < 0; ++m)
+                        {
+                            D2UnitStrc* pMonster = anGUID[m] < 0 ? 0 : f.SUNIT_GetServerUnit(pGame, 1, anGUID[m]);
+                            if (pMonster && pMonster->dwAnimMode != 12 && f.STATLIST_UnitGetStatValue(pMonster, 6, 0) > 0)
+                                nTarget = anGUID[m];
+                        }
+                        if (nTarget < 0)
+                            continue;
+                        unsigned char aPacket[9] = {(unsigned char)(p ? 0x0D : 6), 1, 0, 0, 0};
+                        memcpy(aPacket + 5, &nTarget, 4);
+                        const int nResult = p ? f.D2GAME_PACKETCALLBACK_Rcv0x0D_RightSkillOnUnit(pGame, pMe, aPacket, 9)
+                                              : f.D2GAME_PACKETCALLBACK_Rcv0x06_LeftSkillOnUnit(pGame, pMe, aPacket, 9);
+                        printf("state tick %d player %d skill on %d result %d\n", pGame->dwGameFrame, p, nTarget, nResult);
+                    }
+                }
+                f.GAME_UpdateProgress(pGame);
+                StateTick(pGame, aLast);
+                fflush(stdout);
+            }
+            f.SrvFreeGame(gnLevel4Guid, pGame);
+        }
+}
+
 struct Case
 {
     const char* szName;
@@ -879,7 +1082,7 @@ struct Case
 };
 
 const Case kCases[] = {{"rng", CaseRng, 0}, {"bitbuf", CaseBitBuffer, 0}, {"startup", CaseStartup, 1},
-                       {"sfile", CaseSFile, 1}, {"crt", CaseRuntime, 1}, {"tables", CaseTables, 1}, {"drlg", CaseDrlg, 1}, {"sysinfo", CaseSysInfo, 1}, {"drops", CaseDrops, 1}, {"save", CaseSave, 1}, {"movement", CaseMovement, 1}, {"combat", CaseCombat, 1}, {"video", CaseVideo, 1}, {"skills", CaseSkills, 1}, {"roundtrip", CaseRoundTrip, 1}, {"eax", CaseEax, 1}};
+                       {"sfile", CaseSFile, 1}, {"crt", CaseRuntime, 1}, {"tables", CaseTables, 1}, {"drlg", CaseDrlg, 1}, {"sysinfo", CaseSysInfo, 1}, {"drops", CaseDrops, 1}, {"save", CaseSave, 1}, {"movement", CaseMovement, 1}, {"combat", CaseCombat, 1}, {"video", CaseVideo, 1}, {"skills", CaseSkills, 1}, {"roundtrip", CaseRoundTrip, 1}, {"state", CaseState, 1}, {"eax", CaseEax, 1}};
 
 replay::Functions gFunctions;
 const Case* gpCase;
