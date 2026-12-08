@@ -1,5 +1,89 @@
+diff -ruN a/Source/D2Common/Chat/Ignorelist.cpp b/Source/D2Common/Chat/Ignorelist.cpp
+--- a/Source/D2Common/Chat/Ignorelist.cpp	2026-12-07 16:46:04.885137778 -0800
++++ b/Source/D2Common/Chat/Ignorelist.cpp	2026-12-07 16:45:50.032599750 -0800
+@@ -422,6 +422,16 @@
+     static void operator delete(void* pMemory);
+ };
+ 
++// x64: the links a node keeps (after its 32-bit m_hashval) are at 8 and 24, where 1.14d's hash tables give their lists
++// 4 and 12 as the link offsets.
++#ifdef _WIN64
++#define IGNORELIST_SLOT_LINK_OFFSET ((int)(D2_UINTPTR)&((D2CommonStringEntryNodeStrc*)0)->m_linktoslot)
++#define IGNORELIST_FULL_LINK_OFFSET ((int)(D2_UINTPTR)&((D2CommonStringEntryNodeStrc*)0)->m_linktofull)
++#else
++#define IGNORELIST_SLOT_LINK_OFFSET 4
++#define IGNORELIST_FULL_LINK_OFFSET 0xC
++#endif
++
+ struct D2StormSlotList0060EDB0Strc : D2CommonStormSlotListAStrc
+ {
+     ~D2StormSlotList0060EDB0Strc();
+@@ -2130,7 +2140,7 @@
+     unsigned int nOldCount = m_slotmask + 1;
+     unsigned int nNewCount = nOldCount * 2;
+     D2CommonStormSlotListAStrc tTemp;
+-    tTemp.ChangeLinkOffset(4);
++    tTemp.ChangeLinkOffset(IGNORELIST_SLOT_LINK_OFFSET);
+     for (unsigned int i = 0; i < nOldCount; i++)
+     {
+         char* pNode;
+@@ -2139,7 +2149,7 @@
+     }
+     m_slotlistarray.IGNORELIST_SetStringSlotArrayCount(nNewCount);
+     for (unsigned int j = 0; j < nNewCount; j++)
+-        m_slotlistarray.m_data[j].ChangeLinkOffset(4);
++        m_slotlistarray.m_data[j].ChangeLinkOffset(IGNORELIST_SLOT_LINK_OFFSET);
+     m_slotmask = nNewCount - 1;
+     D2CommonStringEntryNodeStrc* pNode;
+     while ((pNode = (D2CommonStringEntryNodeStrc*)tTemp.Head()) != 0)
+@@ -2168,11 +2178,11 @@
+ D2CommonStormHashTableAStrc::TSHashTable()
+ {
+     m_fullnessIndicator = 0;
+-    m_fulllist.ChangeLinkOffset(0xC);
++    m_fulllist.ChangeLinkOffset(IGNORELIST_FULL_LINK_OFFSET);
+     m_slotmask = 3;
+     m_slotlistarray.IGNORELIST_SetStringSlotArrayCount(4);
+     for (unsigned int i = 0; i <= m_slotmask; i++)
+-        m_slotlistarray.m_data[i].ChangeLinkOffset(4);
++        m_slotlistarray.m_data[i].ChangeLinkOffset(IGNORELIST_SLOT_LINK_OFFSET);
+ }
+ 
+ // 0x00610550
+@@ -2282,7 +2292,7 @@
+     unsigned int nOldCount = m_slotmask + 1;
+     unsigned int nNewCount = nOldCount * 2;
+     D2CommonStormSlotListBStrc tTemp;
+-    tTemp.ChangeLinkOffset(4);
++    tTemp.ChangeLinkOffset(IGNORELIST_SLOT_LINK_OFFSET);
+     for (unsigned int i = 0; i < nOldCount; i++)
+     {
+         char* pNode;
+@@ -2291,7 +2301,7 @@
+     }
+     m_slotlistarray.IGNORELIST_SetMappingSlotArrayCount(nNewCount);
+     for (unsigned int j = 0; j < nNewCount; j++)
+-        m_slotlistarray.m_data[j].ChangeLinkOffset(4);
++        m_slotlistarray.m_data[j].ChangeLinkOffset(IGNORELIST_SLOT_LINK_OFFSET);
+     m_slotmask = nNewCount - 1;
+     D2CommonMappingEntryNodeStrc* pNode;
+     while ((pNode = (D2CommonMappingEntryNodeStrc*)tTemp.Head()) != 0)
+@@ -2309,11 +2319,11 @@
+ D2CommonStormHashTableBStrc::TSHashTable()
+ {
+     m_fullnessIndicator = 0;
+-    m_fulllist.ChangeLinkOffset(0xC);
++    m_fulllist.ChangeLinkOffset(IGNORELIST_FULL_LINK_OFFSET);
+     m_slotmask = 3;
+     m_slotlistarray.IGNORELIST_SetMappingSlotArrayCount(4);
+     for (unsigned int i = 0; i <= m_slotmask; i++)
+-        m_slotlistarray.m_data[i].ChangeLinkOffset(4);
++        m_slotlistarray.m_data[i].ChangeLinkOffset(IGNORELIST_SLOT_LINK_OFFSET);
+ }
+ 
+ // 0x00610BE0
 diff -ruN a/Source/D2MCPClient/Src/McpConnect.cpp b/Source/D2MCPClient/Src/McpConnect.cpp
---- a/Source/D2MCPClient/Src/McpConnect.cpp	2026-12-07 16:31:59.412917848 -0800
+--- a/Source/D2MCPClient/Src/McpConnect.cpp	2026-12-07 16:46:04.924296350 -0800
 +++ b/Source/D2MCPClient/Src/McpConnect.cpp	2026-12-07 16:31:25.751334364 -0800
 @@ -276,15 +276,36 @@
  }
@@ -39,7 +123,7 @@ diff -ruN a/Source/D2MCPClient/Src/McpConnect.cpp b/Source/D2MCPClient/Src/McpCo
  
  // 0x00449D80
 diff -ruN a/Source/D2Multi/Src/ChatDlg.cpp b/Source/D2Multi/Src/ChatDlg.cpp
---- a/Source/D2Multi/Src/ChatDlg.cpp	2026-12-07 16:31:59.490119963 -0800
+--- a/Source/D2Multi/Src/ChatDlg.cpp	2026-12-07 16:46:05.050326554 -0800
 +++ b/Source/D2Multi/Src/ChatDlg.cpp	2026-12-07 16:31:25.751820123 -0800
 @@ -2123,10 +2123,19 @@
  }
@@ -170,7 +254,7 @@ diff -ruN a/Source/D2Multi/Src/ChatDlg.cpp b/Source/D2Multi/Src/ChatDlg.cpp
 +};
 +#endif
 diff -ruN a/Source/Fog/Src/D2QSQueue.cpp b/Source/Fog/Src/D2QSQueue.cpp
---- a/Source/Fog/Src/D2QSQueue.cpp	2026-12-07 16:31:59.201473702 -0800
+--- a/Source/Fog/Src/D2QSQueue.cpp	2026-12-07 16:46:04.643328051 -0800
 +++ b/Source/Fog/Src/D2QSQueue.cpp	2026-12-07 16:31:44.108267905 -0800
 @@ -60,7 +60,13 @@
      D2_ASSERT(nLength > 0, 0x4A);
