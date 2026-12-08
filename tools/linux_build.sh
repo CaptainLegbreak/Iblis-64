@@ -87,7 +87,10 @@ SDL3=${SDL3_PREFIX:-$OUT/sdl3}
 
 # A project built on this one (Iblis Engine) adds its own platform files to PLATFORM in engine/linux.sh, as it adds
 # them to the Windows build in engine/engine.cmake
+# and its own tools to TOOLS (NAME=SOURCE): programs built as the replay runner is, with the source in place of the
+# replay cases (tools/replay/engine.cpp binds the game's functions for it)
 PLATFORM=("$ROOT/engine/platform/Settings.cpp" "$ROOT/engine/platform/SdlVideo.cpp")
+TOOLS=()
 [ -f "$ROOT/engine/linux.sh" ] && . "$ROOT/engine/linux.sh"
 
 # The Win32 library and the engine's platform code: modern C++ over the C library
@@ -107,6 +110,12 @@ for f in engine cases; do
 done
 for o in "$REPLAY"/engine.o "$REPLAY"/cases.o; do llvm-objcopy "${GAME_NEW[@]}" "$o"; done
 clang++ -c -O1 -fno-pic -o "$REPLAY/engine_crash_linux.o" "$ROOT/tools/replay/engine_crash_linux.cpp"
+mkdir -p "$OUT/tools"
+for t in "${TOOLS[@]}"; do
+  clang -x c++ -std=gnu++14 -Wno-c++11-narrowing "${COMMON[@]}" -D_stricmp=strcasecmp -o "$OUT/tools/${t%%=*}.o" \
+    -I"$T/Include" -I"$T/.." -I"$LINUX/include" -I"$ROOT/tools/replay" "$ROOT/${t#*=}"
+  llvm-objcopy "${GAME_NEW[@]}" "$OUT/tools/${t%%=*}.o"
+done
 
 # The lists, the copies only return types told apart, the C library thunks, the link
 mkdir -p "$OUT/lists"
@@ -120,4 +129,7 @@ clang -c -o "$OBJ/zz_thunks.o" "$OUT/lists/thunks.s"
 LINKARGS="$(sed 's/^/-Wl,/' "$OUT/lists/link.args") -no-pie -Wl,-T,$OUT/lists/layout.ld $SDL3/lib/libSDL3.a -lm -ldl"
 clang++ -fuse-ld=lld -o "$OUT/Game" "$OBJ"/*.o "$OUT/entry.o" $LINKARGS -lpthread
 clang++ -fuse-ld=lld -o "$OUT/replay_engine" "$OBJ"/*.o "$REPLAY"/*.o $LINKARGS -lpthread
+for t in "${TOOLS[@]}"; do
+  clang++ -fuse-ld=lld -o "$OUT/${t%%=*}" "$OBJ"/*.o "$REPLAY"/engine.o "$REPLAY"/engine_crash_linux.o "$OUT/tools/${t%%=*}.o" $LINKARGS -lpthread
+done
 echo "linked $OUT/Game and $OUT/replay_engine ($(grep -c '^unreachable' "$OUT/lists/report.txt" || true) names bound to iblis_unreachable_linux: $OUT/lists/report.txt)"
