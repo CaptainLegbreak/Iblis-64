@@ -8,6 +8,9 @@
 #include <cerrno>
 #include <cstring>
 #include <fcntl.h>
+#include <ifaddrs.h>
+#include <net/if.h>
+#include <strings.h>
 #include <mutex>
 #include <netdb.h>
 #include <netinet/in.h>
@@ -397,25 +400,44 @@ WinHostent* IblisWin_gethostbyname(const char* szName)
     static thread_local char aAddresses[16][4];
     static thread_local char* apAddresses[17];
     static thread_local char* apAliases[1];
-    addrinfo tHints = {};
-    tHints.ai_family = AF_INET;
-    addrinfo* pList = nullptr;
-    if (!szName || getaddrinfo(szName, nullptr, &tHints, &pList) != 0 || !pList)
+    int n = 0;
+    // This computer's own name: its network addresses, as Windows gives them (Linux resolves the name to a loopback
+    // address, which the game's TCP/IP screen takes for none: "Cannot detect a valid TCP/IP address")
+    char szHost[256] = {};
+    ifaddrs* pInterfaces = nullptr;
+    if (szName && gethostname(szHost, sizeof(szHost) - 1) == 0 && strcasecmp(szName, szHost) == 0 && getifaddrs(&pInterfaces) == 0)
     {
-        tnWsaError = 11001;   // WSAHOST_NOT_FOUND
-        return nullptr;
+        for (ifaddrs* p = pInterfaces; p && n < 16; p = p->ifa_next)
+        {
+            if (!p->ifa_addr || p->ifa_addr->sa_family != AF_INET || (p->ifa_flags & IFF_LOOPBACK) || !(p->ifa_flags & IFF_UP))
+                continue;
+            memcpy(aAddresses[n], &((sockaddr_in*)p->ifa_addr)->sin_addr, 4);
+            apAddresses[n] = aAddresses[n];
+            ++n;
+        }
+        freeifaddrs(pInterfaces);
+    }
+    if (!n)
+    {
+        addrinfo tHints = {};
+        tHints.ai_family = AF_INET;
+        addrinfo* pList = nullptr;
+        if (!szName || getaddrinfo(szName, nullptr, &tHints, &pList) != 0 || !pList)
+        {
+            tnWsaError = 11001;   // WSAHOST_NOT_FOUND
+            return nullptr;
+        }
+        for (addrinfo* p = pList; p && n < 16; p = p->ai_next)
+        {
+            if (p->ai_family != AF_INET)
+                continue;
+            memcpy(aAddresses[n], &((sockaddr_in*)p->ai_addr)->sin_addr, 4);
+            apAddresses[n] = aAddresses[n];
+            ++n;
+        }
+        freeaddrinfo(pList);
     }
     snprintf(aName, sizeof(aName), "%s", szName);
-    int n = 0;
-    for (addrinfo* p = pList; p && n < 16; p = p->ai_next)
-    {
-        if (p->ai_family != AF_INET)
-            continue;
-        memcpy(aAddresses[n], &((sockaddr_in*)p->ai_addr)->sin_addr, 4);
-        apAddresses[n] = aAddresses[n];
-        ++n;
-    }
-    freeaddrinfo(pList);
     apAddresses[n] = nullptr;
     apAliases[0] = nullptr;
     tHost.h_name = aName;
