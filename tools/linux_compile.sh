@@ -22,10 +22,13 @@ for m in $MODULES; do
   ok=0; bad=0; : > "$OUT/$m.err"
   while IFS= read -r f; do
     case "$f" in *.c|*.C) LANG_FLAGS=(-x c -std=gnu11);; *) LANG_FLAGS=(-x c++ -std=gnu++14 -Wno-c++11-narrowing);; esac
-    # Runtime/ is the engine's own modern code over the C library, whose headers need GNU mode (no -fms-compatibility)
-    MSC=(-fms-compatibility); [ "$m" = Runtime ] && MSC=()
-    if clang "${LANG_FLAGS[@]}" "${FLAGS[@]}" "${MSC[@]}" -I"$(dirname "$f")" -I"$T/$m" -I"$T/Include" -include "$T/Runtime/runtime2005.h" \
-         -I"$ROOT/engine/platform/linux/include" -include "$ROOT/engine/platform/linux/msvc_compat.h" "$f" \
+    MSC=(-fms-compatibility); COMPAT=(-include "$ROOT/engine/platform/linux/msvc_compat.h")
+    FORCE=(-include "$T/Runtime/runtime2005.h")
+    # Runtime/ and Storm/pklib/ are the engine's own modern code over the C library, whose headers need GNU mode
+    # (no -fms-compatibility); pklib doesn't take the 2005 runtime's renames either
+    case "$f" in */Runtime/*) MSC=(); COMPAT=();; */Storm/pklib/*) MSC=(); COMPAT=(); FORCE=();; esac
+    if clang "${LANG_FLAGS[@]}" "${FLAGS[@]}" "${MSC[@]}" -I"$(dirname "$f")" -I"$T/$m" -I"$T/Include" "${FORCE[@]}" \
+         -I"$ROOT/engine/platform/linux/include" "${COMPAT[@]}" "$f" \
          2>>"$OUT/$m.err"; then ok=$((ok+1)); else bad=$((bad+1)); fi
   done < <(find "$T/$m" \( -iname '*.cpp' -o -iname '*.c' \) | sort)
   echo "$m: $ok compile, $bad fail ($(grep -c 'error:' "$OUT/$m.err") errors)"

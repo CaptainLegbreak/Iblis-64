@@ -43,3 +43,25 @@
 #define setsockopt IblisWin_setsockopt
 #define shutdown IblisWin_shutdown
 #define socket IblisWin_socket
+
+// An `inline` function defined in one file and called from others: MSVC still emits it where it is defined; Clang
+// emits an inline function only where it is used. `used` makes Clang emit it (as a weak definition) wherever it is
+// defined, as MSVC does.
+#define inline __attribute__((used)) inline
+#define __inline __attribute__((used)) inline
+#define __forceinline __attribute__((used)) inline
+
+// The C library functions whose Linux versions differ from Microsoft's where the game relies on them: printf and
+// scanf formats (Microsoft's `l` is 32 bits, `I64`, 2-byte `%S`), Windows paths (fopen), Microsoft's rand, and the
+// 32-bit long of fseek and ldiv. The Linux build's Win32 library gives them (engine/platform/linux/win32/crt.cpp).
+#define fopen IblisCrt_fopen
+#define fseek IblisCrt_fseek
+#define fprintf IblisCrt_fprintf
+#define ldiv IblisCrt_ldiv
+#define rand IblisCrt_rand
+#define sprintf IblisCrt_sprintf
+#define srand IblisCrt_srand
+#define sscanf IblisCrt_sscanf
+#define vfprintf IblisCrt_vfprintf
+#define vsprintf IblisCrt_vsprintf
+#define wcsrchr IblisCrt_wcsrchr

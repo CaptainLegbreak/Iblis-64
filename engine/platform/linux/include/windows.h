@@ -1,0 +1,160 @@
+// The Linux build's Windows API (docs/LINUX.md, L3): the types, records and functions the engine's own modern code
+// (engine/platform: Settings.cpp, SdlVideo.cpp) and the Win32 library (engine/platform/linux/win32) use, at
+// Windows x64's sizes and layouts. The game source doesn't include it: each game file declares what it calls itself.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+
+#define WINAPI
+#define APIENTRY
+#define CALLBACK
+#ifndef __stdcall
+#define __stdcall
+#endif
+
+typedef int BOOL;
+typedef unsigned char BYTE;
+typedef unsigned short WORD;
+typedef unsigned int DWORD, UINT, ULONG;
+typedef int LONG, INT;
+typedef long long LONGLONG, LONG_PTR, INT_PTR, LPARAM, LRESULT;
+typedef unsigned long long ULONGLONG, ULONG_PTR, UINT_PTR, DWORD_PTR, SIZE_T, WPARAM;
+typedef char CHAR;
+typedef char16_t WCHAR;
+typedef void* HANDLE;
+typedef void *HINSTANCE, *HMODULE, *HWND, *HDC, *HKEY, *HGLOBAL, *HLOCAL, *HRSRC, *HMENU, *HICON, *HCURSOR, *HBRUSH,
+    *HFONT, *HBITMAP, *HPALETTE, *HGDIOBJ, *HMONITOR, *HACCEL, *HIMC;
+typedef const char* LPCSTR;
+typedef char* LPSTR;
+typedef const WCHAR* LPCWSTR;
+typedef WCHAR* LPWSTR;
+typedef void* LPVOID;
+typedef const void* LPCVOID;
+typedef DWORD* LPDWORD;
+typedef LONG HRESULT;
+typedef DWORD (*LPTHREAD_START_ROUTINE)(void*);
+
+#define TRUE 1
+#define FALSE 0
+#define MAX_PATH 260
+#define INVALID_HANDLE_VALUE ((HANDLE)(LONG_PTR)-1)
+#define INFINITE 0xFFFFFFFFu
+#define WAIT_OBJECT_0 0
+#define WAIT_TIMEOUT 258
+#define WAIT_FAILED 0xFFFFFFFFu
+#define GENERIC_READ 0x80000000u
+#define GENERIC_WRITE 0x40000000u
+#define FILE_SHARE_READ 1
+#define FILE_SHARE_WRITE 2
+#define CREATE_NEW 1
+#define CREATE_ALWAYS 2
+#define OPEN_EXISTING 3
+#define OPEN_ALWAYS 4
+#define TRUNCATE_EXISTING 5
+#define FILE_BEGIN 0
+#define FILE_CURRENT 1
+#define FILE_END 2
+#define INVALID_FILE_SIZE 0xFFFFFFFFu
+#define INVALID_SET_FILE_POINTER 0xFFFFFFFFu
+#define INVALID_FILE_ATTRIBUTES 0xFFFFFFFFu
+#define FILE_ATTRIBUTE_READONLY 0x01
+#define FILE_ATTRIBUTE_DIRECTORY 0x10
+#define FILE_ATTRIBUTE_ARCHIVE 0x20
+#define FILE_ATTRIBUTE_NORMAL 0x80
+#define ERROR_SUCCESS 0
+#define ERROR_FILE_NOT_FOUND 2
+#define ERROR_PATH_NOT_FOUND 3
+#define ERROR_ACCESS_DENIED 5
+#define ERROR_INVALID_HANDLE 6
+#define ERROR_NOT_ENOUGH_MEMORY 8
+#define ERROR_NO_MORE_FILES 18
+#define ERROR_HANDLE_EOF 38
+#define ERROR_NOT_SUPPORTED 50
+#define ERROR_FILE_EXISTS 80
+#define ERROR_INVALID_PARAMETER 87
+#define ERROR_ALREADY_EXISTS 183
+#define ERROR_MORE_DATA 234
+#define ERROR_NO_MORE_ITEMS 259
+#define ERROR_CALL_NOT_IMPLEMENTED 120
+
+typedef struct _FILETIME { DWORD dwLowDateTime, dwHighDateTime; } FILETIME, *LPFILETIME;
+typedef struct _SYSTEMTIME { WORD wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds; } SYSTEMTIME, *LPSYSTEMTIME;
+typedef union _LARGE_INTEGER { struct { DWORD LowPart; LONG HighPart; }; LONGLONG QuadPart; } LARGE_INTEGER;
+typedef struct _RECT { LONG left, top, right, bottom; } RECT, *LPRECT;
+typedef struct _POINT { LONG x, y; } POINT, *LPPOINT;
+typedef struct _SECURITY_ATTRIBUTES { DWORD nLength; void* lpSecurityDescriptor; BOOL bInheritHandle; } SECURITY_ATTRIBUTES;
+typedef struct _CRITICAL_SECTION { unsigned char opaque[40]; } CRITICAL_SECTION;   // Windows x64's 40 bytes
+typedef struct _WIN32_FIND_DATAA
+{
+    DWORD dwFileAttributes;
+    FILETIME ftCreationTime, ftLastAccessTime, ftLastWriteTime;
+    DWORD nFileSizeHigh, nFileSizeLow, dwReserved0, dwReserved1;
+    CHAR cFileName[MAX_PATH];
+    CHAR cAlternateFileName[14];
+} WIN32_FIND_DATAA;
+typedef struct _WIN32_FIND_DATAW
+{
+    DWORD dwFileAttributes;
+    FILETIME ftCreationTime, ftLastAccessTime, ftLastWriteTime;
+    DWORD nFileSizeHigh, nFileSizeLow, dwReserved0, dwReserved1;
+    WCHAR cFileName[MAX_PATH];
+    WCHAR cAlternateFileName[14];
+} WIN32_FIND_DATAW;
+typedef struct _MEMORYSTATUS
+{
+    DWORD dwLength, dwMemoryLoad;
+    SIZE_T dwTotalPhys, dwAvailPhys, dwTotalPageFile, dwAvailPageFile, dwTotalVirtual, dwAvailVirtual;
+} MEMORYSTATUS;
+typedef struct _SYSTEM_INFO
+{
+    WORD wProcessorArchitecture, wReserved;
+    DWORD dwPageSize;
+    void* lpMinimumApplicationAddress;
+    void* lpMaximumApplicationAddress;
+    DWORD_PTR dwActiveProcessorMask;
+    DWORD dwNumberOfProcessors, dwProcessorType, dwAllocationGranularity;
+    WORD wProcessorLevel, wProcessorRevision;
+} SYSTEM_INFO;
+typedef struct _OSVERSIONINFOA
+{
+    DWORD dwOSVersionInfoSize, dwMajorVersion, dwMinorVersion, dwBuildNumber, dwPlatformId;
+    CHAR szCSDVersion[128];
+} OSVERSIONINFOA;
+typedef struct _TIME_ZONE_INFORMATION
+{
+    LONG Bias;
+    WCHAR StandardName[32];
+    SYSTEMTIME StandardDate;
+    LONG StandardBias;
+    WCHAR DaylightName[32];
+    SYSTEMTIME DaylightDate;
+    LONG DaylightBias;
+} TIME_ZONE_INFORMATION;
+typedef struct _MEMORY_BASIC_INFORMATION
+{
+    void* BaseAddress;
+    void* AllocationBase;
+    DWORD AllocationProtect;
+    WORD PartitionId;
+    SIZE_T RegionSize;
+    DWORD State, Protect, Type;
+} MEMORY_BASIC_INFORMATION;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+DWORD GetLastError(void);
+void SetLastError(DWORD nError);
+DWORD GetModuleFileNameA(HMODULE hModule, LPSTR szName, DWORD nSize);
+LPSTR GetCommandLineA(void);
+HANDLE CreateFileA(LPCSTR szName, DWORD nAccess, DWORD nShare, SECURITY_ATTRIBUTES* pSecurity, DWORD nCreation,
+                   DWORD nFlags, HANDLE hTemplate);
+BOOL ReadFile(HANDLE hFile, void* pBuffer, DWORD nToRead, LPDWORD pRead, void* pOverlapped);
+BOOL WriteFile(HANDLE hFile, const void* pBuffer, DWORD nToWrite, LPDWORD pWritten, void* pOverlapped);
+BOOL CloseHandle(HANDLE hObject);
+DWORD GetTickCount(void);
+DWORD GetCurrentDirectoryA(DWORD nSize, LPSTR szBuffer);
+void Sleep(DWORD nMilliseconds);
+#ifdef __cplusplus
+}
+#endif
