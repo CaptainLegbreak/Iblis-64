@@ -1,0 +1,188 @@
+diff -ruN a/Source/D2MCPClient/Src/McpConnect.cpp b/Source/D2MCPClient/Src/McpConnect.cpp
+--- a/Source/D2MCPClient/Src/McpConnect.cpp	2026-12-07 16:31:59.412917848 -0800
++++ b/Source/D2MCPClient/Src/McpConnect.cpp	2026-12-07 16:31:25.751334364 -0800
+@@ -276,15 +276,36 @@
+ }
+ 
+ // 0x00449D50
++#ifdef _WIN64
++// x64: in 1.14d the reply is gabMcpReply's 4 bytes and gtMcpInfo's 0x188 right after them (0x00799108,
++// 0x0079910C), one 0x18C-byte record that D2Multi reads (D2LaunchReplyStrc); x64 places the two apart, so the reply
++// is read through a copy laid out as 1.14d's, and cleared field by field.
++#include "D2McpInfo.h"
++extern D2McpInfoStrc gtMcpInfo; // 0x0079910C
++static_assert(sizeof(D2McpInfoStrc) == 0x188, "gtMcpInfo follows gabMcpReply in 1.14d's 0x18C-byte reply");
++static unsigned char gabMcpReplyView[0x18C];
++#endif
++
+ void* __cdecl GAME_GetMcpReply()
+ {
++#ifdef _WIN64
++    memcpy(gabMcpReplyView, gabMcpReply, 4);
++    memcpy(gabMcpReplyView + 4, &gtMcpInfo, sizeof(gtMcpInfo));
++    return gabMcpReplyView;
++#else
+     return gabMcpReply;
++#endif
+ }
+ 
+ // 0x00449D60
+ void __cdecl CHATDLG_ClearReply()
+ {
++#ifdef _WIN64
++    memset(gabMcpReply, 0, 4);
++    memset(&gtMcpInfo, 0, sizeof(gtMcpInfo));
++#else
+     memset(gabMcpReply, 0, 0x18C);
++#endif
+ }
+ 
+ // 0x00449D80
+diff -ruN a/Source/D2Multi/Src/ChatDlg.cpp b/Source/D2Multi/Src/ChatDlg.cpp
+--- a/Source/D2Multi/Src/ChatDlg.cpp	2026-12-07 16:31:59.490119963 -0800
++++ b/Source/D2Multi/Src/ChatDlg.cpp	2026-12-07 16:31:25.751820123 -0800
+@@ -2123,10 +2123,19 @@
+ }
+ 
+ // 0x0043E9D0
++#ifdef _WIN64
++extern D2WinControlInitStrc* const gapChatControlInitsByIndex[0x81]; // x64: at the end of this file
++#endif
++
+ static D2WinControlStrc* CHATDLG_CreateControl(int nIndex)
+ {
+     D2_ASSERT(gnControlCount < 0x20, 0x1475);
++#ifdef _WIN64
++    D2_ASSERT(nIndex >= 0 && nIndex < 0x81 && gapChatControlInitsByIndex[nIndex], 0x1475);
++    D2WinControlStrc* pControl = CONTROL_Create(gapChatControlInitsByIndex[nIndex]);
++#else
+     D2WinControlStrc* pControl = CONTROL_Create(&gatChatControlInits[nIndex]);
++#endif
+     gapControls[gnControlCount++] = pControl;
+     return pControl;
+ }
+@@ -6597,8 +6606,17 @@
+ };
+ #endif
+ #ifdef _WIN64
+-// x64: gtControlInit_0070DF90's records (D2WinControlInitStrc), from 1.14d's bytes here (tools/x64_blob.py)
+-extern "C" D2WinControlInitStrc gData_0070DF90 = { 0x6, 0x2A9, 0x137, 0xF, 0x1A, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpNumberGreyArrowsCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } }; // 0x0070DF90
++// x64: gtControlInit_0070DF90's records (D2WinControlInitStrc), all 8 that CHATDLG_CreateControl reaches, from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" D2WinControlInitStrc gData_0070DF90[8] = {
++    { 0x6, 0x2A9, 0x137, 0xF, 0x1A, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpNumberGreyArrowsCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } },
++    { 0x2, 0x19F, 0x1BF, 0x175, 0x175, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpLadderChoiceExpCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } },
++    { 0x4, 0x1F0, 0x70, 0xC8, 0x16, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))0x0, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))&gData_0070CD94, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x6, 0x1CF, 0xEE, 0x110, 0x20, 0x0, 0x14C6, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpBnetWideButtonBlankCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(int nArg))&CHATDLG_OpenLadderScreen), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } },
++    { 0x6, 0x1CF, 0xEE, 0x110, 0x23, 0x0, 0x678, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpBnetWideButtonBlankCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(int nArg))&CHATDLG_OnResetCallback), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } },
++    { 0x6, 0x1CF, 0xBC, 0x110, 0x20, 0x0, 0x14C5, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpBnetWideButtonBlankCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(int nArg))&CHATDLG_ShowStandardLadder), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } },
++    { 0x6, 0x1CF, 0x152, 0x110, 0x20, 0x0, 0x276B, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpBnetWideButtonBlankCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(int nArg))&CHATDLG_ShowExpansionHardcoreLadder), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } },
++    { 0x6, 0x1CF, 0x120, 0x110, 0x20, 0x0, 0x276A, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpBnetWideButtonBlankCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(int nArg))&CHATDLG_ShowExpansionLadder), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } }
++}; // 0x0070DF90
+ #endif
+ #ifdef _WIN64
+ #pragma comment(linker, "/alternatename:?gtControlInit_0070DF90@@3UD2WinControlInitStrc@@A=gData_0070DF90")
+@@ -6728,8 +6746,38 @@
+ };
+ #endif
+ #ifdef _WIN64
+-// x64: gtControlInit_0070E110's records (D2WinControlInitStrc), from 1.14d's bytes here (tools/x64_blob.py)
+-extern "C" D2WinControlInitStrc gData_0070E110 = { 0x6, 0x1B1, 0x1B1, 0x60, 0x20, 0x0, 0x13EF, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpBnetCancelButtonBlankCelFileB, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))&CHATDLG_OnReset, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } }; // 0x0070E110
++// x64: gtControlInit_0070E110's records (D2WinControlInitStrc), all 29 that CHATDLG_CreateControl reaches, from 1.14d's bytes here (tools/x64_blob.py)
++extern "C" D2WinControlInitStrc gData_0070E110[29] = {
++    { 0x6, 0x1B1, 0x1B1, 0x60, 0x20, 0x0, 0x13EF, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpBnetCancelButtonBlankCelFileB, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(SMSGHANDLER_PARAMS* pMsg))&CHATDLG_OnReset), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } },
++    { 0x2, 0x19F, 0x1BF, 0x175, 0x175, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpHardcoreLadderBckgCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } },
++    { 0x4, 0x1A5, 0x88, 0x15E, 0x32, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))0x0, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))&gData_0070CDA4, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x4, 0x1B2, 0xA2, 0xD9, 0xC, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))0x0, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))&gData_0070CD84, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } },
++    { 0x4, 0x1D4, 0xA2, 0xD9, 0xC, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))0x0, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))&gData_0070CD84, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } },
++    { 0x4, 0x254, 0xA2, 0xD9, 0xC, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))0x0, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))&gData_0070CD84, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } },
++    { 0x4, 0x280, 0xA2, 0xD9, 0xC, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))0x0, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))&gData_0070CD84, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } },
++    { 0x4, 0x2BF, 0xA2, 0xD9, 0xC, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))0x0, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))&gData_0070CD84, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } },
++    { 0x4, 0x1B2, 0x187, 0x139, 0xDA, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpBnetJoinGameScrollBarsCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))&gData_0070CDDC, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))&gData_0070CD84, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x4 } },
++    { 0x6, 0x1B1, 0x1B1, 0x60, 0x20, 0x0, 0x13EF, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpBnetCancelButtonBlankCelFileB, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(SMSGHANDLER_PARAMS* pMsg))&CHATDLG_OnBack), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } },
++    { 0x6, 0x1AB, 0x95, 0x55, 0x1D, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpOverallTabCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(D2WinMsgStrc* pMsg))&CHATDLG_OnOverallLadderButton), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x6, 0x201, 0x95, 0x24, 0x1D, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpAmazonTabCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(D2WinMsgStrc* pMsg))&CHATDLG_OnAmazonLadderButton), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x6, 0x226, 0x95, 0x24, 0x1D, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpSorceressTabCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(D2WinMsgStrc* pMsg))&CHATDLG_OnSorceressLadderButton), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x6, 0x24B, 0x95, 0x24, 0x1D, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpNecromancerTabCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(D2WinMsgStrc* pMsg))&CHATDLG_OnNecromancerLadderButton), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x6, 0x270, 0x95, 0x24, 0x1D, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpPaladinTabCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(D2WinMsgStrc* pMsg))&CHATDLG_OnPaladinLadderButton), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x6, 0x295, 0x95, 0x24, 0x1D, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpBarbarianTabCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(D2WinMsgStrc* pMsg))&CHATDLG_OnBarbarianLadderButton), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x6, 0x2BA, 0x95, 0x24, 0x1D, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpDruidTabCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(D2WinMsgStrc* pMsg))&CHATDLG_OnDruidLadderButton), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x6, 0x2DF, 0x95, 0x24, 0x1D, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpAssassinTabCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(D2WinMsgStrc* pMsg))&CHATDLG_OnAssassinLadderButton), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x4, 0x1AB, 0x9D, 0x55, 0x1D, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))0x0, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))gData_0077BD84, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x4, 0x201, 0x9D, 0x24, 0x1D, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))0x0, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))gData_0077BD84, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x4, 0x226, 0x9D, 0x24, 0x1D, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))0x0, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))gData_0077BD84, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x4, 0x24B, 0x9D, 0x24, 0x1D, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))0x0, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))gData_0077BD84, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x4, 0x270, 0x9D, 0x24, 0x1D, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))0x0, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))gData_0077BD84, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x4, 0x295, 0x9D, 0x24, 0x1D, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))0x0, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))gData_0077BD84, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x4, 0x2BA, 0x9D, 0x24, 0x1D, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))0x0, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))gData_0077BD84, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x4, 0x2DF, 0x9D, 0x24, 0x1D, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))0x0, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))gData_0077BD84, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x2 } },
++    { 0x6, 0x277, 0x1B1, 0x46, 0x20, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpYesNoButtonBlankCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(int a))&CHATDLG_ScrollLadderUp), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } },
++    { 0x6, 0x2BD, 0x1B1, 0x46, 0x20, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))&gpYesNoButtonBlankCelFile, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(int nUnused))&CHATDLG_ScrollLadderDown), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } },
++    { 0x8, 0x64, 0x0, 0x0, 0x0, 0x0, 0x0, (decltype(+(((D2WinControlInitStrc*)0)->ppCellFile)))0x0, { (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))((int (__stdcall* )(SMSGHANDLER_PARAMS* pMsg))&CHATDLG_OnIdle), (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0, (decltype(+(((D2WinControlInitStrc*)0)->anArgs[0])))0x0 } }
++}; // 0x0070E110
+ #endif
+ #ifdef _WIN64
+ #pragma comment(linker, "/alternatename:?gtControlInit_0070E110@@3UD2WinControlInitStrc@@A=gData_0070E110")
+@@ -6820,3 +6868,46 @@
+ };
+ 
+ int gnPendingId = -1; // 0x0070EBD8
++
++#ifdef _WIN64
++extern "C" D2WinControlInitStrc gData_0070DF90[8];
++extern "C" D2WinControlInitStrc gData_0070E110[29];
++// x64: 1.14d's chat controls lie one after another from gatChatControlInits (0x0070CE50), 0x30 bytes each, and
++// CHATDLG_CreateControl reaches them by index past the array's 17; x64 places them apart, so the index goes through
++// their addresses (index n is 1.14d's 0x0070CE50 + n * 0x30).
++extern D2WinControlInitStrc* const gapChatControlInitsByIndex[0x81] = {
++    &gatChatControlInits[0], &gatChatControlInits[1], &gatChatControlInits[2], &gatChatControlInits[3],
++    &gatChatControlInits[4], &gatChatControlInits[5], &gatChatControlInits[6], &gatChatControlInits[7],
++    &gatChatControlInits[8], &gatChatControlInits[9], &gatChatControlInits[10], &gatChatControlInits[11],
++    &gatChatControlInits[12], &gatChatControlInits[13], &gatChatControlInits[14], &gatChatControlInits[15],
++    &gatChatControlInits[16], &gatControlInits[0], &gatControlInits[1], &gtControlInit_0070D1E0,
++    &gtControlInit_0070D210, &gtChatTextBoxInit, &gtChatEditInit, &gtControlInit_0070D2A0,
++    &gtControlInit_0070D2D0, &gtBlankBckgImageInit, &gtControlInit_0070D330, &gtControlInit_0070D360,
++    &gtGemButtonInit, &gtWaitInit, &gtControlInit_0070D3F0, &gtControlInit_0070D420,
++    &gtControlInit_0070D450, &gtControlInit_0070D480, &gtControlInit_0070D4B0, &gtControlInit_0070D4E0,
++    &gtControlInit_0070D510, &gtControlInit_0070D540, &gtControlInit_0070D570, &gtControlInit_0070D5A0,
++    &gtControlInit_0070D5D0, &gtControlInit_0070D600, &gtJoinGameBckgImageInit, &gtJoinGameTitleInit,
++    &gtJoinNameLabelInit, &gtJoinPasswordLabelInit, &gtControlInit_0070D6F0, &gtJoinNameInit,
++    &gtJoinPasswordInit, &gtGameListInit, &gtJoinButtonInit, 0,
++    0, 0, 0, &gtGameInfoTextInit,
++    &gtCreateJoinBckgImageInit, &gtChannelScreenTitleInit, &gtControlInit_0070D930, &gtControlInit_0070D960,
++    &gtChannelNameEditInit, 0, &gtChannelListInit, &gtChannelOkButtonInit,
++    &gtCreateGameBckgImageInit, &gtCreateGameTitleInit, &gtCreateNameLabelInit, &gtCreatePasswordLabelInit,
++    &gtCreateDescLabelInit, &gtMaxPlayersLabelInit, &gtLevelDiffLabelInit, &gtControlInit_0070DBA0,
++    &gtCreateNameInit, &gtCreatePasswordInit, &gtCreateDescInit, &gtMaxPlayersEditInit,
++    &gtLevelDiffEditInit, &gtCreateButtonInit, &gtLevelDiffCheckInit, &gtLevelDiffBoxImageInit,
++    &gtNormalRadioInit, &gtNightmareRadioInit, &gtHellRadioInit, &gtNormalLabelInit,
++    &gtNightmareLabelInit, &gtHellLabelInit, &gtMaxPlayersUpInit, &gtMaxPlayersDownInit,
++    &gtLevelDiffUpInit, &gtLevelDiffDownInit, &gtLevelDiffGreyArrowsInit, &gtMaxPlayersBoxImageInit,
++    &gData_0070DF90[0], &gData_0070DF90[1], &gData_0070DF90[2], &gData_0070DF90[3],
++    &gData_0070DF90[4], &gData_0070DF90[5], &gData_0070DF90[6], &gData_0070DF90[7],
++    &gData_0070E110[0], &gData_0070E110[1], &gData_0070E110[2], &gData_0070E110[3],
++    &gData_0070E110[4], &gData_0070E110[5], &gData_0070E110[6], &gData_0070E110[7],
++    &gData_0070E110[8], &gData_0070E110[9], &gData_0070E110[10], &gData_0070E110[11],
++    &gData_0070E110[12], &gData_0070E110[13], &gData_0070E110[14], &gData_0070E110[15],
++    &gData_0070E110[16], &gData_0070E110[17], &gData_0070E110[18], &gData_0070E110[19],
++    &gData_0070E110[20], &gData_0070E110[21], &gData_0070E110[22], &gData_0070E110[23],
++    &gData_0070E110[24], &gData_0070E110[25], &gData_0070E110[26], &gData_0070E110[27],
++    &gData_0070E110[28],
++};
++#endif
+diff -ruN a/Source/Fog/Src/D2QSQueue.cpp b/Source/Fog/Src/D2QSQueue.cpp
+--- a/Source/Fog/Src/D2QSQueue.cpp	2026-12-07 16:31:59.201473702 -0800
++++ b/Source/Fog/Src/D2QSQueue.cpp	2026-12-07 16:31:44.108267905 -0800
+@@ -60,7 +60,13 @@
+     D2_ASSERT(nLength > 0, 0x4A);
+ 
+     EnterCriticalSection(&pQueue->tLock);
++#ifdef _WIN64
++    // x64: the message's header (its length and next pointer) is 16 bytes, not 8; 1.14d's 8 would overrun the block
++    // by 8 bytes into the next allocation (the realm's game list, several messages in one read, came out corrupted).
++    D2QSMessageStrc* pMessage = (D2QSMessageStrc*)FOG_Alloc(nLength + 16, ".\\Src\\D2QSQueue.cpp", 0x4E, 0);
++#else
+     D2QSMessageStrc* pMessage = (D2QSMessageStrc*)FOG_Alloc(nLength + 8, ".\\Src\\D2QSQueue.cpp", 0x4E, 0);
++#endif
+     pMessage->nLength = nLength;
+     pMessage->pNext = 0;
+     memcpy(pMessage->pData, pSource, nLength);
