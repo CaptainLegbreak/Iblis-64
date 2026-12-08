@@ -1,0 +1,13 @@
+diff -ruN a/Source/D2Client/UI/ui.cpp b/Source/D2Client/UI/ui.cpp
+--- a/Source/D2Client/UI/ui.cpp	2026-12-07 21:15:19.526716420 -0800
++++ b/Source/D2Client/UI/ui.cpp	2026-12-07 21:15:18.970357050 -0800
+@@ -398,7 +398,8 @@
+ 
+ int gnPanelFlag; // 0x007A2864
+ 
+-unsigned short gwDialogAmountHigh; // 0x007A2A6A
++// x64: gwDialogAmountHigh (0x007A2A6A) is the high word of gnGoldPanelValue (0x007A2A68) in 1.14d, not a variable of its own
++#define gwDialogAmountHigh ((unsigned short)(gnGoldPanelValue >> 16))
+ 
+ int gnGoldPanelMode; // 0x007A279C
+ 
