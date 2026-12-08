@@ -11,8 +11,8 @@ T=${TREE:-$ROOT/x64/tree/Source}
 OUT=${OUT:-/tmp/linux_compile}
 mkdir -p "$OUT"
 [ -f "$T/Main/Main.cpp" ] || { echo "x64/tree is missing: run python3 tools/x64_apply.py first"; exit 2; }
-MODULES=${*:-$(cd "$T" && ls -d */ | tr -d / | grep -v -E '^(Include|Runtime)$')}
-FLAGS=(-x c++ -std=gnu++17 -c -o /dev/null -target x86_64-linux-gnu -fms-extensions -fms-compatibility -fdeclspec
+MODULES=${*:-$(cd "$T" && ls -d */ | tr -d / | grep -v -E '^Include$')}
+FLAGS=(-c -o /dev/null -target x86_64-linux-gnu -fms-extensions -fms-compatibility -fdeclspec
        -fshort-wchar -w -ferror-limit=50
        "-DD2_SIZE_T=unsigned long" "-DD2_INTPTR=long long" "-DD2_UINTPTR=unsigned long long" "-DD2_LONGPTR=long long"
        "-DD2_ULONGPTR=unsigned long long" -DD2_MEM_LAYOUT_CHECK_FAIL=1 -DD2_LONG=int "-DD2_ULONG=unsigned int"
@@ -21,7 +21,9 @@ total_bad=0
 for m in $MODULES; do
   ok=0; bad=0; : > "$OUT/$m.err"
   while IFS= read -r f; do
-    if clang++ "${FLAGS[@]}" -I"$(dirname "$f")" -I"$T/$m" -I"$T/Include" -include "$T/Runtime/runtime2005.h" "$f" \
+    case "$f" in *.c) LANG_FLAGS=(-x c -std=gnu11);; *) LANG_FLAGS=(-x c++ -std=gnu++14 -Wno-c++11-narrowing);; esac
+    if clang "${LANG_FLAGS[@]}" "${FLAGS[@]}" -I"$(dirname "$f")" -I"$T/$m" -I"$T/Include" -include "$T/Runtime/runtime2005.h" \
+         -I"$ROOT/engine/platform/linux/include" -include "$ROOT/engine/platform/linux/msvc_compat.h" "$f" \
          2>>"$OUT/$m.err"; then ok=$((ok+1)); else bad=$((bad+1)); fi
   done < <(find "$T/$m" \( -name '*.cpp' -o -name '*.c' \) | sort)
   echo "$m: $ok compile, $bad fail ($(grep -c 'error:' "$OUT/$m.err") errors)"
