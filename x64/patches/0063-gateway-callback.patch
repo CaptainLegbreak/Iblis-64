@@ -1,0 +1,18 @@
+diff -ruN a/Source/D2Launch/Src/MainMenus.cpp b/Source/D2Launch/Src/MainMenus.cpp
+--- a/Source/D2Launch/Src/MainMenus.cpp	2026-12-08 13:08:39.931260045 -0800
++++ b/Source/D2Launch/Src/MainMenus.cpp	2026-12-08 13:08:36.303661395 -0800
+@@ -1266,9 +1266,12 @@
+ }
+ 
+ // 0x0042E6A0
+-void __fastcall MAINMENUS_SetGatewayValue(int nValue)
++// x64: the value is the gateway screen's Done callback (gpfnGatewayDone, the same global), passed as a function pointer
++// by its caller (CHARSEL_SetCancelled, Unknown_004370B0.cpp). As an int it kept only the pointer's low 32 bits, and
++// Cancel while connecting to a realm called that truncated address.
++void __fastcall MAINMENUS_SetGatewayValue(void (__cdecl* pfnCallback)())
+ {
+-    gnGatewayValue_007795BC = nValue;
++    gpfnGatewayDone = pfnCallback;
+ }
+ 
+ // 0x0042E6B0
