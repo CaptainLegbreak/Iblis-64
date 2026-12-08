@@ -13,7 +13,7 @@ set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 RUNNER=$(cd "$(dirname "$1")" && pwd)/$(basename "$1"); GAMEDIR=$(cd "$2" && pwd); STOCK=$(cd "$3" && pwd)
 mkdir -p "$4"; OUT=$(cd "$4" && pwd); shift 4
-CASES=${*:-rng bitbuf startup sfile tables drlg sysinfo drops save movement combat skills roundtrip video}
+CASES=${*:-rng bitbuf startup sfile tables drlg sysinfo drops save movement combat skills roundtrip video state}
 w() { echo "Z:${1//\//\\}"; }
 MPQS=""
 for m in d2data.mpq d2exp.mpq d2sfx.mpq Patch_D2.mpq; do MPQS="$MPQS --mpq $(w "$GAMEDIR/$m")"; done

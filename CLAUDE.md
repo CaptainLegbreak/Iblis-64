@@ -8,7 +8,7 @@
   HUD are the exception, here since 2026-12-05 (the owner's call): x64/patches/0054-native-resolution.patch and the
   platform layer in engine/platform/ (SDL video, settings).
 - The 32-bit port gets no x64/patches. Its own files are x86/ and Source/Main/link_aliases.cpp (its link list,
-  written by x86/tools/link_aliases.py after a sync). Its replays (all 16 cases, crt and eax included) must stay as
+  written by x86/tools/link_aliases.py after a sync). Its replays (all 17 cases, crt and eax included) must stay as
   they are.
 - Game behaviour stays 1.14d's. The replay cases and their expected outputs (from stock 1.14d) are the judge.
 - Iblis-Codex stays strictly the 1.14d source reconstruction (the owner's ruling): nothing 64-bit goes into it.

@@ -41,8 +41,9 @@ With patches 0001–0030, under Wine, against the user's 1.14d install:
 | `skills` | 5,434 | identical |
 | `roundtrip` | 465 | identical |
 | `video` | 66 | identical |
+| `state` | 13,904 | identical (added with F2, docs/REPLAY.md; measured with Iblis Engine's x64 build, this repo's code with the engine's patches, which single player leaves as 1.14d) |
 
-All 14 cases print the same as stock 1.14d.
+All 15 cases print the same as stock 1.14d.
 
 ## What the cases found (patch 0030)
 
