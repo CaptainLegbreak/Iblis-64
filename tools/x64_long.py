@@ -10,8 +10,9 @@ Every such type becomes a macro:
     long, signed long, long int        -> D2_LONG     (`long` unless defined; Linux defines `int`)
     unsigned long, unsigned long int   -> D2_ULONG    (`unsigned long` unless defined; Linux `unsigned int`)
 
-`long long`, `unsigned long long` and `long double` are left as they are. Comments, strings and character literals
-are left untouched. The macros' defaults are the tokens they replace, so the Windows builds compile the same code.
+`long long`, `unsigned long long` and `long double` are left as they are. Comments, strings, character literals
+and #pragma lines are left untouched. The macros' defaults are the tokens they replace, so the Windows builds
+compile the same code.
 Run after tools/x64_apply.py has applied the patches before this one, then `x64_apply.py --refresh 0060-long-widths`.
 """
 import os, re, sys
@@ -69,6 +70,13 @@ def main():
                 raw = f.read()
             text = raw.decode('latin-1')
             new, n = rewrite(text)
+            # A #pragma's words are the pragma's own (`#pragma section(".CRT$XIU", long, read)`): kept as they were.
+            old_lines, new_lines = text.split('\n'), new.split('\n')
+            for k, line in enumerate(old_lines):
+                if re.match(r'\s*#\s*pragma\b', line) and new_lines[k] != line:
+                    new_lines[k] = line
+                    n -= 1
+            new = '\n'.join(new_lines)
             if n:
                 with open(path, 'wb') as f:
                     f.write(new.encode('latin-1'))

@@ -30,7 +30,7 @@ replay cases against stock 1.14d stay the judge, and saves and packets keep thei
 
 ## State
 
-L1: 0060 rewrites 3,190 types in 251 files. With it, `tools/linux_compile.sh` compiles 458 of 489 files (31 fail); every
+L1: 0060 rewrites 3,189 types in 250 files. With it, `tools/linux_compile.sh` compiles 458 of 489 files (31 fail); every
 save, packet and Win32-record size check now holds on Linux (without it, the `FILETIME`, `sockaddr`, `timeval`,
 thread, process and service records were all wrong). What is left for L2, by kind:
 
