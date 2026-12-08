@@ -152,7 +152,7 @@ extern "C" int IBLIS_SDL_WindowedRequested()
 }
 
 // The desktop's size, for a fullscreen frame drawn at the display's own resolution.
-extern "C" int IBLIS_SDL_GetDesktopSize(long* pWidth, long* pHeight)
+extern "C" int IBLIS_SDL_GetDesktopSize(int* pWidth, int* pHeight)   // the game's 32-bit long (D2_LONG)
 {
     if (!SDL_WasInit(SDL_INIT_VIDEO) && !SDL_InitSubSystem(SDL_INIT_VIDEO))
         return 0;
@@ -168,10 +168,14 @@ extern "C" int IBLIS_SDL_Open(void* hWnd, int nWidth, int nHeight)
 {
     if (!SDL_WasInit(SDL_INIT_VIDEO) && !SDL_InitSubSystem(SDL_INIT_VIDEO))
         return 0;
+#ifdef __linux__
+    gpWindow = IblisWin_SdlWindow(static_cast<HWND>(hWnd));   // the Linux build's windows are SDL's (win32/window.cpp)
+#else
     SDL_PropertiesID nProps = SDL_CreateProperties();
     SDL_SetPointerProperty(nProps, SDL_PROP_WINDOW_CREATE_WIN32_HWND_POINTER, hWnd);
     gpWindow = SDL_CreateWindowWithProperties(nProps);
     SDL_DestroyProperties(nProps);
+#endif
     if (!gpWindow)
         return 0;
     gpRenderer = SDL_CreateRenderer(gpWindow, nullptr);
@@ -388,8 +392,10 @@ extern "C" void IBLIS_SDL_Close()
         SDL_DestroyTexture(gpTexture);
     if (gpRenderer)
         SDL_DestroyRenderer(gpRenderer);
+#ifndef __linux__   // on Linux the window is the game's, and goes with DestroyWindow
     if (gpWindow)
         SDL_DestroyWindow(gpWindow);
+#endif
     gpTexture = nullptr;
     gpRenderer = nullptr;
     gpWindow = nullptr;

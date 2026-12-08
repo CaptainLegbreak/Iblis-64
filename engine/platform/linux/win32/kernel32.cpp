@@ -15,6 +15,7 @@
 #include <fnmatch.h>
 #include <mutex>
 #include <sched.h>
+#include <strings.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <sys/statvfs.h>
@@ -1259,7 +1260,13 @@ BOOL IsBadStringPtrA(LPCSTR p, UINT_PTR) { return p == nullptr; }
 
 static char gszExeBase;   // the "module" the game's own handle names
 
-HMODULE GetModuleHandleA(LPCSTR szName) { return szName ? nullptr : (HMODULE)&gszExeBase; }
+static char gszShell32;    // Shell32.dll, for the functions the game looks up in it (GetProcAddress)
+HMODULE GetModuleHandleA(LPCSTR szName)
+{
+    if (!szName)
+        return (HMODULE)&gszExeBase;
+    return strcasecmp(szName, "shell32.dll") == 0 || strcasecmp(szName, "shell32") == 0 ? (HMODULE)&gszShell32 : nullptr;
+}
 HMODULE GetModuleHandleW(LPCWSTR wszName) { return wszName ? nullptr : (HMODULE)&gszExeBase; }
 
 DWORD GetModuleFileNameA(HMODULE hModule, LPSTR szName, DWORD nSize)
@@ -1289,9 +1296,25 @@ DWORD GetModuleFileNameExA(HANDLE, HMODULE hModule, LPSTR szName, DWORD nSize) {
 BOOL GetModuleInformation(HANDLE, HMODULE, void*, DWORD) { return FALSE; }
 HMODULE LoadLibraryA(LPCSTR) { SetError(ERROR_FILE_NOT_FOUND); return nullptr; }
 HMODULE LoadLibraryW(LPCWSTR) { SetError(ERROR_FILE_NOT_FOUND); return nullptr; }
-HMODULE LoadLibraryExA(LPCSTR, HANDLE, DWORD) { SetError(ERROR_FILE_NOT_FOUND); return nullptr; }
-void* GetProcAddress(HMODULE, LPCSTR) { return nullptr; }
-BOOL FreeLibrary(HMODULE) { return TRUE; }
+// A file loaded as data (LOAD_LIBRARY_AS_DATAFILE: the game's language file, D2.LNG) is a module with no resources
+// on Linux: there is no Windows library to load, but the file is there, as the game checks.
+HMODULE LoadLibraryExA(LPCSTR szName, HANDLE, DWORD nFlags)
+{
+    struct stat tStat;
+    if ((nFlags & 0x2) && szName && stat(ToUnix(szName).c_str(), &tStat) == 0 && S_ISREG(tStat.st_mode))
+        return (HMODULE)NewHandle(new Object(Kind::Module));
+    SetError(ERROR_FILE_NOT_FOUND);
+    return nullptr;
+}
+HRESULT SHGetKnownFolderPath(const void* pId, DWORD nFlags, HANDLE hToken, WCHAR** ppPath);   // user32.cpp
+void* GetProcAddress(HMODULE h, LPCSTR szName)
+{
+    // SHGetKnownFolderPath: the save folder (Fog's ERRORMANAGER_GetDefaultSavePath, "Saved Games\Diablo II")
+    if (h == (HMODULE)&gszShell32 && (ULONG_PTR)szName > 0xFFFF && strcmp(szName, "SHGetKnownFolderPath") == 0)
+        return (void*)&SHGetKnownFolderPath;
+    return nullptr;
+}
+BOOL FreeLibrary(HMODULE h) { return GetObject(h, Kind::Module) ? CloseHandle(h) : TRUE; }
 HRSRC FindResourceA(HMODULE, LPCSTR, LPCSTR) { return nullptr; }
 HGLOBAL LoadResource(HMODULE, HRSRC) { return nullptr; }
 void* LockResource(HGLOBAL) { return nullptr; }

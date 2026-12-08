@@ -172,3 +172,44 @@ L5, in Iblis-64 (what a project built on this one needs from the Linux build):
   overwrote its thread's stack, so a game server or TCP/IP host never answered a client.
 - **Wide strings:** under `-fshort-wchar` the game's `wchar_t` is 2 bytes, but the C++ library's `std::wstring`
   code and `wcslen` were built for 4: the engine's own code keeps the game's text in `char16_t` strings on Linux.
+
+L6, first step (the client's window, input and picture): **the game runs as a native Linux program in a window,
+single player playable.** `Game -w -ns` (no sound yet) under X11: the main menu, the character list, a game in the
+Rogue Encampment, the inventory, the Escape menu, and Save and Exit, which writes the character to the save folder.
+
+- **Windows, messages and input are SDL 3's** (`win32/window.cpp`). A window the game creates is an SDL window. SDL's
+  events become the messages the game's window procedures handle, queued and taken by `PeekMessage`/`GetMessage`:
+  - the mouse's moves, buttons (double clicks for a class with `CS_DBLCLKS`) and wheel;
+  - the keys as virtual-key codes (with Alt, the system keys), and typed characters as `WM_CHAR` in code page
+    1252 (SDL's text input; Enter, Backspace, Tab and Escape from `TranslateMessage`, as Windows does);
+  - focus (`WM_ACTIVATEAPP`, `WM_ACTIVATE`, `WM_SETFOCUS`/`WM_KILLFOCUS`) and closing (`WM_CLOSE`, then
+    `DestroyWindow`'s `WM_DESTROY`).
+
+  `GetKeyState`, `GetAsyncKeyState` and the cursor calls read SDL's state. A window's size is its client area's.
+- **The picture** is the GDI renderer's, presented by `engine/platform/SdlVideo.cpp` (`-sdl`, the default), as on
+  Windows. On Linux it presents into the game's own SDL window instead of wrapping an `HWND`. GDI is what that path
+  needs: the frame's DIB section is real memory, and DCs, palettes and fonts are tokens.
+- **SDL 3** is CMakeLists.txt's pinned release, built as a static library by `tools/linux_sdl3.sh` the first time
+  (or `SDL3_PREFIX`). It loads X11, Wayland, ALSA and PulseAudio itself when the game runs; a server never opens a
+  window, so it needs none of them. `tools/linux_link.py` takes `LINUX_LINK_LIBS`, the static libraries linked
+  beside the objects, so their names aren't bound to `iblis_unreachable_linux`.
+- **The game's names stay in the program**, as in Game.exe.
+  - The game's files are compiled with hidden visibility (with operator new and delete), so nothing of the game's
+    is exported.
+  - The game's operator new and delete (Storm's allocator) are renamed in its objects (`iblis_game_new` ...). The
+    Win32 library, the engine's platform code and the libraries the program loads (SDL's, the graphics driver's)
+    allocate through the C++ library.
+  - Before, the graphics driver's LLVM allocated through Storm and crashed at start-up. The Linux registry's
+    strings reached `SMemAlloc`, which reads the registry, and the program locked up before `main`.
+  - `linux_link.py`'s layout step reads hidden symbols too (`llvm-objdump` marks them `.hidden`). Without that,
+    only 182 globals kept 1.14d's order, and map generation diverged.
+- **The registry** (`win32/registry.cpp`) is a file: `$IBLIS_REGISTRY`, or `~/.config/IblisEngine/registry.txt`.
+  What the game writes it reads back. 1.14d writes its default gateway list and reads it again, and with the
+  registry empty that recursed until the stack ran out. Keys are made on first use, as the game reads the registry
+  from its static constructors.
+- **The save folder** is `~/.local/share/IblisEngine/Diablo II/` (`$XDG_DATA_HOME`): `SHGetKnownFolderPath`, which
+  Fog finds in Shell32 with `GetProcAddress`, answers the engine's data folder for Saved Games.
+- **The language file** (`D2.LNG`, which 1.14d loads as a data module) is a module with no resources when it is
+  there.
+- `tools/linux_build.sh` keeps the game's objects in `OUT/game`; `REUSE=1` takes them from there, for work on the
+  Linux build's own files.
