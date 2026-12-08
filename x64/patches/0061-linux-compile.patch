@@ -1,0 +1,868 @@
+diff -ruN a/Source/D2BNClient/BnDownload.cpp b/Source/D2BNClient/BnDownload.cpp
+--- a/Source/D2BNClient/BnDownload.cpp	2026-12-07 20:55:46.996915520 -0800
++++ b/Source/D2BNClient/BnDownload.cpp	2026-12-07 20:55:46.497200755 -0800
+@@ -574,7 +574,14 @@
+ {
+     char szBuffer[0x200];
+     gtBnLogLock.Enter();
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++    __builtin_va_list iblis_args;
++    __builtin_va_start(iblis_args, szFormat);
++    _vsnprintf(szBuffer, sizeof(szBuffer), szFormat, (char*)iblis_args);
++    __builtin_va_end(iblis_args);
++#else
+     _vsnprintf(szBuffer, sizeof(szBuffer), szFormat, (char*)(&szFormat + 1));
++#endif
+     szBuffer[sizeof(szBuffer) - 1] = 0;
+     SLogWrite(BNDOWNLOAD_GetLog().hLog, szBuffer);
+     gtBnLogLock.Leave();
+diff -ruN a/Source/D2BNClient/CACHE.CPP b/Source/D2BNClient/CACHE.CPP
+--- a/Source/D2BNClient/CACHE.CPP	2026-12-07 20:55:46.998101371 -0800
++++ b/Source/D2BNClient/CACHE.CPP	2026-12-07 20:55:46.496251020 -0800
+@@ -28,7 +28,11 @@
+ 
+ int __cdecl CACHE_LoadCache(); // 0x005193E0
+ 
++#ifdef __linux__   // Linux build: a static definition before the initialised one (docs/LINUX.md)
++extern void* ghCacheFile; // 0x0072FB78
++#else
+ static void* ghCacheFile; // 0x0072FB78
++#endif
+ 
+ CCritSect gtCacheLock;                                                                  // 0x00881894
+ 
+diff -ruN a/Source/D2CMP/SRC/CelCmp.cpp b/Source/D2CMP/SRC/CelCmp.cpp
+--- a/Source/D2CMP/SRC/CelCmp.cpp	2026-12-07 20:55:46.999804090 -0800
++++ b/Source/D2CMP/SRC/CelCmp.cpp	2026-12-07 20:55:46.460195265 -0800
+@@ -1217,7 +1217,11 @@
+ 
+ 
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++typedef __builtin_va_list va_list;
++#else
+ typedef char* va_list;
++#endif
+ 
+ extern "C" int __cdecl vsprintf(char*,const char*,va_list);
+ 
+diff -ruN a/Source/D2CMP/SRC/Codec.cpp b/Source/D2CMP/SRC/Codec.cpp
+--- a/Source/D2CMP/SRC/Codec.cpp	2026-12-07 20:55:46.879736164 -0800
++++ b/Source/D2CMP/SRC/Codec.cpp	2026-12-07 20:55:45.698259319 -0800
+@@ -52,11 +52,19 @@
+ // x64: CodecEncodeSprite is handed a D2DccFrameStrc (the pixels are its nCellsX, the pitch nCellsY, topDown
+ // bBottomUp); its pointers move those fields on x64, so the view follows that layout
+ struct D2SpritePixelsStrc { int unknown00,width,height,unknown0C,unknown10,unknown14; unsigned char* unknown18; int unknown20; unsigned char* pixels; int pitch; int topDown; };
++#ifdef __linux__   // Linux build: Clang's constant offsets (docs/LINUX.md)
++static_assert(__builtin_offsetof(D2SpritePixelsStrc, width) == __builtin_offsetof(D2DccFrameStrc, nWidth), "D2SpritePixelsStrc.width");
++static_assert(__builtin_offsetof(D2SpritePixelsStrc, height) == __builtin_offsetof(D2DccFrameStrc, nHeight), "D2SpritePixelsStrc.height");
++static_assert(__builtin_offsetof(D2SpritePixelsStrc, pixels) == __builtin_offsetof(D2DccFrameStrc, nCellsX), "D2SpritePixelsStrc.pixels");
++static_assert(__builtin_offsetof(D2SpritePixelsStrc, pitch) == __builtin_offsetof(D2DccFrameStrc, nCellsY), "D2SpritePixelsStrc.pitch");
++static_assert(__builtin_offsetof(D2SpritePixelsStrc, topDown) == __builtin_offsetof(D2DccFrameStrc, bBottomUp), "D2SpritePixelsStrc.topDown");
++#else
+ static_assert((D2_UINTPTR)&((D2SpritePixelsStrc*)0)->width == (D2_UINTPTR)&((D2DccFrameStrc*)0)->nWidth, "D2SpritePixelsStrc.width");
+ static_assert((D2_UINTPTR)&((D2SpritePixelsStrc*)0)->height == (D2_UINTPTR)&((D2DccFrameStrc*)0)->nHeight, "D2SpritePixelsStrc.height");
+ static_assert((D2_UINTPTR)&((D2SpritePixelsStrc*)0)->pixels == (D2_UINTPTR)&((D2DccFrameStrc*)0)->nCellsX, "D2SpritePixelsStrc.pixels");
+ static_assert((D2_UINTPTR)&((D2SpritePixelsStrc*)0)->pitch == (D2_UINTPTR)&((D2DccFrameStrc*)0)->nCellsY, "D2SpritePixelsStrc.pitch");
+ static_assert((D2_UINTPTR)&((D2SpritePixelsStrc*)0)->topDown == (D2_UINTPTR)&((D2DccFrameStrc*)0)->bBottomUp, "D2SpritePixelsStrc.topDown");
++#endif
+ #else
+ struct D2SpritePixelsStrc { int unknown00,width,height; char unknown0C[0x14]; unsigned char* pixels; int pitch; int topDown; };
+ #endif
+diff -ruN a/Source/D2Client/D2Client.h b/Source/D2Client/D2Client.h
+--- a/Source/D2Client/D2Client.h	2026-12-07 20:55:47.002041123 -0800
++++ b/Source/D2Client/D2Client.h	2026-12-07 20:55:46.206251012 -0800
+@@ -1002,9 +1002,17 @@
+ #define gnGlobal_007BCB30 (gtCubeRect.nLeft)
+ #define gnGlobal_007BCB34 (gtCubeRect.nRight)
+ #define gnGlobal_007BCB3C (gtCubeRect.nBottom)
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++#define va_start(ap, v) __builtin_va_start(ap, v)
++#else
+ #define va_start(ap, v) (ap = (va_list)&v + sizeof(v))
++#endif
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++typedef __builtin_va_list va_list;
++#else
+ typedef char* va_list;
++#endif
+ 
+ struct D2AutomapPointStrc
+ {
+diff -ruN a/Source/D2Client/GAME/Game.cpp b/Source/D2Client/GAME/Game.cpp
+--- a/Source/D2Client/GAME/Game.cpp	2026-12-07 20:55:47.005103193 -0800
++++ b/Source/D2Client/GAME/Game.cpp	2026-12-07 20:55:45.693357513 -0800
+@@ -1254,7 +1254,9 @@
+ 
+ extern "C" Context* gContext; // 0x007A0634
+ 
++#ifndef __linux__   // Linux build: MSVC keeps the first declaration's linkage (docs/LINUX.md)
+ extern "C" unsigned char gbEnvironmentPending; // 0x007A060E
++#endif
+ 
+ extern "C" unsigned int gCleanupState;
+ 
+@@ -1426,13 +1428,25 @@
+ 
+ extern "C" __declspec(dllimport) int __stdcall PeekMessageA(tagMSG*,void*,unsigned int,unsigned int,unsigned int); // 0x006CC480
+ 
++#ifdef __linux__   // Linux build: its definition is extern "C" (docs/LINUX.md)
++extern "C" D2MsgHandlerEntryStrc gaGameWheelHandlers[1]; // 0x0070F2C4
++#else
+ extern D2MsgHandlerEntryStrc gaGameWheelHandlers[1]; // 0x0070F2C4
++#endif
+ 
+ extern D2MsgHandlerEntryStrc gaGameMouseHandlers[10]; // 0x0070F2D0
+ 
++#ifdef __linux__   // Linux build: its definition is extern "C" (docs/LINUX.md)
++extern "C" D2MsgHandlerEntryStrc gaMiddleButtonHandlers[2]; // 0x0070F348
++#else
+ extern D2MsgHandlerEntryStrc gaMiddleButtonHandlers[2]; // 0x0070F348
++#endif
+ 
++#ifdef __linux__   // Linux build: its definition is extern "C" (docs/LINUX.md)
++extern "C" D2MsgHandlerEntryStrc gaXButtonHandlers[2]; // 0x0070F360
++#else
+ extern D2MsgHandlerEntryStrc gaXButtonHandlers[2]; // 0x0070F360
++#endif
+ 
+ extern D2MsgHandlerEntryStrc gaBetaScreenHandlers[7]; // 0x0070F3C0
+ 
+diff -ruN a/Source/D2Client/Sound/SoundInst.cpp b/Source/D2Client/Sound/SoundInst.cpp
+--- a/Source/D2Client/Sound/SoundInst.cpp	2026-12-07 20:55:46.565787096 -0800
++++ b/Source/D2Client/Sound/SoundInst.cpp	2026-12-07 20:55:45.688782462 -0800
+@@ -532,7 +532,9 @@
+     return 0;
+ }
+ 
++#ifndef __linux__   // Linux build: MSVC keeps the first declaration's linkage (docs/LINUX.md)
+ extern "C" int gbClientSoundReady; // 0x007C545C
++#endif
+ 
+ // 0x004B9CD0
+ void __fastcall SOUNDINST_SetEntryByte(int nId, unsigned char nValue)
+diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
+--- a/Source/D2Client/UI/inv.cpp	2026-12-07 20:55:47.012486508 -0800
++++ b/Source/D2Client/UI/inv.cpp	2026-12-07 20:55:46.294762255 -0800
+@@ -1443,7 +1443,11 @@
+ 
+ D2UnitStrc* __cdecl CUNIT_GetPlayerUnit();
+ #define _INTSIZEOF(n) ((sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1))
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++#define va_arg(ap, t) __builtin_va_arg(ap, t)
++#else
+ #define va_arg(ap, t) (*(t*)((ap += _INTSIZEOF(t)) - _INTSIZEOF(t)))
++#endif
+ struct D2DynamicPathStrc;
+ extern int gnAutomapHeight; // 0x007A521C
+ 
+@@ -1453,7 +1457,11 @@
+ 
+ extern unsigned char gnMaxTab; // 0x007BCC05
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++typedef __builtin_va_list va_list;
++#else
+ typedef char* va_list;
++#endif
+ extern int gbNpcButtonHandled; // 0x007BCC48
+ 
+ 
+diff -ruN a/Source/D2Client/UI/panel.cpp b/Source/D2Client/UI/panel.cpp
+--- a/Source/D2Client/UI/panel.cpp	2026-12-07 20:55:46.972297029 -0800
++++ b/Source/D2Client/UI/panel.cpp	2026-12-07 20:55:45.689272747 -0800
+@@ -126,7 +126,9 @@
+ 
+ 
+ 
++#ifndef __linux__   // Linux build: MSVC keeps the first declaration's linkage (docs/LINUX.md)
+ extern "C" int gnScreenWidth; // 0x0071146C
++#endif
+ 
+ extern "C" int __cdecl sub_00468730_MouseX(); // 0x00468730
+ 
+diff -ruN a/Source/D2Client/Unknown_004B8720.cpp b/Source/D2Client/Unknown_004B8720.cpp
+--- a/Source/D2Client/Unknown_004B8720.cpp	2026-12-07 20:55:47.020759633 -0800
++++ b/Source/D2Client/Unknown_004B8720.cpp	2026-12-07 20:55:45.689583060 -0800
+@@ -55,7 +55,9 @@
+ 
+ 
+ 
++#ifndef __linux__   // Linux build: MSVC keeps the first declaration's linkage (docs/LINUX.md)
+ extern "C" int gnTradeState; // 0x007C0E7C
++#endif
+ 
+ Unicode gwszTradePartnerName[16]; // 0x007C0E84
+ 
+diff -ruN a/Source/D2Common/Logging/Logging.cpp b/Source/D2Common/Logging/Logging.cpp
+--- a/Source/D2Common/Logging/Logging.cpp	2026-12-07 20:55:46.580794878 -0800
++++ b/Source/D2Common/Logging/Logging.cpp	2026-12-07 20:55:45.924622668 -0800
+@@ -57,7 +57,11 @@
+ D2StatesTxt* __fastcall DATATBLS_GetStatesTxtRecord(int nStateId);
+ 
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++typedef __builtin_va_list va_list;
++#else
+ typedef char* va_list;
++#endif
+ 
+ 
+ extern "C" int __cdecl SStrVPrintf(char* szDest, unsigned int nMaxCount, const char* szFormat, va_list va); // 0x00413A80
+@@ -100,7 +104,11 @@
+ 
+ #define _INTSIZEOF(n) ((sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1))
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++#define va_start(ap, v) __builtin_va_start(ap, v)
++#else
+ #define va_start(ap, v) (ap = (va_list)&(v) + _INTSIZEOF(v))
++#endif
+ 
+ // 0x00624780
+ static void __stdcall StoreLogging(_iobuf* pFile, int nThreadId, int nLogLevel, int nComponent, int nSubsystem, const char* szContext, int nSequence, const char* szFormat, va_list va)
+diff -ruN a/Source/D2Game/UNIT/SUNITNPC.CPP b/Source/D2Game/UNIT/SUNITNPC.CPP
+--- a/Source/D2Game/UNIT/SUNITNPC.CPP	2026-12-07 20:55:47.034025191 -0800
++++ b/Source/D2Game/UNIT/SUNITNPC.CPP	2026-12-07 20:55:46.493757956 -0800
+@@ -81,7 +81,9 @@
+ 
+ struct D2NpcVendorChainStrc;
+ 
++#ifndef __linux__   // Linux build: MSVC keeps the first declaration's linkage (docs/LINUX.md)
+ extern "C" const char gszNpcSourceFile[]; // 0x006E15F0
++#endif
+ 
+ #include "D2GameFuncs.h"
+ #include "D2CommonApi3.h"
+diff -ruN a/Source/D2Gfx/SRC/Window.cpp b/Source/D2Gfx/SRC/Window.cpp
+--- a/Source/D2Gfx/SRC/Window.cpp	2026-12-07 20:55:47.036021187 -0800
++++ b/Source/D2Gfx/SRC/Window.cpp	2026-12-07 20:55:46.493397691 -0800
+@@ -301,7 +301,11 @@
+ 
+ extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(D2LargeIntegerStrc* pCount); // 0x006CC25C
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++typedef __builtin_va_list va_list;
++#else
+ typedef char* va_list;
++#endif
+ 
+ 
+ 
+@@ -1565,7 +1569,11 @@
+ 
+ #define _INTSIZEOF(n) ((sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1))
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++#define va_start(ap, v) __builtin_va_start(ap, v)
++#else
+ #define va_start(ap, v) (ap = (va_list)&v + _INTSIZEOF(v))
++#endif
+ 
+ #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
+ 
+@@ -1920,7 +1928,11 @@
+     va_list va;
+ 
+     va_start(va, szFormat);
++#ifdef __linux__   // Linux build: the va_list state as the interface's char* (docs/LINUX.md)
++    return gpGraphicsInterface->pfOutputString(nXPos, nYPos, szFormat, (char*)va);
++#else
+     return gpGraphicsInterface->pfOutputString(nXPos, nYPos, szFormat, va);
++#endif
+ }
+ 
+ // 0x004F68B0
+diff -ruN a/Source/D2Hell/SRC/Fault.cpp b/Source/D2Hell/SRC/Fault.cpp
+--- a/Source/D2Hell/SRC/Fault.cpp	2026-12-07 20:55:47.037932560 -0800
++++ b/Source/D2Hell/SRC/Fault.cpp	2026-12-07 20:55:45.699159691 -0800
+@@ -565,12 +565,20 @@
+         if (!pCertContext)
+             __leave;
+ 
++#ifdef __linux__   // Linux build: a string literal to void* needs a cast (docs/LINUX.md)
++        DWORD dwNameLen = CertGetNameStringW(pCertContext, 3, 0, (void*)"2.5.4.10", 0, 0);
++#else
+         DWORD dwNameLen = CertGetNameStringW(pCertContext, 3, 0, "2.5.4.10", 0, 0);
++#endif
+         if (!dwNameLen)
+             __leave;
+ 
+         wchar_t* wszName = new wchar_t[dwNameLen];
++#ifdef __linux__   // Linux build: a string literal to void* needs a cast (docs/LINUX.md)
++        if (CertGetNameStringW(pCertContext, 3, 0, (void*)"2.5.4.10", wszName, dwNameLen))
++#else
+         if (CertGetNameStringW(pCertContext, 3, 0, "2.5.4.10", wszName, dwNameLen))
++#endif
+         {
+             int nSize = WideCharToMultiByte(0xFDE9, 0, wszName, -1, 0, 0, 0, 0);
+             if (nSize > 0)
+diff -ruN a/Source/D2Lang/Unknown_00526490.cpp b/Source/D2Lang/Unknown_00526490.cpp
+--- a/Source/D2Lang/Unknown_00526490.cpp	2026-12-07 20:55:46.723038595 -0800
++++ b/Source/D2Lang/Unknown_00526490.cpp	2026-12-07 20:55:46.496996377 -0800
+@@ -317,7 +317,13 @@
+         return;
+     }
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++    __builtin_va_list iblis_args;
++    __builtin_va_start(iblis_args, pFormat);
++    D2_INTPTR nArg = __builtin_va_arg(iblis_args, D2_INTPTR);
++#else
+     D2_INTPTR nArg = *(const D2_INTPTR*)(&pFormat + 1);
++#endif
+     pBuffer->wChar = 0;
+     int nPos = 0;
+     const Unicode* pFound = 0;
+@@ -330,8 +336,13 @@
+     szPercent[0].wChar = '%';
+     szPercent[1].wChar = 0;
+     Unicode wSpec;
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++
++
++#else
+     const D2_INTPTR* pArgs = (const D2_INTPTR*)(&pFormat + 1);
+ 
++#endif
+     do
+     {
+         wSpec.wChar = 0;
+@@ -430,8 +441,12 @@
+         }
+ 
+         pFormat += 2;
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++        nArg = __builtin_va_arg(iblis_args, D2_INTPTR);
++#else
+         ++pArgs;
+         nArg = *pArgs;
++#endif
+     }
+     while (pFormat->wChar);
+ }
+diff -ruN a/Source/D2Launch/Src/MainMenus.cpp b/Source/D2Launch/Src/MainMenus.cpp
+--- a/Source/D2Launch/Src/MainMenus.cpp	2026-12-07 20:55:47.040978469 -0800
++++ b/Source/D2Launch/Src/MainMenus.cpp	2026-12-07 20:55:45.737732582 -0800
+@@ -59,7 +59,11 @@
+ 
+ #define _INTSIZEOF(n) ((sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1))
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++#define va_start(ap, v) __builtin_va_start(ap, v)
++#else
+ #define va_start(ap, v) (ap = (va_list)&v + _INTSIZEOF(v))
++#endif
+ 
+ struct D2ServiceStatusStrc;
+ 
+@@ -93,7 +97,11 @@
+ 
+ struct D2LaunchPayloadStrc;
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++typedef __builtin_va_list va_list;
++#else
+ typedef char* va_list;
++#endif
+ 
+ struct D2MenuCallbackArgStrc
+ {
+diff -ruN a/Source/D2Multi/Src/ChatDlg.cpp b/Source/D2Multi/Src/ChatDlg.cpp
+--- a/Source/D2Multi/Src/ChatDlg.cpp	2026-12-07 20:55:47.051510120 -0800
++++ b/Source/D2Multi/Src/ChatDlg.cpp	2026-12-07 20:55:45.697313786 -0800
+@@ -336,7 +336,11 @@
+ 
+ D2WinButtonStrc* gapClassButtons[8]; // 0x0077BC98
+ 
++#ifdef __linux__   // Linux build: a static definition before the initialised one (docs/LINUX.md)
++extern int gbExpansionClasses; // 0x0070CD70
++#else
+ static int gbExpansionClasses; // 0x0070CD70
++#endif
+ 
+ char gszChatBuffer[0x200]; // 0x0077AE40
+ 
+diff -ruN a/Source/Fog/Fog.h b/Source/Fog/Fog.h
+--- a/Source/Fog/Fog.h	2026-12-07 20:55:47.057399288 -0800
++++ b/Source/Fog/Fog.h	2026-12-07 20:55:46.472083260 -0800
+@@ -107,9 +107,17 @@
+ // the default of a switch whose every value is a listed case: the compiler is told it cannot be reached
+ #define DEFAULT_UNREACHABLE __assume(0)
+ #define gtDefaultPoolSystem_0074F104 (gtPoolManager.aSystems[0])
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++#define va_start(ap, v) __builtin_va_start(ap, v)
++#else
+ #define va_start(ap, v) (ap = (va_list)&v + _INTSIZEOF(v))
++#endif
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++typedef __builtin_va_list va_list;
++#else
+ typedef char* va_list;
++#endif
+ 
+ #ifndef D2_SIZE_T
+ #define D2_SIZE_T unsigned int
+diff -ruN a/Source/Fog/Src/ErrorManager.cpp b/Source/Fog/Src/ErrorManager.cpp
+--- a/Source/Fog/Src/ErrorManager.cpp	2026-12-07 20:55:47.058395769 -0800
++++ b/Source/Fog/Src/ErrorManager.cpp	2026-12-07 20:55:46.484751032 -0800
+@@ -36,7 +36,11 @@
+ #endif
+ typedef D2_SIZE_T size_t;
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++typedef __builtin_va_list va_list;
++#else
+ typedef char* va_list;
++#endif
+ 
+ struct _iobuf;
+ 
+@@ -418,7 +422,11 @@
+ 
+ #define _INTSIZEOF(n) ((sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1))
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++#define va_start(ap, v) __builtin_va_start(ap, v)
++#else
+ #define va_start(ap, v) (ap = (va_list)&v + _INTSIZEOF(v))
++#endif
+ 
+ #define ARRAY_SIZE(a) (sizeof(a) / sizeof(a[0]))
+ 
+@@ -1022,7 +1030,14 @@
+ // 0x004041F0
+ static int ERRORMANAGER_FormatText(char* szDest, size_t nSize, const char* szFormat, ...)
+ {
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++    va_list iblis_args;
++    __builtin_va_start(iblis_args, szFormat);
++    const int nResult = _vsnprintf(szDest, nSize - 1, szFormat, iblis_args);
++    __builtin_va_end(iblis_args);
++#else
+     const int nResult = _vsnprintf(szDest, nSize - 1, szFormat, (va_list)(&szFormat + 1));
++#endif
+     szDest[nSize - 1] = 0;
+     return nResult;
+ }
+@@ -2044,13 +2059,27 @@
+ // 0x004082A0
+ void __cdecl ERRORMANAGER_DebugPrintFlags(unsigned int nFlags, const char* szFormat, ...)
+ {
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++    va_list iblis_args;
++    __builtin_va_start(iblis_args, szFormat);
++    ERRORMANAGER_DebugPrintV(nFlags, szFormat, iblis_args);
++    __builtin_va_end(iblis_args);
++#else
+     ERRORMANAGER_DebugPrintV(nFlags, szFormat, (va_list)(&szFormat + 1));
++#endif
+ }
+ 
+ // 0x004082C0
+ void __cdecl ERRORMANAGER_DebugPrintLog(const char* szFormat, ...)
+ {
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++    va_list iblis_args;
++    __builtin_va_start(iblis_args, szFormat);
++    ERRORMANAGER_DebugPrintV(1, szFormat, iblis_args);
++    __builtin_va_end(iblis_args);
++#else
+     ERRORMANAGER_DebugPrintV(1, szFormat, (va_list)(&szFormat + 1));
++#endif
+ }
+ 
+ extern D2_LONG gnReportBusy;                                                                 // 0x007076B8
+diff -ruN a/Source/Fog/Src/QServer/QServer.cpp b/Source/Fog/Src/QServer/QServer.cpp
+--- a/Source/Fog/Src/QServer/QServer.cpp	2026-12-07 20:55:47.059709000 -0800
++++ b/Source/Fog/Src/QServer/QServer.cpp	2026-12-07 20:55:45.695645663 -0800
+@@ -103,13 +103,29 @@
+ 
+ extern const char gszHack[]; // 0x006FC4A8
+ 
++#ifdef __linux__   // Linux build: a static definition before the initialised one (docs/LINUX.md)
++extern int gnLockCount; // 0x0074C3E0
++#else
+ static int gnLockCount; // 0x0074C3E0
++#endif
+ 
++#ifdef __linux__   // Linux build: a static definition before the initialised one (docs/LINUX.md)
++extern int gnQServerClientCapacity; // 0x0074C3E4
++#else
+ static int gnQServerClientCapacity; // 0x0074C3E4
++#endif
+ 
++#ifdef __linux__   // Linux build: a static definition before the initialised one (docs/LINUX.md)
++extern int gnQServerSlotCount; // 0x0074C3E8
++#else
+ static int gnQServerSlotCount; // 0x0074C3E8
++#endif
+ 
++#ifdef __linux__   // Linux build: a static definition before the initialised one (docs/LINUX.md)
++extern int gnQServerBucketCount; // 0x0074C3EC
++#else
+ static int gnQServerBucketCount; // 0x0074C3EC
++#endif
+ 
+ static int gnGlobal_00989C28; // 0x00989C28
+ 
+diff -ruN a/Source/Fog/Src/Safesock.cpp b/Source/Fog/Src/Safesock.cpp
+--- a/Source/Fog/Src/Safesock.cpp	2026-12-07 20:55:47.060437625 -0800
++++ b/Source/Fog/Src/Safesock.cpp	2026-12-07 20:55:46.478756615 -0800
+@@ -83,11 +83,19 @@
+ #endif
+ typedef D2_SIZE_T size_t;
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++typedef __builtin_va_list va_list;
++#else
+ typedef char* va_list;
++#endif
+ 
+ #define _INTSIZEOF(n) ((sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1))
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++#define va_start(ap, v) __builtin_va_start(ap, v)
++#else
+ #define va_start(ap, v) (ap = (va_list)&v + _INTSIZEOF(v))
++#endif
+ 
+ #define ARRAY_SIZE(a) (sizeof(a) / sizeof(a[0]))
+ 
+diff -ruN a/Source/Fog/Src/System/system.cpp b/Source/Fog/Src/System/system.cpp
+--- a/Source/Fog/Src/System/system.cpp	2026-12-07 20:55:47.060648840 -0800
++++ b/Source/Fog/Src/System/system.cpp	2026-12-07 20:55:45.698631811 -0800
+@@ -117,7 +117,11 @@
+ {
+     __int64* pDest64 = static_cast<__int64*>(pDest);
+     const __int64* pSource64 = static_cast<const __int64*>(pSource);
++#ifdef __linux__   // Linux build: Clang's _InterlockedExchange64 takes LP64's long (docs/LINUX.md)
++    __atomic_store_n(pDest64, *pSource64, __ATOMIC_SEQ_CST);
++#else
+     _InterlockedExchange64(pDest64, *pSource64);
++#endif
+ }
+ #endif
+ 
+diff -ruN a/Source/Fog/Unknown_00401070.cpp b/Source/Fog/Unknown_00401070.cpp
+--- a/Source/Fog/Unknown_00401070.cpp	2026-12-07 20:55:47.061001588 -0800
++++ b/Source/Fog/Unknown_00401070.cpp	2026-12-07 20:55:46.473289297 -0800
+@@ -9,11 +9,19 @@
+ extern "C" int __cdecl fclose(_iobuf* pFile);                                                               // 0x00681FDC
+ 
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++typedef __builtin_va_list va_list;
++#else
+ typedef char* va_list;
++#endif
+ 
+ #define _INTSIZEOF(n) ((sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1))
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++#define va_start(ap, v) __builtin_va_start(ap, v)
++#else
+ #define va_start(ap, v) (ap = (va_list)&v + _INTSIZEOF(v))
++#endif
+ 
+ extern "C" int __cdecl vfprintf(_iobuf* pFile, const char* szFormat, va_list args);                         // 0x00685637
+ 
+diff -ruN a/Source/Fog/Unknown_00404100.cpp b/Source/Fog/Unknown_00404100.cpp
+--- a/Source/Fog/Unknown_00404100.cpp	2026-12-07 20:55:47.062460662 -0800
++++ b/Source/Fog/Unknown_00404100.cpp	2026-12-07 20:55:46.472851334 -0800
+@@ -2,7 +2,11 @@
+ #define D2_SIZE_T unsigned int
+ #endif
+ typedef D2_SIZE_T size_t;
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++typedef __builtin_va_list va_list;
++#else
+ typedef char* va_list;
++#endif
+ 
+ extern "C" char* __cdecl strrchr(const char* szString, int nChar);                                          // 0x00682990
+ extern "C" wchar_t* __cdecl wcsrchr(const wchar_t* szString, wchar_t nChar);
+@@ -67,7 +71,15 @@
+ 
+ int sub_M123_Emit_004041D0(char* szDest, const char* szFormat, ...)
+ {
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++    va_list iblis_args;
++    __builtin_va_start(iblis_args, szFormat);
++    const auto iblis_result = ERRORMANAGER_VFormatText(szDest, 0x100, szFormat, iblis_args);
++    __builtin_va_end(iblis_args);
++    return iblis_result;
++#else
+     return ERRORMANAGER_VFormatText(szDest, 0x100, szFormat, (va_list)(&szFormat + 1));
++#endif
+ }
+ 
+ const char* sub_M123_Emit_004046E0(const char* szPath)
+diff -ruN a/Source/Include/stplhash.h b/Source/Include/stplhash.h
+--- a/Source/Include/stplhash.h	2026-12-07 20:55:46.769785551 -0800
++++ b/Source/Include/stplhash.h	2026-12-07 20:55:45.699847409 -0800
+@@ -36,6 +36,9 @@
+     TSLink<T> m_linktoslot;                                 // 0x04
+     TSLink<T> m_linktofull;                                 // 0x0C
+     KEY m_key;                                              // 0x14
++#ifdef __linux__   // Linux build: the tail MSVC leaves unused, filled, so derived members land where MSVC puts them
++    char m_msvcTail[(8 - (40 + sizeof(KEY)) % 8) % 8];
++#endif
+ 
+     TSHashObject()
+     {
+diff -ruN a/Source/Runtime/runtime2005.cpp b/Source/Runtime/runtime2005.cpp
+--- a/Source/Runtime/runtime2005.cpp	2026-12-07 20:55:47.070530866 -0800
++++ b/Source/Runtime/runtime2005.cpp	2026-12-07 20:55:45.699608353 -0800
+@@ -11,6 +11,13 @@
+ //     ... past ULONG_MAX) gives 1, VS 2022 gives ULONG_MAX).
+ //   - printf's floating-point formats: VS 2022 rounds exactly and writes two-digit exponents; the UCRT's legacy
+ //     options (set below, at startup) restore 2005's rounding and three-digit exponents.
++#ifdef __linux__   // Linux build: the forced runtime2005.h renamed these; this file defines the 2005 versions and
++                   // its C library headers declare the library's own (docs/LINUX.md)
++#undef strncmp
++#undef _strnicmp
++#undef strtol
++#undef strtoul
++#endif
+ #include <ctype.h>
+ #include <errno.h>
+ #include <limits.h>
+@@ -20,6 +27,13 @@
+ 
+ #include "runtime2005.h"
+ 
++#ifdef __linux__   // Linux build: 2005's long is 32 bits wide; the C library's limits are LP64's (docs/LINUX.md)
++#undef LONG_MAX
++#undef ULONG_MAX
++#define LONG_MAX 0x7FFFFFFF
++#define ULONG_MAX 0xFFFFFFFFu
++#endif
++
+ extern "C" int __cdecl Iblis2005_strncmp(const char* szFirst, const char* szLast, size_t nCount)
+ {
+     if (!nCount)
+@@ -139,6 +153,7 @@
+ 
+ // The UCRT's printf options for the C++ translation units: 2005's rounding of %f/%e/%g and its three-digit
+ // exponents (runtime2005_c.c does the same for the C ones).
++#ifndef __linux__   // Linux build: the UCRT's options; glibc's printf is L4's question (docs/LINUX.md)
+ struct LegacyPrintf
+ {
+     LegacyPrintf()
+@@ -149,6 +164,7 @@
+     }
+ };
+ LegacyPrintf gLegacyPrintf;
++#endif
+ }
+ 
+ extern "C" D2_LONG __cdecl Iblis2005_strtol(const char* szIn, char** pEnd, int nBase)
+diff -ruN a/Source/Runtime/runtime2005_c.c b/Source/Runtime/runtime2005_c.c
+--- a/Source/Runtime/runtime2005_c.c	2026-12-07 15:04:12.640617453 -0800
++++ b/Source/Runtime/runtime2005_c.c	2026-12-07 20:55:45.699674439 -0800
+@@ -1,3 +1,4 @@
++#ifndef __linux__   /* Linux build: the UCRT's printf options; glibc's printf is L4's question (docs/LINUX.md) */
+ /* Engine-only: runtime2005.cpp's printf options for the C translation units (zlib and the other C files keep
+    their own copy of the UCRT's options), set before main through the runtime's initializer table. */
+ #include <stdio.h>
+@@ -12,3 +13,4 @@
+ 
+ #pragma section(".CRT$XIU", long, read)
+ __declspec(allocate(".CRT$XIU")) static int(__cdecl* const gpfnSetLegacyPrintf)(void) = SetLegacyPrintf;
++#endif
+diff -ruN a/Source/Storm/SOURCE/SBMP.CPP b/Source/Storm/SOURCE/SBMP.CPP
+--- a/Source/Storm/SOURCE/SBMP.CPP	2026-12-07 20:55:47.071244645 -0800
++++ b/Source/Storm/SOURCE/SBMP.CPP	2026-12-07 20:55:46.494543981 -0800
+@@ -212,11 +212,23 @@
+ 
+ extern "C" int __cdecl _stricmp(const char*, const char*); // 0x006841E9
+ 
++#ifdef __linux__   // Linux build: its definition's linkage (docs/LINUX.md)
++extern "C" const char gszTga[]; // 0x006FCC7C
++#else
+ extern const char gszTga[]; // 0x006FCC7C
++#endif
+ 
++#ifdef __linux__   // Linux build: its definition's linkage (docs/LINUX.md)
++extern "C" const char gszPcx[]; // 0x006FCC74
++#else
+ extern const char gszPcx[]; // 0x006FCC74
++#endif
+ 
++#ifdef __linux__   // Linux build: its definition's linkage (docs/LINUX.md)
++extern "C" const char gszGif[]; // 0x006FCC6C
++#else
+ extern const char gszGif[]; // 0x006FCC6C
++#endif
+ 
+ struct D2TgaSourceColorStrc
+ {
+diff -ruN a/Source/Storm/SOURCE/SERR.CPP b/Source/Storm/SOURCE/SERR.CPP
+--- a/Source/Storm/SOURCE/SERR.CPP	2026-12-07 20:55:47.072401637 -0800
++++ b/Source/Storm/SOURCE/SERR.CPP	2026-12-07 20:55:46.496585600 -0800
+@@ -64,9 +64,21 @@
+ extern "C" const char gszStringFormat[]; // 0x006FFC58
+ extern "C" const char* const gpszMessageFallback_006CF2F4[12]; // 0x006CF2F4
+ extern const char gszEmptyAssertText; // 0x006CC837
++#ifdef __linux__   // Linux build: its definition's linkage (docs/LINUX.md)
++extern "C" const char gszDiagnosticFormat_006CF330[]; // 0x006CF330
++#else
+ extern const char gszDiagnosticFormat_006CF330[]; // 0x006CF330
++#endif
++#ifdef __linux__   // Linux build: its definition's linkage (docs/LINUX.md)
++extern "C" const char gszErrorFormat_006CF33C[]; // 0x006CF33C
++#else
+ extern const char gszErrorFormat_006CF33C[]; // 0x006CF33C
++#endif
++#ifdef __linux__   // Linux build: its definition's linkage (docs/LINUX.md)
++extern "C" const char gszLineFormat_006CF34C[]; // 0x006CF34C
++#else
+ extern const char gszLineFormat_006CF34C[]; // 0x006CF34C
++#endif
+ extern int gnErrorOutputMode_0077909C; // 0x0077909C
+ 
+ struct D2StormListStrc
+@@ -477,8 +489,15 @@
+ int __cdecl SErrDisplayErrorFmt(int code, const char* file, int line, int recoverable, int exitCode, const char* format, ...)
+ {
+     char buffer[0x400];
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++    va_list args;
++    __builtin_va_start(args, format);
++    vsprintf(buffer, format, (char*)args);
++    __builtin_va_end(args);
++#else
+     char* args = (char*)(&format + 1);
+     vsprintf(buffer, format, args);
++#endif
+     return SErrDisplayError(code, file, line, buffer, recoverable, exitCode);
+ }
+ 
+@@ -541,7 +560,11 @@
+     char szText[0x400];
+     va_list args;
+     va_start(args, szFormat);
++#ifdef __linux__   // Linux build: vsprintf takes the va_list state's pointer (docs/LINUX.md)
++    vsprintf(szText, szFormat, (char*)args);
++#else
+     vsprintf(szText, szFormat, args);
++#endif
+     SErrDisplayError(0x85100084, szFile, nLine, szText, 0, 1);
+     ExitProcess(1);
+ }
+diff -ruN a/Source/Storm/SOURCE/SSTR.CPP b/Source/Storm/SOURCE/SSTR.CPP
+--- a/Source/Storm/SOURCE/SSTR.CPP	2026-12-07 20:55:46.664978378 -0800
++++ b/Source/Storm/SOURCE/SSTR.CPP	2026-12-07 20:55:45.951963155 -0800
+@@ -404,7 +404,11 @@
+ #endif
+ typedef D2_SIZE_T size_t;
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++typedef __builtin_va_list va_list;
++#else
+ typedef char* va_list;
++#endif
+ 
+ extern "C" int __cdecl _vsnprintf(char* szDest, size_t nCount, const char* szFormat, va_list args);         // 0x00682F22
+ 
+@@ -583,7 +587,15 @@
+     VALIDATE(szDest);
+     VALIDATE(szFormat);
+     VALIDATEEND;
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++    va_list iblis_args;
++    __builtin_va_start(iblis_args, szFormat);
++    const auto iblis_result = nValid ? InternalVPrintf(szDest, nMaxCount, szFormat, iblis_args) : 0;
++    __builtin_va_end(iblis_args);
++    return iblis_result;
++#else
+     return nValid ? InternalVPrintf(szDest, nMaxCount, szFormat, (va_list)(&szFormat + 1)) : 0;
++#endif
+ }
+ 
+ // 0x00413A80
+diff -ruN a/Source/Storm/SOURCE/SSignature.cpp b/Source/Storm/SOURCE/SSignature.cpp
+--- a/Source/Storm/SOURCE/SSignature.cpp	2026-12-07 20:55:46.626561731 -0800
++++ b/Source/Storm/SOURCE/SSignature.cpp	2026-12-07 20:55:45.699390366 -0800
+@@ -18,7 +18,9 @@
+ struct BigStack;
+ 
+ 
++#ifndef __linux__   // Linux build: Clang's own _alloca builtin (docs/LINUX.md)
+ extern "C" void* __cdecl _alloca(unsigned int nSize);
++#endif
+ 
+ extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
+ 
+diff -ruN a/Source/Storm/SOURCE/SUNI.CPP b/Source/Storm/SOURCE/SUNI.CPP
+--- a/Source/Storm/SOURCE/SUNI.CPP	2026-12-07 20:55:46.665244433 -0800
++++ b/Source/Storm/SOURCE/SUNI.CPP	2026-12-07 20:55:46.495707431 -0800
+@@ -3,8 +3,16 @@
+ #endif
+ #include "Storm.h"
+ 
++#ifdef __linux__   // Linux build: its definition's linkage (docs/LINUX.md)
++extern "C" const unsigned int gadwUtf8FirstByteMarks[]; // 0x006FCDA0
++#else
+ extern const unsigned int gadwUtf8FirstByteMarks[]; // 0x006FCDA0
++#endif
++#ifdef __linux__   // Linux build: its definition's linkage (docs/LINUX.md)
++extern "C" const unsigned short gawWinTranslateTable[]; // 0x006FCDC0
++#else
+ extern const unsigned short gawWinTranslateTable[]; // 0x006FCDC0
++#endif
+ 
+ 
+ // 0x006C7030
+diff -ruN a/Source/Storm/Storm.h b/Source/Storm/Storm.h
+--- a/Source/Storm/Storm.h	2026-12-07 20:55:47.074940863 -0800
++++ b/Source/Storm/Storm.h	2026-12-07 20:55:46.496011261 -0800
+@@ -105,11 +105,27 @@
+ extern const char gszEmptyString[]; // 0x006CC837
+ extern const char gszSBmpSource[]; // 0x006FCC58
+ extern const char gszBREAKCMDTypeName[]; // 0x007088D8
++#ifdef __linux__   // Linux build: its definition's linkage (docs/LINUX.md)
++extern "C" const int gaADPCMIndexTable_006CFCB8[]; // 0x006CFCB8
++#else
+ extern const int gaADPCMIndexTable_006CFCB8[]; // 0x006CFCB8
++#endif
++#ifdef __linux__   // Linux build: its definition's linkage (docs/LINUX.md)
++extern "C" const int gaADPCMStepTable_006CFD38[]; // 0x006CFD38
++#else
+ extern const int gaADPCMStepTable_006CFD38[]; // 0x006CFD38
++#endif
+ extern const unsigned char gCharacterClass[]; // 0x0074C5C8
++#ifdef __linux__   // Linux build: its definition's linkage (docs/LINUX.md)
++extern "C" const unsigned short gawTranslateTable[]; // 0x006FCFC0
++#else
+ extern const unsigned short gawTranslateTable[]; // 0x006FCFC0
++#endif
++#ifdef __linux__   // Linux build: its definition's linkage (docs/LINUX.md)
++extern "C" const unsigned short gawDosTranslateTable[]; // 0x006FD1C0
++#else
+ extern const unsigned short gawDosTranslateTable[]; // 0x006FD1C0
++#endif
+ extern const unsigned short gawTranslateTable_006FCFC0[]; // 0x006FCFC0
+ extern int gbAlignReads_007790A4; // 0x007790A4
+ extern int gbRenderPaused; // 0x007C9144
+@@ -146,9 +162,17 @@
+ #define OFFSET(T,F) ((D2_UINTPTR)&(((T*)0)->F))
+ #include "SValidate.h"
+ #define _INTSIZEOF(n) ((sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1))
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++#define va_start(ap, v) __builtin_va_start(ap, v)
++#else
+ #define va_start(ap, v) (ap = (va_list)&v + _INTSIZEOF(v))
++#endif
+ 
++#ifdef __linux__   // Linux build: System V passes variadic arguments in registers (docs/LINUX.md)
++typedef __builtin_va_list va_list;
++#else
+ typedef char* va_list;
++#endif
+ 
+ typedef unsigned char BOOLEAN;
+ 

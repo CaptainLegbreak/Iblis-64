@@ -30,11 +30,37 @@ replay cases against stock 1.14d stay the judge, and saves and packets keep thei
 
 ## State
 
-L1: 0060 rewrites 3,189 types in 250 files. With it, `tools/linux_compile.sh` compiles 458 of 489 files (31 fail); every
-save, packet and Win32-record size check now holds on Linux (without it, the `FILETIME`, `sockaddr`, `timeval`,
-thread, process and service records were all wrong). What is left for L2, by kind:
+L1 (0060): 3,189 types in 250 files; every save, packet and Win32-record size check holds on Linux.
 
-- `typeid` without `<typeinfo>` (48), `register` (14), narrowing in `case` labels (16), `intrin.h` (10);
-- `__try` (4, Fog's crash handling and Storm), a few `extern "C"` / C++ linkage mismatches and duplicate
-  definitions that MSVC accepts, zlib's C-style enum assignments in C++ (5), `_alloca`;
-- `SGAMEDATA`'s size check (the Storm template's layout under Clang).
+L2 (0061-linux-compile, `engine/platform/linux/`): every one of the 512 game source files compiles for Linux
+(`tools/linux_compile.sh`). Each change is the Linux build's alone (`#ifdef __linux__`); the Windows builds
+compile the same code.
+
+- **No C library headers in game files.** As on Windows, a game file sees only its own declarations (its own
+  `FILE`, `va_list`, `SOCKET` ...). `engine/platform/linux/msvc_compat.h`, forced in after `runtime2005.h`, adds
+  only `<typeinfo>` (for `typeid`), the SEH keywords and the Winsock renames; `engine/platform/linux/include/intrin.h`
+  stands in for MSVC's (Clang has the intrinsics built in under `-fms-extensions`).
+- **Structured exceptions:** a `__try` block runs once (`__leave` leaves it), an `__except` handler never runs, a
+  `__finally` block always does.
+- **Winsock:** the names it shares with POSIX (`select`, `send`, `recv`, `socket`, ...) become `IblisWin_*`, given
+  by the Linux build's Win32 library on the C library's sockets (L3): Winsock's `fd_set` and `SOCKET` aren't
+  POSIX's.
+- **Variadic arguments:** the game walks them by address (`typedef char* va_list`, `(va_list)(&szFormat + 1)`), which
+  Windows x64 allows and System V doesn't (they come in registers). Every such typedef, `va_start`, `va_arg` and
+  hand-made `va_list` uses the compiler's own on Linux. The renderers' `OutputString` keeps its `char*` parameter,
+  which carries the `va_list` state's pointer.
+- **Layout:** Itanium (Linux) reuses a non-POD base's tail padding for the derived class's members; MSVC doesn't.
+  Storm's hash node (`TSHashObject`) fills its tail on Linux, so `SGAMEDATA` matches `D2GameStrc` (0x3898) as on
+  Windows. Other bases with tail padding are to be audited (L4).
+- **Linkage and definitions MSVC accepts:** a variable redeclared with another language linkage keeps its first;
+  a `static` definition before the initialised `extern` one is one variable; constant offsets through
+  `__builtin_offsetof`; a string literal passed as `void*`; Clang's own `_alloca`.
+- **`Runtime/`** (the engine's own code over the C library) compiles in GNU mode, without `-fms-compatibility`,
+  which glibc's headers need (Clang defines no `__GNUC__` under it).
+- **The 2005 runtime:** `runtime2005.cpp` takes the renames back before its C library headers and uses 2005's
+  32-bit `LONG_MAX`/`ULONG_MAX`. The UCRT's legacy printf options (2005's rounding, three-digit exponents) have no
+  glibc equivalent: whether any replay case prints a float the Linux build formats differently is L4's question.
+
+For L3, beyond linking: the C library functions the game calls with `long` (32-bit) arguments (`fseek`, ...) and
+every wide-string function (Windows' `wchar_t` is 2 bytes, as `-fshort-wchar` makes the game's; glibc's are 4)
+need the Win32 library's versions, renamed as Winsock's are.
