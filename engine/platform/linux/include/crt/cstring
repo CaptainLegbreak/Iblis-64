@@ -1,0 +1,11 @@
+// The Linux build's <cstring> for game files: <string.h>'s declarations (this folder's), also in std as
+// Microsoft's are.
+#pragma once
+#include <string.h>
+#ifdef __cplusplus
+namespace std {
+using ::memcpy; using ::memmove; using ::memset; using ::memcmp; using ::memchr; using ::strlen; using ::strcpy;
+using ::strncpy; using ::strcat; using ::strncat; using ::strcmp; using ::strncmp; using ::strchr; using ::strrchr;
+using ::strstr; using ::strspn; using ::strcspn; using ::strpbrk; using ::strtok;
+}
+#endif

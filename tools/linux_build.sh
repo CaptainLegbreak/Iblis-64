@@ -35,18 +35,21 @@ COMMON=(-c ${OPT:--O1} -fno-strict-aliasing -fwrapv -fno-delete-null-pointer-che
 export ROOT T LINUX OBJ
 export COMMON_FLAGS="${COMMON[*]@Q}"
 compile_one() {
+  set -e
   f=$1
   eval "COMMON=($COMMON_FLAGS)"
   rel=${f#$T/}; m=${rel%%/*}; o=$OBJ/${rel//\//__}.o
   case "$f" in *.c) L=(-x c -std=gnu11);; *) L=(-x c++ -std=gnu++14 -Wno-c++11-narrowing);; esac
   MSC=(-fms-compatibility); FORCE=(-include "$T/Runtime/runtime2005.h"); COMPAT=(-include "$LINUX/msvc_compat.h")
+  # A game file that includes the C library gets Microsoft's declarations in the game's types (include/crt/)
+  CRT=(-I"$LINUX/include/crt")
   # Runtime/ and Storm/pklib/ are the engine's own modern code over the C library, whose headers need GNU mode;
   # pklib doesn't take the 2005 runtime's renames either
-  case "$rel" in Runtime/*) MSC=(); COMPAT=();; Storm/pklib/*) MSC=(); COMPAT=(); FORCE=();; esac
+  case "$rel" in Runtime/*) MSC=(); COMPAT=(); CRT=();; Storm/pklib/*) MSC=(); COMPAT=(); FORCE=(); CRT=();; esac
   # Through the IR: the front end's module (-O0, no optnone), the global arrays given their natural alignment
   # (tools/linux_align.py: MSVC's placement), then the optimiser and code generator with the build's options.
   clang "${L[@]}" "${COMMON[@]}" "${MSC[@]}" -O0 -Xclang -disable-O0-optnone -S -emit-llvm -o "$o.ll" \
-    -I"$(dirname "$f")" -I"$T/$m" -I"$T/Include" -I"$T/.." "${FORCE[@]}" -I"$LINUX/include" "${COMPAT[@]}" "$f"
+    -I"$(dirname "$f")" -I"$T/$m" -I"$T/Include" -I"$T/.." "${FORCE[@]}" "${CRT[@]}" -I"$LINUX/include" "${COMPAT[@]}" "$f"
   python3 "$ROOT/tools/linux_align.py" "$o.ll" "$o.fixed.ll"
   clang -c ${OPT:--O1} -fno-pic -fdata-sections -target x86_64-linux-gnu -w -o "$o" "$o.fixed.ll"
   rm -f "$o.ll" "$o.fixed.ll"
@@ -60,8 +63,13 @@ cp "$LINUX/link_shims.cpp" "$T/Include/__linux_link_shims.cpp"
 compile_one "$T/Include/__linux_link_shims.cpp"; rm -f "$T/Include/__linux_link_shims.cpp"
 rm -f "$OBJ"/__* 2>/dev/null || true
 
+# A project built on this one (Iblis Engine) adds its own platform files to PLATFORM in engine/linux.sh, as it adds
+# them to the Windows build in engine/engine.cmake
+PLATFORM=("$ROOT/engine/platform/Settings.cpp")
+[ -f "$ROOT/engine/linux.sh" ] && . "$ROOT/engine/linux.sh"
+
 # The Win32 library and the engine's platform code: modern C++ over the C library
-for f in "$LINUX"/win32/*.cpp "$ROOT/engine/platform/Settings.cpp"; do
+for f in "$LINUX"/win32/*.cpp "${PLATFORM[@]}"; do
   clang++ -std=c++17 -c -O1 -fno-pic -fshort-wchar -I"$LINUX/include" -o "$OBJ/w_$(basename "${f%.cpp}").o" "$f"
 done
 mv "$OBJ/w_entry.o" "$OUT/entry.o"   # the program's main, not the replay runner's

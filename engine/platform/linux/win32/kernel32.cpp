@@ -328,6 +328,8 @@ HANDLE CreateFileA(LPCSTR szName, DWORD nAccess, DWORD, SECURITY_ATTRIBUTES*, DW
 {
     const std::string sPath = ToUnix(szName);
     int nFlags = (nAccess & GENERIC_WRITE) ? ((nAccess & GENERIC_READ) ? O_RDWR : O_WRONLY) : O_RDONLY;
+    if (nAccess & FILE_APPEND_DATA)   // appending only: every write goes to the end, as Windows' does
+        nFlags = ((nAccess & GENERIC_READ) ? O_RDWR : O_WRONLY) | O_APPEND;
     switch (nCreation)
     {
     case CREATE_NEW: nFlags |= O_CREAT | O_EXCL; break;
@@ -454,6 +456,36 @@ DWORD GetFileSize(HANDLE h, LPDWORD pHigh)
     return (DWORD)tStat.st_size;
 }
 
+BOOL SetFilePointerEx(HANDLE h, LARGE_INTEGER nDistance, LARGE_INTEGER* pNew, DWORD nMethod)
+{
+    FileObject* f = (FileObject*)GetObject(h, Kind::File);
+    const int nWhence = nMethod == FILE_CURRENT ? SEEK_CUR : nMethod == FILE_END ? SEEK_END : SEEK_SET;
+    const off_t n = f ? lseek(f->nFd, (off_t)nDistance.QuadPart, nWhence) : -1;
+    if (n < 0)
+    {
+        SetError(f ? ERROR_INVALID_PARAMETER : ERROR_INVALID_HANDLE);
+        return FALSE;
+    }
+    if (pNew)
+        pNew->QuadPart = n;
+    SetError(0);
+    return TRUE;
+}
+
+BOOL GetFileSizeEx(HANDLE h, LARGE_INTEGER* pSize)
+{
+    FileObject* f = (FileObject*)GetObject(h, Kind::File);
+    struct stat tStat;
+    if (!f || fstat(f->nFd, &tStat) != 0)
+    {
+        SetError(ERROR_INVALID_HANDLE);
+        return FALSE;
+    }
+    pSize->QuadPart = tStat.st_size;
+    SetError(0);
+    return TRUE;
+}
+
 DWORD GetFileType(HANDLE h)
 {
     return GetObject(h, Kind::File) ? 1 /* FILE_TYPE_DISK */ : 0 /* FILE_TYPE_UNKNOWN */;
@@ -504,6 +536,44 @@ DWORD GetFileAttributesA(LPCSTR szName)
 }
 
 DWORD GetFileAttributesW(LPCWSTR wszName) { return GetFileAttributesA(Narrow(wszName).c_str()); }
+
+BOOL GetFileAttributesExA(LPCSTR szName, GET_FILEEX_INFO_LEVELS, void* pData)
+{
+    struct stat tStat;
+    if (stat(ToUnix(szName).c_str(), &tStat) != 0)
+    {
+        SetError(ErrorFromErrno(errno));
+        return FALSE;
+    }
+    WIN32_FILE_ATTRIBUTE_DATA* p = (WIN32_FILE_ATTRIBUTE_DATA*)pData;
+    p->dwFileAttributes = S_ISDIR(tStat.st_mode) ? FILE_ATTRIBUTE_DIRECTORY : FILE_ATTRIBUTE_ARCHIVE;
+    if (!(tStat.st_mode & S_IWUSR))
+        p->dwFileAttributes |= FILE_ATTRIBUTE_READONLY;
+    UnixToFileTime(tStat.st_mtim.tv_sec, tStat.st_mtim.tv_nsec, &p->ftCreationTime);
+    UnixToFileTime(tStat.st_atim.tv_sec, tStat.st_atim.tv_nsec, &p->ftLastAccessTime);
+    UnixToFileTime(tStat.st_mtim.tv_sec, tStat.st_mtim.tv_nsec, &p->ftLastWriteTime);
+    p->nFileSizeHigh = S_ISDIR(tStat.st_mode) ? 0 : (DWORD)((unsigned long long)tStat.st_size >> 32);
+    p->nFileSizeLow = S_ISDIR(tStat.st_mode) ? 0 : (DWORD)tStat.st_size;
+    SetError(0);
+    return TRUE;
+}
+
+BOOL MoveFileExA(LPCSTR szFrom, LPCSTR szTo, DWORD nFlags)
+{
+    const std::string sTo = ToUnix(szTo);
+    if (!(nFlags & MOVEFILE_REPLACE_EXISTING) && access(sTo.c_str(), F_OK) == 0)
+    {
+        SetError(ERROR_ALREADY_EXISTS);
+        return FALSE;
+    }
+    if (rename(ToUnix(szFrom).c_str(), sTo.c_str()) != 0)
+    {
+        SetError(ErrorFromErrno(errno));
+        return FALSE;
+    }
+    SetError(0);
+    return TRUE;
+}
 
 BOOL CreateDirectoryA(LPCSTR szName, SECURITY_ATTRIBUTES*)
 {

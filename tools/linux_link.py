@@ -311,6 +311,14 @@ def lists(objdir, out, phase):
                 base = re.match(r'([\w:~]+)\(', dem[n] or '')
                 if base and base.group(1).split('::')[-1] in statics:
                     cmds[o].append('--localize-symbol=' + n)
+    # The C names the game's files take renamed on Linux (msvc_compat.h's Winsock and C library names, runtime2005.h's):
+    # an alias to one goes where the game's own calls go (sub_006B0186_Select to IblisWin_select, not the C library's
+    # select, which knows nothing of Winsock's fd_set)
+    renames = {}
+    for h in (os.path.join(ROOT, 'engine', 'platform', 'linux', 'msvc_compat.h'),
+              os.path.join(ROOT, 'x64', 'tree', 'Source', 'Runtime', 'runtime2005.h')):
+        renames.update(re.findall(r'^#define (\w+) ((?:IblisWin|IblisCrt|Iblis2005)_\w+)\s*$', open(h).read(), re.M))
+    aliases = [(a, renames.get(b, b)) for a, b in aliases]
     # aliases: an unresolved reference bound to another definition
     defined = set(defs) | {n for n in locs}
     for a, b in aliases:

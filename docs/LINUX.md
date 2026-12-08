@@ -148,3 +148,27 @@ the cases found:
 
 Not yet compared, as no case reaches them: the C library's `qsort` (it orders equal elements its own way), the math
 functions (`sin`, `cos`, `pow`, `log`, `sqrt` can differ in the last bit), printf's rounding of halfway cases.
+
+L5, in Iblis-64 (what a project built on this one needs from the Linux build):
+
+- **Its own platform files:** `tools/linux_build.sh` reads `engine/linux.sh` when it exists, as the Windows build
+  reads `engine/engine.cmake`; it adds files to `PLATFORM` (Iblis Engine: its mods, Crossroads client and game
+  server). A compile error now stops the build: before, a file that failed was left out and its functions bound to
+  `iblis_unreachable_linux`.
+- **C library headers in game files** (Iblis Engine's patches include a few): `engine/platform/linux/include/crt/`
+  gives `<stdlib.h>`, `<string.h>`, `<math.h>` and their `<c...>` forms with Microsoft's declarations in the game's
+  types (32-bit `long`), so they agree with the game's own declarations and with the renames (`rand`, `strtol`,
+  `strncmp` ...), where glibc's don't. Only game files get them; `Runtime/` and `pklib` keep the C library's.
+- **The engine's own modern code** (engine/platform files): `windows.h` gains the file, folder, module and message
+  calls the Win32 library gives (with `SetFilePointerEx`, `GetFileSizeEx`, `GetFileAttributesExA` and
+  `MoveFileExA` new in it, and `CreateFileA` taking `FILE_APPEND_DATA`), `__int64`, and Microsoft's `_stricmp`,
+  `_strnicmp` and `_strdup`. `winsock2.h` and `ws2tcpip.h` give Winsock's names over the C library's sockets
+  (`SOCKET`, `closesocket`, `ioctlsocket`, `WSAGetLastError`, `WSAEWOULDBLOCK` ...); `select` works out its first
+  argument from the sets, as Winsock ignores it, and `send` never raises SIGPIPE.
+- **Aliases to renamed names.** An alias (link_aliases.cpp, `/alternatename`) whose target is a name the game's files
+  take renamed on Linux (msvc_compat.h's Winsock and C library names, runtime2005.h's) now goes where the game's own
+  calls go: `sub_006B0186_Select` to `IblisWin_select`, `sub_006823FD_Format` to `IblisCrt_sprintf`. Before, it went
+  to the C library's function of that name. Fog's TCP/IP host called glibc's `select` with Winsock's `fd_set`, which
+  overwrote its thread's stack, so a game server or TCP/IP host never answered a client.
+- **Wide strings:** under `-fshort-wchar` the game's `wchar_t` is 2 bytes, but the C++ library's `std::wstring`
+  code and `wcslen` were built for 4: the engine's own code keeps the game's text in `char16_t` strings on Linux.
