@@ -1,6 +1,6 @@
 diff -ruN a/Source/D2BNClient/BnDownload.cpp b/Source/D2BNClient/BnDownload.cpp
---- a/Source/D2BNClient/BnDownload.cpp	2026-12-07 20:55:46.996915520 -0800
-+++ b/Source/D2BNClient/BnDownload.cpp	2026-12-07 20:55:46.497200755 -0800
+--- a/Source/D2BNClient/BnDownload.cpp	2026-12-07 21:12:28.532934207 -0800
++++ b/Source/D2BNClient/BnDownload.cpp	2026-12-07 21:12:27.431585279 -0800
 @@ -574,7 +574,14 @@
  {
      char szBuffer[0x200];
@@ -17,8 +17,8 @@ diff -ruN a/Source/D2BNClient/BnDownload.cpp b/Source/D2BNClient/BnDownload.cpp
      SLogWrite(BNDOWNLOAD_GetLog().hLog, szBuffer);
      gtBnLogLock.Leave();
 diff -ruN a/Source/D2BNClient/CACHE.CPP b/Source/D2BNClient/CACHE.CPP
---- a/Source/D2BNClient/CACHE.CPP	2026-12-07 20:55:46.998101371 -0800
-+++ b/Source/D2BNClient/CACHE.CPP	2026-12-07 20:55:46.496251020 -0800
+--- a/Source/D2BNClient/CACHE.CPP	2026-12-07 21:12:28.534481005 -0800
++++ b/Source/D2BNClient/CACHE.CPP	2026-12-07 21:12:27.844904881 -0800
 @@ -28,7 +28,11 @@
  
  int __cdecl CACHE_LoadCache(); // 0x005193E0
@@ -31,9 +31,36 @@ diff -ruN a/Source/D2BNClient/CACHE.CPP b/Source/D2BNClient/CACHE.CPP
  
  CCritSect gtCacheLock;                                                                  // 0x00881894
  
+@@ -72,7 +76,11 @@
+ 
+ static D2CacheBlockEntryStrc* gpCacheBlockTable; // 0x00881884
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) unsigned int* gpCacheCryptTable; // 0x00881888
++#else
+ static unsigned int* gpCacheCryptTable; // 0x00881888
++#endif
+ 
+ static D2CacheHashEntryStrc* gpCacheHashTable; // 0x0088188C
+ 
+diff -ruN a/Source/D2BNClient/grid.cpp b/Source/D2BNClient/grid.cpp
+--- a/Source/D2BNClient/grid.cpp	2026-12-07 21:12:28.319151518 -0800
++++ b/Source/D2BNClient/grid.cpp	2026-12-07 21:12:27.845926439 -0800
+@@ -55,7 +55,11 @@
+ 
+ void* gpKeyFile3Data; // 0x0088274C
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) void* gpClhFileData; // 0x00882750
++#else
+ static void* gpClhFileData; // 0x00882750
++#endif
+ 
+ unsigned int gnKeyFile3Size; // 0x00882754
+ 
 diff -ruN a/Source/D2CMP/SRC/CelCmp.cpp b/Source/D2CMP/SRC/CelCmp.cpp
---- a/Source/D2CMP/SRC/CelCmp.cpp	2026-12-07 20:55:46.999804090 -0800
-+++ b/Source/D2CMP/SRC/CelCmp.cpp	2026-12-07 20:55:46.460195265 -0800
+--- a/Source/D2CMP/SRC/CelCmp.cpp	2026-12-07 21:12:28.537036155 -0800
++++ b/Source/D2CMP/SRC/CelCmp.cpp	2026-12-07 21:12:27.390725818 -0800
 @@ -1217,7 +1217,11 @@
  
  
@@ -47,8 +74,8 @@ diff -ruN a/Source/D2CMP/SRC/CelCmp.cpp b/Source/D2CMP/SRC/CelCmp.cpp
  extern "C" int __cdecl vsprintf(char*,const char*,va_list);
  
 diff -ruN a/Source/D2CMP/SRC/Codec.cpp b/Source/D2CMP/SRC/Codec.cpp
---- a/Source/D2CMP/SRC/Codec.cpp	2026-12-07 20:55:46.879736164 -0800
-+++ b/Source/D2CMP/SRC/Codec.cpp	2026-12-07 20:55:45.698259319 -0800
+--- a/Source/D2CMP/SRC/Codec.cpp	2026-12-07 21:12:28.373128106 -0800
++++ b/Source/D2CMP/SRC/Codec.cpp	2026-12-07 21:12:26.693593187 -0800
 @@ -52,11 +52,19 @@
  // x64: CodecEncodeSprite is handed a D2DccFrameStrc (the pixels are its nCellsX, the pitch nCellsY, topDown
  // bBottomUp); its pointers move those fields on x64, so the view follows that layout
@@ -69,9 +96,40 @@ diff -ruN a/Source/D2CMP/SRC/Codec.cpp b/Source/D2CMP/SRC/Codec.cpp
  #else
  struct D2SpritePixelsStrc { int unknown00,width,height; char unknown0C[0x14]; unsigned char* pixels; int pitch; int topDown; };
  #endif
+diff -ruN a/Source/D2CMP/SRC/SubTile.cpp b/Source/D2CMP/SRC/SubTile.cpp
+--- a/Source/D2CMP/SRC/SubTile.cpp	2026-12-07 21:12:28.132954709 -0800
++++ b/Source/D2CMP/SRC/SubTile.cpp	2026-12-07 21:12:27.500278391 -0800
+@@ -193,7 +193,11 @@
+ 
+ 
+ // 0x0060D6F0
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) unsigned char* __stdcall SubTileConvertPixels24To8(unsigned char* pPixels, int nBytes, D2RgbKeyStrc tKey, D2PaletteFn pConvert)
++#else
+ static unsigned char* __stdcall SubTileConvertPixels24To8(unsigned char* pPixels, int nBytes, D2RgbKeyStrc tKey, D2PaletteFn pConvert)
++#endif
+ {
+     const int nCount = nBytes / 3;
+     unsigned char* pResult = (unsigned char*)FOG_Alloc(nCount, szSubTileFile, 0xD8, 0);
+diff -ruN a/Source/D2CMP/SRC/TileProjects.cpp b/Source/D2CMP/SRC/TileProjects.cpp
+--- a/Source/D2CMP/SRC/TileProjects.cpp	2026-12-07 21:12:28.411351698 -0800
++++ b/Source/D2CMP/SRC/TileProjects.cpp	2026-12-07 21:12:27.914664740 -0800
+@@ -7,8 +7,12 @@
+ #ifdef _WIN64
+ D2TileRecordStrc* gpTileRecords; // 0x008ADBB4 (x64: shared with the other copies of 0x008ADBB4)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) D2TileRecordStrc* gpTileRecords;                                                                   // 0x008ADBB4
++#else
+ static D2TileRecordStrc* gpTileRecords;                                                                   // 0x008ADBB4
+ #endif
++#endif
+ 
+ extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
+ #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
 diff -ruN a/Source/D2Client/D2Client.h b/Source/D2Client/D2Client.h
---- a/Source/D2Client/D2Client.h	2026-12-07 20:55:47.002041123 -0800
-+++ b/Source/D2Client/D2Client.h	2026-12-07 20:55:46.206251012 -0800
+--- a/Source/D2Client/D2Client.h	2026-12-07 21:12:28.540012761 -0800
++++ b/Source/D2Client/D2Client.h	2026-12-07 21:12:27.161522632 -0800
 @@ -1002,9 +1002,17 @@
  #define gnGlobal_007BCB30 (gtCubeRect.nLeft)
  #define gnGlobal_007BCB34 (gtCubeRect.nRight)
@@ -91,8 +149,8 @@ diff -ruN a/Source/D2Client/D2Client.h b/Source/D2Client/D2Client.h
  struct D2AutomapPointStrc
  {
 diff -ruN a/Source/D2Client/GAME/Game.cpp b/Source/D2Client/GAME/Game.cpp
---- a/Source/D2Client/GAME/Game.cpp	2026-12-07 20:55:47.005103193 -0800
-+++ b/Source/D2Client/GAME/Game.cpp	2026-12-07 20:55:45.693357513 -0800
+--- a/Source/D2Client/GAME/Game.cpp	2026-12-07 21:12:28.543512612 -0800
++++ b/Source/D2Client/GAME/Game.cpp	2026-12-07 21:12:26.689675542 -0800
 @@ -1254,7 +1254,9 @@
  
  extern "C" Context* gContext; // 0x007A0634
@@ -129,9 +187,24 @@ diff -ruN a/Source/D2Client/GAME/Game.cpp b/Source/D2Client/GAME/Game.cpp
  
  extern D2MsgHandlerEntryStrc gaBetaScreenHandlers[7]; // 0x0070F3C0
  
+diff -ruN a/Source/D2Client/GAME/RosterPets.cpp b/Source/D2Client/GAME/RosterPets.cpp
+--- a/Source/D2Client/GAME/RosterPets.cpp	2026-12-07 21:12:28.545071280 -0800
++++ b/Source/D2Client/GAME/RosterPets.cpp	2026-12-07 21:12:27.619234950 -0800
+@@ -106,7 +106,11 @@
+ #endif
+ 
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gbRedraw;                                                                               // 0x007C0280
++#else
+ static int gbRedraw;                                                                               // 0x007C0280
++#endif
+ 
+ 
+ 
 diff -ruN a/Source/D2Client/Sound/SoundInst.cpp b/Source/D2Client/Sound/SoundInst.cpp
---- a/Source/D2Client/Sound/SoundInst.cpp	2026-12-07 20:55:46.565787096 -0800
-+++ b/Source/D2Client/Sound/SoundInst.cpp	2026-12-07 20:55:45.688782462 -0800
+--- a/Source/D2Client/Sound/SoundInst.cpp	2026-12-07 21:12:28.056663655 -0800
++++ b/Source/D2Client/Sound/SoundInst.cpp	2026-12-07 21:12:26.687146297 -0800
 @@ -532,7 +532,9 @@
      return 0;
  }
@@ -142,10 +215,190 @@ diff -ruN a/Source/D2Client/Sound/SoundInst.cpp b/Source/D2Client/Sound/SoundIns
  
  // 0x004B9CD0
  void __fastcall SOUNDINST_SetEntryByte(int nId, unsigned char nValue)
+diff -ruN a/Source/D2Client/UI/Party.cpp b/Source/D2Client/UI/Party.cpp
+--- a/Source/D2Client/UI/Party.cpp	2026-12-07 21:12:28.496006889 -0800
++++ b/Source/D2Client/UI/Party.cpp	2026-12-07 21:12:27.775879272 -0800
+@@ -98,7 +98,11 @@
+ 
+ #pragma pack(pop)
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) unsigned char gnBoxColor;                                                                   // 0x007BF034
++#else
+ static unsigned char gnBoxColor;                                                                   // 0x007BF034
++#endif
+ 
+ 
+ void __fastcall AUTOMAP_DrawFramedBox(int nX, int nY, int nWidth, int nHeight, unsigned char nColor, unsigned char nArg6); // 0x0046EFD0
+diff -ruN a/Source/D2Client/UI/QuestLog.cpp b/Source/D2Client/UI/QuestLog.cpp
+--- a/Source/D2Client/UI/QuestLog.cpp	2026-12-07 21:12:28.547729160 -0800
++++ b/Source/D2Client/UI/QuestLog.cpp	2026-12-07 21:12:27.482678794 -0800
+@@ -1276,7 +1276,11 @@
+     return (unsigned int)lSeed;
+ }
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) inline unsigned int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
++#else
+ static inline unsigned int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
++#endif
+ {
+     if (nMax <= 0)
+     {
+diff -ruN a/Source/D2Client/UI/dialog.cpp b/Source/D2Client/UI/dialog.cpp
+--- a/Source/D2Client/UI/dialog.cpp	2026-12-07 21:12:28.549583654 -0800
++++ b/Source/D2Client/UI/dialog.cpp	2026-12-07 21:12:27.882613874 -0800
+@@ -115,8 +115,12 @@
+ #ifdef _WIN64
+ D2ClientDialogStrc* gpDialogList; // 0x007C0E54   // x64: one variable with the copies at this address (tools/split_globals.py)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) D2ClientDialogStrc* gpDialogList; // 0x007C0E54
++#else
+ static D2ClientDialogStrc* gpDialogList; // 0x007C0E54
+ #endif
++#endif
+ 
+ extern "C" void __stdcall DIALOG_SelectPreviousMsg(SMSGHANDLER_PARAMS* pMsg);
+ 
 diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
---- a/Source/D2Client/UI/inv.cpp	2026-12-07 20:55:47.012486508 -0800
-+++ b/Source/D2Client/UI/inv.cpp	2026-12-07 20:55:46.294762255 -0800
-@@ -1443,7 +1443,11 @@
+--- a/Source/D2Client/UI/inv.cpp	2026-12-07 21:12:28.550528915 -0800
++++ b/Source/D2Client/UI/inv.cpp	2026-12-07 21:12:27.913316657 -0800
+@@ -279,32 +279,52 @@
+ #ifdef _WIN64
+ int gbHoverInBodyLoc; // 0x007BCBE8   // x64: one variable with the copies at this address (tools/split_globals.py)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gbHoverInBodyLoc; // 0x007BCBE8
++#else
+ static int gbHoverInBodyLoc; // 0x007BCBE8
+ #endif
++#endif
+ 
+ #ifdef _WIN64
+ D2UnitStrc* gpLastHoverItem; // 0x007BCBF8   // x64: one variable with the copies at this address (tools/split_globals.py)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) D2UnitStrc* gpLastHoverItem; // 0x007BCBF8
++#else
+ static D2UnitStrc* gpLastHoverItem; // 0x007BCBF8
+ #endif
++#endif
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) unsigned char gnSelectedTab; // 0x007BCC04
++#else
+ static unsigned char gnSelectedTab; // 0x007BCC04
++#endif
+ 
+ extern "C" { int gbTradeFlag; } // 0x007BCE28
+ 
+ #ifdef _WIN64
+ int gbInvGoldButtonDown; // 0x007BCE30   // x64: one variable with the copies at this address (tools/split_globals.py)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gbInvGoldButtonDown; // 0x007BCE30
++#else
+ static int gbInvGoldButtonDown; // 0x007BCE30
+ #endif
++#endif
+ 
+ extern void* gpCel_007BCE8C; // 0x007BCE8C
+ 
+ #ifdef _WIN64
+ int gbPanelButtonClicked;                                                                                      // 0x007BCE9C   // x64: one variable with the copies at this address (tools/split_globals.py)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gbPanelButtonClicked;                                                                                      // 0x007BCE9C
++#else
+ static int gbPanelButtonClicked;                                                                                      // 0x007BCE9C
+ #endif
++#endif
+ 
+ D2InventoryGridInfoStrc gtBigBankGrid; // 0x007BCA78
+ 
+@@ -792,20 +812,32 @@
+ #ifdef _WIN64
+ int gbStashGoldButtonDown; // 0x007BCE34   // x64: one variable with the copies at this address (tools/split_globals.py)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gbStashGoldButtonDown; // 0x007BCE34
++#else
+ static int gbStashGoldButtonDown; // 0x007BCE34
+ #endif
++#endif
+ 
+ #ifdef _WIN64
+ int gbStashButtonDown; // 0x007BCE38 (x64: shared with the other copies of 0x007BCE38)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gbStashButtonDown; // 0x007BCE38
++#else
+ static int gbStashButtonDown; // 0x007BCE38
+ #endif
++#endif
+ 
+ #ifdef _WIN64
+ int gbStashButtonClicked; // 0x007BCE3C   // x64: one variable with the copies at this address (tools/split_globals.py)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gbStashButtonClicked; // 0x007BCE3C
++#else
+ static int gbStashButtonClicked; // 0x007BCE3C
+ #endif
++#endif
+ 
+ #ifdef _WIN64
+ int gnGlobal_007BCE94; // 0x007BCE94   // x64: one variable with the copies at this address (tools/split_globals.py)
+@@ -872,8 +904,12 @@
+ #ifdef _WIN64
+ int gbCubeItemClicked; // 0x007BCC50   // x64: one variable with the copies at this address (tools/split_globals.py)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gbCubeItemClicked; // 0x007BCC50
++#else
+ static int gbCubeItemClicked; // 0x007BCC50
+ #endif
++#endif
+ 
+ int gbCubeClosed; // 0x007BCC54
+ 
+@@ -920,14 +956,22 @@
+ #ifdef _WIN64
+ int gbTradeAcceptButtonDown; // 0x007BCE20   // x64: one variable with the copies at this address (tools/split_globals.py)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gbTradeAcceptButtonDown; // 0x007BCE20
++#else
+ static int gbTradeAcceptButtonDown; // 0x007BCE20
+ #endif
++#endif
+ 
+ #ifdef _WIN64
+ int gbTradeCancelButtonDown; // 0x007BCE24   // x64: one variable with the copies at this address (tools/split_globals.py)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gbTradeCancelButtonDown; // 0x007BCE24
++#else
+ static int gbTradeCancelButtonDown; // 0x007BCE24
+ #endif
++#endif
+ 
+ D2CelFileStrc* gpBuySellTabsCel; // 0x007BCC24
+ 
+@@ -1067,7 +1111,11 @@
+ 
+ 
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gbNpcTradeClicked; // 0x007BCBEC
++#else
+ static int gbNpcTradeClicked; // 0x007BCBEC
++#endif
+ 
+ static int INV_CanSocketInto(D2UnitStrc* pItem, D2UnitStrc* pSocketable); // 0x004843E0
+ 
+@@ -1443,7 +1491,11 @@
  
  D2UnitStrc* __cdecl CUNIT_GetPlayerUnit();
  #define _INTSIZEOF(n) ((sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1))
@@ -157,7 +410,7 @@ diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
  struct D2DynamicPathStrc;
  extern int gnAutomapHeight; // 0x007A521C
  
-@@ -1453,7 +1457,11 @@
+@@ -1453,7 +1505,11 @@
  
  extern unsigned char gnMaxTab; // 0x007BCC05
  
@@ -170,8 +423,8 @@ diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
  
  
 diff -ruN a/Source/D2Client/UI/panel.cpp b/Source/D2Client/UI/panel.cpp
---- a/Source/D2Client/UI/panel.cpp	2026-12-07 20:55:46.972297029 -0800
-+++ b/Source/D2Client/UI/panel.cpp	2026-12-07 20:55:45.689272747 -0800
+--- a/Source/D2Client/UI/panel.cpp	2026-12-07 21:12:28.500279633 -0800
++++ b/Source/D2Client/UI/panel.cpp	2026-12-07 21:12:26.687489540 -0800
 @@ -126,7 +126,9 @@
  
  
@@ -182,9 +435,39 @@ diff -ruN a/Source/D2Client/UI/panel.cpp b/Source/D2Client/UI/panel.cpp
  
  extern "C" int __cdecl sub_00468730_MouseX(); // 0x00468730
  
+diff -ruN a/Source/D2Client/UI/text.cpp b/Source/D2Client/UI/text.cpp
+--- a/Source/D2Client/UI/text.cpp	2026-12-07 21:12:28.552720181 -0800
++++ b/Source/D2Client/UI/text.cpp	2026-12-07 21:12:27.840603437 -0800
+@@ -513,7 +513,11 @@
+ static bool gbWaypointClosePressed;                                                                        // 0x007BF06C
+ #endif
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gnWaypointSelected;                                                                       // 0x007BF06D
++#else
+ static int gnWaypointSelected;                                                                       // 0x007BF06D
++#endif
+ 
+ char gbSent; // 0x007BF085
+ 
+diff -ruN a/Source/D2Client/Unknown_004AA9C0.cpp b/Source/D2Client/Unknown_004AA9C0.cpp
+--- a/Source/D2Client/Unknown_004AA9C0.cpp	2026-12-07 21:12:28.559047944 -0800
++++ b/Source/D2Client/Unknown_004AA9C0.cpp	2026-12-07 21:12:27.490189437 -0800
+@@ -134,7 +134,11 @@
+ }
+ 
+ // 0x004AAA50
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) inline int SKILLTREE_GetSkillColumnX(unsigned char nColumn)
++#else
+ static inline int SKILLTREE_GetSkillColumnX(unsigned char nColumn)
++#endif
+ {
+     if (nColumn == 1)
+         return gnScreenWidth - gnPanelOffsetX - 0x131;
 diff -ruN a/Source/D2Client/Unknown_004B8720.cpp b/Source/D2Client/Unknown_004B8720.cpp
---- a/Source/D2Client/Unknown_004B8720.cpp	2026-12-07 20:55:47.020759633 -0800
-+++ b/Source/D2Client/Unknown_004B8720.cpp	2026-12-07 20:55:45.689583060 -0800
+--- a/Source/D2Client/Unknown_004B8720.cpp	2026-12-07 21:12:28.559350406 -0800
++++ b/Source/D2Client/Unknown_004B8720.cpp	2026-12-07 21:12:26.687649855 -0800
 @@ -55,7 +55,9 @@
  
  
@@ -195,9 +478,97 @@ diff -ruN a/Source/D2Client/Unknown_004B8720.cpp b/Source/D2Client/Unknown_004B8
  
  Unicode gwszTradePartnerName[16]; // 0x007C0E84
  
+diff -ruN a/Source/D2Client/Unknown_004DF4B0.cpp b/Source/D2Client/Unknown_004DF4B0.cpp
+--- a/Source/D2Client/Unknown_004DF4B0.cpp	2026-12-07 21:12:28.560128336 -0800
++++ b/Source/D2Client/Unknown_004DF4B0.cpp	2026-12-07 21:12:27.477139956 -0800
+@@ -592,7 +592,11 @@
+     return (unsigned int)lSeed;
+ }
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) inline int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
++#else
+ static inline int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
++#endif
+ {
+     if (nMax <= 0)
+     {
+diff -ruN a/Source/D2Client/Unknown_004E4670.cpp b/Source/D2Client/Unknown_004E4670.cpp
+--- a/Source/D2Client/Unknown_004E4670.cpp	2026-12-07 21:12:28.336148171 -0800
++++ b/Source/D2Client/Unknown_004E4670.cpp	2026-12-07 21:12:27.487156341 -0800
+@@ -927,7 +927,11 @@
+ }
+ 
+ // 0x004E5A10
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int SKILLDESC_GetSetBonusCount(unsigned int nSetItemMask)
++#else
+ static int SKILLDESC_GetSetBonusCount(unsigned int nSetItemMask)
++#endif
+ {
+     if (nSetItemMask >= sizeof(gaSetMaskToBonusMappingTable) / sizeof(gaSetMaskToBonusMappingTable[0]))
+         return 0;
+diff -ruN a/Source/D2Client/WARDEN/WardenClient.cpp b/Source/D2Client/WARDEN/WardenClient.cpp
+--- a/Source/D2Client/WARDEN/WardenClient.cpp	2026-12-07 21:12:28.560767113 -0800
++++ b/Source/D2Client/WARDEN/WardenClient.cpp	2026-12-07 21:12:27.692367810 -0800
+@@ -250,8 +250,12 @@
+ #ifdef _WIN64
+ int gbTextHandlersRegistered; // 0x007BF27C (x64: shared with the other copies of 0x007BF27C)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gbTextHandlersRegistered; // 0x007BF27C
++#else
+ static int gbTextHandlersRegistered; // 0x007BF27C
+ #endif
++#endif
+ 
+ int gnGlobal_007BEED4; // 0x007BEED4
+ 
+diff -ruN a/Source/D2Common/DRLG/Outdoors.cpp b/Source/D2Common/DRLG/Outdoors.cpp
+--- a/Source/D2Common/DRLG/Outdoors.cpp	2026-12-07 21:12:28.389803754 -0800
++++ b/Source/D2Common/DRLG/Outdoors.cpp	2026-12-07 21:12:27.474340103 -0800
+@@ -288,7 +288,11 @@
+     return 0;
+ }
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) inline unsigned int ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
++#else
+ static inline unsigned int ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
++#endif
+ {
+     if (nMax <= 0)
+     {
+@@ -431,7 +435,11 @@
+     }
+ }
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) inline int __fastcall DRLGOUTDOORS_TestGridCellSpawnValid(D2DrlgLevelStrc* pLevel, int nX, int nY)
++#else
+ static inline int __fastcall DRLGOUTDOORS_TestGridCellSpawnValid(D2DrlgLevelStrc* pLevel, int nX, int nY)
++#endif
+ {
+     D2DrlgOutdoorInfoStrc* pOutdoors = pLevel->pOutdoors;
+     return !(DRLGGRID_GetGridEntry(&pOutdoors->pGrid[2], nX, nY) & 0x1B81);
+diff -ruN a/Source/D2Common/INVENTORY/Inventory.cpp b/Source/D2Common/INVENTORY/Inventory.cpp
+--- a/Source/D2Common/INVENTORY/Inventory.cpp	2026-12-07 21:12:28.463066194 -0800
++++ b/Source/D2Common/INVENTORY/Inventory.cpp	2026-12-07 21:12:27.509956057 -0800
+@@ -228,7 +228,11 @@
+ 
+ int __stdcall INVENTORY_CheckForItemInTradeInventory(D2InventoryStrc* pInventory, int nItemId);            // 0x0063CC30
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) D2InventoryComponentItemTypeStrc gaTxtComponentItemTypeMap[255]; // 0x0096CC68
++#else
+ static D2InventoryComponentItemTypeStrc gaTxtComponentItemTypeMap[255]; // 0x0096CC68
++#endif
+ 
+ static int gnComponentArrayRecordCount; // 0x0096D460
+ 
 diff -ruN a/Source/D2Common/Logging/Logging.cpp b/Source/D2Common/Logging/Logging.cpp
---- a/Source/D2Common/Logging/Logging.cpp	2026-12-07 20:55:46.580794878 -0800
-+++ b/Source/D2Common/Logging/Logging.cpp	2026-12-07 20:55:45.924622668 -0800
+--- a/Source/D2Common/Logging/Logging.cpp	2026-12-07 21:12:28.076669797 -0800
++++ b/Source/D2Common/Logging/Logging.cpp	2026-12-07 21:12:26.832657134 -0800
 @@ -57,7 +57,11 @@
  D2StatesTxt* __fastcall DATATBLS_GetStatesTxtRecord(int nStateId);
  
@@ -222,9 +593,24 @@ diff -ruN a/Source/D2Common/Logging/Logging.cpp b/Source/D2Common/Logging/Loggin
  
  // 0x00624780
  static void __stdcall StoreLogging(_iobuf* pFile, int nThreadId, int nLogLevel, int nComponent, int nSubsystem, const char* szContext, int nSequence, const char* szFormat, va_list va)
+diff -ruN a/Source/D2DDraw/Src/ddSmack.cpp b/Source/D2DDraw/Src/ddSmack.cpp
+--- a/Source/D2DDraw/Src/ddSmack.cpp	2026-12-07 21:12:28.080359834 -0800
++++ b/Source/D2DDraw/Src/ddSmack.cpp	2026-12-07 21:12:27.876673379 -0800
+@@ -39,7 +39,11 @@
+ 
+ extern int gbDDrawSmackRemapReady;                                                                 // 0x008816B4
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) void* gpDDrawSmackBuffer; // 0x008816B0
++#else
+ static void* gpDDrawSmackBuffer; // 0x008816B0
++#endif
+ 
+ static inline void DDSMACK_RemapSpan(unsigned char* pDst, const unsigned char* pSrc, int nCount)
+ {
 diff -ruN a/Source/D2Game/UNIT/SUNITNPC.CPP b/Source/D2Game/UNIT/SUNITNPC.CPP
---- a/Source/D2Game/UNIT/SUNITNPC.CPP	2026-12-07 20:55:47.034025191 -0800
-+++ b/Source/D2Game/UNIT/SUNITNPC.CPP	2026-12-07 20:55:46.493757956 -0800
+--- a/Source/D2Game/UNIT/SUNITNPC.CPP	2026-12-07 21:12:28.574125181 -0800
++++ b/Source/D2Game/UNIT/SUNITNPC.CPP	2026-12-07 21:12:27.427084516 -0800
 @@ -81,7 +81,9 @@
  
  struct D2NpcVendorChainStrc;
@@ -235,9 +621,24 @@ diff -ruN a/Source/D2Game/UNIT/SUNITNPC.CPP b/Source/D2Game/UNIT/SUNITNPC.CPP
  
  #include "D2GameFuncs.h"
  #include "D2CommonApi3.h"
+diff -ruN a/Source/D2Game/UNIT/sunitproxy.cpp b/Source/D2Game/UNIT/sunitproxy.cpp
+--- a/Source/D2Game/UNIT/sunitproxy.cpp	2026-12-07 21:12:28.575222783 -0800
++++ b/Source/D2Game/UNIT/sunitproxy.cpp	2026-12-07 21:12:27.492972011 -0800
+@@ -334,7 +334,11 @@
+ }
+ 
+ // 0x00536510
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) void __stdcall SUNITPROXY_RemoveInventoryItems(D2GameStrc* pGame, D2InventoryStrc* pInventory)
++#else
+ static void __stdcall SUNITPROXY_RemoveInventoryItems(D2GameStrc* pGame, D2InventoryStrc* pInventory)
++#endif
+ {
+     if (!pInventory)
+     {
 diff -ruN a/Source/D2Gfx/SRC/Window.cpp b/Source/D2Gfx/SRC/Window.cpp
---- a/Source/D2Gfx/SRC/Window.cpp	2026-12-07 20:55:47.036021187 -0800
-+++ b/Source/D2Gfx/SRC/Window.cpp	2026-12-07 20:55:46.493397691 -0800
+--- a/Source/D2Gfx/SRC/Window.cpp	2026-12-07 21:12:28.576330553 -0800
++++ b/Source/D2Gfx/SRC/Window.cpp	2026-12-07 21:12:27.426675694 -0800
 @@ -301,7 +301,11 @@
  
  extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(D2LargeIntegerStrc* pCount); // 0x006CC25C
@@ -275,8 +676,8 @@ diff -ruN a/Source/D2Gfx/SRC/Window.cpp b/Source/D2Gfx/SRC/Window.cpp
  
  // 0x004F68B0
 diff -ruN a/Source/D2Hell/SRC/Fault.cpp b/Source/D2Hell/SRC/Fault.cpp
---- a/Source/D2Hell/SRC/Fault.cpp	2026-12-07 20:55:47.037932560 -0800
-+++ b/Source/D2Hell/SRC/Fault.cpp	2026-12-07 20:55:45.699159691 -0800
+--- a/Source/D2Hell/SRC/Fault.cpp	2026-12-07 21:12:28.578732827 -0800
++++ b/Source/D2Hell/SRC/Fault.cpp	2026-12-07 21:12:26.694142806 -0800
 @@ -565,12 +565,20 @@
          if (!pCertContext)
              __leave;
@@ -299,8 +700,8 @@ diff -ruN a/Source/D2Hell/SRC/Fault.cpp b/Source/D2Hell/SRC/Fault.cpp
              int nSize = WideCharToMultiByte(0xFDE9, 0, wszName, -1, 0, 0, 0, 0);
              if (nSize > 0)
 diff -ruN a/Source/D2Lang/Unknown_00526490.cpp b/Source/D2Lang/Unknown_00526490.cpp
---- a/Source/D2Lang/Unknown_00526490.cpp	2026-12-07 20:55:46.723038595 -0800
-+++ b/Source/D2Lang/Unknown_00526490.cpp	2026-12-07 20:55:46.496996377 -0800
+--- a/Source/D2Lang/Unknown_00526490.cpp	2026-12-07 21:12:28.221757897 -0800
++++ b/Source/D2Lang/Unknown_00526490.cpp	2026-12-07 21:12:27.431287973 -0800
 @@ -317,7 +317,13 @@
          return;
      }
@@ -342,9 +743,98 @@ diff -ruN a/Source/D2Lang/Unknown_00526490.cpp b/Source/D2Lang/Unknown_00526490.
      }
      while (pFormat->wChar);
  }
+diff -ruN a/Source/D2Launch/Src/CharSel.cpp b/Source/D2Launch/Src/CharSel.cpp
+--- a/Source/D2Launch/Src/CharSel.cpp	2026-12-07 21:12:28.580207530 -0800
++++ b/Source/D2Launch/Src/CharSel.cpp	2026-12-07 21:12:27.875718754 -0800
+@@ -83,8 +83,12 @@
+ #ifdef _WIN64
+ int gnCharEntryCount; // 0x00779DC4   // x64: one variable with the copies at this address (tools/split_globals.py)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gnCharEntryCount; // 0x00779DC4
++#else
+ static int gnCharEntryCount; // 0x00779DC4
+ #endif
++#endif
+ 
+ extern int gdwGlobal_0070CC08; // 0x0070CC08
+ 
+@@ -103,8 +107,12 @@
+ #ifdef _WIN64
+ int gbFlag_00779C6C;             // 0x00779C6C   // x64: one variable with the copies at this address (tools/split_globals.py)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gbFlag_00779C6C;             // 0x00779C6C
++#else
+ static int gbFlag_00779C6C;             // 0x00779C6C
+ #endif
++#endif
+ 
+ extern char gszCharName[]; // 0x00779B68
+ 
+@@ -154,8 +162,12 @@
+ #ifdef _WIN64
+ int gnTopRow; // 0x00779DC8   // x64: one variable with the copies at this address (tools/split_globals.py)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gnTopRow; // 0x00779DC8
++#else
+ static int gnTopRow; // 0x00779DC8
+ #endif
++#endif
+ 
+ 
+ void __fastcall MAINMENUS_ShowText(const Unicode* pText, D2LaunchDoneFn pfnDone); // 0x00433450
+@@ -197,8 +209,12 @@
+ #ifdef _WIN64
+ int gnSelected = -1;                                                                                 // 0x0070CC00   // x64: one variable with the copies at this address (tools/split_globals.py)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gnSelected = -1;                                                                                 // 0x0070CC00
++#else
+ static int gnSelected = -1;                                                                                 // 0x0070CC00
+ #endif
++#endif
+ 
+ #ifdef _WIN64
+ extern D2WinControlStrc *gpCharSelectText; // 0x00779DD4 (x64: the copy in D2Multi/Src/ComCallback.cpp; one variable in 1.14d, tools/split_globals.py)
+@@ -209,8 +225,12 @@
+ #ifdef _WIN64
+ D2WinControlStrc* gpControl_00779DD0;        // 0x00779DD0   // x64: one variable with the copies at this address (tools/split_globals.py)
+ #else
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) D2WinControlStrc* gpControl_00779DD0;        // 0x00779DD0
++#else
+ static D2WinControlStrc* gpControl_00779DD0;        // 0x00779DD0
+ #endif
++#endif
+ 
+ #ifdef _WIN64
+ int gnLastValue;        // 0x00779DCC   // x64: one variable with the copies at this address (tools/split_globals.py)
+@@ -619,12 +639,20 @@
+ 
+ static int CHARSEL_IsNotListedCode(int nValue); // 0x00438030
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gnSelectionB = -999;                                                                             // 0x0070CC08
++#else
+ static int gnSelectionB = -999;                                                                             // 0x0070CC08
++#endif
+ #include "D2ClientDecls.h"
+ 
+ extern int gnCharEntryCount; // 0x00779DC4
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) D2LaunchCharEntryStrc* gpCurrentCharEntry; // 0x00779DC0
++#else
+ static D2LaunchCharEntryStrc* gpCurrentCharEntry; // 0x00779DC0
++#endif
+ 
+ extern unsigned int gdwInverseMasks[]; // 0x006CE2E8
+ 
 diff -ruN a/Source/D2Launch/Src/MainMenus.cpp b/Source/D2Launch/Src/MainMenus.cpp
---- a/Source/D2Launch/Src/MainMenus.cpp	2026-12-07 20:55:47.040978469 -0800
-+++ b/Source/D2Launch/Src/MainMenus.cpp	2026-12-07 20:55:45.737732582 -0800
+--- a/Source/D2Launch/Src/MainMenus.cpp	2026-12-07 21:12:28.581301410 -0800
++++ b/Source/D2Launch/Src/MainMenus.cpp	2026-12-07 21:12:27.932860754 -0800
 @@ -59,7 +59,11 @@
  
  #define _INTSIZEOF(n) ((sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1))
@@ -369,9 +859,21 @@ diff -ruN a/Source/D2Launch/Src/MainMenus.cpp b/Source/D2Launch/Src/MainMenus.cp
  
  struct D2MenuCallbackArgStrc
  {
+@@ -1061,7 +1069,11 @@
+ 
+ D2WinControlStrc* gpControl_00779594; // 0x00779594
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int s_bGatewayFlag_00779954; // 0x00779954
++#else
+ static int s_bGatewayFlag_00779954; // 0x00779954
++#endif
+ 
+ D2WinControlStrc* gpControl_0077933C; // 0x0077933C
+ 
 diff -ruN a/Source/D2Multi/Src/ChatDlg.cpp b/Source/D2Multi/Src/ChatDlg.cpp
---- a/Source/D2Multi/Src/ChatDlg.cpp	2026-12-07 20:55:47.051510120 -0800
-+++ b/Source/D2Multi/Src/ChatDlg.cpp	2026-12-07 20:55:45.697313786 -0800
+--- a/Source/D2Multi/Src/ChatDlg.cpp	2026-12-07 21:12:28.583593066 -0800
++++ b/Source/D2Multi/Src/ChatDlg.cpp	2026-12-07 21:12:27.795812492 -0800
 @@ -336,7 +336,11 @@
  
  D2WinButtonStrc* gapClassButtons[8]; // 0x0077BC98
@@ -384,9 +886,48 @@ diff -ruN a/Source/D2Multi/Src/ChatDlg.cpp b/Source/D2Multi/Src/ChatDlg.cpp
  
  char gszChatBuffer[0x200]; // 0x0077AE40
  
+@@ -516,7 +520,11 @@
+ 
+ unsigned short gwOtherRequestId;                                                                   // 0x0077BBE0
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) D2_INTPTR gnLoopValueOut_0077BC14; // 0x0077BC14
++#else
+ static D2_INTPTR gnLoopValueOut_0077BC14; // 0x0077BC14
++#endif
+ 
+ extern D2_INTPTR gnLoopValueIn_0077BC18;                                                                          // 0x0077BC18
+ 
+@@ -616,7 +624,11 @@
+ 
+ extern D2WinControlStrc* gpWaitText_0077BD9C; // 0x0077BD9C
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int gdwGlobal_0077BBF8; // 0x0077BBF8
++#else
+ static int gdwGlobal_0077BBF8; // 0x0077BBF8
++#endif
+ 
+ D2WinControlStrc* gpNamesButton; // 0x0077BD08
+ 
+diff -ruN a/Source/D2Multi/Src/ComCallback.cpp b/Source/D2Multi/Src/ComCallback.cpp
+--- a/Source/D2Multi/Src/ComCallback.cpp	2026-12-07 21:12:28.584671028 -0800
++++ b/Source/D2Multi/Src/ComCallback.cpp	2026-12-07 21:12:27.940207192 -0800
+@@ -461,7 +461,11 @@
+ 
+ extern D2WinControlStrc* gpChatEdit; // 0x0077BD94
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) D2NamedValueStrc* s_pNamedValues_00798F38; // 0x00798F38
++#else
+ static D2NamedValueStrc* s_pNamedValues_00798F38; // 0x00798F38
++#endif
+ 
+ static int gnChannelEntries; // 0x00798F3C
+ 
 diff -ruN a/Source/Fog/Fog.h b/Source/Fog/Fog.h
---- a/Source/Fog/Fog.h	2026-12-07 20:55:47.057399288 -0800
-+++ b/Source/Fog/Fog.h	2026-12-07 20:55:46.472083260 -0800
+--- a/Source/Fog/Fog.h	2026-12-07 21:12:28.591369462 -0800
++++ b/Source/Fog/Fog.h	2026-12-07 21:12:27.403088293 -0800
 @@ -107,9 +107,17 @@
  // the default of a switch whose every value is a listed case: the compiler is told it cannot be reached
  #define DEFAULT_UNREACHABLE __assume(0)
@@ -406,8 +947,8 @@ diff -ruN a/Source/Fog/Fog.h b/Source/Fog/Fog.h
  #ifndef D2_SIZE_T
  #define D2_SIZE_T unsigned int
 diff -ruN a/Source/Fog/Src/ErrorManager.cpp b/Source/Fog/Src/ErrorManager.cpp
---- a/Source/Fog/Src/ErrorManager.cpp	2026-12-07 20:55:47.058395769 -0800
-+++ b/Source/Fog/Src/ErrorManager.cpp	2026-12-07 20:55:46.484751032 -0800
+--- a/Source/Fog/Src/ErrorManager.cpp	2026-12-07 21:12:28.592730793 -0800
++++ b/Source/Fog/Src/ErrorManager.cpp	2026-12-07 21:12:27.417797650 -0800
 @@ -36,7 +36,11 @@
  #endif
  typedef D2_SIZE_T size_t;
@@ -476,8 +1017,8 @@ diff -ruN a/Source/Fog/Src/ErrorManager.cpp b/Source/Fog/Src/ErrorManager.cpp
  
  extern D2_LONG gnReportBusy;                                                                 // 0x007076B8
 diff -ruN a/Source/Fog/Src/QServer/QServer.cpp b/Source/Fog/Src/QServer/QServer.cpp
---- a/Source/Fog/Src/QServer/QServer.cpp	2026-12-07 20:55:47.059709000 -0800
-+++ b/Source/Fog/Src/QServer/QServer.cpp	2026-12-07 20:55:45.695645663 -0800
+--- a/Source/Fog/Src/QServer/QServer.cpp	2026-12-07 21:12:28.594328188 -0800
++++ b/Source/Fog/Src/QServer/QServer.cpp	2026-12-07 21:12:26.691255731 -0800
 @@ -103,13 +103,29 @@
  
  extern const char gszHack[]; // 0x006FC4A8
@@ -509,8 +1050,8 @@ diff -ruN a/Source/Fog/Src/QServer/QServer.cpp b/Source/Fog/Src/QServer/QServer.
  static int gnGlobal_00989C28; // 0x00989C28
  
 diff -ruN a/Source/Fog/Src/Safesock.cpp b/Source/Fog/Src/Safesock.cpp
---- a/Source/Fog/Src/Safesock.cpp	2026-12-07 20:55:47.060437625 -0800
-+++ b/Source/Fog/Src/Safesock.cpp	2026-12-07 20:55:46.478756615 -0800
+--- a/Source/Fog/Src/Safesock.cpp	2026-12-07 21:12:28.595581469 -0800
++++ b/Source/Fog/Src/Safesock.cpp	2026-12-07 21:12:27.410988011 -0800
 @@ -83,11 +83,19 @@
  #endif
  typedef D2_SIZE_T size_t;
@@ -532,8 +1073,8 @@ diff -ruN a/Source/Fog/Src/Safesock.cpp b/Source/Fog/Src/Safesock.cpp
  #define ARRAY_SIZE(a) (sizeof(a) / sizeof(a[0]))
  
 diff -ruN a/Source/Fog/Src/System/system.cpp b/Source/Fog/Src/System/system.cpp
---- a/Source/Fog/Src/System/system.cpp	2026-12-07 20:55:47.060648840 -0800
-+++ b/Source/Fog/Src/System/system.cpp	2026-12-07 20:55:45.698631811 -0800
+--- a/Source/Fog/Src/System/system.cpp	2026-12-07 21:12:28.595907072 -0800
++++ b/Source/Fog/Src/System/system.cpp	2026-12-07 21:12:26.693781281 -0800
 @@ -117,7 +117,11 @@
  {
      __int64* pDest64 = static_cast<__int64*>(pDest);
@@ -547,8 +1088,8 @@ diff -ruN a/Source/Fog/Src/System/system.cpp b/Source/Fog/Src/System/system.cpp
  #endif
  
 diff -ruN a/Source/Fog/Unknown_00401070.cpp b/Source/Fog/Unknown_00401070.cpp
---- a/Source/Fog/Unknown_00401070.cpp	2026-12-07 20:55:47.061001588 -0800
-+++ b/Source/Fog/Unknown_00401070.cpp	2026-12-07 20:55:46.473289297 -0800
+--- a/Source/Fog/Unknown_00401070.cpp	2026-12-07 21:12:28.596354127 -0800
++++ b/Source/Fog/Unknown_00401070.cpp	2026-12-07 21:12:27.404714741 -0800
 @@ -9,11 +9,19 @@
  extern "C" int __cdecl fclose(_iobuf* pFile);                                                               // 0x00681FDC
  
@@ -569,9 +1110,77 @@ diff -ruN a/Source/Fog/Unknown_00401070.cpp b/Source/Fog/Unknown_00401070.cpp
  
  extern "C" int __cdecl vfprintf(_iobuf* pFile, const char* szFormat, va_list args);                         // 0x00685637
  
+diff -ruN a/Source/Fog/Unknown_00402820.cpp b/Source/Fog/Unknown_00402820.cpp
+--- a/Source/Fog/Unknown_00402820.cpp	2026-12-07 21:12:28.597595880 -0800
++++ b/Source/Fog/Unknown_00402820.cpp	2026-12-07 21:12:27.471229686 -0800
+@@ -152,8 +152,16 @@
+ extern "C" void* __cdecl memset(void* pDst, int nValue, size_t nSize);
+ BOOLEAN __stdcall AUTOMAP_IsDebugDirectorySizeValid(unsigned int nValue);
+ static bool __stdcall ERRORMANAGER_ReadImageInfo(D2CrashModuleStrc* pModule, const D2ImageDosHeaderStrc* pImage); // 0x004049A0
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) bool ERRORMANAGER_ReadNb10(D2CrashModuleStrc* pModule, const D2CvNb10Strc* pCv); // 0x00404F80
++#else
+ static bool ERRORMANAGER_ReadNb10(D2CrashModuleStrc* pModule, const D2CvNb10Strc* pCv); // 0x00404F80
++#endif
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) bool ERRORMANAGER_ReadRsds(const D2CvRsdsStrc* pCv, D2CrashModuleStrc* pModule); // 0x00404FF0
++#else
+ static bool ERRORMANAGER_ReadRsds(const D2CvRsdsStrc* pCv, D2CrashModuleStrc* pModule); // 0x00404FF0
++#endif
+ 
+ D2CriticalSectionStrc gtSymbolLock; // 0x0098A6F0
+ 
+@@ -682,7 +690,11 @@
+ }
+ 
+ // 0x00404730
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) int ERRORMANAGER_GetImageKind(const D2ImageOptionalHeaderStrc* pHeader)
++#else
+ static int ERRORMANAGER_GetImageKind(const D2ImageOptionalHeaderStrc* pHeader)
++#endif
+ {
+     if (pHeader->Magic == 0x10B)
+     {
+@@ -696,7 +708,11 @@
+ }
+ 
+ // 0x00404760
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) bool ERRORMANAGER_IsDosHeaderValid(const D2ImageDosHeaderStrc* pImage)
++#else
+ static bool ERRORMANAGER_IsDosHeaderValid(const D2ImageDosHeaderStrc* pImage)
++#endif
+ {
+     if (IsBadReadPtr(pImage, 0x40))
+     {
+@@ -735,7 +751,11 @@
+     return true;
+ }
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) bool ERRORMANAGER_GetDebugDirectory(D2_ULONG* pSize, D2_ULONG* pRva, const D2ImageOptionalHeaderStrc* pHeader)
++#else
+ static bool ERRORMANAGER_GetDebugDirectory(D2_ULONG* pSize, D2_ULONG* pRva, const D2ImageOptionalHeaderStrc* pHeader)
++#endif
+ {
+     const int nKind = ERRORMANAGER_GetImageKind(pHeader);
+     if (!nKind)
+@@ -812,7 +832,11 @@
+ }
+ 
+ // 0x00404900
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) bool __stdcall ERRORMANAGER_FindCodeView(const D2ImageDosHeaderStrc* pImage, const D2ImageDebugDirStrc* pDirs, D2CrashModuleStrc* pModule, D2_ULONG nSize)
++#else
+ static bool __stdcall ERRORMANAGER_FindCodeView(const D2ImageDosHeaderStrc* pImage, const D2ImageDebugDirStrc* pDirs, D2CrashModuleStrc* pModule, D2_ULONG nSize)
++#endif
+ {
+     const unsigned int nCount = nSize / sizeof(D2ImageDebugDirStrc);
+     for (unsigned int i = 0; i < nCount; i++)
 diff -ruN a/Source/Fog/Unknown_00404100.cpp b/Source/Fog/Unknown_00404100.cpp
---- a/Source/Fog/Unknown_00404100.cpp	2026-12-07 20:55:47.062460662 -0800
-+++ b/Source/Fog/Unknown_00404100.cpp	2026-12-07 20:55:46.472851334 -0800
+--- a/Source/Fog/Unknown_00404100.cpp	2026-12-07 21:12:28.598095999 -0800
++++ b/Source/Fog/Unknown_00404100.cpp	2026-12-07 21:12:27.404075297 -0800
 @@ -2,7 +2,11 @@
  #define D2_SIZE_T unsigned int
  #endif
@@ -600,9 +1209,24 @@ diff -ruN a/Source/Fog/Unknown_00404100.cpp b/Source/Fog/Unknown_00404100.cpp
  }
  
  const char* sub_M123_Emit_004046E0(const char* szPath)
+diff -ruN a/Source/Fog/Unknown_004047D0.cpp b/Source/Fog/Unknown_004047D0.cpp
+--- a/Source/Fog/Unknown_004047D0.cpp	2026-12-07 21:12:28.598415267 -0800
++++ b/Source/Fog/Unknown_004047D0.cpp	2026-12-07 21:12:27.458714869 -0800
+@@ -67,7 +67,11 @@
+     return (!tDir.VirtualAddress && !tDir.Size) || (tDir.VirtualAddress && AUTOMAP_IsDebugDirectorySizeValid(*pSize));
+ }
+ 
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) bool ERRORMANAGER_GetDebugDirectory(const D2ImageOptionalHeaderStrc* pHeader, D2_ULONG* pRva, D2_ULONG* pSize); // 0x004047D0
++#else
+ static bool ERRORMANAGER_GetDebugDirectory(const D2ImageOptionalHeaderStrc* pHeader, D2_ULONG* pRva, D2_ULONG* pSize); // 0x004047D0
++#endif
+ // 0x004047D0
+ static bool ERRORMANAGER_GetDebugDirectory(const D2ImageOptionalHeaderStrc* pHeader, D2_ULONG* pRva, D2_ULONG* pSize)
+ {
 diff -ruN a/Source/Include/stplhash.h b/Source/Include/stplhash.h
---- a/Source/Include/stplhash.h	2026-12-07 20:55:46.769785551 -0800
-+++ b/Source/Include/stplhash.h	2026-12-07 20:55:45.699847409 -0800
+--- a/Source/Include/stplhash.h	2026-12-07 21:12:28.263074959 -0800
++++ b/Source/Include/stplhash.h	2026-12-07 21:12:26.694728997 -0800
 @@ -36,6 +36,9 @@
      TSLink<T> m_linktoslot;                                 // 0x04
      TSLink<T> m_linktofull;                                 // 0x0C
@@ -614,8 +1238,8 @@ diff -ruN a/Source/Include/stplhash.h b/Source/Include/stplhash.h
      TSHashObject()
      {
 diff -ruN a/Source/Runtime/runtime2005.cpp b/Source/Runtime/runtime2005.cpp
---- a/Source/Runtime/runtime2005.cpp	2026-12-07 20:55:47.070530866 -0800
-+++ b/Source/Runtime/runtime2005.cpp	2026-12-07 20:55:45.699608353 -0800
+--- a/Source/Runtime/runtime2005.cpp	2026-12-07 21:12:28.609060742 -0800
++++ b/Source/Runtime/runtime2005.cpp	2026-12-07 21:12:26.694517172 -0800
 @@ -11,6 +11,13 @@
  //     ... past ULONG_MAX) gives 1, VS 2022 gives ULONG_MAX).
  //   - printf's floating-point formats: VS 2022 rounds exactly and writes two-digit exponents; the UCRT's legacy
@@ -662,7 +1286,7 @@ diff -ruN a/Source/Runtime/runtime2005.cpp b/Source/Runtime/runtime2005.cpp
  extern "C" D2_LONG __cdecl Iblis2005_strtol(const char* szIn, char** pEnd, int nBase)
 diff -ruN a/Source/Runtime/runtime2005_c.c b/Source/Runtime/runtime2005_c.c
 --- a/Source/Runtime/runtime2005_c.c	2026-12-07 15:04:12.640617453 -0800
-+++ b/Source/Runtime/runtime2005_c.c	2026-12-07 20:55:45.699674439 -0800
++++ b/Source/Runtime/runtime2005_c.c	2026-12-07 21:12:26.694592957 -0800
 @@ -1,3 +1,4 @@
 +#ifndef __linux__   /* Linux build: the UCRT's printf options; glibc's printf is L4's question (docs/LINUX.md) */
  /* Engine-only: runtime2005.cpp's printf options for the C translation units (zlib and the other C files keep
@@ -674,8 +1298,8 @@ diff -ruN a/Source/Runtime/runtime2005_c.c b/Source/Runtime/runtime2005_c.c
  __declspec(allocate(".CRT$XIU")) static int(__cdecl* const gpfnSetLegacyPrintf)(void) = SetLegacyPrintf;
 +#endif
 diff -ruN a/Source/Storm/SOURCE/SBMP.CPP b/Source/Storm/SOURCE/SBMP.CPP
---- a/Source/Storm/SOURCE/SBMP.CPP	2026-12-07 20:55:47.071244645 -0800
-+++ b/Source/Storm/SOURCE/SBMP.CPP	2026-12-07 20:55:46.494543981 -0800
+--- a/Source/Storm/SOURCE/SBMP.CPP	2026-12-07 21:12:28.609833793 -0800
++++ b/Source/Storm/SOURCE/SBMP.CPP	2026-12-07 21:12:27.427960465 -0800
 @@ -212,11 +212,23 @@
  
  extern "C" int __cdecl _stricmp(const char*, const char*); // 0x006841E9
@@ -700,9 +1324,51 @@ diff -ruN a/Source/Storm/SOURCE/SBMP.CPP b/Source/Storm/SOURCE/SBMP.CPP
  
  struct D2TgaSourceColorStrc
  {
+diff -ruN a/Source/Storm/SOURCE/SBig.cpp b/Source/Storm/SOURCE/SBig.cpp
+--- a/Source/Storm/SOURCE/SBig.cpp	2026-12-07 21:12:28.124021702 -0800
++++ b/Source/Storm/SOURCE/SBig.cpp	2026-12-07 21:12:27.498217594 -0800
+@@ -490,7 +490,11 @@
+ }
+ 
+ // 0x00422C60
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) void SetOne(BigBuffer& a)
++#else
+ static void SetOne(BigBuffer& a)
++#endif
+ {
+     a.SetCount(1);
+     a.GrowToFit(0);
+@@ -498,7 +502,11 @@
+ }
+ 
+ // 0x00422CC0
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) void SetZero(BigBuffer& a)
++#else
+ static void SetZero(BigBuffer& a)
++#endif
+ {
+     a.SetCount(0);
+ }
+diff -ruN a/Source/Storm/SOURCE/SBig_00423100.cpp b/Source/Storm/SOURCE/SBig_00423100.cpp
+--- a/Source/Storm/SOURCE/SBig_00423100.cpp	2026-12-07 15:04:12.641119454 -0800
++++ b/Source/Storm/SOURCE/SBig_00423100.cpp	2026-12-07 21:12:27.498688044 -0800
+@@ -99,7 +99,11 @@
+ }
+ 
+ // 0x00423100
++#ifdef __linux__   // Linux build: another piece refers to it by name; Clang would drop it (docs/LINUX.md)
++static __attribute__((used)) void __stdcall Sub(BigBuffer& a, const BigBuffer& b, const BigBuffer& c)
++#else
+ static void __stdcall Sub(BigBuffer& a, const BigBuffer& b, const BigBuffer& c)
++#endif
+ {
+     unsigned __int64 nBorrow = 0;
+     unsigned int i = 0;
 diff -ruN a/Source/Storm/SOURCE/SERR.CPP b/Source/Storm/SOURCE/SERR.CPP
---- a/Source/Storm/SOURCE/SERR.CPP	2026-12-07 20:55:47.072401637 -0800
-+++ b/Source/Storm/SOURCE/SERR.CPP	2026-12-07 20:55:46.496585600 -0800
+--- a/Source/Storm/SOURCE/SERR.CPP	2026-12-07 21:12:28.611137183 -0800
++++ b/Source/Storm/SOURCE/SERR.CPP	2026-12-07 21:12:27.430692823 -0800
 @@ -64,9 +64,21 @@
  extern "C" const char gszStringFormat[]; // 0x006FFC58
  extern "C" const char* const gpszMessageFallback_006CF2F4[12]; // 0x006CF2F4
@@ -754,8 +1420,8 @@ diff -ruN a/Source/Storm/SOURCE/SERR.CPP b/Source/Storm/SOURCE/SERR.CPP
      ExitProcess(1);
  }
 diff -ruN a/Source/Storm/SOURCE/SSTR.CPP b/Source/Storm/SOURCE/SSTR.CPP
---- a/Source/Storm/SOURCE/SSTR.CPP	2026-12-07 20:55:46.664978378 -0800
-+++ b/Source/Storm/SOURCE/SSTR.CPP	2026-12-07 20:55:45.951963155 -0800
+--- a/Source/Storm/SOURCE/SSTR.CPP	2026-12-07 21:12:28.168556784 -0800
++++ b/Source/Storm/SOURCE/SSTR.CPP	2026-12-07 21:12:26.861417696 -0800
 @@ -404,7 +404,11 @@
  #endif
  typedef D2_SIZE_T size_t;
@@ -785,8 +1451,8 @@ diff -ruN a/Source/Storm/SOURCE/SSTR.CPP b/Source/Storm/SOURCE/SSTR.CPP
  
  // 0x00413A80
 diff -ruN a/Source/Storm/SOURCE/SSignature.cpp b/Source/Storm/SOURCE/SSignature.cpp
---- a/Source/Storm/SOURCE/SSignature.cpp	2026-12-07 20:55:46.626561731 -0800
-+++ b/Source/Storm/SOURCE/SSignature.cpp	2026-12-07 20:55:45.699390366 -0800
+--- a/Source/Storm/SOURCE/SSignature.cpp	2026-12-07 21:12:28.126262152 -0800
++++ b/Source/Storm/SOURCE/SSignature.cpp	2026-12-07 21:12:26.694342337 -0800
 @@ -18,7 +18,9 @@
  struct BigStack;
  
@@ -798,8 +1464,8 @@ diff -ruN a/Source/Storm/SOURCE/SSignature.cpp b/Source/Storm/SOURCE/SSignature.
  extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
  
 diff -ruN a/Source/Storm/SOURCE/SUNI.CPP b/Source/Storm/SOURCE/SUNI.CPP
---- a/Source/Storm/SOURCE/SUNI.CPP	2026-12-07 20:55:46.665244433 -0800
-+++ b/Source/Storm/SOURCE/SUNI.CPP	2026-12-07 20:55:46.495707431 -0800
+--- a/Source/Storm/SOURCE/SUNI.CPP	2026-12-07 21:12:28.168887933 -0800
++++ b/Source/Storm/SOURCE/SUNI.CPP	2026-12-07 21:12:27.429383626 -0800
 @@ -3,8 +3,16 @@
  #endif
  #include "Storm.h"
@@ -818,8 +1484,8 @@ diff -ruN a/Source/Storm/SOURCE/SUNI.CPP b/Source/Storm/SOURCE/SUNI.CPP
  
  // 0x006C7030
 diff -ruN a/Source/Storm/Storm.h b/Source/Storm/Storm.h
---- a/Source/Storm/Storm.h	2026-12-07 20:55:47.074940863 -0800
-+++ b/Source/Storm/Storm.h	2026-12-07 20:55:46.496011261 -0800
+--- a/Source/Storm/Storm.h	2026-12-07 21:12:28.614604911 -0800
++++ b/Source/Storm/Storm.h	2026-12-07 21:12:27.429881344 -0800
 @@ -105,11 +105,27 @@
  extern const char gszEmptyString[]; // 0x006CC837
  extern const char gszSBmpSource[]; // 0x006FCC58
