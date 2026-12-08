@@ -150,7 +150,7 @@ def layout(objdir, out):
     for o in objs:
         own = {plain(n): va for n, va in va_src.get('Source/' + o[:-2].replace('__', '/'), {}).items()}
         for line in run(['llvm-objdump', '-t', os.path.join(objdir, o)]).split('\n'):
-            m = re.match(r'[0-9a-f]+ (.)\s+O (\.(?:rodata|data|bss)\.\S+)\s+[0-9a-f]+ (\S+)$', line)
+            m = re.match(r'[0-9a-f]+ (.)\s+O (\.(?:rodata|data|bss)\.\S+)\s+[0-9a-f]+ (?:\.hidden )?(\S+)$', line)
             if not m:
                 continue
             sec, sym = m.group(2), m.group(3)
@@ -367,6 +367,12 @@ def lists(objdir, out, phase):
         w = line.split()
         if len(w) >= 3:
             runtime.add(w[2].split('@')[0])
+    # and the static libraries linked beside the objects (LINUX_LINK_LIBS: SDL 3)
+    for lib in os.environ.get('LINUX_LINK_LIBS', '').split():
+        for line in run(['llvm-nm', '--defined-only', '--extern-only', lib]).split('\n'):
+            w = line.split()
+            if len(w) >= 3:
+                runtime.add(w[2])
     unreachable = sorted(n for n in undef if n not in defs and n not in bound and n not in runtime
                          and n not in ('__dso_handle', 'atexit', '_GLOBAL_OFFSET_TABLE_'))
     for n in unreachable:
