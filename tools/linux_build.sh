@@ -1,8 +1,9 @@
 #!/bin/bash
 # Builds the Linux program (docs/LINUX.md): the game source compiled for Linux with Clang, the Linux build's Win32
-# library, and the link with the Windows link's lists carried over (tools/linux_link.py).
+# library, and the link with the Windows link's lists carried over (tools/linux_link.py); and the replay runner
+# (docs/X64_REPLAY.md), linked as the program is, with the replay cases' main in place of the game's start.
 #
-#     tools/linux_build.sh [OUT]          (default build-linux; the program is OUT/Game)
+#     tools/linux_build.sh [OUT]          (default build-linux; the programs are OUT/Game and OUT/replay_engine)
 #
 # Run tools/x64_apply.py first. Needs clang (18 or later), lld and the LLVM binary tools (llvm-nm, llvm-objcopy,
 # llvm-undname, llvm-cxxfilt), and Python 3. Set JOBS for the number of compilers run at once.
@@ -26,7 +27,7 @@ mkdir -p "$OBJ"
 
 # The 2005 code's needs: Microsoft's extensions, 2-byte wchar_t, the patch layer's widths (long 32 bits), the
 # aliasing and overflow MSVC allows.
-COMMON=(-c -O1 -fno-strict-aliasing -fwrapv -fno-delete-null-pointer-checks -fPIC -target x86_64-linux-gnu
+COMMON=(-c ${OPT:--O1} -fno-strict-aliasing -fwrapv -fno-delete-null-pointer-checks -fno-pic -fdata-sections -target x86_64-linux-gnu
         -fms-extensions -fdeclspec -fshort-wchar -w
         "-DD2_SIZE_T=unsigned long" "-DD2_INTPTR=long long" "-DD2_UINTPTR=unsigned long long"
         "-DD2_LONGPTR=long long" "-DD2_ULONGPTR=unsigned long long" -DD2_MEM_LAYOUT_CHECK_FAIL=1
@@ -42,8 +43,13 @@ compile_one() {
   # Runtime/ and Storm/pklib/ are the engine's own modern code over the C library, whose headers need GNU mode;
   # pklib doesn't take the 2005 runtime's renames either
   case "$rel" in Runtime/*) MSC=(); COMPAT=();; Storm/pklib/*) MSC=(); COMPAT=(); FORCE=();; esac
-  clang "${L[@]}" "${COMMON[@]}" "${MSC[@]}" -o "$o" -I"$(dirname "$f")" -I"$T/$m" -I"$T/Include" -I"$T/.." \
-    "${FORCE[@]}" -I"$LINUX/include" "${COMPAT[@]}" "$f"
+  # Through the IR: the front end's module (-O0, no optnone), the global arrays given their natural alignment
+  # (tools/linux_align.py: MSVC's placement), then the optimiser and code generator with the build's options.
+  clang "${L[@]}" "${COMMON[@]}" "${MSC[@]}" -O0 -Xclang -disable-O0-optnone -S -emit-llvm -o "$o.ll" \
+    -I"$(dirname "$f")" -I"$T/$m" -I"$T/Include" -I"$T/.." "${FORCE[@]}" -I"$LINUX/include" "${COMPAT[@]}" "$f"
+  python3 "$ROOT/tools/linux_align.py" "$o.ll" "$o.fixed.ll"
+  clang -c ${OPT:--O1} -fno-pic -fdata-sections -target x86_64-linux-gnu -w -o "$o" "$o.fixed.ll"
+  rm -f "$o.ll" "$o.fixed.ll"
 }
 export -f compile_one
 echo "compiling $(wc -l < "$OUT/sources.txt") game files ($JOBS at once)"
@@ -56,8 +62,20 @@ rm -f "$OBJ"/__* 2>/dev/null || true
 
 # The Win32 library and the engine's platform code: modern C++ over the C library
 for f in "$LINUX"/win32/*.cpp "$ROOT/engine/platform/Settings.cpp"; do
-  clang++ -std=c++17 -c -O1 -fPIC -fshort-wchar -I"$LINUX/include" -o "$OBJ/w_$(basename "${f%.cpp}").o" "$f"
+  clang++ -std=c++17 -c -O1 -fno-pic -fshort-wchar -I"$LINUX/include" -o "$OBJ/w_$(basename "${f%.cpp}").o" "$f"
 done
+mv "$OBJ/w_entry.o" "$OUT/entry.o"   # the program's main, not the replay runner's
+
+# The replay runner's own files (game headers and the C library: GNU mode, without the 2005 runtime's renames,
+# which only the game's files take on Linux)
+REPLAY=$OUT/replay
+mkdir -p "$REPLAY"
+eval "COMMON=($COMMON_FLAGS)"
+for f in engine cases; do
+  clang -x c++ -std=gnu++14 -Wno-c++11-narrowing "${COMMON[@]}" -D_stricmp=strcasecmp -o "$REPLAY/$f.o" \
+    -I"$T/Include" -I"$T/.." -I"$LINUX/include" "$ROOT/tools/replay/$f.cpp"
+done
+clang++ -c -O1 -fno-pic -o "$REPLAY/engine_crash_linux.o" "$ROOT/tools/replay/engine_crash_linux.cpp"
 
 # The lists, the copies only return types told apart, the C library thunks, the link
 mkdir -p "$OUT/lists"
@@ -65,6 +83,9 @@ python3 "$ROOT/tools/linux_link.py" "$OBJ" "$OUT/lists"
 sh "$OUT/lists/objcopy.sh"
 python3 "$ROOT/tools/linux_link.py" --fold "$OBJ" "$OUT/lists"
 sh "$OUT/lists/objcopy_fold.sh"
+sh "$OUT/lists/objcopy_layout.sh"
 clang -c -o "$OBJ/zz_thunks.o" "$OUT/lists/thunks.s"
-clang++ -fuse-ld=lld -o "$OUT/Game" "$OBJ"/*.o $(sed 's/^/-Wl,/' "$OUT/lists/link.args") -lpthread
-echo "linked $OUT/Game ($(grep -c '^unreachable' "$OUT/lists/report.txt" || true) names bound to iblis_unreachable_linux: $OUT/lists/report.txt)"
+LINKARGS="$(sed 's/^/-Wl,/' "$OUT/lists/link.args") -no-pie -Wl,-T,$OUT/lists/layout.ld"
+clang++ -fuse-ld=lld -o "$OUT/Game" "$OBJ"/*.o "$OUT/entry.o" $LINKARGS -lpthread
+clang++ -fuse-ld=lld -o "$OUT/replay_engine" "$OBJ"/*.o "$REPLAY"/*.o $LINKARGS -lpthread
+echo "linked $OUT/Game and $OUT/replay_engine ($(grep -c '^unreachable' "$OUT/lists/report.txt" || true) names bound to iblis_unreachable_linux: $OUT/lists/report.txt)"

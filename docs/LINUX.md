@@ -24,7 +24,7 @@ replay cases against stock 1.14d stay the judge, and saves and packets keep thei
 | L1 | `long` widths (0060) and the compile check (`tools/linux_compile.sh`) | The Windows builds unchanged (all replay cases identical); on Linux the size checks of saves, packets and Win32 records hold |
 | L2 | Every module compiles for Linux | `tools/linux_compile.sh` with no errors |
 | L3 | The Win32 library for Linux; the program links (`tools/linux_build.sh`) | A Linux `Game` links with no unresolved symbol |
-| L4 | The replay cases run natively on Linux | All replay cases identical against stock 1.14d's outputs |
+| L4 | The replay cases run natively on Linux (`tools/linux_replay.sh`) | All replay cases identical against stock 1.14d's outputs |
 | L5 | The game server headless on Linux (`-server`, no video or sound) | Iblis Engine's realm games hosted on Linux, Windows clients playing |
 | L6 | The client on Linux (SDL video, audio, input) | A Linux client plays with Windows clients, TCP/IP and on a realm; saves identical across platforms |
 
@@ -62,7 +62,7 @@ compile the same code.
   glibc equivalent: whether any replay case prints a float the Linux build formats differently is L4's question.
 
 L3 (`tools/linux_build.sh`, `tools/linux_link.py`, `engine/platform/linux/win32/`): **the Linux program links**
-(`build-linux/Game`, 6.7 MB) and starts: under a desktop-less session it gets as far as D2Hell's fault dialog (its
+(`build-linux/Game`) and starts: under a desktop-less session it gets as far as D2Hell's fault dialog (its
 window can't open until L6). Building takes about a minute on two cores.
 
 - **The link lists** (`tools/linux_link.py`): the Windows link's lists (x64/link: comdat_any.txt, link_aliases.cpp,
@@ -110,7 +110,41 @@ window can't open until L6). Building takes about a minute on two cores.
     machine without them would (L6); the registry is empty; the shell's folders are the user's home and XDG data
     folder.
 
-For L4, beyond the replay runner itself: where the C library's results may differ from Microsoft's 2005 runtime
-for the same call. `qsort` orders equal elements its own way; the math functions (`sin`, `cos`, `pow`, `log`,
-`sqrt`) may differ in the last bit; printf rounds halfway cases exactly where 2005 didn't. The replay cases say which
-matter. And the audit of other base classes with tail padding (see L2's layout note).
+L4 (`tools/linux_build.sh`'s `replay_engine`, `tools/linux_replay.sh`): **every replay case is identical
+against stock 1.14d, natively on Linux.**
+
+| Case | Lines | Result |
+|---|---|---|
+| `rng` | 2,169 | identical |
+| `bitbuf` | 1,993 | identical |
+| `startup` | 4,163 | identical |
+| `sfile` | 938 | identical |
+| `tables` | 1,094 | identical |
+| `drlg` | 174,393 | identical |
+| `sysinfo` | 2 | identical |
+| `drops` | 11,578 | identical |
+| `save` | 1,416 | identical |
+| `movement` | 3,332 | identical |
+| `combat` | 6,082 | identical |
+| `skills` | 5,434 | identical |
+| `roundtrip` | 465 | identical |
+| `video` | 66 | identical |
+
+The stock outputs are the 32-bit oracle's (tools/x64_replay.sh under Wine: it runs the player's own Game.exe). What
+the cases found:
+
+- **1.14d's data order.** Some of 1.14d's code reads a table past its start into the global before it
+  (`DRLGOUTDOORS_GetBorderLevelPrestId` reads `gaBorderIndices[-3]`). The Windows link lays the globals out in 1.14d's
+  order (link_layout.txt); so now does the Linux one (`linux_link.py`'s layout step: each global, compiled into its
+  own section with `-fdata-sections`, renamed after its 1.14d address, and `layout.ld` places them in address order:
+  4,494 globals). The program is linked at a fixed address (`-fno-pic`, `-no-pie`).
+- **Array alignment.** Clang aligns every global array of 16 bytes or more to 16 (on Windows too); MSVC only as its
+  elements need. The padding moved `gaBorderIndices` 8 bytes from its neighbour, and map generation diverged in the
+  Blood Moor. Each game file now goes through its IR (`tools/linux_align.py`): the front end's module, every array
+  global given its element's alignment (and the module's references to it that said 16), then the optimiser. The
+  generated code uses unaligned SSE moves on them, as it must.
+- **The install path.** With the registry empty, the game finds `d2exp.mpq` beside the program or in its current
+  folder (FOG_IsExpansion); the runner starts in the game's folder.
+
+Not yet compared, as no case reaches them: the C library's `qsort` (it orders equal elements its own way), the math
+functions (`sin`, `cos`, `pow`, `log`, `sqrt` can differ in the last bit), printf's rounding of halfway cases.
