@@ -148,11 +148,10 @@ BOOL StretchBlt(HDC, int, int, int, int, HDC, int, int, int, int, DWORD) { retur
 BOOL GdiFlush(void) { return TRUE; }
 DWORD GdiSetBatchLimit(DWORD) { return 1; }
 
-// ---- DirectDraw, DirectSound, the movie libraries (L6) -----------------------------------------------------------------
+// ---- DirectDraw, the movie libraries (DirectSound is dsound.cpp's) -----------------------------------------------------
 
 long DirectDrawCreate(void*, void** pp, void*) { if (pp) *pp = nullptr; return E_FAIL; }
 long DirectDrawEnumerateA(void*, void*) { return E_FAIL; }
-long DirectSoundCreate(const void*, void** pp, void*) { if (pp) *pp = nullptr; return E_FAIL; }
 long DirectSoundEnumerateA(void*, void*) { return E_FAIL; }
 void* BinkOpen(const char*, unsigned) { return nullptr; }
 void BinkClose(void*) {}

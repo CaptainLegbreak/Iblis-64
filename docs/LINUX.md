@@ -213,3 +213,20 @@ Rogue Encampment, the inventory, the Escape menu, and Save and Exit, which write
   there.
 - `tools/linux_build.sh` keeps the game's objects in `OUT/game`; `REUSE=1` takes them from there, for work on the
   Linux build's own files.
+
+L6, second step (sound): **the game plays its sound on Linux**: DirectSound over SDL 3's audio (`win32/dsound.cpp`),
+for D2Sound's samples and streams and Storm's stream player.
+
+- `DirectSoundCreate` opens SDL's default output (stereo floats at 44.1 kHz). Each secondary buffer holds the game's
+  PCM (8 or 16 bits, mono or stereo, at its own rate). It is written through `Lock`/`Unlock` and played from its
+  play cursor, once or looping. The write cursor runs 15 ms ahead, as a sound card's does.
+- SDL's audio thread mixes the playing buffers, each at its frequency, with its volume and pan (DirectSound's
+  hundredths of a decibel). `DuplicateSoundBuffer` shares the sound's data.
+- The interfaces are the game's own (D2DirectSound.h): COM's virtual function tables, in their order, which a
+  class with only virtual functions has on Linux as on Windows.
+- No 3D buffers or EAX: `QueryInterface` refuses them, as on a card without them.
+- Without an audio device, `DirectSoundCreate` fails and the game runs silent, as 1.14d does then.
+- Checked with SDL's disk output (`SDL_AUDIO_DRIVER=disk`): the main menu's music is written out at the levels
+  a mix of the game's 22 kHz stereo music gives (tonal: zero crossings 3% of samples, neighbour correlation 0.99),
+  and in a game the town's sounds follow. Cinematics are still skipped (the Bink library is Windows'), as 1.14d
+  does with `-w`.
