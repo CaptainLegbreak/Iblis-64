@@ -32,7 +32,7 @@ replay cases against stock 1.14d stay the judge, and saves and packets keep thei
 
 L1 (0060): 3,189 types in 250 files; every save, packet and Win32-record size check holds on Linux.
 
-L2 (0061-linux-compile, `engine/platform/linux/`): every one of the 489 files compiles for Linux
+L2 (0061-linux-compile, `engine/platform/linux/`): every one of the 512 game source files compiles for Linux
 (`tools/linux_compile.sh`). Each change is the Linux build's alone (`#ifdef __linux__`); the Windows builds
 compile the same code.
 
@@ -55,6 +55,8 @@ compile the same code.
 - **Linkage and definitions MSVC accepts:** a variable redeclared with another language linkage keeps its first;
   a `static` definition before the initialised `extern` one is one variable; constant offsets through
   `__builtin_offsetof`; a string literal passed as `void*`; Clang's own `_alloca`.
+- **`Runtime/`** (the engine's own code over the C library) compiles in GNU mode, without `-fms-compatibility`,
+  which glibc's headers need (Clang defines no `__GNUC__` under it).
 - **The 2005 runtime:** `runtime2005.cpp` takes the renames back before its C library headers and uses 2005's
   32-bit `LONG_MAX`/`ULONG_MAX`. The UCRT's legacy printf options (2005's rounding, three-digit exponents) have no
   glibc equivalent: whether any replay case prints a float the Linux build formats differently is L4's question.
