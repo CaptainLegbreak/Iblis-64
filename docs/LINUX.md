@@ -189,6 +189,10 @@ Rogue Encampment, the inventory, the Escape menu, and Save and Exit, which write
 
   `GetKeyState`, `GetAsyncKeyState` and the cursor calls read SDL's state. A window's size is its client area's.
   `EnumThreadWindows` lists the windows a thread made (Iblis Engine's Mods screen closes them before restarting).
+  `SendInput` (Iblis Engine's controller) queues the messages the mouse and keyboard would give the active window
+  (`GetActiveWindow`: the window with the keyboard's focus): button presses at the cursor, keys with their scan code
+  (`MapVirtualKeyA`), Alt as a system key, and `KEYEVENTF_UNICODE` characters as `WM_CHAR`; a key or button held
+  this way counts as down for `GetKeyState` until released. `GetCursorPos` and `SetCursorPos` are SDL's global mouse.
 - **The picture** is the GDI renderer's, presented by `engine/platform/SdlVideo.cpp` (`-sdl`, the default), as on
   Windows. On Linux it presents into the game's own SDL window instead of wrapping an `HWND`. GDI is what that path
   needs: the frame's DIB section is real memory, and DCs, palettes and fonts are tokens.
