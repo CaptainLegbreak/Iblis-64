@@ -298,6 +298,22 @@ typedef struct tagCREATESTRUCTA
 #define WM_XBUTTONUP 0x020C
 #define WM_XBUTTONDBLCLK 0x020D
 #define MK_LBUTTON 0x0001
+// SendInput's records, at Windows x64's layout (the engine's controller, engine/platform/Gamepad.cpp)
+typedef struct tagMOUSEINPUT { LONG dx, dy; DWORD mouseData, dwFlags, time; ULONG_PTR dwExtraInfo; } MOUSEINPUT;
+typedef struct tagKEYBDINPUT { WORD wVk, wScan; DWORD dwFlags, time; ULONG_PTR dwExtraInfo; } KEYBDINPUT;
+typedef struct tagHARDWAREINPUT { DWORD uMsg; WORD wParamL, wParamH; } HARDWAREINPUT;
+typedef struct tagINPUT { DWORD type; union { MOUSEINPUT mi; KEYBDINPUT ki; HARDWAREINPUT hi; }; } INPUT;
+#define INPUT_MOUSE 0
+#define INPUT_KEYBOARD 1
+#define MOUSEEVENTF_LEFTDOWN 0x0002
+#define MOUSEEVENTF_LEFTUP 0x0004
+#define MOUSEEVENTF_RIGHTDOWN 0x0008
+#define MOUSEEVENTF_RIGHTUP 0x0010
+#define MOUSEEVENTF_MIDDLEDOWN 0x0020
+#define MOUSEEVENTF_MIDDLEUP 0x0040
+#define KEYEVENTF_KEYUP 0x0002
+#define KEYEVENTF_UNICODE 0x0004
+#define MAPVK_VK_TO_VSC 0
 #define MK_RBUTTON 0x0002
 #define MK_SHIFT 0x0004
 #define MK_CONTROL 0x0008
@@ -311,6 +327,11 @@ LONG_PTR GetWindowLongPtrA(HWND hWnd, int nIndex);
 LRESULT CallWindowProcA(WNDPROC pfnProc, HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);
 LRESULT DefWindowProcA(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);
 BOOL DestroyWindow(HWND hWnd);
+HWND GetActiveWindow(void);
+BOOL GetCursorPos(POINT* pPoint);
+BOOL SetCursorPos(int x, int y);
+UINT MapVirtualKeyA(UINT nCode, UINT nMapType);
+UINT SendInput(UINT nInputs, INPUT* pInputs, int nSize);
 typedef BOOL (*WNDENUMPROC)(HWND, LPARAM);
 BOOL EnumThreadWindows(DWORD nThread, WNDENUMPROC pfnEnum, LPARAM lParam);
 BOOL PostMessageA(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);

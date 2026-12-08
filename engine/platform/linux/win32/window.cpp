@@ -140,9 +140,14 @@ int VirtualKey(SDL_Scancode n)
     }
 }
 
+// Keys and mouse buttons SendInput holds down (the engine's controller): Windows counts them as down until released
+bool gaInjectedDown[256] = {};
+
 // Whether a virtual key is down now (GetKeyState, GetAsyncKeyState)
 bool KeyDown(int nKey)
 {
+    if (nKey > 0 && nKey < 256 && gaInjectedDown[nKey])
+        return true;
     SDL_MouseButtonFlags nButtons = SDL_GetMouseState(nullptr, nullptr);
     switch (nKey)
     {
@@ -178,6 +183,11 @@ WPARAM MouseFlags()
     if (nButtons & SDL_BUTTON_LMASK) n |= MK_LBUTTON;
     if (nButtons & SDL_BUTTON_RMASK) n |= MK_RBUTTON;
     if (nButtons & SDL_BUTTON_MMASK) n |= MK_MBUTTON;
+    if (gaInjectedDown[0x01]) n |= MK_LBUTTON;
+    if (gaInjectedDown[0x02]) n |= MK_RBUTTON;
+    if (gaInjectedDown[0x04]) n |= MK_MBUTTON;
+    if (gaInjectedDown[0x10]) n |= MK_SHIFT;
+    if (gaInjectedDown[0x11]) n |= MK_CONTROL;
     if (nMod & SDL_KMOD_SHIFT) n |= MK_SHIFT;
     if (nMod & SDL_KMOD_CTRL) n |= MK_CONTROL;
     return n;
@@ -667,6 +677,83 @@ BOOL SetCursorPos(int x, int y)
     if (SDL_WasInit(SDL_INIT_VIDEO))
         SDL_WarpMouseGlobal((float)x, (float)y);
     return TRUE;
+}
+
+// The window with the keyboard's focus, else the first the game made
+HWND GetActiveWindow(void)
+{
+    if (SDL_WasInit(SDL_INIT_VIDEO))
+        if (SDL_Window* pFocus = SDL_GetKeyboardFocus())
+            if (Window* p = FindSdl(SDL_GetWindowID(pFocus)))
+                return (HWND)p;
+    std::lock_guard<std::mutex> tGuard(gLock);
+    return gaWindows.empty() ? nullptr : (HWND)gaWindows.front();
+}
+
+// A virtual key's scan code (MAPVK_VK_TO_VSC): SDL's, as the key messages' lParam carries it
+UINT MapVirtualKeyA(UINT nCode, UINT nMapType)
+{
+    if (nMapType != MAPVK_VK_TO_VSC || !nCode)
+        return 0;
+    for (int n = 0; n < SDL_SCANCODE_COUNT; ++n)
+        if (VirtualKey((SDL_Scancode)n) == (int)nCode)
+            return (UINT)(n & 0xFF);
+    return 0;
+}
+
+// Input made by the program (the engine's controller): the messages the mouse and keyboard would give the active
+// window, queued with SDL's own; a key or button held this way counts as down for GetKeyState until released.
+// KEYEVENTF_UNICODE types a character (WM_CHAR, code page 1252).
+UINT SendInput(UINT nInputs, INPUT* pInputs, int nSize)
+{
+    static_assert(sizeof(INPUT) == 40, "Windows x64's INPUT");
+    if (nSize != (int)sizeof(INPUT) || !pInputs)
+        return 0;
+    HWND h = GetActiveWindow();
+    if (!h)
+        return 0;
+    for (UINT i = 0; i < nInputs; ++i)
+    {
+        const INPUT& t = pInputs[i];
+        if (t.type == INPUT_MOUSE)
+        {
+            static const struct { DWORD nFlag; int nKey; UINT nMessage; } kButtons[] = {
+                {MOUSEEVENTF_LEFTDOWN, 0x01, WM_LBUTTONDOWN}, {MOUSEEVENTF_LEFTUP, 0x01, WM_LBUTTONUP},
+                {MOUSEEVENTF_RIGHTDOWN, 0x02, WM_RBUTTONDOWN}, {MOUSEEVENTF_RIGHTUP, 0x02, WM_RBUTTONUP},
+                {MOUSEEVENTF_MIDDLEDOWN, 0x04, WM_MBUTTONDOWN}, {MOUSEEVENTF_MIDDLEUP, 0x04, WM_MBUTTONUP}};
+            POINT tPoint;
+            GetCursorPos(&tPoint);
+            ScreenToClient(h, &tPoint);
+            for (const auto& b : kButtons)
+                if (t.mi.dwFlags & b.nFlag)
+                {
+                    gaInjectedDown[b.nKey] = b.nMessage == WM_LBUTTONDOWN || b.nMessage == WM_RBUTTONDOWN || b.nMessage == WM_MBUTTONDOWN;
+                    Post(h, b.nMessage, MouseFlags(), MAKELPARAM(tPoint.x, tPoint.y));
+                }
+        }
+        else if (t.type == INPUT_KEYBOARD)
+        {
+            const bool bUp = (t.ki.dwFlags & KEYEVENTF_KEYUP) != 0;
+            if (t.ki.dwFlags & KEYEVENTF_UNICODE)
+            {
+                if (!bUp && t.ki.wScan && t.ki.wScan < 0x100)
+                    Post(h, WM_CHAR, t.ki.wScan, 1);
+                continue;
+            }
+            const int nKey = t.ki.wVk;
+            if (nKey <= 0 || nKey >= 256)
+                continue;
+            gaInjectedDown[nKey] = !bUp;
+            const bool bAlt = nKey == 0x12 || nKey == 0x79 || KeyDown(0x12);   // Alt held, or F10: the system keys
+            LPARAM lParam = 1 | ((LPARAM)(t.ki.wScan ? t.ki.wScan : MapVirtualKeyA(nKey, MAPVK_VK_TO_VSC)) << 16);
+            if (bUp)
+                lParam |= (LPARAM)0xC0000000u;
+            if (bAlt && nKey != 0x12)
+                lParam |= (LPARAM)0x20000000;
+            Post(h, bUp ? (bAlt ? WM_SYSKEYUP : WM_KEYUP) : (bAlt ? WM_SYSKEYDOWN : WM_KEYDOWN), (WPARAM)nKey, lParam);
+        }
+    }
+    return nInputs;
 }
 
 short GetAsyncKeyState(int nKey) { return SDL_WasInit(SDL_INIT_VIDEO) && KeyDown(nKey) ? (short)0x8000 : 0; }
