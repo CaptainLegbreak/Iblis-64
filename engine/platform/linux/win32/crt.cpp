@@ -309,6 +309,7 @@ int IblisCrt_sscanf(const char* szIn, const char* szFormat, ...)
 // ---- Strings --------------------------------------------------------------------------------------------------------
 
 int _stricmp(const char* a, const char* b) { return strcasecmp(a, b); }
+char* _strdup(const char* s) { return strdup(s); }
 char* _strlwr(char* s) { for (char* p = s; *p; ++p) *p = (char)tolower((unsigned char)*p); return s; }
 char* _strupr(char* s) { for (char* p = s; *p; ++p) *p = (char)toupper((unsigned char)*p); return s; }
 

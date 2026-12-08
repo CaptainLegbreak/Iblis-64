@@ -1,5 +1,5 @@
 // The Linux build's Windows API (docs/LINUX.md, L3): the types, records and functions the engine's own modern code
-// (engine/platform: Settings.cpp, SdlVideo.cpp) and the Win32 library (engine/platform/linux/win32) use, at
+// (engine/platform: Settings.cpp, SdlVideo.cpp, and those of a project built on this one) and the Win32 library (engine/platform/linux/win32) use, at
 // Windows x64's sizes and layouts. The game source doesn't include it: each game file declares what it calls itself.
 #pragma once
 #include <stddef.h>
@@ -10,6 +10,9 @@
 #define CALLBACK
 #ifndef __stdcall
 #define __stdcall
+#endif
+#ifndef __int64
+#define __int64 long long   // Microsoft's keyword, for code built without -fms-extensions (the same type with it)
 #endif
 
 typedef int BOOL;
@@ -76,6 +79,18 @@ typedef DWORD (*LPTHREAD_START_ROUTINE)(void*);
 #define ERROR_MORE_DATA 234
 #define ERROR_NO_MORE_ITEMS 259
 #define ERROR_CALL_NOT_IMPLEMENTED 120
+#define FILE_APPEND_DATA 0x0004
+#define MOVEFILE_REPLACE_EXISTING 0x1
+#define CP_ACP 0
+#define CP_UTF8 65001
+#define MB_OK 0x0
+#define MB_OKCANCEL 0x1
+#define MB_ICONERROR 0x10
+#define MB_ICONWARNING 0x30
+#define MB_SETFOREGROUND 0x10000
+#define MB_TOPMOST 0x40000
+#define IDOK 1
+#define IDCANCEL 2
 
 typedef struct _FILETIME { DWORD dwLowDateTime, dwHighDateTime; } FILETIME, *LPFILETIME;
 typedef struct _SYSTEMTIME { WORD wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds; } SYSTEMTIME, *LPSYSTEMTIME;
@@ -84,6 +99,13 @@ typedef struct _RECT { LONG left, top, right, bottom; } RECT, *LPRECT;
 typedef struct _POINT { LONG x, y; } POINT, *LPPOINT;
 typedef struct _SECURITY_ATTRIBUTES { DWORD nLength; void* lpSecurityDescriptor; BOOL bInheritHandle; } SECURITY_ATTRIBUTES;
 typedef struct _CRITICAL_SECTION { unsigned char opaque[40]; } CRITICAL_SECTION;   // Windows x64's 40 bytes
+typedef enum _GET_FILEEX_INFO_LEVELS { GetFileExInfoStandard } GET_FILEEX_INFO_LEVELS;
+typedef struct _WIN32_FILE_ATTRIBUTE_DATA
+{
+    DWORD dwFileAttributes;
+    FILETIME ftCreationTime, ftLastAccessTime, ftLastWriteTime;
+    DWORD nFileSizeHigh, nFileSizeLow;
+} WIN32_FILE_ATTRIBUTE_DATA;
 typedef struct _WIN32_FIND_DATAA
 {
     DWORD dwFileAttributes;
@@ -155,6 +177,28 @@ BOOL CloseHandle(HANDLE hObject);
 DWORD GetTickCount(void);
 DWORD GetCurrentDirectoryA(DWORD nSize, LPSTR szBuffer);
 void Sleep(DWORD nMilliseconds);
+BOOL SetFilePointerEx(HANDLE hFile, LARGE_INTEGER nDistance, LARGE_INTEGER* pNew, DWORD nMethod);
+BOOL GetFileSizeEx(HANDLE hFile, LARGE_INTEGER* pSize);
+DWORD GetFileAttributesA(LPCSTR szName);
+BOOL GetFileAttributesExA(LPCSTR szName, GET_FILEEX_INFO_LEVELS eLevel, void* pData);
+BOOL CreateDirectoryA(LPCSTR szName, SECURITY_ATTRIBUTES* pSecurity);
+BOOL DeleteFileA(LPCSTR szName);
+BOOL MoveFileExA(LPCSTR szFrom, LPCSTR szTo, DWORD nFlags);
+HANDLE FindFirstFileA(LPCSTR szPattern, WIN32_FIND_DATAA* pData);
+BOOL FindNextFileA(HANDLE hFind, WIN32_FIND_DATAA* pData);
+BOOL FindClose(HANDLE hFind);
+void GetSystemTimeAsFileTime(FILETIME* pTime);
+DWORD GetEnvironmentVariableA(LPCSTR szName, LPSTR szBuffer, DWORD nSize);
+int MultiByteToWideChar(UINT nCodePage, DWORD nFlags, LPCSTR szIn, int nIn, LPWSTR wszOut, int nOut);
+void ExitProcess(UINT nCode);
+HMODULE LoadLibraryA(LPCSTR szName);
+void* GetProcAddress(HMODULE hModule, LPCSTR szName);
+int MessageBoxA(HWND hWnd, LPCSTR szText, LPCSTR szCaption, UINT nType);
+int wsprintfA(char* szOut, const char* szFormat, ...);
+// Microsoft's C library names the engine's code uses (the Win32 library's, engine/platform/linux/win32/crt.cpp)
+int _stricmp(const char* szFirst, const char* szLast);
+int _strnicmp(const char* szFirst, const char* szLast, size_t nCount);
+char* _strdup(const char* szIn);
 #ifdef __cplusplus
 }
 #endif

@@ -1,0 +1,11 @@
+// The Linux build's <cstdlib> for game files: <stdlib.h>'s declarations (this folder's), also in std as
+// Microsoft's are.
+#pragma once
+#include <stdlib.h>
+#ifdef __cplusplus
+namespace std {
+using ::div_t; using ::ldiv_t; using ::malloc; using ::calloc; using ::realloc; using ::free; using ::atoi;
+using ::atof; using ::strtol; using ::strtoul; using ::strtod; using ::qsort; using ::bsearch; using ::abs;
+using ::rand; using ::srand; using ::ldiv; using ::exit; using ::abort; using ::getenv;
+}
+#endif

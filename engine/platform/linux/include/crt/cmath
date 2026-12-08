@@ -1,0 +1,8 @@
+// The Linux build's <cmath> for game files: <math.h>'s declarations (this folder's), also in std.
+#pragma once
+#include <math.h>
+#ifdef __cplusplus
+namespace std {
+using ::acos; using ::asin; using ::atan; using ::cos; using ::sin; using ::tan; using ::cosh; using ::sinh; using ::tanh; using ::exp; using ::log; using ::log10; using ::sqrt; using ::ceil; using ::floor; using ::fabs; using ::atan2; using ::pow; using ::fmod; using ::ldexp; using ::frexp; using ::modf;
+}
+#endif
