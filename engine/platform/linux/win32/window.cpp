@@ -32,6 +32,7 @@ struct Window
     UINT nClassStyle = 0;
     LONG_PTR nUserData = 0;
     DWORD nStyle = 0, nExStyle = 0;
+    DWORD nThread = 0;                 // the thread that made it (EnumThreadWindows)
 };
 
 std::mutex gLock;                      // the classes, the windows and the queue (PostMessage may come from any thread)
@@ -361,6 +362,7 @@ HWND CreateWindowExA(DWORD nExStyle, LPCSTR szClass, LPCSTR szTitle, DWORD nStyl
         return nullptr;
     }
     Window* p = new Window;
+    p->nThread = GetCurrentThreadId();
     {
         std::lock_guard<std::mutex> tGuard(gLock);
         for (const WindowClass& t : gaClasses)
@@ -392,6 +394,21 @@ HWND CreateWindowExA(DWORD nExStyle, LPCSTR szClass, LPCSTR szTitle, DWORD nStyl
     if (nStyle & WS_VISIBLE)
         SDL_ShowWindow(p->pSdl);
     return (HWND)p;
+}
+
+BOOL EnumThreadWindows(DWORD nThread, WNDENUMPROC pfnEnum, LPARAM lParam)
+{
+    std::vector<HWND> aFound;   // copied first: the callback may destroy them (Mods.cpp's restart)
+    {
+        std::lock_guard<std::mutex> tGuard(gLock);
+        for (Window* p : gaWindows)
+            if (p->nThread == nThread)
+                aFound.push_back((HWND)p);
+    }
+    for (HWND h : aFound)
+        if (!pfnEnum(h, lParam))
+            break;
+    return TRUE;
 }
 
 BOOL DestroyWindow(HWND h)

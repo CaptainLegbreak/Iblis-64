@@ -17,6 +17,8 @@
 #include <sched.h>
 #include <strings.h>
 #include <sys/mman.h>
+#include <sys/syscall.h>
+#include <sys/wait.h>
 #include <sys/stat.h>
 #include <sys/statvfs.h>
 #include <sys/sysinfo.h>
@@ -1172,7 +1174,95 @@ HANDLE OpenThread(DWORD, BOOL, DWORD) { return nullptr; }
 BOOL GetThreadContext(HANDLE, void*) { return FALSE; }
 HANDLE OpenProcess(DWORD, BOOL, DWORD) { SetError(ERROR_ACCESS_DENIED); return nullptr; }
 BOOL ReadProcessMemory(HANDLE, const void*, void*, SIZE_T, SIZE_T* pRead) { if (pRead) *pRead = 0; return FALSE; }
-BOOL CreateProcessA(LPCSTR, LPSTR, void*, void*, BOOL, DWORD, void*, LPCSTR, void*, void*) { SetError(ERROR_NOT_SUPPORTED); return FALSE; }
+// A new process: the program (a Windows path, the application name or the command line's first word) run with the
+// command line's words as its arguments. Windows' splitting: spaces separate words and double quotes group them (the
+// game's command lines need no backslash rules). The new process gets none of this one's files (sockets, sound),
+// which Windows' processes don't inherit unless asked, so a game restarting itself (Mods.cpp) can listen again.
+// The handles are null (CloseHandle takes them); the ids are the process's.
+static std::vector<std::string> SplitCommandLine(const char* sz)
+{
+    std::vector<std::string> aWords;
+    std::string sWord;
+    bool bWord = false, bQuoted = false;
+    for (; sz && *sz; ++sz)
+    {
+        if (*sz == '"')
+            bQuoted = !bQuoted, bWord = true;
+        else if ((*sz == ' ' || *sz == '\t') && !bQuoted)
+        {
+            if (bWord)
+                aWords.push_back(sWord);
+            sWord.clear();
+            bWord = false;
+        }
+        else
+            sWord += *sz, bWord = true;
+    }
+    if (bWord)
+        aWords.push_back(sWord);
+    return aWords;
+}
+
+BOOL CreateProcessA(LPCSTR szApplication, LPSTR szCommandLine, void*, void*, BOOL, DWORD, void*, LPCSTR szDirectory,
+                    void*, void* pInformation)
+{
+    std::vector<std::string> aArgs = SplitCommandLine(szCommandLine);
+    const std::string sProgram = szApplication ? szApplication : (aArgs.empty() ? "" : aArgs[0]);
+    if (sProgram.empty())
+    {
+        SetError(ERROR_FILE_NOT_FOUND);
+        return FALSE;
+    }
+    if (aArgs.empty())
+        aArgs.push_back(sProgram);
+    aArgs[0] = ToUnix(sProgram.c_str());
+    const std::string sDirectory = szDirectory ? ToUnix(szDirectory) : std::string();
+    std::vector<char*> aArgv;
+    for (std::string& s : aArgs)
+        aArgv.push_back(&s[0]);
+    aArgv.push_back(nullptr);
+
+    // The child reports a failed exec through a pipe that closes on a successful one
+    int aPipe[2];
+    if (pipe2(aPipe, O_CLOEXEC) != 0)
+    {
+        SetError(ErrorFromErrno(errno));
+        return FALSE;
+    }
+    const pid_t nPid = fork();
+    if (nPid == 0)
+    {
+        // Only async-signal-safe calls here: every file but the standard ones and the pipe closes on exec
+        if (syscall(SYS_close_range, 3u, ~0u, 4u /* CLOSE_RANGE_CLOEXEC */) != 0)
+            for (int i = 3; i < 4096; ++i)
+                if (i != aPipe[1])
+                    fcntl(i, F_SETFD, FD_CLOEXEC);
+        if (sDirectory.empty() || chdir(sDirectory.c_str()) == 0)
+            execv(aArgv[0], aArgv.data());
+        const int nError = errno;
+        (void)!write(aPipe[1], &nError, sizeof(nError));
+        _exit(127);
+    }
+    close(aPipe[1]);
+    int nError = nPid < 0 ? errno : 0;
+    if (nPid > 0 && read(aPipe[0], &nError, sizeof(nError)) == (ssize_t)sizeof(nError))
+        waitpid(nPid, nullptr, 0);
+    else if (nPid > 0)
+        nError = 0;
+    close(aPipe[0]);
+    if (nError)
+    {
+        SetError(ErrorFromErrno(nError));
+        return FALSE;
+    }
+    if (pInformation)
+    {
+        PROCESS_INFORMATION* p = (PROCESS_INFORMATION*)pInformation;
+        p->hProcess = p->hThread = nullptr;
+        p->dwProcessId = p->dwThreadId = (DWORD)nPid;
+    }
+    return TRUE;
+}
 BOOL CreateProcessW(LPCWSTR, LPWSTR, void*, void*, BOOL, DWORD, void*, LPCWSTR, void*, void*) { SetError(ERROR_NOT_SUPPORTED); return FALSE; }
 BOOL GetExitCodeProcess(HANDLE, LPDWORD pCode) { if (pCode) *pCode = 259; return TRUE; }
 void ExitProcess(UINT nCode) { fflush(nullptr); _exit((int)nCode); }

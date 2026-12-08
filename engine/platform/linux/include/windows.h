@@ -162,6 +162,22 @@ typedef struct _MEMORY_BASIC_INFORMATION
     DWORD State, Protect, Type;
 } MEMORY_BASIC_INFORMATION;
 
+// CreateProcessA's startup and process information (Mods.cpp's restart)
+typedef struct _STARTUPINFOA
+{
+    DWORD cb;
+    LPSTR lpReserved, lpDesktop, lpTitle;
+    DWORD dwX, dwY, dwXSize, dwYSize, dwXCountChars, dwYCountChars, dwFillAttribute, dwFlags;
+    WORD wShowWindow, cbReserved2;
+    BYTE* lpReserved2;
+    HANDLE hStdInput, hStdOutput, hStdError;
+} STARTUPINFOA;
+typedef struct _PROCESS_INFORMATION
+{
+    HANDLE hProcess, hThread;
+    DWORD dwProcessId, dwThreadId;
+} PROCESS_INFORMATION;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -191,6 +207,11 @@ void GetSystemTimeAsFileTime(FILETIME* pTime);
 DWORD GetEnvironmentVariableA(LPCSTR szName, LPSTR szBuffer, DWORD nSize);
 int MultiByteToWideChar(UINT nCodePage, DWORD nFlags, LPCSTR szIn, int nIn, LPWSTR wszOut, int nOut);
 void ExitProcess(UINT nCode);
+DWORD GetCurrentThreadId(void);
+// The startup and process information as void*, as the game's modules declare it for themselves (D2Win32StartupInfo.h)
+BOOL CreateProcessA(LPCSTR szApplication, LPSTR szCommandLine, void* pProcessSecurity, void* pThreadSecurity,
+                    BOOL bInherit, DWORD nFlags, void* pEnvironment, LPCSTR szDirectory, void* pStartup,
+                    void* pInformation);
 HMODULE LoadLibraryA(LPCSTR szName);
 void* GetProcAddress(HMODULE hModule, LPCSTR szName);
 int MessageBoxA(HWND hWnd, LPCSTR szText, LPCSTR szCaption, UINT nType);
@@ -289,6 +310,9 @@ LONG_PTR SetWindowLongPtrA(HWND hWnd, int nIndex, LONG_PTR nValue);
 LONG_PTR GetWindowLongPtrA(HWND hWnd, int nIndex);
 LRESULT CallWindowProcA(WNDPROC pfnProc, HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);
 LRESULT DefWindowProcA(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);
+BOOL DestroyWindow(HWND hWnd);
+typedef BOOL (*WNDENUMPROC)(HWND, LPARAM);
+BOOL EnumThreadWindows(DWORD nThread, WNDENUMPROC pfnEnum, LPARAM lParam);
 BOOL PostMessageA(HWND hWnd, UINT nMessage, WPARAM wParam, LPARAM lParam);
 BOOL ClientToScreen(HWND hWnd, POINT* pPoint);
 BOOL ScreenToClient(HWND hWnd, POINT* pPoint);

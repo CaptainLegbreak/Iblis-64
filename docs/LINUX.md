@@ -97,7 +97,8 @@ window can't open until L6). Building takes about a minute on two cores.
     case where the exact name isn't there); finding files; file mappings; time (a 10 MHz performance counter);
     critical sections (a recursive mutex in Windows x64's 40 bytes), interlocked operations, events, threads
     (suspended starts); memory; modules (none load); system and locale queries (Windows 10, US English, code
-    page 1252); code page 1252 and UTF-8 conversions; INI files.
+    page 1252); code page 1252 and UTF-8 conversions; INI files; starting a program (`CreateProcessA`: the
+    command line split as Windows does, the program's Windows path, none of this process's files inherited).
   - `winsock.cpp`: the `IblisWin_*` sockets, with Windows' fd_set, timeval, hostent, option levels and names, and
     error codes.
   - `crt.cpp`: Microsoft's runtime names (`_snprintf`, `_stricmp`, `_itoa`, `strncpy_s`, `_beginthreadex`,
@@ -186,6 +187,7 @@ Rogue Encampment, the inventory, the Escape menu, and Save and Exit, which write
     `DestroyWindow`'s `WM_DESTROY`).
 
   `GetKeyState`, `GetAsyncKeyState` and the cursor calls read SDL's state. A window's size is its client area's.
+  `EnumThreadWindows` lists the windows a thread made (Iblis Engine's Mods screen closes them before restarting).
 - **The picture** is the GDI renderer's, presented by `engine/platform/SdlVideo.cpp` (`-sdl`, the default), as on
   Windows. On Linux it presents into the game's own SDL window instead of wrapping an `HWND`. GDI is what that path
   needs: the frame's DIB section is real memory, and DCs, palettes and fonts are tokens.
