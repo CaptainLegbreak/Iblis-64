@@ -1,6 +1,6 @@
 diff -ruN a/Source/Bnclient/Bnclient.h b/Source/Bnclient/Bnclient.h
---- a/Source/Bnclient/Bnclient.h	2026-12-07 20:19:31.361403209 -0800
-+++ b/Source/Bnclient/Bnclient.h	2026-12-07 20:19:31.123996021 -0800
+--- a/Source/Bnclient/Bnclient.h	2026-12-07 20:37:00.363645848 -0800
++++ b/Source/Bnclient/Bnclient.h	2026-12-07 20:37:00.104513816 -0800
 @@ -8,7 +8,7 @@
  struct D2SrpSha1ContextStrc;
  struct Unicode;
@@ -11,8 +11,8 @@ diff -ruN a/Source/Bnclient/Bnclient.h b/Source/Bnclient/Bnclient.h
  extern "C" int __cdecl rand(); // 0x00687461
  #ifndef D2_SIZE_T
 diff -ruN a/Source/Bnclient/Unknown_005241A0.cpp b/Source/Bnclient/Unknown_005241A0.cpp
---- a/Source/Bnclient/Unknown_005241A0.cpp	2026-12-07 20:19:31.265485456 -0800
-+++ b/Source/Bnclient/Unknown_005241A0.cpp	2026-12-07 20:19:31.124883275 -0800
+--- a/Source/Bnclient/Unknown_005241A0.cpp	2026-12-07 20:37:00.263948335 -0800
++++ b/Source/Bnclient/Unknown_005241A0.cpp	2026-12-07 20:37:00.105679410 -0800
 @@ -12,7 +12,7 @@
  struct D2IdeaKeyScheduleStrc;
  
@@ -32,8 +32,8 @@ diff -ruN a/Source/Bnclient/Unknown_005241A0.cpp b/Source/Bnclient/Unknown_00524
  extern "C" int __cdecl tolower(int nChar);
  
 diff -ruN a/Source/D2BNClient/BNetGW.cpp b/Source/D2BNClient/BNetGW.cpp
---- a/Source/D2BNClient/BNetGW.cpp	2026-12-07 20:19:31.641437092 -0800
-+++ b/Source/D2BNClient/BNetGW.cpp	2026-12-07 20:19:29.866971386 -0800
+--- a/Source/D2BNClient/BNetGW.cpp	2026-12-07 20:37:00.731766745 -0800
++++ b/Source/D2BNClient/BNetGW.cpp	2026-12-07 20:36:58.637395658 -0800
 @@ -35,9 +35,9 @@
  
  extern "C" int __cdecl abs(int nValue);
@@ -56,8 +56,8 @@ diff -ruN a/Source/D2BNClient/BNetGW.cpp b/Source/D2BNClient/BNetGW.cpp
          return;
      m_nGatewayListSize = nSize;
 diff -ruN a/Source/D2BNClient/BnDownload.cpp b/Source/D2BNClient/BnDownload.cpp
---- a/Source/D2BNClient/BnDownload.cpp	2026-12-07 20:19:31.475477412 -0800
-+++ b/Source/D2BNClient/BnDownload.cpp	2026-12-07 20:19:29.873700874 -0800
+--- a/Source/D2BNClient/BnDownload.cpp	2026-12-07 20:37:00.540165924 -0800
++++ b/Source/D2BNClient/BnDownload.cpp	2026-12-07 20:36:58.645763797 -0800
 @@ -5,7 +5,7 @@
  #include <intrin.h>
  #endif
@@ -292,8 +292,8 @@ diff -ruN a/Source/D2BNClient/BnDownload.cpp b/Source/D2BNClient/BnDownload.cpp
      return BNDOWNLOAD_GetTime(pTime);
  }
 diff -ruN a/Source/D2BNClient/BnSend.cpp b/Source/D2BNClient/BnSend.cpp
---- a/Source/D2BNClient/BnSend.cpp	2026-12-07 20:19:31.406002438 -0800
-+++ b/Source/D2BNClient/BnSend.cpp	2026-12-07 20:19:29.878794088 -0800
+--- a/Source/D2BNClient/BnSend.cpp	2026-12-07 20:37:00.430594316 -0800
++++ b/Source/D2BNClient/BnSend.cpp	2026-12-07 20:36:58.652412768 -0800
 @@ -2,7 +2,7 @@
  #include <intrin.h>
  #endif
@@ -556,8 +556,8 @@ diff -ruN a/Source/D2BNClient/BnSend.cpp b/Source/D2BNClient/BnSend.cpp
  
  struct D2CDKeyHash16Strc
 diff -ruN a/Source/D2BNClient/CACHE.CPP b/Source/D2BNClient/CACHE.CPP
---- a/Source/D2BNClient/CACHE.CPP	2026-12-07 20:19:31.424485382 -0800
-+++ b/Source/D2BNClient/CACHE.CPP	2026-12-07 20:19:29.883970319 -0800
+--- a/Source/D2BNClient/CACHE.CPP	2026-12-07 20:37:00.452779117 -0800
++++ b/Source/D2BNClient/CACHE.CPP	2026-12-07 20:36:58.655218891 -0800
 @@ -22,7 +22,7 @@
  
  extern "C" __declspec(dllimport) int __stdcall CreateDirectoryA(const char* szPathName, void* pSecurityAttributes); // 0x006CC1B8
@@ -665,8 +665,8 @@ diff -ruN a/Source/D2BNClient/CACHE.CPP b/Source/D2BNClient/CACHE.CPP
      gpCacheBlockTable[nBlock].dwFlags = 0xC0000000;
  
 diff -ruN a/Source/D2BNClient/D2BNClient.h b/Source/D2BNClient/D2BNClient.h
---- a/Source/D2BNClient/D2BNClient.h	2026-12-07 20:19:31.406393465 -0800
-+++ b/Source/D2BNClient/D2BNClient.h	2026-12-07 20:19:29.885028722 -0800
+--- a/Source/D2BNClient/D2BNClient.h	2026-12-07 20:37:00.430999248 -0800
++++ b/Source/D2BNClient/D2BNClient.h	2026-12-07 20:36:58.656640826 -0800
 @@ -1,7 +1,7 @@
  #pragma once
  
@@ -754,8 +754,8 @@ diff -ruN a/Source/D2BNClient/D2BNClient.h b/Source/D2BNClient/D2BNClient.h
  extern unsigned int gnNewsFirstIndex; // 0x00881C40
  extern int ganSlotArrayA[94]; // 0x00882128
 diff -ruN a/Source/D2BNClient/Unknown_00518C00.cpp b/Source/D2BNClient/Unknown_00518C00.cpp
---- a/Source/D2BNClient/Unknown_00518C00.cpp	2026-12-07 20:19:31.475811424 -0800
-+++ b/Source/D2BNClient/Unknown_00518C00.cpp	2026-12-07 20:19:29.885702240 -0800
+--- a/Source/D2BNClient/Unknown_00518C00.cpp	2026-12-07 20:37:00.540805578 -0800
++++ b/Source/D2BNClient/Unknown_00518C00.cpp	2026-12-07 20:36:58.657594025 -0800
 @@ -18,7 +18,7 @@
  
  struct D2CacheBlockEntryStrc;
@@ -776,7 +776,7 @@ diff -ruN a/Source/D2BNClient/Unknown_00518C00.cpp b/Source/D2BNClient/Unknown_0
  
 diff -ruN a/Source/D2BNClient/Unknown_0051A470.cpp b/Source/D2BNClient/Unknown_0051A470.cpp
 --- a/Source/D2BNClient/Unknown_0051A470.cpp	2026-12-07 15:04:12.557313169 -0800
-+++ b/Source/D2BNClient/Unknown_0051A470.cpp	2026-12-07 20:19:29.885775025 -0800
++++ b/Source/D2BNClient/Unknown_0051A470.cpp	2026-12-07 20:36:58.657753868 -0800
 @@ -1,13 +1,13 @@
 -extern "C" long __cdecl _time32(long* pTime);
 +extern "C" D2_LONG __cdecl _time32(D2_LONG* pTime);
@@ -795,8 +795,8 @@ diff -ruN a/Source/D2BNClient/Unknown_0051A470.cpp b/Source/D2BNClient/Unknown_0
      return BNDOWNLOAD_GetTime(pTime);
  }
 diff -ruN a/Source/D2BNClient/Unknown_00521BF0.cpp b/Source/D2BNClient/Unknown_00521BF0.cpp
---- a/Source/D2BNClient/Unknown_00521BF0.cpp	2026-12-07 20:19:31.489824902 -0800
-+++ b/Source/D2BNClient/Unknown_00521BF0.cpp	2026-12-07 20:19:29.887829603 -0800
+--- a/Source/D2BNClient/Unknown_00521BF0.cpp	2026-12-07 20:37:00.564499265 -0800
++++ b/Source/D2BNClient/Unknown_00521BF0.cpp	2026-12-07 20:36:58.660534104 -0800
 @@ -24,7 +24,7 @@
  #include "BnclientApi.h"
  #include "D2DDrawApi.h"
@@ -830,8 +830,8 @@ diff -ruN a/Source/D2BNClient/Unknown_00521BF0.cpp b/Source/D2BNClient/Unknown_0
      tPacket.dwClientToken = gdwBnClientToken;
  
 diff -ruN a/Source/D2CMP/D2CMP.h b/Source/D2CMP/D2CMP.h
---- a/Source/D2CMP/D2CMP.h	2026-12-07 20:19:31.536602385 -0800
-+++ b/Source/D2CMP/D2CMP.h	2026-12-07 20:19:31.093915231 -0800
+--- a/Source/D2CMP/D2CMP.h	2026-12-07 20:37:00.625265879 -0800
++++ b/Source/D2CMP/D2CMP.h	2026-12-07 20:37:00.066896553 -0800
 @@ -15,13 +15,13 @@
  
  D2TileLibraryHashStrc* __cdecl FindTileCreateTable(); // 0x0060CDB0
@@ -850,8 +850,8 @@ diff -ruN a/Source/D2CMP/D2CMP.h b/Source/D2CMP/D2CMP.h
  extern "C" const char gszNewline[]; // 0x006FFCB0
  extern "C" const char gszSpriteCacheSourceFile[]; // 0x006E364C
 diff -ruN a/Source/D2CMP/SRC/CelCmp.cpp b/Source/D2CMP/SRC/CelCmp.cpp
---- a/Source/D2CMP/SRC/CelCmp.cpp	2026-12-07 20:19:31.522796573 -0800
-+++ b/Source/D2CMP/SRC/CelCmp.cpp	2026-12-07 20:19:31.099545703 -0800
+--- a/Source/D2CMP/SRC/CelCmp.cpp	2026-12-07 20:37:00.606702056 -0800
++++ b/Source/D2CMP/SRC/CelCmp.cpp	2026-12-07 20:37:00.074198962 -0800
 @@ -1276,7 +1276,7 @@
  #ifdef _WIN64
  // x64: the blocks D2CelStrc's 4-byte slot at 0x18 refers to (D2CmpTypes.h). A handle is the slot's index + 1; a free
@@ -880,8 +880,8 @@ diff -ruN a/Source/D2CMP/SRC/CelCmp.cpp b/Source/D2CMP/SRC/CelCmp.cpp
      {
          gbCmpCompressedDataMode = 0;
 diff -ruN a/Source/D2CMP/SRC/FastCmp.cpp b/Source/D2CMP/SRC/FastCmp.cpp
---- a/Source/D2CMP/SRC/FastCmp.cpp	2026-12-07 20:19:31.470196428 -0800
-+++ b/Source/D2CMP/SRC/FastCmp.cpp	2026-12-07 20:19:31.108164686 -0800
+--- a/Source/D2CMP/SRC/FastCmp.cpp	2026-12-07 20:37:00.531974276 -0800
++++ b/Source/D2CMP/SRC/FastCmp.cpp	2026-12-07 20:37:00.084584798 -0800
 @@ -209,7 +209,7 @@
  
  #define PAL_SATURATE(x) ((unsigned int)(x) < 255 ? (x) : 255)
@@ -910,8 +910,8 @@ diff -ruN a/Source/D2CMP/SRC/FastCmp.cpp b/Source/D2CMP/SRC/FastCmp.cpp
      if (nRead != sizeof(palette) || palette.nMarker != 0x0C)
      {
 diff -ruN a/Source/D2CMP/SRC/GfxHash.cpp b/Source/D2CMP/SRC/GfxHash.cpp
---- a/Source/D2CMP/SRC/GfxHash.cpp	2026-12-07 20:19:31.470524195 -0800
-+++ b/Source/D2CMP/SRC/GfxHash.cpp	2026-12-07 20:19:31.109145878 -0800
+--- a/Source/D2CMP/SRC/GfxHash.cpp	2026-12-07 20:37:00.532411494 -0800
++++ b/Source/D2CMP/SRC/GfxHash.cpp	2026-12-07 20:37:00.085993677 -0800
 @@ -46,13 +46,13 @@
  extern "C" int __cdecl strcmp(const char* szString1, const char* szString2);
  
@@ -931,7 +931,7 @@ diff -ruN a/Source/D2CMP/SRC/GfxHash.cpp b/Source/D2CMP/SRC/GfxHash.cpp
  
 diff -ruN a/Source/D2CMP/SRC/Palette.cpp b/Source/D2CMP/SRC/Palette.cpp
 --- a/Source/D2CMP/SRC/Palette.cpp	2026-12-07 15:04:12.560684567 -0800
-+++ b/Source/D2CMP/SRC/Palette.cpp	2026-12-07 20:19:31.109867034 -0800
++++ b/Source/D2CMP/SRC/Palette.cpp	2026-12-07 20:37:00.087108942 -0800
 @@ -5,7 +5,7 @@
  
  extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
@@ -954,8 +954,8 @@ diff -ruN a/Source/D2CMP/SRC/Palette.cpp b/Source/D2CMP/SRC/Palette.cpp
              if (nRead == 0x300)
              {
 diff -ruN a/Source/D2CMP/SRC/SpriteCache.cpp b/Source/D2CMP/SRC/SpriteCache.cpp
---- a/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-07 20:19:31.572082540 -0800
-+++ b/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-07 20:19:31.113811728 -0800
+--- a/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-07 20:37:00.663229416 -0800
++++ b/Source/D2CMP/SRC/SpriteCache.cpp	2026-12-07 20:37:00.092166064 -0800
 @@ -201,7 +201,7 @@
  
  D2SpriteCacheNodeStrc* __fastcall D2CMPSpriteCacheAlloc(D2SpriteCacheStrc* pCache, unsigned int nSize, unsigned int nKey, int bLocked); // 0x005FFC40
@@ -980,8 +980,8 @@ diff -ruN a/Source/D2CMP/SRC/SpriteCache.cpp b/Source/D2CMP/SRC/SpriteCache.cpp
  extern "C" int gnFlag_00882528;
  
 diff -ruN a/Source/D2Client/CORE/WINMAIN.CPP b/Source/D2Client/CORE/WINMAIN.CPP
---- a/Source/D2Client/CORE/WINMAIN.CPP	2026-12-07 20:19:31.564911284 -0800
-+++ b/Source/D2Client/CORE/WINMAIN.CPP	2026-12-07 20:19:30.807105680 -0800
+--- a/Source/D2Client/CORE/WINMAIN.CPP	2026-12-07 20:37:00.657195539 -0800
++++ b/Source/D2Client/CORE/WINMAIN.CPP	2026-12-07 20:36:59.634578277 -0800
 @@ -69,9 +69,9 @@
  };
  
@@ -1040,8 +1040,8 @@ diff -ruN a/Source/D2Client/CORE/WINMAIN.CPP b/Source/D2Client/CORE/WINMAIN.CPP
          {
              wsprintfA(gszClientCharName, gszStringFormat, "noname");
 diff -ruN a/Source/D2Client/D2Client.h b/Source/D2Client/D2Client.h
---- a/Source/D2Client/D2Client.h	2026-12-07 20:19:31.583277545 -0800
-+++ b/Source/D2Client/D2Client.h	2026-12-07 20:19:30.722297244 -0800
+--- a/Source/D2Client/D2Client.h	2026-12-07 20:37:00.674348615 -0800
++++ b/Source/D2Client/D2Client.h	2026-12-07 20:36:59.565406311 -0800
 @@ -135,10 +135,10 @@
  extern "C" SelectionState* gVar_007C0E54; // 0x007C0E54
  extern "C" __declspec(dllimport) int __stdcall FreeLibrary(void* hModule); // 0x006CC14C
@@ -1088,8 +1088,8 @@ diff -ruN a/Source/D2Client/D2Client.h b/Source/D2Client/D2Client.h
  int __stdcall STATES_CheckStateMaskArmBlueOnUnit(D2UnitStrc* pUnit); // 0x0063A550
  int __stdcall STATES_CheckStateMaskAttBlueOnUnit(D2UnitStrc* pUnit); // 0x0063A3C0
 diff -ruN a/Source/D2Client/D2ClientFuncs.h b/Source/D2Client/D2ClientFuncs.h
---- a/Source/D2Client/D2ClientFuncs.h	2026-12-07 20:19:31.491462450 -0800
-+++ b/Source/D2Client/D2ClientFuncs.h	2026-12-07 20:19:30.730241305 -0800
+--- a/Source/D2Client/D2ClientFuncs.h	2026-12-07 20:37:00.566580616 -0800
++++ b/Source/D2Client/D2ClientFuncs.h	2026-12-07 20:36:59.570663799 -0800
 @@ -375,7 +375,7 @@
  int __stdcall TEXT_IsMouseInRect(int nX, int nY, int nWidth, int nHeight); // 0x0049AA50
  int __fastcall TEXT_GetCenteredStringX(unsigned short nStringIndex, int nCenterX); // 0x0049AAA0
@@ -1141,8 +1141,8 @@ diff -ruN a/Source/D2Client/D2ClientFuncs.h b/Source/D2Client/D2ClientFuncs.h
  extern "C" D2StatesTxt* __fastcall GAME_GetStatesTxtRecord(int nStateId); // 0x00452040
  void __cdecl GAME_DrawLevelLoadingScreen(); // 0x00455510
 diff -ruN a/Source/D2Client/DRAW/dLightMap.cpp b/Source/D2Client/DRAW/dLightMap.cpp
---- a/Source/D2Client/DRAW/dLightMap.cpp	2026-12-07 20:19:31.380834528 -0800
-+++ b/Source/D2Client/DRAW/dLightMap.cpp	2026-12-07 20:19:30.809712807 -0800
+--- a/Source/D2Client/DRAW/dLightMap.cpp	2026-12-07 20:37:00.397840846 -0800
++++ b/Source/D2Client/DRAW/dLightMap.cpp	2026-12-07 20:36:59.637585525 -0800
 @@ -76,7 +76,7 @@
  
  extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -1171,8 +1171,8 @@ diff -ruN a/Source/D2Client/DRAW/dLightMap.cpp b/Source/D2Client/DRAW/dLightMap.
          {
              gdwIndicatorTick = dwTick;
 diff -ruN a/Source/D2Client/ENGINE/Cursor.cpp b/Source/D2Client/ENGINE/Cursor.cpp
---- a/Source/D2Client/ENGINE/Cursor.cpp	2026-12-07 20:19:31.643595525 -0800
-+++ b/Source/D2Client/ENGINE/Cursor.cpp	2026-12-07 20:19:30.918564153 -0800
+--- a/Source/D2Client/ENGINE/Cursor.cpp	2026-12-07 20:37:00.733629922 -0800
++++ b/Source/D2Client/ENGINE/Cursor.cpp	2026-12-07 20:36:59.778540331 -0800
 @@ -39,7 +39,7 @@
  
  extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szDest, const char* szFormat, ...); // 0x006CC468
@@ -1183,8 +1183,8 @@ diff -ruN a/Source/D2Client/ENGINE/Cursor.cpp b/Source/D2Client/ENGINE/Cursor.cp
  extern D2MsgHandlerEntryStrc gaCursorMsgHandlers[]; // 0x00711FEC
  
 diff -ruN a/Source/D2Client/ENGINE/Gfx.cpp b/Source/D2Client/ENGINE/Gfx.cpp
---- a/Source/D2Client/ENGINE/Gfx.cpp	2026-12-07 20:19:31.644217259 -0800
-+++ b/Source/D2Client/ENGINE/Gfx.cpp	2026-12-07 20:19:30.926496267 -0800
+--- a/Source/D2Client/ENGINE/Gfx.cpp	2026-12-07 20:37:00.734192125 -0800
++++ b/Source/D2Client/ENGINE/Gfx.cpp	2026-12-07 20:36:59.788762864 -0800
 @@ -152,7 +152,7 @@
  
  extern "C" int __stdcall ImmReleaseContext(int hWnd, HIMC__* hImc); // 0x006B00B4
@@ -1213,8 +1213,8 @@ diff -ruN a/Source/D2Client/ENGINE/Gfx.cpp b/Source/D2Client/ENGINE/Gfx.cpp
  
  void __fastcall GFXUTIL_GetLayerInfo(D2UnitStrc* pUnit, int nType, int nClass, int nMode, int* pDirection, int* pA, int* pB, int nArg, int nFlag); // 0x004DB2E0
 diff -ruN a/Source/D2Client/ENGINE/GfxUtil.cpp b/Source/D2Client/ENGINE/GfxUtil.cpp
---- a/Source/D2Client/ENGINE/GfxUtil.cpp	2026-12-07 20:19:31.644911287 -0800
-+++ b/Source/D2Client/ENGINE/GfxUtil.cpp	2026-12-07 20:19:30.930454120 -0800
+--- a/Source/D2Client/ENGINE/GfxUtil.cpp	2026-12-07 20:37:00.734933314 -0800
++++ b/Source/D2Client/ENGINE/GfxUtil.cpp	2026-12-07 20:36:59.824710944 -0800
 @@ -259,7 +259,7 @@
  
  union D2CompCodeStrc;
@@ -1225,8 +1225,8 @@ diff -ruN a/Source/D2Client/ENGINE/GfxUtil.cpp b/Source/D2Client/ENGINE/GfxUtil.
  
  static int GFXUTIL_GetOverlayDirections(int nOverlay); // 0x004DAD50
 diff -ruN a/Source/D2Client/GAME/Game.cpp b/Source/D2Client/GAME/Game.cpp
---- a/Source/D2Client/GAME/Game.cpp	2026-12-07 20:19:31.645512162 -0800
-+++ b/Source/D2Client/GAME/Game.cpp	2026-12-07 20:19:30.998802556 -0800
+--- a/Source/D2Client/GAME/Game.cpp	2026-12-07 20:37:00.735571787 -0800
++++ b/Source/D2Client/GAME/Game.cpp	2026-12-07 20:36:59.923152950 -0800
 @@ -320,9 +320,9 @@
  
  int gnSkillDelayUntil;                                                                                     // 0x007A04FC
@@ -1467,8 +1467,8 @@ diff -ruN a/Source/D2Client/GAME/Game.cpp b/Source/D2Client/GAME/Game.cpp
 +D2_ULONG gnThreadId; // 0x007A05F0
  int gnVersionValid; // 0x007A0644
 diff -ruN a/Source/D2Client/GAME/Lng.cpp b/Source/D2Client/GAME/Lng.cpp
---- a/Source/D2Client/GAME/Lng.cpp	2026-12-07 20:19:31.426034214 -0800
-+++ b/Source/D2Client/GAME/Lng.cpp	2026-12-07 20:19:30.999476282 -0800
+--- a/Source/D2Client/GAME/Lng.cpp	2026-12-07 20:37:00.455227176 -0800
++++ b/Source/D2Client/GAME/Lng.cpp	2026-12-07 20:36:59.924100788 -0800
 @@ -71,9 +71,9 @@
  
  typedef void (__stdcall* D2RecordHandlerFn)(int nArg1, int nArg2, int nArg3);
@@ -1491,8 +1491,8 @@ diff -ruN a/Source/D2Client/GAME/Lng.cpp b/Source/D2Client/GAME/Lng.cpp
  extern unsigned int gnTickCounter_007A0498; // 0x007A0498
  
 diff -ruN a/Source/D2Client/GAME/Msg.cpp b/Source/D2Client/GAME/Msg.cpp
---- a/Source/D2Client/GAME/Msg.cpp	2026-12-07 20:19:31.271585611 -0800
-+++ b/Source/D2Client/GAME/Msg.cpp	2026-12-07 20:19:31.000456711 -0800
+--- a/Source/D2Client/GAME/Msg.cpp	2026-12-07 20:37:00.269650123 -0800
++++ b/Source/D2Client/GAME/Msg.cpp	2026-12-07 20:36:59.925296601 -0800
 @@ -34,9 +34,9 @@
  
  extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
@@ -1524,8 +1524,8 @@ diff -ruN a/Source/D2Client/GAME/Msg.cpp b/Source/D2Client/GAME/Msg.cpp
  // 0x00478150
  int __cdecl DLIGHTMAP_GetProgress()
 diff -ruN a/Source/D2Client/GAME/Record.cpp b/Source/D2Client/GAME/Record.cpp
---- a/Source/D2Client/GAME/Record.cpp	2026-12-07 20:19:31.529601292 -0800
-+++ b/Source/D2Client/GAME/Record.cpp	2026-12-07 20:19:31.001698765 -0800
+--- a/Source/D2Client/GAME/Record.cpp	2026-12-07 20:37:00.615023208 -0800
++++ b/Source/D2Client/GAME/Record.cpp	2026-12-07 20:36:59.927069468 -0800
 @@ -36,7 +36,7 @@
  };
  
@@ -1567,8 +1567,8 @@ diff -ruN a/Source/D2Client/GAME/Record.cpp b/Source/D2Client/GAME/Record.cpp
      ReadFile(hFile, &nMagic, 4, &nRead, 0);
      ReadFile(hFile, &sgtReadFileHeader, sizeof(D2RecordHeaderStrc), &nRead, 0);
 diff -ruN a/Source/D2Client/GAME/RosterPets.cpp b/Source/D2Client/GAME/RosterPets.cpp
---- a/Source/D2Client/GAME/RosterPets.cpp	2026-12-07 20:19:31.601571841 -0800
-+++ b/Source/D2Client/GAME/RosterPets.cpp	2026-12-07 20:19:31.004849547 -0800
+--- a/Source/D2Client/GAME/RosterPets.cpp	2026-12-07 20:37:00.694186646 -0800
++++ b/Source/D2Client/GAME/RosterPets.cpp	2026-12-07 20:36:59.931704906 -0800
 @@ -30,7 +30,7 @@
  
  #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -1579,8 +1579,8 @@ diff -ruN a/Source/D2Client/GAME/RosterPets.cpp b/Source/D2Client/GAME/RosterPet
  #ifndef D2_SIZE_T
  #define D2_SIZE_T unsigned int
 diff -ruN a/Source/D2Client/GAME/SCmd.cpp b/Source/D2Client/GAME/SCmd.cpp
---- a/Source/D2Client/GAME/SCmd.cpp	2026-12-07 20:19:31.573729406 -0800
-+++ b/Source/D2Client/GAME/SCmd.cpp	2026-12-07 20:19:31.010975000 -0800
+--- a/Source/D2Client/GAME/SCmd.cpp	2026-12-07 20:37:00.664824322 -0800
++++ b/Source/D2Client/GAME/SCmd.cpp	2026-12-07 20:36:59.940143017 -0800
 @@ -197,7 +197,7 @@
  
  
@@ -1600,8 +1600,8 @@ diff -ruN a/Source/D2Client/GAME/SCmd.cpp b/Source/D2Client/GAME/SCmd.cpp
      nValue = nIndex64 + 1;
  #else
 diff -ruN a/Source/D2Client/GAME/Select.cpp b/Source/D2Client/GAME/Select.cpp
---- a/Source/D2Client/GAME/Select.cpp	2026-12-07 20:19:31.646133346 -0800
-+++ b/Source/D2Client/GAME/Select.cpp	2026-12-07 20:19:31.012687273 -0800
+--- a/Source/D2Client/GAME/Select.cpp	2026-12-07 20:37:00.736273438 -0800
++++ b/Source/D2Client/GAME/Select.cpp	2026-12-07 20:36:59.942404404 -0800
 @@ -31,7 +31,7 @@
  extern "C" __declspec(noreturn) void __cdecl exit(int nCode);                                               // 0x00681E09
  #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -1612,8 +1612,8 @@ diff -ruN a/Source/D2Client/GAME/Select.cpp b/Source/D2Client/GAME/Select.cpp
  extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...);                                    // 0x006823FD
  #ifndef D2_SIZE_T
 diff -ruN a/Source/D2Client/GAME/View.cpp b/Source/D2Client/GAME/View.cpp
---- a/Source/D2Client/GAME/View.cpp	2026-12-07 20:19:31.646416707 -0800
-+++ b/Source/D2Client/GAME/View.cpp	2026-12-07 20:19:31.014334732 -0800
+--- a/Source/D2Client/GAME/View.cpp	2026-12-07 20:37:00.736575588 -0800
++++ b/Source/D2Client/GAME/View.cpp	2026-12-07 20:36:59.945326398 -0800
 @@ -144,7 +144,7 @@
  
  extern int gpLastHoverItem; // 0x007BCBF8
@@ -1642,8 +1642,8 @@ diff -ruN a/Source/D2Client/GAME/View.cpp b/Source/D2Client/GAME/View.cpp
      {
          for (int i = 0; i < 256; ++i)
 diff -ruN a/Source/D2Client/Sound/SoundHdr.cpp b/Source/D2Client/Sound/SoundHdr.cpp
---- a/Source/D2Client/Sound/SoundHdr.cpp	2026-12-07 20:19:31.495366721 -0800
-+++ b/Source/D2Client/Sound/SoundHdr.cpp	2026-12-07 20:19:30.914342993 -0800
+--- a/Source/D2Client/Sound/SoundHdr.cpp	2026-12-07 20:37:00.570974610 -0800
++++ b/Source/D2Client/Sound/SoundHdr.cpp	2026-12-07 20:36:59.773474910 -0800
 @@ -713,7 +713,7 @@
  }
  
@@ -1654,8 +1654,8 @@ diff -ruN a/Source/D2Client/Sound/SoundHdr.cpp b/Source/D2Client/Sound/SoundHdr.
  
  
 diff -ruN a/Source/D2Client/UI/CmdTbl.cpp b/Source/D2Client/UI/CmdTbl.cpp
---- a/Source/D2Client/UI/CmdTbl.cpp	2026-12-07 20:19:31.273698519 -0800
-+++ b/Source/D2Client/UI/CmdTbl.cpp	2026-12-07 20:19:30.818359281 -0800
+--- a/Source/D2Client/UI/CmdTbl.cpp	2026-12-07 20:37:00.272431260 -0800
++++ b/Source/D2Client/UI/CmdTbl.cpp	2026-12-07 20:36:59.650206771 -0800
 @@ -1406,7 +1406,7 @@
          return;
  
@@ -1702,8 +1702,8 @@ diff -ruN a/Source/D2Client/UI/CmdTbl.cpp b/Source/D2Client/UI/CmdTbl.cpp
          FOG_CloseFile(hFile);
          if (nRead != sizeof(tFile) || tFile.nVersion != HOTKEY_FILE_VERSION)
 diff -ruN a/Source/D2Client/UI/Hireables.cpp b/Source/D2Client/UI/Hireables.cpp
---- a/Source/D2Client/UI/Hireables.cpp	2026-12-07 20:19:31.647228184 -0800
-+++ b/Source/D2Client/UI/Hireables.cpp	2026-12-07 20:19:30.821973216 -0800
+--- a/Source/D2Client/UI/Hireables.cpp	2026-12-07 20:37:00.737197438 -0800
++++ b/Source/D2Client/UI/Hireables.cpp	2026-12-07 20:36:59.654645392 -0800
 @@ -113,7 +113,7 @@
  
  struct D2StoredUnitRecordStrc;
@@ -1749,8 +1749,8 @@ diff -ruN a/Source/D2Client/UI/Hireables.cpp b/Source/D2Client/UI/Hireables.cpp
 +D2_ULONG gdwShowHpText_007BEFDC; // 0x007BEFDC
 +D2_ULONG gdwShowMpText_007BEFE0; // 0x007BEFE0
 diff -ruN a/Source/D2Client/UI/QuestLog.cpp b/Source/D2Client/UI/QuestLog.cpp
---- a/Source/D2Client/UI/QuestLog.cpp	2026-12-07 20:19:31.648355407 -0800
-+++ b/Source/D2Client/UI/QuestLog.cpp	2026-12-07 20:19:30.829642970 -0800
+--- a/Source/D2Client/UI/QuestLog.cpp	2026-12-07 20:37:00.737999950 -0800
++++ b/Source/D2Client/UI/QuestLog.cpp	2026-12-07 20:36:59.666321758 -0800
 @@ -51,7 +51,7 @@
  #define D2_SIZE_T unsigned int
  #endif
@@ -1761,8 +1761,8 @@ diff -ruN a/Source/D2Client/UI/QuestLog.cpp b/Source/D2Client/UI/QuestLog.cpp
  extern D2QuestPosStrc gaQuestPos[];                                                                // 0x00723EA8
  
 diff -ruN a/Source/D2Client/UI/UseItem.cpp b/Source/D2Client/UI/UseItem.cpp
---- a/Source/D2Client/UI/UseItem.cpp	2026-12-07 20:19:31.426372823 -0800
-+++ b/Source/D2Client/UI/UseItem.cpp	2026-12-07 20:19:30.845110018 -0800
+--- a/Source/D2Client/UI/UseItem.cpp	2026-12-07 20:37:00.455648855 -0800
++++ b/Source/D2Client/UI/UseItem.cpp	2026-12-07 20:36:59.685363839 -0800
 @@ -48,7 +48,7 @@
  
  static int gnAnvilObjectId; // 0x007C547C
@@ -1782,8 +1782,8 @@ diff -ruN a/Source/D2Client/UI/UseItem.cpp b/Source/D2Client/UI/UseItem.cpp
  void __fastcall USEITEM_HitTestHotspots(int nX, int nY); // 0x004BFBC0
  
 diff -ruN a/Source/D2Client/UI/automap.cpp b/Source/D2Client/UI/automap.cpp
---- a/Source/D2Client/UI/automap.cpp	2026-12-07 20:19:31.648933071 -0800
-+++ b/Source/D2Client/UI/automap.cpp	2026-12-07 20:19:30.850734062 -0800
+--- a/Source/D2Client/UI/automap.cpp	2026-12-07 20:37:00.740277427 -0800
++++ b/Source/D2Client/UI/automap.cpp	2026-12-07 20:36:59.693511375 -0800
 @@ -129,8 +129,8 @@
      unsigned char nUnk0x29;
      unsigned char nUnk0x2A;
@@ -1870,8 +1870,8 @@ diff -ruN a/Source/D2Client/UI/automap.cpp b/Source/D2Client/UI/automap.cpp
      for (int i = 0; i < 0x800; i++)
      {
 diff -ruN a/Source/D2Client/UI/chat.cpp b/Source/D2Client/UI/chat.cpp
---- a/Source/D2Client/UI/chat.cpp	2026-12-07 20:19:31.602326262 -0800
-+++ b/Source/D2Client/UI/chat.cpp	2026-12-07 20:19:30.853736093 -0800
+--- a/Source/D2Client/UI/chat.cpp	2026-12-07 20:37:00.695144914 -0800
++++ b/Source/D2Client/UI/chat.cpp	2026-12-07 20:36:59.697174473 -0800
 @@ -43,7 +43,7 @@
  
  struct HKL__;
@@ -2021,8 +2021,8 @@ diff -ruN a/Source/D2Client/UI/chat.cpp b/Source/D2Client/UI/chat.cpp
      {
          gdwBlinkTick = dwTick;
 diff -ruN a/Source/D2Client/UI/dialog.cpp b/Source/D2Client/UI/dialog.cpp
---- a/Source/D2Client/UI/dialog.cpp	2026-12-07 20:19:31.602579120 -0800
-+++ b/Source/D2Client/UI/dialog.cpp	2026-12-07 20:19:30.856028427 -0800
+--- a/Source/D2Client/UI/dialog.cpp	2026-12-07 20:37:00.695592763 -0800
++++ b/Source/D2Client/UI/dialog.cpp	2026-12-07 20:36:59.699847557 -0800
 @@ -55,7 +55,7 @@
  
  extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -2033,8 +2033,8 @@ diff -ruN a/Source/D2Client/UI/dialog.cpp b/Source/D2Client/UI/dialog.cpp
  
  
 diff -ruN a/Source/D2Client/UI/editbox.cpp b/Source/D2Client/UI/editbox.cpp
---- a/Source/D2Client/UI/editbox.cpp	2026-12-07 20:19:31.384658866 -0800
-+++ b/Source/D2Client/UI/editbox.cpp	2026-12-07 20:19:30.857241304 -0800
+--- a/Source/D2Client/UI/editbox.cpp	2026-12-07 20:37:00.404222581 -0800
++++ b/Source/D2Client/UI/editbox.cpp	2026-12-07 20:36:59.701242501 -0800
 @@ -356,7 +356,7 @@
      UNICODE_ToUtf8(szBuffer, pText, nMaxLength);
  }
@@ -2045,8 +2045,8 @@ diff -ruN a/Source/D2Client/UI/editbox.cpp b/Source/D2Client/UI/editbox.cpp
  // 0x004BB5E0
  int EditBoxImplementation::OnLButtonDown(SMSGHANDLER_PARAMS* pMsg)
 diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
---- a/Source/D2Client/UI/inv.cpp	2026-12-07 20:19:31.649772158 -0800
-+++ b/Source/D2Client/UI/inv.cpp	2026-12-07 20:19:30.875404277 -0800
+--- a/Source/D2Client/UI/inv.cpp	2026-12-07 20:37:00.741245147 -0800
++++ b/Source/D2Client/UI/inv.cpp	2026-12-07 20:36:59.720751664 -0800
 @@ -240,7 +240,7 @@
  
  Unicode* __fastcall sub_00526700(Unicode* pDest, const Unicode* pSource); // 0x00526700
@@ -2135,8 +2135,8 @@ diff -ruN a/Source/D2Client/UI/inv.cpp b/Source/D2Client/UI/inv.cpp
                  {
                      gdwQuestTimerTicks = dwTick;
 diff -ruN a/Source/D2Client/UI/npcmenu.cpp b/Source/D2Client/UI/npcmenu.cpp
---- a/Source/D2Client/UI/npcmenu.cpp	2026-12-07 20:19:31.549549433 -0800
-+++ b/Source/D2Client/UI/npcmenu.cpp	2026-12-07 20:19:30.885359101 -0800
+--- a/Source/D2Client/UI/npcmenu.cpp	2026-12-07 20:37:00.637790569 -0800
++++ b/Source/D2Client/UI/npcmenu.cpp	2026-12-07 20:36:59.733500274 -0800
 @@ -172,14 +172,14 @@
  
  extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -2170,8 +2170,8 @@ diff -ruN a/Source/D2Client/UI/npcmenu.cpp b/Source/D2Client/UI/npcmenu.cpp
 -unsigned long gdwTradeThrottleTick; // 0x007C0E48
 +D2_ULONG gdwTradeThrottleTick; // 0x007C0E48
 diff -ruN a/Source/D2Client/UI/text.cpp b/Source/D2Client/UI/text.cpp
---- a/Source/D2Client/UI/text.cpp	2026-12-07 20:19:31.652055556 -0800
-+++ b/Source/D2Client/UI/text.cpp	2026-12-07 20:19:30.899598631 -0800
+--- a/Source/D2Client/UI/text.cpp	2026-12-07 20:37:00.743723376 -0800
++++ b/Source/D2Client/UI/text.cpp	2026-12-07 20:36:59.754338333 -0800
 @@ -90,7 +90,7 @@
  
  class ListBoxWrapper;
@@ -2254,8 +2254,8 @@ diff -ruN a/Source/D2Client/UI/text.cpp b/Source/D2Client/UI/text.cpp
      return GetTickCount() + 10000;
  }
 diff -ruN a/Source/D2Client/UI/text_004A10E0.cpp b/Source/D2Client/UI/text_004A10E0.cpp
---- a/Source/D2Client/UI/text_004A10E0.cpp	2026-12-07 20:19:31.577065176 -0800
-+++ b/Source/D2Client/UI/text_004A10E0.cpp	2026-12-07 20:19:30.900543319 -0800
+--- a/Source/D2Client/UI/text_004A10E0.cpp	2026-12-07 20:37:00.667942201 -0800
++++ b/Source/D2Client/UI/text_004A10E0.cpp	2026-12-07 20:36:59.756561166 -0800
 @@ -20,7 +20,7 @@
  D2TextBoxStrc* __fastcall TEXT_CreateTextBox(const Unicode* pText, int nMode); // 0x004A05E0
  extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -2266,8 +2266,8 @@ diff -ruN a/Source/D2Client/UI/text_004A10E0.cpp b/Source/D2Client/UI/text_004A1
  
  extern const char gszTextSourceFile[]; // 0x006DA13C
 diff -ruN a/Source/D2Client/UI/ui.cpp b/Source/D2Client/UI/ui.cpp
---- a/Source/D2Client/UI/ui.cpp	2026-12-07 20:19:31.652777295 -0800
-+++ b/Source/D2Client/UI/ui.cpp	2026-12-07 20:19:30.912413492 -0800
+--- a/Source/D2Client/UI/ui.cpp	2026-12-07 20:37:00.744483626 -0800
++++ b/Source/D2Client/UI/ui.cpp	2026-12-07 20:36:59.771398899 -0800
 @@ -185,7 +185,7 @@
  const Unicode* __fastcall D2LANG_GetStringFromTblIndex(unsigned short nIndex); // 0x00524A30
  
@@ -2339,8 +2339,8 @@ diff -ruN a/Source/D2Client/UI/ui.cpp b/Source/D2Client/UI/ui.cpp
          return;
      const int bWasOn = gaUIVarStates[UIVAR_MINIPANEL];
 diff -ruN a/Source/D2Client/UNIT/Missile.cpp b/Source/D2Client/UNIT/Missile.cpp
---- a/Source/D2Client/UNIT/Missile.cpp	2026-12-07 20:19:31.501986127 -0800
-+++ b/Source/D2Client/UNIT/Missile.cpp	2026-12-07 20:19:30.954495858 -0800
+--- a/Source/D2Client/UNIT/Missile.cpp	2026-12-07 20:37:00.580332430 -0800
++++ b/Source/D2Client/UNIT/Missile.cpp	2026-12-07 20:36:59.864370241 -0800
 @@ -111,7 +111,7 @@
  
  extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -2351,8 +2351,8 @@ diff -ruN a/Source/D2Client/UNIT/Missile.cpp b/Source/D2Client/UNIT/Missile.cpp
  extern const int gaEffectRingOffsetY[16]; // 0x006DAF08
  
 diff -ruN a/Source/D2Client/UNIT/Object.cpp b/Source/D2Client/UNIT/Object.cpp
---- a/Source/D2Client/UNIT/Object.cpp	2026-12-07 20:19:31.577289286 -0800
-+++ b/Source/D2Client/UNIT/Object.cpp	2026-12-07 20:19:30.964567885 -0800
+--- a/Source/D2Client/UNIT/Object.cpp	2026-12-07 20:37:00.668132784 -0800
++++ b/Source/D2Client/UNIT/Object.cpp	2026-12-07 20:36:59.879400123 -0800
 @@ -133,7 +133,7 @@
  
  
@@ -2363,8 +2363,8 @@ diff -ruN a/Source/D2Client/UNIT/Object.cpp b/Source/D2Client/UNIT/Object.cpp
  extern "C" char* __cdecl strncpy(char* szDest, const char* szSource, D2_SIZE_T nCount); // 0x00687330
  
 diff -ruN a/Source/D2Client/UNIT/UnitMode.cpp b/Source/D2Client/UNIT/UnitMode.cpp
---- a/Source/D2Client/UNIT/UnitMode.cpp	2026-12-07 20:19:31.447075137 -0800
-+++ b/Source/D2Client/UNIT/UnitMode.cpp	2026-12-07 20:19:30.974105723 -0800
+--- a/Source/D2Client/UNIT/UnitMode.cpp	2026-12-07 20:37:00.492940019 -0800
++++ b/Source/D2Client/UNIT/UnitMode.cpp	2026-12-07 20:36:59.891789958 -0800
 @@ -55,7 +55,7 @@
  #endif
  extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize);
@@ -2375,8 +2375,8 @@ diff -ruN a/Source/D2Client/UNIT/UnitMode.cpp b/Source/D2Client/UNIT/UnitMode.cp
  
  
 diff -ruN a/Source/D2Client/Unknown_0044B400.cpp b/Source/D2Client/Unknown_0044B400.cpp
---- a/Source/D2Client/Unknown_0044B400.cpp	2026-12-07 20:19:31.604898198 -0800
-+++ b/Source/D2Client/Unknown_0044B400.cpp	2026-12-07 20:19:30.731120048 -0800
+--- a/Source/D2Client/Unknown_0044B400.cpp	2026-12-07 20:37:00.698675804 -0800
++++ b/Source/D2Client/Unknown_0044B400.cpp	2026-12-07 20:36:59.571364804 -0800
 @@ -50,11 +50,11 @@
  
  struct Unicode;
@@ -2402,8 +2402,8 @@ diff -ruN a/Source/D2Client/Unknown_0044B400.cpp b/Source/D2Client/Unknown_0044B
  extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
  
 diff -ruN a/Source/D2Client/Unknown_0044BA20.cpp b/Source/D2Client/Unknown_0044BA20.cpp
---- a/Source/D2Client/Unknown_0044BA20.cpp	2026-12-07 20:19:31.654213606 -0800
-+++ b/Source/D2Client/Unknown_0044BA20.cpp	2026-12-07 20:19:30.732298217 -0800
+--- a/Source/D2Client/Unknown_0044BA20.cpp	2026-12-07 20:37:00.746020417 -0800
++++ b/Source/D2Client/Unknown_0044BA20.cpp	2026-12-07 20:36:59.572154902 -0800
 @@ -49,11 +49,11 @@
  
  struct Unicode;
@@ -2450,8 +2450,8 @@ diff -ruN a/Source/D2Client/Unknown_0044BA20.cpp b/Source/D2Client/Unknown_0044B
          gnScreenWidth = nWidth;
          gnScreenHeight = nHeight;
 diff -ruN a/Source/D2Client/Unknown_0045B5F0.cpp b/Source/D2Client/Unknown_0045B5F0.cpp
---- a/Source/D2Client/Unknown_0045B5F0.cpp	2026-12-07 20:19:31.389594355 -0800
-+++ b/Source/D2Client/Unknown_0045B5F0.cpp	2026-12-07 20:19:30.736140739 -0800
+--- a/Source/D2Client/Unknown_0045B5F0.cpp	2026-12-07 20:37:00.410705439 -0800
++++ b/Source/D2Client/Unknown_0045B5F0.cpp	2026-12-07 20:36:59.574714395 -0800
 @@ -44,7 +44,7 @@
      unsigned int adwName[0x41];
  };
@@ -2471,8 +2471,8 @@ diff -ruN a/Source/D2Client/Unknown_0045B5F0.cpp b/Source/D2Client/Unknown_0045B
  }
  
 diff -ruN a/Source/D2Client/Unknown_00477620.cpp b/Source/D2Client/Unknown_00477620.cpp
---- a/Source/D2Client/Unknown_00477620.cpp	2026-12-07 20:19:31.281599857 -0800
-+++ b/Source/D2Client/Unknown_00477620.cpp	2026-12-07 20:19:30.747748913 -0800
+--- a/Source/D2Client/Unknown_00477620.cpp	2026-12-07 20:37:00.280668057 -0800
++++ b/Source/D2Client/Unknown_00477620.cpp	2026-12-07 20:36:59.583192340 -0800
 @@ -222,7 +222,7 @@
  extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
  
@@ -2483,8 +2483,8 @@ diff -ruN a/Source/D2Client/Unknown_00477620.cpp b/Source/D2Client/Unknown_00477
  extern "C" __declspec(dllimport) void __stdcall GlobalMemoryStatus(D2MemoryStatusStrc* pStatus);            // 0x006CC1F4
  
 diff -ruN a/Source/D2Client/Unknown_0047CC90.cpp b/Source/D2Client/Unknown_0047CC90.cpp
---- a/Source/D2Client/Unknown_0047CC90.cpp	2026-12-07 20:19:31.655250671 -0800
-+++ b/Source/D2Client/Unknown_0047CC90.cpp	2026-12-07 20:19:30.755985622 -0800
+--- a/Source/D2Client/Unknown_0047CC90.cpp	2026-12-07 20:37:00.747365828 -0800
++++ b/Source/D2Client/Unknown_0047CC90.cpp	2026-12-07 20:36:59.589573008 -0800
 @@ -50,7 +50,7 @@
  void __fastcall SCMD_RegisterMsgHandlers(void* hWnd, D2MsgHandlerEntryStrc* pTable, unsigned int nCount); // 0x00451DB0
  
@@ -2656,8 +2656,8 @@ diff -ruN a/Source/D2Client/Unknown_0047CC90.cpp b/Source/D2Client/Unknown_0047C
      {
          dwValue = 1;
 diff -ruN a/Source/D2Client/Unknown_00482C70.cpp b/Source/D2Client/Unknown_00482C70.cpp
---- a/Source/D2Client/Unknown_00482C70.cpp	2026-12-07 20:19:31.542490007 -0800
-+++ b/Source/D2Client/Unknown_00482C70.cpp	2026-12-07 20:19:30.759189301 -0800
+--- a/Source/D2Client/Unknown_00482C70.cpp	2026-12-07 20:37:00.631140842 -0800
++++ b/Source/D2Client/Unknown_00482C70.cpp	2026-12-07 20:36:59.592973017 -0800
 @@ -154,7 +154,7 @@
  
  
@@ -2686,8 +2686,8 @@ diff -ruN a/Source/D2Client/Unknown_00482C70.cpp b/Source/D2Client/Unknown_00482
  
  
 diff -ruN a/Source/D2Client/Unknown_004A43E0.cpp b/Source/D2Client/Unknown_004A43E0.cpp
---- a/Source/D2Client/Unknown_004A43E0.cpp	2026-12-07 20:19:31.543797471 -0800
-+++ b/Source/D2Client/Unknown_004A43E0.cpp	2026-12-07 20:19:30.766944299 -0800
+--- a/Source/D2Client/Unknown_004A43E0.cpp	2026-12-07 20:37:00.631504827 -0800
++++ b/Source/D2Client/Unknown_004A43E0.cpp	2026-12-07 20:36:59.599348310 -0800
 @@ -82,7 +82,7 @@
  
  
@@ -2735,7 +2735,7 @@ diff -ruN a/Source/D2Client/Unknown_004A43E0.cpp b/Source/D2Client/Unknown_004A4
  void __stdcall TEXT_KeyDownMsgHandler(SMSGHANDLER_PARAMS* pMsg)
 diff -ruN a/Source/D2Client/Unknown_004A6260.cpp b/Source/D2Client/Unknown_004A6260.cpp
 --- a/Source/D2Client/Unknown_004A6260.cpp	2026-12-07 15:04:12.573504756 -0800
-+++ b/Source/D2Client/Unknown_004A6260.cpp	2026-12-07 20:19:30.767527957 -0800
++++ b/Source/D2Client/Unknown_004A6260.cpp	2026-12-07 20:36:59.599764971 -0800
 @@ -7,7 +7,7 @@
  
  #include "D2ClientKeyConfig.h"
@@ -2755,8 +2755,8 @@ diff -ruN a/Source/D2Client/Unknown_004A6260.cpp b/Source/D2Client/Unknown_004A6
  
  // 0x004A5D70
 diff -ruN a/Source/D2Client/Unknown_004A6460.cpp b/Source/D2Client/Unknown_004A6460.cpp
---- a/Source/D2Client/Unknown_004A6460.cpp	2026-12-07 20:19:31.656121081 -0800
-+++ b/Source/D2Client/Unknown_004A6460.cpp	2026-12-07 20:19:30.773003572 -0800
+--- a/Source/D2Client/Unknown_004A6460.cpp	2026-12-07 20:37:00.748526632 -0800
++++ b/Source/D2Client/Unknown_004A6460.cpp	2026-12-07 20:36:59.603839762 -0800
 @@ -81,7 +81,7 @@
  
  
@@ -2777,7 +2777,7 @@ diff -ruN a/Source/D2Client/Unknown_004A6460.cpp b/Source/D2Client/Unknown_004A6
  #define D2_SIZE_T unsigned int
 diff -ruN a/Source/D2Client/Unknown_004A9BD0.cpp b/Source/D2Client/Unknown_004A9BD0.cpp
 --- a/Source/D2Client/Unknown_004A9BD0.cpp	2026-12-07 15:04:12.573504756 -0800
-+++ b/Source/D2Client/Unknown_004A9BD0.cpp	2026-12-07 20:19:30.773315391 -0800
++++ b/Source/D2Client/Unknown_004A9BD0.cpp	2026-12-07 20:36:59.604108419 -0800
 @@ -27,7 +27,7 @@
  extern D2UiCelFileStrc gaPanelCels[7]; // 0x00724BF0
  extern D2NpcEntryStrc gaNpcEntries[]; // 0x00726850
@@ -2788,8 +2788,8 @@ diff -ruN a/Source/D2Client/Unknown_004A9BD0.cpp b/Source/D2Client/Unknown_004A9
  
  #include "D2ClientNpcMenu.h"
 diff -ruN a/Source/D2Client/Unknown_004AA9C0.cpp b/Source/D2Client/Unknown_004AA9C0.cpp
---- a/Source/D2Client/Unknown_004AA9C0.cpp	2026-12-07 20:19:31.656600634 -0800
-+++ b/Source/D2Client/Unknown_004AA9C0.cpp	2026-12-07 20:19:30.776904072 -0800
+--- a/Source/D2Client/Unknown_004AA9C0.cpp	2026-12-07 20:37:00.748983814 -0800
++++ b/Source/D2Client/Unknown_004AA9C0.cpp	2026-12-07 20:36:59.606552307 -0800
 @@ -404,14 +404,14 @@
      }
  }
@@ -2809,8 +2809,8 @@ diff -ruN a/Source/D2Client/Unknown_004AA9C0.cpp b/Source/D2Client/Unknown_004AA
      {
          gdwSkillTreeClickTick = dwTick;
 diff -ruN a/Source/D2Client/Unknown_004B8720.cpp b/Source/D2Client/Unknown_004B8720.cpp
---- a/Source/D2Client/Unknown_004B8720.cpp	2026-12-07 20:19:31.390542473 -0800
-+++ b/Source/D2Client/Unknown_004B8720.cpp	2026-12-07 20:19:30.778416155 -0800
+--- a/Source/D2Client/Unknown_004B8720.cpp	2026-12-07 20:37:00.412586246 -0800
++++ b/Source/D2Client/Unknown_004B8720.cpp	2026-12-07 20:36:59.608629075 -0800
 @@ -26,7 +26,7 @@
  struct Unicode;
  struct D2HintKeyListStrc;
@@ -2868,8 +2868,8 @@ diff -ruN a/Source/D2Client/Unknown_004B8720.cpp b/Source/D2Client/Unknown_004B8
      {
          gdwPrimaryTradeGold = nMaxGold;
 diff -ruN a/Source/D2Client/Unknown_004BABF0.cpp b/Source/D2Client/Unknown_004BABF0.cpp
---- a/Source/D2Client/Unknown_004BABF0.cpp	2026-12-07 20:19:31.631749395 -0800
-+++ b/Source/D2Client/Unknown_004BABF0.cpp	2026-12-07 20:19:30.780073035 -0800
+--- a/Source/D2Client/Unknown_004BABF0.cpp	2026-12-07 20:37:00.721829655 -0800
++++ b/Source/D2Client/Unknown_004BABF0.cpp	2026-12-07 20:36:59.609897745 -0800
 @@ -392,7 +392,7 @@
  
  
@@ -2880,8 +2880,8 @@ diff -ruN a/Source/D2Client/Unknown_004BABF0.cpp b/Source/D2Client/Unknown_004BA
  
  
 diff -ruN a/Source/D2Client/Unknown_004BBE10.cpp b/Source/D2Client/Unknown_004BBE10.cpp
---- a/Source/D2Client/Unknown_004BBE10.cpp	2026-12-07 20:19:31.390652149 -0800
-+++ b/Source/D2Client/Unknown_004BBE10.cpp	2026-12-07 20:19:30.781566759 -0800
+--- a/Source/D2Client/Unknown_004BBE10.cpp	2026-12-07 20:37:00.412805155 -0800
++++ b/Source/D2Client/Unknown_004BBE10.cpp	2026-12-07 20:36:59.610924129 -0800
 @@ -171,7 +171,7 @@
  
  
@@ -2910,7 +2910,7 @@ diff -ruN a/Source/D2Client/Unknown_004BBE10.cpp b/Source/D2Client/Unknown_004BB
  
 diff -ruN a/Source/D2Client/Unknown_004DEDB0.cpp b/Source/D2Client/Unknown_004DEDB0.cpp
 --- a/Source/D2Client/Unknown_004DEDB0.cpp	2026-12-07 15:04:12.575936771 -0800
-+++ b/Source/D2Client/Unknown_004DEDB0.cpp	2026-12-07 20:19:30.789758768 -0800
++++ b/Source/D2Client/Unknown_004DEDB0.cpp	2026-12-07 20:36:59.616812677 -0800
 @@ -20,7 +20,7 @@
  extern D2LightOffsetsStrc gaLightOffsetsB[]; // 0x0072A9E8
  
@@ -2921,8 +2921,8 @@ diff -ruN a/Source/D2Client/Unknown_004DEDB0.cpp b/Source/D2Client/Unknown_004DE
  // 0x004DEDB0
  static inline D2LightOffsetsStrc* __stdcall WALL2_GetLightOffsets(D2TileLibraryEntryStrc* pTile, unsigned int* pCount, int bAlternate)
 diff -ruN a/Source/D2Client/Unknown_004DF4B0.cpp b/Source/D2Client/Unknown_004DF4B0.cpp
---- a/Source/D2Client/Unknown_004DF4B0.cpp	2026-12-07 20:19:31.503739804 -0800
-+++ b/Source/D2Client/Unknown_004DF4B0.cpp	2026-12-07 20:19:30.793153338 -0800
+--- a/Source/D2Client/Unknown_004DF4B0.cpp	2026-12-07 20:37:00.582968149 -0800
++++ b/Source/D2Client/Unknown_004DF4B0.cpp	2026-12-07 20:36:59.619131586 -0800
 @@ -111,21 +111,21 @@
  
  
@@ -2962,8 +2962,8 @@ diff -ruN a/Source/D2Client/Unknown_004DF4B0.cpp b/Source/D2Client/Unknown_004DF
              if (pSection->dwProtect & 0xF0)
              {
 diff -ruN a/Source/D2Client/Unknown_004DF770.cpp b/Source/D2Client/Unknown_004DF770.cpp
---- a/Source/D2Client/Unknown_004DF770.cpp	2026-12-07 20:19:31.481528918 -0800
-+++ b/Source/D2Client/Unknown_004DF770.cpp	2026-12-07 20:19:30.799822177 -0800
+--- a/Source/D2Client/Unknown_004DF770.cpp	2026-12-07 20:37:00.551612310 -0800
++++ b/Source/D2Client/Unknown_004DF770.cpp	2026-12-07 20:36:59.625660512 -0800
 @@ -16,7 +16,7 @@
  
  int gnSoundRestartArg; // 0x007C8A70
@@ -2986,8 +2986,8 @@ diff -ruN a/Source/D2Client/Unknown_004DF770.cpp b/Source/D2Client/Unknown_004DF
  struct D2StringSoundStrc
  {
 diff -ruN a/Source/D2Client/WARDEN/WardenClient.cpp b/Source/D2Client/WARDEN/WardenClient.cpp
---- a/Source/D2Client/WARDEN/WardenClient.cpp	2026-12-07 20:19:31.605579326 -0800
-+++ b/Source/D2Client/WARDEN/WardenClient.cpp	2026-12-07 20:19:30.815256208 -0800
+--- a/Source/D2Client/WARDEN/WardenClient.cpp	2026-12-07 20:37:00.699606591 -0800
++++ b/Source/D2Client/WARDEN/WardenClient.cpp	2026-12-07 20:36:59.644426810 -0800
 @@ -79,7 +79,7 @@
  #endif
  extern "C" void* __cdecl memset(void* pDst, int nValue, D2_SIZE_T nSize); // 0x00681EF0
@@ -2998,8 +2998,8 @@ diff -ruN a/Source/D2Client/WARDEN/WardenClient.cpp b/Source/D2Client/WARDEN/War
  extern "C" const char gszEmptyAssertText; // 0x006CC837
  
 diff -ruN a/Source/D2Common/Chat/Ignorelist.cpp b/Source/D2Common/Chat/Ignorelist.cpp
---- a/Source/D2Common/Chat/Ignorelist.cpp	2026-12-07 20:19:31.670398002 -0800
-+++ b/Source/D2Common/Chat/Ignorelist.cpp	2026-12-07 20:19:29.993029376 -0800
+--- a/Source/D2Common/Chat/Ignorelist.cpp	2026-12-07 20:37:00.765083842 -0800
++++ b/Source/D2Common/Chat/Ignorelist.cpp	2026-12-07 20:36:58.783563227 -0800
 @@ -2447,7 +2447,7 @@
      SStrPack(szPath, "ignorelist", 0x104);
      SStrCopy(szFileName, szPath, 0x104);
@@ -3010,8 +3010,8 @@ diff -ruN a/Source/D2Common/Chat/Ignorelist.cpp b/Source/D2Common/Chat/Ignorelis
      m_bEnabled = dwEnabled;
      IGNORELIST_LoadFromFile();
 diff -ruN a/Source/D2Common/DRLG/Preset.cpp b/Source/D2Common/DRLG/Preset.cpp
---- a/Source/D2Common/DRLG/Preset.cpp	2026-12-07 20:19:31.393044087 -0800
-+++ b/Source/D2Common/DRLG/Preset.cpp	2026-12-07 20:19:30.099587509 -0800
+--- a/Source/D2Common/DRLG/Preset.cpp	2026-12-07 20:37:00.416797798 -0800
++++ b/Source/D2Common/DRLG/Preset.cpp	2026-12-07 20:36:58.941116770 -0800
 @@ -61,7 +61,7 @@
  struct D2LevelFileListStrc
  {
@@ -3044,7 +3044,7 @@ diff -ruN a/Source/D2Common/DRLG/Preset.cpp b/Source/D2Common/DRLG/Preset.cpp
  extern "C" const char gszEmptyAssertText;                                                                          // 0x006CC837
 diff -ruN a/Source/D2Common/Unknown_00650D70.cpp b/Source/D2Common/Unknown_00650D70.cpp
 --- a/Source/D2Common/Unknown_00650D70.cpp	2026-12-07 15:04:12.594114100 -0800
-+++ b/Source/D2Common/Unknown_00650D70.cpp	2026-12-07 20:19:29.958591849 -0800
++++ b/Source/D2Common/Unknown_00650D70.cpp	2026-12-07 20:36:58.747596684 -0800
 @@ -5,13 +5,13 @@
  #include "D2Structs.h"
  #include "D2LanguageNames.h"
@@ -3071,8 +3071,8 @@ diff -ruN a/Source/D2Common/Unknown_00650D70.cpp b/Source/D2Common/Unknown_00650
      return _time32(pTime);
  }
 diff -ruN a/Source/D2DDraw/D2DDraw.h b/Source/D2DDraw/D2DDraw.h
---- a/Source/D2DDraw/D2DDraw.h	2026-12-07 20:19:31.523994618 -0800
-+++ b/Source/D2DDraw/D2DDraw.h	2026-12-07 20:19:31.118439976 -0800
+--- a/Source/D2DDraw/D2DDraw.h	2026-12-07 20:37:00.607639480 -0800
++++ b/Source/D2DDraw/D2DDraw.h	2026-12-07 20:37:00.097417193 -0800
 @@ -22,7 +22,7 @@
  extern int gnRenderWidth; // 0x007C9138
  extern unsigned char* gpSurfaceBits; // 0x007C9154
@@ -3233,8 +3233,8 @@ diff -ruN a/Source/D2DDraw/D2DDraw.h b/Source/D2DDraw/D2DDraw.h
 +    virtual D2_LONG __stdcall SetEntries(D2_ULONG dwFlags, D2_ULONG dwStartingEntry, D2_ULONG dwCount, void* pEntries);
  };
 diff -ruN a/Source/D2DDraw/Src/ddCore.cpp b/Source/D2DDraw/Src/ddCore.cpp
---- a/Source/D2DDraw/Src/ddCore.cpp	2026-12-07 20:19:31.408887622 -0800
-+++ b/Source/D2DDraw/Src/ddCore.cpp	2026-12-07 20:19:31.122525393 -0800
+--- a/Source/D2DDraw/Src/ddCore.cpp	2026-12-07 20:37:00.434093721 -0800
++++ b/Source/D2DDraw/Src/ddCore.cpp	2026-12-07 20:37:00.102657145 -0800
 @@ -32,7 +32,7 @@
  
  
@@ -3476,7 +3476,7 @@ diff -ruN a/Source/D2DDraw/Src/ddCore.cpp b/Source/D2DDraw/Src/ddCore.cpp
  void __stdcall DDRAW_CelDrawHilight(int, int); // 0x005123A0
 diff -ruN a/Source/D2DDraw/Src/ddDebugFont.cpp b/Source/D2DDraw/Src/ddDebugFont.cpp
 --- a/Source/D2DDraw/Src/ddDebugFont.cpp	2026-12-07 15:04:12.597293105 -0800
-+++ b/Source/D2DDraw/Src/ddDebugFont.cpp	2026-12-07 20:19:31.122965061 -0800
++++ b/Source/D2DDraw/Src/ddDebugFont.cpp	2026-12-07 20:37:00.103223046 -0800
 @@ -78,7 +78,7 @@
  
  extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* hdc, const char* lpchText, int cchText, tagRECT* lprc, unsigned int format); // 0x006CC534
@@ -3504,8 +3504,8 @@ diff -ruN a/Source/D2DDraw/Src/ddDebugFont.cpp b/Source/D2DDraw/Src/ddDebugFont.
  // 0x005125B0
  void __cdecl DDDEBUGFONT_FreeDebugFont()
 diff -ruN a/Source/D2DDraw/Unknown_005125E0.cpp b/Source/D2DDraw/Unknown_005125E0.cpp
---- a/Source/D2DDraw/Unknown_005125E0.cpp	2026-12-07 20:19:31.294228878 -0800
-+++ b/Source/D2DDraw/Unknown_005125E0.cpp	2026-12-07 20:19:31.120001415 -0800
+--- a/Source/D2DDraw/Unknown_005125E0.cpp	2026-12-07 20:37:00.292838185 -0800
++++ b/Source/D2DDraw/Unknown_005125E0.cpp	2026-12-07 20:37:00.099460428 -0800
 @@ -109,7 +109,7 @@
  
      if (gpDDrawOffscreenSurface)
@@ -3517,7 +3517,7 @@ diff -ruN a/Source/D2DDraw/Unknown_005125E0.cpp b/Source/D2DDraw/Unknown_005125E
              if (nResult == 0x887601AE)
 diff -ruN a/Source/D2Direct3D/D2Direct3D.h b/Source/D2Direct3D/D2Direct3D.h
 --- a/Source/D2Direct3D/D2Direct3D.h	2026-12-07 15:04:12.597293105 -0800
-+++ b/Source/D2Direct3D/D2Direct3D.h	2026-12-07 20:19:29.930466790 -0800
++++ b/Source/D2Direct3D/D2Direct3D.h	2026-12-07 20:36:58.717391491 -0800
 @@ -24,7 +24,7 @@
  extern int gnRenderHeight; // 0x007C913C
  extern int gnRenderWidth; // 0x007C9138
@@ -3552,8 +3552,8 @@ diff -ruN a/Source/D2Direct3D/D2Direct3D.h b/Source/D2Direct3D/D2Direct3D.h
  int __cdecl D3D_IsPerspectiveEnabled(); // 0x006B9830
  void __cdecl D3DSPRITE_ReleaseSprites(); // 0x006B5B10
 diff -ruN a/Source/D2Direct3D/Src/d3dCore.cpp b/Source/D2Direct3D/Src/d3dCore.cpp
---- a/Source/D2Direct3D/Src/d3dCore.cpp	2026-12-07 20:19:31.634387714 -0800
-+++ b/Source/D2Direct3D/Src/d3dCore.cpp	2026-12-07 20:19:29.942163876 -0800
+--- a/Source/D2Direct3D/Src/d3dCore.cpp	2026-12-07 20:37:00.724612118 -0800
++++ b/Source/D2Direct3D/Src/d3dCore.cpp	2026-12-07 20:36:58.732236633 -0800
 @@ -22,8 +22,8 @@
  #include "D2GdiDecls.h"
  #include "D2GlideDecls.h"
@@ -4327,8 +4327,8 @@ diff -ruN a/Source/D2Direct3D/Src/d3dCore.cpp b/Source/D2Direct3D/Src/d3dCore.cp
  extern "C" const __int64 gData_006FADE8 = (-9223372036854775807i64 - 1); // 0x006FADE8
  
 diff -ruN a/Source/D2Direct3D/Src/d3dFloorCache.cpp b/Source/D2Direct3D/Src/d3dFloorCache.cpp
---- a/Source/D2Direct3D/Src/d3dFloorCache.cpp	2026-12-07 20:19:31.505956830 -0800
-+++ b/Source/D2Direct3D/Src/d3dFloorCache.cpp	2026-12-07 20:19:29.943492359 -0800
+--- a/Source/D2Direct3D/Src/d3dFloorCache.cpp	2026-12-07 20:37:00.585590574 -0800
++++ b/Source/D2Direct3D/Src/d3dFloorCache.cpp	2026-12-07 20:36:58.734135663 -0800
 @@ -36,9 +36,9 @@
  
  struct D2ComObjectVtbl006BB640Strc
@@ -4361,8 +4361,8 @@ diff -ruN a/Source/D2Direct3D/Src/d3dFloorCache.cpp b/Source/D2Direct3D/Src/d3dF
          {
              D3DCORE_LogDDrawError("Failed to lock memory surface", hResult);
 diff -ruN a/Source/D2Direct3D/Src/d3dSmack.cpp b/Source/D2Direct3D/Src/d3dSmack.cpp
---- a/Source/D2Direct3D/Src/d3dSmack.cpp	2026-12-07 20:19:31.294638093 -0800
-+++ b/Source/D2Direct3D/Src/d3dSmack.cpp	2026-12-07 20:19:29.944459401 -0800
+--- a/Source/D2Direct3D/Src/d3dSmack.cpp	2026-12-07 20:37:00.293294545 -0800
++++ b/Source/D2Direct3D/Src/d3dSmack.cpp	2026-12-07 20:36:58.735357447 -0800
 @@ -277,7 +277,7 @@
          return;
      }
@@ -4373,8 +4373,8 @@ diff -ruN a/Source/D2Direct3D/Src/d3dSmack.cpp b/Source/D2Direct3D/Src/d3dSmack.
      {
          D3DCORE_LogDDrawError("Failed to lock memory surface", hResult);
 diff -ruN a/Source/D2Direct3D/Src/d3dSprite.cpp b/Source/D2Direct3D/Src/d3dSprite.cpp
---- a/Source/D2Direct3D/Src/d3dSprite.cpp	2026-12-07 20:19:31.635117611 -0800
-+++ b/Source/D2Direct3D/Src/d3dSprite.cpp	2026-12-07 20:19:29.946722170 -0800
+--- a/Source/D2Direct3D/Src/d3dSprite.cpp	2026-12-07 20:37:00.725236642 -0800
++++ b/Source/D2Direct3D/Src/d3dSprite.cpp	2026-12-07 20:36:58.738544186 -0800
 @@ -39,7 +39,7 @@
  struct D2Direct3DVtbl006B7110Strc
  {
@@ -4412,8 +4412,8 @@ diff -ruN a/Source/D2Direct3D/Src/d3dSprite.cpp b/Source/D2Direct3D/Src/d3dSprit
      {
          D3DCORE_ShowD3DError("CreateVertexBuffer failed!", nResult);
 diff -ruN a/Source/D2Direct3D/Unknown_006B7250.cpp b/Source/D2Direct3D/Unknown_006B7250.cpp
---- a/Source/D2Direct3D/Unknown_006B7250.cpp	2026-12-07 20:19:31.410023197 -0800
-+++ b/Source/D2Direct3D/Unknown_006B7250.cpp	2026-12-07 20:19:29.931967095 -0800
+--- a/Source/D2Direct3D/Unknown_006B7250.cpp	2026-12-07 20:37:00.435202641 -0800
++++ b/Source/D2Direct3D/Unknown_006B7250.cpp	2026-12-07 20:36:58.719102405 -0800
 @@ -19,9 +19,9 @@
  
  struct D2Unknown006B7250VtblStrc
@@ -4506,8 +4506,8 @@ diff -ruN a/Source/D2Direct3D/Unknown_006B7250.cpp b/Source/D2Direct3D/Unknown_0
  D2DDSurfaceStrc* gaSurfaces_00971150[96]; // 0x00971150
  
 diff -ruN a/Source/D2Direct3D/Unknown_006B7FD0.cpp b/Source/D2Direct3D/Unknown_006B7FD0.cpp
---- a/Source/D2Direct3D/Unknown_006B7FD0.cpp	2026-12-07 20:19:31.636141536 -0800
-+++ b/Source/D2Direct3D/Unknown_006B7FD0.cpp	2026-12-07 20:19:29.933996934 -0800
+--- a/Source/D2Direct3D/Unknown_006B7FD0.cpp	2026-12-07 20:37:00.726022475 -0800
++++ b/Source/D2Direct3D/Unknown_006B7FD0.cpp	2026-12-07 20:36:58.721528801 -0800
 @@ -22,7 +22,7 @@
  extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
  static void __stdcall D3D_GetPanelRect(int nSide, D2RectStrc* pRect, int* pOffset, int bFlag); // 0x006B7FD0
@@ -4579,8 +4579,8 @@ diff -ruN a/Source/D2Direct3D/Unknown_006B7FD0.cpp b/Source/D2Direct3D/Unknown_0
          const D2GridPointStrc* pPoint=pPoints;
          for(int nPoint=0;nPoint<36;++nPoint)
 diff -ruN a/Source/D2Direct3D/Unknown_006BBBF0.cpp b/Source/D2Direct3D/Unknown_006BBBF0.cpp
---- a/Source/D2Direct3D/Unknown_006BBBF0.cpp	2026-12-07 20:19:31.295014547 -0800
-+++ b/Source/D2Direct3D/Unknown_006BBBF0.cpp	2026-12-07 20:19:29.934942329 -0800
+--- a/Source/D2Direct3D/Unknown_006BBBF0.cpp	2026-12-07 20:37:00.293717282 -0800
++++ b/Source/D2Direct3D/Unknown_006BBBF0.cpp	2026-12-07 20:36:58.722635329 -0800
 @@ -30,17 +30,17 @@
  extern D2BinkStrc* gpBink; // 0x00989C10
  extern int gbBinkDone; // 0x00989C1C
@@ -4623,8 +4623,8 @@ diff -ruN a/Source/D2Direct3D/Unknown_006BBBF0.cpp b/Source/D2Direct3D/Unknown_0
          {
              if (gbBinkDone && GetTickCount() >= dwEnd)
 diff -ruN a/Source/D2Game/D2Game.h b/Source/D2Game/D2Game.h
---- a/Source/D2Game/D2Game.h	2026-12-07 20:19:31.507571941 -0800
-+++ b/Source/D2Game/D2Game.h	2026-12-07 20:19:30.206614039 -0800
+--- a/Source/D2Game/D2Game.h	2026-12-07 20:37:00.587483982 -0800
++++ b/Source/D2Game/D2Game.h	2026-12-07 20:36:59.078394050 -0800
 @@ -417,7 +417,7 @@
  int __stdcall PATH_GetYPosition(D2DynamicPathStrc* hPath); // 0x00648900
  int __stdcall PATH_GetYPosition(D2DynamicPathStrc* hPath); // 0x00648900
@@ -4655,8 +4655,8 @@ diff -ruN a/Source/D2Game/D2Game.h b/Source/D2Game/D2Game.h
      __int64 QuadPart;
  };
 diff -ruN a/Source/D2Game/D2GameFuncs.h b/Source/D2Game/D2GameFuncs.h
---- a/Source/D2Game/D2GameFuncs.h	2026-12-07 20:19:31.666161707 -0800
-+++ b/Source/D2Game/D2GameFuncs.h	2026-12-07 20:19:30.213392059 -0800
+--- a/Source/D2Game/D2GameFuncs.h	2026-12-07 20:37:00.760432880 -0800
++++ b/Source/D2Game/D2GameFuncs.h	2026-12-07 20:36:59.085791795 -0800
 @@ -1052,8 +1052,8 @@
  void __fastcall D2GAME_PACKETS_SendPacket0x82(D2GameStrc* pGame, D2ClientStrc* pClient, int nPortalGUID, int nPortalOwnerGUID); // 0x0053DB90
  void __fastcall D2GAME_PACKETS_SendPacket0x98(D2ClientStrc* pClient, unsigned int nUnitGUID, unsigned short nMinionSpawnClassId); // 0x0053E0A0
@@ -4678,8 +4678,8 @@ diff -ruN a/Source/D2Game/D2GameFuncs.h b/Source/D2Game/D2GameFuncs.h
  extern int gnNpcWalkSequenceCounter; // 0x0088CADC
  int __fastcall PLAYER_CanModifyInventory(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pItem); // 0x00535610
 diff -ruN a/Source/D2Game/GAME/CCmd.cpp b/Source/D2Game/GAME/CCmd.cpp
---- a/Source/D2Game/GAME/CCmd.cpp	2026-12-07 20:19:31.507823071 -0800
-+++ b/Source/D2Game/GAME/CCmd.cpp	2026-12-07 20:19:30.565996184 -0800
+--- a/Source/D2Game/GAME/CCmd.cpp	2026-12-07 20:37:00.587897922 -0800
++++ b/Source/D2Game/GAME/CCmd.cpp	2026-12-07 20:36:59.469542469 -0800
 @@ -32,7 +32,7 @@
  int __fastcall GAME_VerifyReceiveSaveFilePart(int nClientId); // 0x0052DB00
  int __fastcall GAME_ReceiveSaveFilePart(int nClientId, D2GSPacketClt6B* pPacket); // 0x0052DB10
@@ -4690,8 +4690,8 @@ diff -ruN a/Source/D2Game/GAME/CCmd.cpp b/Source/D2Game/GAME/CCmd.cpp
  // 0x0053EFC0
  inline int __fastcall CCMD_IsStringZeroTerminated(const char* pData, int nDataSize)
 diff -ruN a/Source/D2Game/GAME/Clients.cpp b/Source/D2Game/GAME/Clients.cpp
---- a/Source/D2Game/GAME/Clients.cpp	2026-12-07 20:19:31.606189982 -0800
-+++ b/Source/D2Game/GAME/Clients.cpp	2026-12-07 20:19:30.576807038 -0800
+--- a/Source/D2Game/GAME/Clients.cpp	2026-12-07 20:37:00.699974178 -0800
++++ b/Source/D2Game/GAME/Clients.cpp	2026-12-07 20:36:59.477878615 -0800
 @@ -425,7 +425,7 @@
  extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize); // 0x006829C0
  
@@ -4729,8 +4729,8 @@ diff -ruN a/Source/D2Game/GAME/Clients.cpp b/Source/D2Game/GAME/Clients.cpp
  
  
 diff -ruN a/Source/D2Game/GAME/Game.cpp b/Source/D2Game/GAME/Game.cpp
---- a/Source/D2Game/GAME/Game.cpp	2026-12-07 20:19:31.606686754 -0800
-+++ b/Source/D2Game/GAME/Game.cpp	2026-12-07 20:19:30.596995065 -0800
+--- a/Source/D2Game/GAME/Game.cpp	2026-12-07 20:37:00.700483823 -0800
++++ b/Source/D2Game/GAME/Game.cpp	2026-12-07 20:36:59.488241562 -0800
 @@ -207,7 +207,7 @@
  
  #include "D2Net52BE10.h"
@@ -4819,8 +4819,8 @@ diff -ruN a/Source/D2Game/GAME/Game.cpp b/Source/D2Game/GAME/Game.cpp
      if (pArgs)
      {
 diff -ruN a/Source/D2Game/GAME/SCmd.cpp b/Source/D2Game/GAME/SCmd.cpp
---- a/Source/D2Game/GAME/SCmd.cpp	2026-12-07 20:19:31.508838478 -0800
-+++ b/Source/D2Game/GAME/SCmd.cpp	2026-12-07 20:19:30.612195779 -0800
+--- a/Source/D2Game/GAME/SCmd.cpp	2026-12-07 20:37:00.589098039 -0800
++++ b/Source/D2Game/GAME/SCmd.cpp	2026-12-07 20:36:59.497994386 -0800
 @@ -2282,7 +2282,7 @@
          return 0;
      }
@@ -4849,8 +4849,8 @@ diff -ruN a/Source/D2Game/GAME/SCmd.cpp b/Source/D2Game/GAME/SCmd.cpp
      D2GSPacketSrvA9 packetA9;
  
 diff -ruN a/Source/D2Game/GAME/Task.cpp b/Source/D2Game/GAME/Task.cpp
---- a/Source/D2Game/GAME/Task.cpp	2026-12-07 20:19:31.509169016 -0800
-+++ b/Source/D2Game/GAME/Task.cpp	2026-12-07 20:19:30.616603075 -0800
+--- a/Source/D2Game/GAME/Task.cpp	2026-12-07 20:37:00.589677699 -0800
++++ b/Source/D2Game/GAME/Task.cpp	2026-12-07 20:36:59.500467171 -0800
 @@ -83,7 +83,7 @@
  
  extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(D2LargeIntegerStrc* pCount); // 0x006CC25C
@@ -4870,8 +4870,8 @@ diff -ruN a/Source/D2Game/GAME/Task.cpp b/Source/D2Game/GAME/Task.cpp
      {
          if (!pGame->nTickCountSinceNoClients)
 diff -ruN a/Source/D2Game/OBJECTS/ObjMode.cpp b/Source/D2Game/OBJECTS/ObjMode.cpp
---- a/Source/D2Game/OBJECTS/ObjMode.cpp	2026-12-07 20:19:31.398544631 -0800
-+++ b/Source/D2Game/OBJECTS/ObjMode.cpp	2026-12-07 20:19:30.275456323 -0800
+--- a/Source/D2Game/OBJECTS/ObjMode.cpp	2026-12-07 20:37:00.422348116 -0800
++++ b/Source/D2Game/OBJECTS/ObjMode.cpp	2026-12-07 20:36:59.142658784 -0800
 @@ -141,7 +141,7 @@
  void __fastcall D2GAME_PACKETS_SendPacket0x07(D2ClientStrc* pClient, int nAreaId, unsigned short nTileX, unsigned short nTileY); // 0x0053BC50
  
@@ -4882,8 +4882,8 @@ diff -ruN a/Source/D2Game/OBJECTS/ObjMode.cpp b/Source/D2Game/OBJECTS/ObjMode.cp
  #ifndef D2_SIZE_T
  #define D2_SIZE_T unsigned int
 diff -ruN a/Source/D2Game/OBJECTS/objrgn.cpp b/Source/D2Game/OBJECTS/objrgn.cpp
---- a/Source/D2Game/OBJECTS/objrgn.cpp	2026-12-07 20:19:31.607057981 -0800
-+++ b/Source/D2Game/OBJECTS/objrgn.cpp	2026-12-07 20:19:30.288970292 -0800
+--- a/Source/D2Game/OBJECTS/objrgn.cpp	2026-12-07 20:37:00.700963223 -0800
++++ b/Source/D2Game/OBJECTS/objrgn.cpp	2026-12-07 20:36:59.151766534 -0800
 @@ -237,7 +237,7 @@
  int __stdcall SERVER_SetRemoveClientCallback(D2NET_Unk_Callback pfCallback); // 0x0052B5C0
  
@@ -4934,7 +4934,7 @@ diff -ruN a/Source/D2Game/OBJECTS/objrgn.cpp b/Source/D2Game/OBJECTS/objrgn.cpp
  
 diff -ruN a/Source/D2Game/PLAYER/PartyScreen_005A5DC0.cpp b/Source/D2Game/PLAYER/PartyScreen_005A5DC0.cpp
 --- a/Source/D2Game/PLAYER/PartyScreen_005A5DC0.cpp	2026-12-07 15:04:12.610085632 -0800
-+++ b/Source/D2Game/PLAYER/PartyScreen_005A5DC0.cpp	2026-12-07 20:19:30.218235874 -0800
++++ b/Source/D2Game/PLAYER/PartyScreen_005A5DC0.cpp	2026-12-07 20:36:59.091288534 -0800
 @@ -19,7 +19,7 @@
  #include "D2GameFuncs.h"
  #include "D2GameDecls.h"
@@ -4946,7 +4946,7 @@ diff -ruN a/Source/D2Game/PLAYER/PartyScreen_005A5DC0.cpp b/Source/D2Game/PLAYER
  static void __stdcall PARTYSCREEN_OpenHostilityWithPlayerOrParty(D2GameStrc* pGame, D2UnitStrc* pPlayer1, D2UnitStrc* pPlayer2)
 diff -ruN a/Source/D2Game/PLAYER/PlrModes.cpp b/Source/D2Game/PLAYER/PlrModes.cpp
 --- a/Source/D2Game/PLAYER/PlrModes.cpp	2026-12-07 15:04:12.610085632 -0800
-+++ b/Source/D2Game/PLAYER/PlrModes.cpp	2026-12-07 20:19:30.226994299 -0800
++++ b/Source/D2Game/PLAYER/PlrModes.cpp	2026-12-07 20:36:59.101668514 -0800
 @@ -256,7 +256,7 @@
  
  struct D2StaticPathStrc;
@@ -4957,8 +4957,8 @@ diff -ruN a/Source/D2Game/PLAYER/PlrModes.cpp b/Source/D2Game/PLAYER/PlrModes.cp
  
  void __stdcall PATH_SetTargetPos(D2DynamicPathStrc* pDynamicPath, unsigned short nX, unsigned short nY); // 0x00648AD0
 diff -ruN a/Source/D2Game/PLAYER/PlrMsg.cpp b/Source/D2Game/PLAYER/PlrMsg.cpp
---- a/Source/D2Game/PLAYER/PlrMsg.cpp	2026-12-07 20:19:31.457027910 -0800
-+++ b/Source/D2Game/PLAYER/PlrMsg.cpp	2026-12-07 20:19:30.239040400 -0800
+--- a/Source/D2Game/PLAYER/PlrMsg.cpp	2026-12-07 20:37:00.509114987 -0800
++++ b/Source/D2Game/PLAYER/PlrMsg.cpp	2026-12-07 20:36:59.112916091 -0800
 @@ -163,7 +163,7 @@
  
  extern const unsigned int gdwBitMasks[]; // 0x006CE268
@@ -4969,8 +4969,8 @@ diff -ruN a/Source/D2Game/PLAYER/PlrMsg.cpp b/Source/D2Game/PLAYER/PlrMsg.cpp
  
  
 diff -ruN a/Source/D2Game/PLAYER/PlrSave.cpp b/Source/D2Game/PLAYER/PlrSave.cpp
---- a/Source/D2Game/PLAYER/PlrSave.cpp	2026-12-07 20:19:31.509756188 -0800
-+++ b/Source/D2Game/PLAYER/PlrSave.cpp	2026-12-07 20:19:30.245727135 -0800
+--- a/Source/D2Game/PLAYER/PlrSave.cpp	2026-12-07 20:37:00.590945602 -0800
++++ b/Source/D2Game/PLAYER/PlrSave.cpp	2026-12-07 20:36:59.119669845 -0800
 @@ -254,7 +254,7 @@
  
  
@@ -4981,8 +4981,8 @@ diff -ruN a/Source/D2Game/PLAYER/PlrSave.cpp b/Source/D2Game/PLAYER/PlrSave.cpp
  
  extern "C" int __cdecl sprintf(char* szDest, const char* szFormat, ...); // 0x006823FD
 diff -ruN a/Source/D2Game/PLAYER/PlrSave2.cpp b/Source/D2Game/PLAYER/PlrSave2.cpp
---- a/Source/D2Game/PLAYER/PlrSave2.cpp	2026-12-07 20:19:31.510147774 -0800
-+++ b/Source/D2Game/PLAYER/PlrSave2.cpp	2026-12-07 20:19:30.250181885 -0800
+--- a/Source/D2Game/PLAYER/PlrSave2.cpp	2026-12-07 20:37:00.591638616 -0800
++++ b/Source/D2Game/PLAYER/PlrSave2.cpp	2026-12-07 20:36:59.124457293 -0800
 @@ -118,7 +118,7 @@
  
  extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
@@ -5002,8 +5002,8 @@ diff -ruN a/Source/D2Game/PLAYER/PlrSave2.cpp b/Source/D2Game/PLAYER/PlrSave2.cp
  // 0x00569D80
  int __fastcall PLRSAVE2_CheckPlayerFlags(D2GameStrc* pGame, unsigned short nFlags, D2ClientStrc* pClient)
 diff -ruN a/Source/D2Game/PLAYER/PlrTrade.cpp b/Source/D2Game/PLAYER/PlrTrade.cpp
---- a/Source/D2Game/PLAYER/PlrTrade.cpp	2026-12-07 20:19:31.303807736 -0800
-+++ b/Source/D2Game/PLAYER/PlrTrade.cpp	2026-12-07 20:19:30.260001243 -0800
+--- a/Source/D2Game/PLAYER/PlrTrade.cpp	2026-12-07 20:37:00.301947610 -0800
++++ b/Source/D2Game/PLAYER/PlrTrade.cpp	2026-12-07 20:36:59.131370836 -0800
 @@ -76,7 +76,7 @@
  
  extern "C" void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);
@@ -5034,8 +5034,8 @@ diff -ruN a/Source/D2Game/PLAYER/PlrTrade.cpp b/Source/D2Game/PLAYER/PlrTrade.cp
      return time(pTime);
  }
 diff -ruN a/Source/D2Game/Quests/a4q2.cpp b/Source/D2Game/Quests/a4q2.cpp
---- a/Source/D2Game/Quests/a4q2.cpp	2026-12-07 20:19:31.307639812 -0800
-+++ b/Source/D2Game/Quests/a4q2.cpp	2026-12-07 20:19:30.399854774 -0800
+--- a/Source/D2Game/Quests/a4q2.cpp	2026-12-07 20:37:00.308217419 -0800
++++ b/Source/D2Game/Quests/a4q2.cpp	2026-12-07 20:36:59.270836272 -0800
 @@ -161,7 +161,7 @@
  static void __stdcall ACT4Q2_KillAllMonstersInCS(D2GameStrc* pGame, D2Act4Quest2Strc* pQuestDataEx);
  
@@ -5046,8 +5046,8 @@ diff -ruN a/Source/D2Game/Quests/a4q2.cpp b/Source/D2Game/Quests/a4q2.cpp
  struct D2QuestDataStrc;
  
 diff -ruN a/Source/D2Game/UNIT/PlayerList.cpp b/Source/D2Game/UNIT/PlayerList.cpp
---- a/Source/D2Game/UNIT/PlayerList.cpp	2026-12-07 20:19:31.311119393 -0800
-+++ b/Source/D2Game/UNIT/PlayerList.cpp	2026-12-07 20:19:30.420708524 -0800
+--- a/Source/D2Game/UNIT/PlayerList.cpp	2026-12-07 20:37:00.313136233 -0800
++++ b/Source/D2Game/UNIT/PlayerList.cpp	2026-12-07 20:36:59.301771032 -0800
 @@ -332,7 +332,7 @@
      return pPlayerList->field_8;
  }
@@ -5058,8 +5058,8 @@ diff -ruN a/Source/D2Game/UNIT/PlayerList.cpp b/Source/D2Game/UNIT/PlayerList.cp
  // 0x0055B720
  void __fastcall PLAYERLIST_SetHostileDelay(D2UnitStrc* pPlayer1, D2UnitStrc* pPlayer2, int nHostileDelayEndTick)
 diff -ruN a/Source/D2Game/UNIT/SUNITNPC.CPP b/Source/D2Game/UNIT/SUNITNPC.CPP
---- a/Source/D2Game/UNIT/SUNITNPC.CPP	2026-12-07 20:19:31.510802866 -0800
-+++ b/Source/D2Game/UNIT/SUNITNPC.CPP	2026-12-07 20:19:30.430010979 -0800
+--- a/Source/D2Game/UNIT/SUNITNPC.CPP	2026-12-07 20:37:00.592683622 -0800
++++ b/Source/D2Game/UNIT/SUNITNPC.CPP	2026-12-07 20:36:59.314244924 -0800
 @@ -227,7 +227,7 @@
  struct D2MonStatsTxt;
  
@@ -5070,8 +5070,8 @@ diff -ruN a/Source/D2Game/UNIT/SUNITNPC.CPP b/Source/D2Game/UNIT/SUNITNPC.CPP
  D2UnitStrc* __fastcall D2GAME_NPC_GenerateStoreItem(D2UnitStrc* pNpc, unsigned int dwCode, D2GameStrc* pGame, int bVendorItem, int nQuality, int nItemLevel, int nPlayerLevel); // 0x00576330
  
 diff -ruN a/Source/D2Game/UNIT/SUnit.cpp b/Source/D2Game/UNIT/SUnit.cpp
---- a/Source/D2Game/UNIT/SUnit.cpp	2026-12-07 20:19:31.664248136 -0800
-+++ b/Source/D2Game/UNIT/SUnit.cpp	2026-12-07 20:19:30.437250732 -0800
+--- a/Source/D2Game/UNIT/SUnit.cpp	2026-12-07 20:37:00.758294106 -0800
++++ b/Source/D2Game/UNIT/SUnit.cpp	2026-12-07 20:36:59.322714793 -0800
 @@ -202,7 +202,7 @@
  
  
@@ -5082,8 +5082,8 @@ diff -ruN a/Source/D2Game/UNIT/SUnit.cpp b/Source/D2Game/UNIT/SUnit.cpp
  int gnUnitInitSeed_008846E8 = GetTickCount(); // 0x008846E8
  
 diff -ruN a/Source/D2Game/UNIT/sunitproxy.cpp b/Source/D2Game/UNIT/sunitproxy.cpp
---- a/Source/D2Game/UNIT/sunitproxy.cpp	2026-12-07 20:19:31.560334499 -0800
-+++ b/Source/D2Game/UNIT/sunitproxy.cpp	2026-12-07 20:19:30.456204083 -0800
+--- a/Source/D2Game/UNIT/sunitproxy.cpp	2026-12-07 20:37:00.652356344 -0800
++++ b/Source/D2Game/UNIT/sunitproxy.cpp	2026-12-07 20:36:59.347691728 -0800
 @@ -75,7 +75,7 @@
  
  #include "D2NpcControl.h"
@@ -5103,8 +5103,8 @@ diff -ruN a/Source/D2Game/UNIT/sunitproxy.cpp b/Source/D2Game/UNIT/sunitproxy.cp
      D2NpcRecordStrc* pNpcRecord = SUNITPROXY_GetNpcRecordFromClassId(pGame, !pNpc ? -1 : pNpc->dwClassId, &nIndex);
      if (pNpcRecord)
 diff -ruN a/Source/D2Gdi/Src/gdiCore.cpp b/Source/D2Gdi/Src/gdiCore.cpp
---- a/Source/D2Gdi/Src/gdiCore.cpp	2026-12-07 20:19:31.657882119 -0800
-+++ b/Source/D2Gdi/Src/gdiCore.cpp	2026-12-07 20:19:31.136390801 -0800
+--- a/Source/D2Gdi/Src/gdiCore.cpp	2026-12-07 20:37:00.750420124 -0800
++++ b/Source/D2Gdi/Src/gdiCore.cpp	2026-12-07 20:37:00.119759783 -0800
 @@ -49,7 +49,7 @@
  
  extern "C" __declspec(dllimport) int __stdcall GetClientRect(void* hWnd, tagRECT* pRect);
@@ -5206,7 +5206,7 @@ diff -ruN a/Source/D2Gdi/Src/gdiCore.cpp b/Source/D2Gdi/Src/gdiCore.cpp
          }
 diff -ruN a/Source/D2Gdi/Unknown_006C8930.cpp b/Source/D2Gdi/Unknown_006C8930.cpp
 --- a/Source/D2Gdi/Unknown_006C8930.cpp	2026-12-07 15:04:12.623231735 -0800
-+++ b/Source/D2Gdi/Unknown_006C8930.cpp	2026-12-07 20:19:31.132705023 -0800
++++ b/Source/D2Gdi/Unknown_006C8930.cpp	2026-12-07 20:37:00.114858149 -0800
 @@ -3,15 +3,15 @@
  #include "D2Win32Base.h"
  #include "D2GdiDecls.h"
@@ -5237,7 +5237,7 @@ diff -ruN a/Source/D2Gdi/Unknown_006C8930.cpp b/Source/D2Gdi/Unknown_006C8930.cp
  void __fastcall GDICORE_GdiDebugPrintf(int nX, int nY, const char* szFormat, char* args)
 diff -ruN a/Source/D2Gfx/D2Gfx.h b/Source/D2Gfx/D2Gfx.h
 --- a/Source/D2Gfx/D2Gfx.h	2026-12-07 15:04:12.623231735 -0800
-+++ b/Source/D2Gfx/D2Gfx.h	2026-12-07 20:19:30.702789556 -0800
++++ b/Source/D2Gfx/D2Gfx.h	2026-12-07 20:36:59.552878285 -0800
 @@ -4,14 +4,14 @@
  
  struct tagRECT;
@@ -5257,8 +5257,8 @@ diff -ruN a/Source/D2Gfx/D2Gfx.h b/Source/D2Gfx/D2Gfx.h
  extern "C" const char gszEmptyAssertText; // 0x006CC837
  extern int gnDisplayType; // 0x007C8CB0
 diff -ruN a/Source/D2Gfx/SRC/Window.cpp b/Source/D2Gfx/SRC/Window.cpp
---- a/Source/D2Gfx/SRC/Window.cpp	2026-12-07 20:19:31.658701976 -0800
-+++ b/Source/D2Gfx/SRC/Window.cpp	2026-12-07 20:19:30.714223742 -0800
+--- a/Source/D2Gfx/SRC/Window.cpp	2026-12-07 20:37:00.751469287 -0800
++++ b/Source/D2Gfx/SRC/Window.cpp	2026-12-07 20:36:59.559702199 -0800
 @@ -39,7 +39,7 @@
  
  int gbIsWindowed; // 0x007C8CB4
@@ -5570,8 +5570,8 @@ diff -ruN a/Source/D2Gfx/SRC/Window.cpp b/Source/D2Gfx/SRC/Window.cpp
      gGfxSettings.nGamma = nGamma;
      D2GFX_SetGamma(nGamma);
 diff -ruN a/Source/D2Glide/D2Glide.h b/Source/D2Glide/D2Glide.h
---- a/Source/D2Glide/D2Glide.h	2026-12-07 20:19:31.525239904 -0800
-+++ b/Source/D2Glide/D2Glide.h	2026-12-07 20:19:31.017708333 -0800
+--- a/Source/D2Glide/D2Glide.h	2026-12-07 20:37:00.608595118 -0800
++++ b/Source/D2Glide/D2Glide.h	2026-12-07 20:36:59.951851162 -0800
 @@ -22,11 +22,11 @@
  extern "C" __declspec(dllimport) int __stdcall GetCharWidthA(void* hdc, unsigned int iFirst, unsigned int iLast, int* lpBuffer); // 0x006CC0D0
  extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* hdc, int mode); // 0x006CC0B4
@@ -5589,8 +5589,8 @@ diff -ruN a/Source/D2Glide/D2Glide.h b/Source/D2Glide/D2Glide.h
  extern "C" const char gszCourier[]; // 0x006DD52C
  extern "C" const char gszEmptyAssertText; // 0x006CC837
 diff -ruN a/Source/D2Glide/Src/glCore.cpp b/Source/D2Glide/Src/glCore.cpp
---- a/Source/D2Glide/Src/glCore.cpp	2026-12-07 20:19:31.659388311 -0800
-+++ b/Source/D2Glide/Src/glCore.cpp	2026-12-07 20:19:31.024906844 -0800
+--- a/Source/D2Glide/Src/glCore.cpp	2026-12-07 20:37:00.752147321 -0800
++++ b/Source/D2Glide/Src/glCore.cpp	2026-12-07 20:36:59.962672585 -0800
 @@ -358,8 +358,8 @@
  #ifndef MAX_PATH
  #define MAX_PATH 260
@@ -5641,8 +5641,8 @@ diff -ruN a/Source/D2Glide/Src/glCore.cpp b/Source/D2Glide/Src/glCore.cpp
          GetWindowRect(hWnd, &tWindowRect) &&
          (tWindowRect.right - tWindowRect.left != nScreenWidth || tWindowRect.bottom - tWindowRect.top != nScreenHeight))
 diff -ruN a/Source/D2Glide/Src/glDebugFont.cpp b/Source/D2Glide/Src/glDebugFont.cpp
---- a/Source/D2Glide/Src/glDebugFont.cpp	2026-12-07 20:19:31.607392030 -0800
-+++ b/Source/D2Glide/Src/glDebugFont.cpp	2026-12-07 20:19:31.025559472 -0800
+--- a/Source/D2Glide/Src/glDebugFont.cpp	2026-12-07 20:37:00.701321688 -0800
++++ b/Source/D2Glide/Src/glDebugFont.cpp	2026-12-07 20:36:59.963891463 -0800
 @@ -10,13 +10,13 @@
  
  extern "C" __declspec(dllimport) void* __stdcall CreateCompatibleBitmap(void* hdc, int cx, int cy); // 0x006CC0E4
@@ -5668,8 +5668,8 @@ diff -ruN a/Source/D2Glide/Src/glDebugFont.cpp b/Source/D2Glide/Src/glDebugFont.
  
  D2GrTexInfoStrc gtGlideDebugFontTexInfo = { 4, 4, -1, 5, 0 }; // 0x0072F2B4
 diff -ruN a/Source/D2Glide/Unknown_0050BD30.cpp b/Source/D2Glide/Unknown_0050BD30.cpp
---- a/Source/D2Glide/Unknown_0050BD30.cpp	2026-12-07 20:19:31.639675938 -0800
-+++ b/Source/D2Glide/Unknown_0050BD30.cpp	2026-12-07 20:19:31.020558823 -0800
+--- a/Source/D2Glide/Unknown_0050BD30.cpp	2026-12-07 20:37:00.729581843 -0800
++++ b/Source/D2Glide/Unknown_0050BD30.cpp	2026-12-07 20:36:59.956655536 -0800
 @@ -785,7 +785,7 @@
  void __fastcall DDRAW_DrawBox(int nXStart, int nYStart, int nXEnd, int nYEnd, unsigned int dwColor, int nDrawMode); // 0x00512710
  extern "C" const char gszDisplay[];                                                                // 0x006DE1E8
@@ -5689,8 +5689,8 @@ diff -ruN a/Source/D2Glide/Unknown_0050BD30.cpp b/Source/D2Glide/Unknown_0050BD3
  extern unsigned int gnDDrawBinkY;                                                                  // 0x008816B8
  extern unsigned int gnDDrawBinkX;                                                                  // 0x008816BC
 diff -ruN a/Source/D2Glide/Unknown_0050F910.cpp b/Source/D2Glide/Unknown_0050F910.cpp
---- a/Source/D2Glide/Unknown_0050F910.cpp	2026-12-07 20:19:31.314754812 -0800
-+++ b/Source/D2Glide/Unknown_0050F910.cpp	2026-12-07 20:19:31.021153403 -0800
+--- a/Source/D2Glide/Unknown_0050F910.cpp	2026-12-07 20:37:00.317372106 -0800
++++ b/Source/D2Glide/Unknown_0050F910.cpp	2026-12-07 20:36:59.957324816 -0800
 @@ -11,9 +11,9 @@
  #include "D2GdiDecls.h"
  
@@ -5744,7 +5744,7 @@ diff -ruN a/Source/D2Glide/Unknown_0050F910.cpp b/Source/D2Glide/Unknown_0050F91
              if (gbGlideBinkDone && GetTickCount() >= dwEnd)
 diff -ruN a/Source/D2Hell/D2Hell.h b/Source/D2Hell/D2Hell.h
 --- a/Source/D2Hell/D2Hell.h	2026-12-07 15:04:12.623753426 -0800
-+++ b/Source/D2Hell/D2Hell.h	2026-12-07 20:19:31.125561187 -0800
++++ b/Source/D2Hell/D2Hell.h	2026-12-07 20:37:00.106525355 -0800
 @@ -2,10 +2,10 @@
  
  
@@ -5760,8 +5760,8 @@ diff -ruN a/Source/D2Hell/D2Hell.h b/Source/D2Hell/D2Hell.h
  extern "C" char* __cdecl strrchr(const char* szString, int nChar); // 0x00682990
  extern "C" const char* __cdecl FOG_GetReturnAddress(); // 0x00408090
 diff -ruN a/Source/D2Hell/SRC/Archive.cpp b/Source/D2Hell/SRC/Archive.cpp
---- a/Source/D2Hell/SRC/Archive.cpp	2026-12-07 20:19:31.412278468 -0800
-+++ b/Source/D2Hell/SRC/Archive.cpp	2026-12-07 20:19:31.126685910 -0800
+--- a/Source/D2Hell/SRC/Archive.cpp	2026-12-07 20:37:00.437460557 -0800
++++ b/Source/D2Hell/SRC/Archive.cpp	2026-12-07 20:37:00.108020350 -0800
 @@ -20,7 +20,7 @@
  
  extern "C" __declspec(dllimport) char* __stdcall lstrcpyA(char* szDst, const char* szSrc);
@@ -5808,8 +5808,8 @@ diff -ruN a/Source/D2Hell/SRC/Archive.cpp b/Source/D2Hell/SRC/Archive.cpp
   while(*filename=='\\') ++filename;
   char* current=drives;
 diff -ruN a/Source/D2Hell/SRC/Fault.cpp b/Source/D2Hell/SRC/Fault.cpp
---- a/Source/D2Hell/SRC/Fault.cpp	2026-12-07 20:19:31.632436653 -0800
-+++ b/Source/D2Hell/SRC/Fault.cpp	2026-12-07 20:19:31.130126514 -0800
+--- a/Source/D2Hell/SRC/Fault.cpp	2026-12-07 20:37:00.722562855 -0800
++++ b/Source/D2Hell/SRC/Fault.cpp	2026-12-07 20:37:00.111971811 -0800
 @@ -152,9 +152,9 @@
  
  extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void*, const char*, const char*, unsigned int); // 0x006CC464
@@ -5841,8 +5841,8 @@ diff -ruN a/Source/D2Hell/SRC/Fault.cpp b/Source/D2Hell/SRC/Fault.cpp
      char szText[512];
      char szFormat[512];
 diff -ruN a/Source/D2Hell/Unknown_00516D8B.cpp b/Source/D2Hell/Unknown_00516D8B.cpp
---- a/Source/D2Hell/Unknown_00516D8B.cpp	2026-12-07 20:19:31.314991117 -0800
-+++ b/Source/D2Hell/Unknown_00516D8B.cpp	2026-12-07 20:19:31.125804422 -0800
+--- a/Source/D2Hell/Unknown_00516D8B.cpp	2026-12-07 20:37:00.317698834 -0800
++++ b/Source/D2Hell/Unknown_00516D8B.cpp	2026-12-07 20:37:00.106829959 -0800
 @@ -13,7 +13,7 @@
  #define D2_SIZE_T unsigned int
  #endif
@@ -5853,8 +5853,8 @@ diff -ruN a/Source/D2Hell/Unknown_00516D8B.cpp b/Source/D2Hell/Unknown_00516D8B.
  bool __fastcall FAULT_RunSurvey(const char* szExePath) {
   D2ProcessInformationStrc process;
 diff -ruN a/Source/D2Lang/D2Lang.h b/Source/D2Lang/D2Lang.h
---- a/Source/D2Lang/D2Lang.h	2026-12-07 20:19:31.315070748 -0800
-+++ b/Source/D2Lang/D2Lang.h	2026-12-07 20:19:29.917856983 -0800
+--- a/Source/D2Lang/D2Lang.h	2026-12-07 20:37:00.317819054 -0800
++++ b/Source/D2Lang/D2Lang.h	2026-12-07 20:36:58.698775731 -0800
 @@ -6,7 +6,7 @@
  struct Unicode;
  
@@ -5865,8 +5865,8 @@ diff -ruN a/Source/D2Lang/D2Lang.h b/Source/D2Lang/D2Lang.h
  extern "C" const char gszStar[]; // 0x006D5830
  extern "C" const char* __cdecl FOG_GetReturnAddress(); // 0x00408090
 diff -ruN a/Source/D2Lang/StrTable/strtable.cpp b/Source/D2Lang/StrTable/strtable.cpp
---- a/Source/D2Lang/StrTable/strtable.cpp	2026-12-07 20:19:31.412757235 -0800
-+++ b/Source/D2Lang/StrTable/strtable.cpp	2026-12-07 20:19:29.923373534 -0800
+--- a/Source/D2Lang/StrTable/strtable.cpp	2026-12-07 20:37:00.437911782 -0800
++++ b/Source/D2Lang/StrTable/strtable.cpp	2026-12-07 20:36:58.708503480 -0800
 @@ -33,11 +33,11 @@
      D2StrCacheNodeStrc* pNext;
  };
@@ -5894,8 +5894,8 @@ diff -ruN a/Source/D2Lang/StrTable/strtable.cpp b/Source/D2Lang/StrTable/strtabl
          {
              RegCloseKey(hKey);
 diff -ruN a/Source/D2Launch/D2Launch.h b/Source/D2Launch/D2Launch.h
---- a/Source/D2Launch/D2Launch.h	2026-12-07 20:19:31.373192934 -0800
-+++ b/Source/D2Launch/D2Launch.h	2026-12-07 20:19:29.889410272 -0800
+--- a/Source/D2Launch/D2Launch.h	2026-12-07 20:37:00.383950467 -0800
++++ b/Source/D2Launch/D2Launch.h	2026-12-07 20:36:58.662767897 -0800
 @@ -89,8 +89,8 @@
  const char* __stdcall Realm(D2FuncRecordStrc* pRecord, int nIndex); // 0x005180E0
  extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468
@@ -5917,8 +5917,8 @@ diff -ruN a/Source/D2Launch/D2Launch.h b/Source/D2Launch/D2Launch.h
  unsigned int __stdcall SStrLen(const char* szString); // 0x00413750
  int __stdcall SFileCloseFile(void* hFile); // 0x004198D0
 diff -ruN a/Source/D2Launch/Src/CharSel.cpp b/Source/D2Launch/Src/CharSel.cpp
---- a/Source/D2Launch/Src/CharSel.cpp	2026-12-07 20:19:31.607629576 -0800
-+++ b/Source/D2Launch/Src/CharSel.cpp	2026-12-07 20:19:29.896403971 -0800
+--- a/Source/D2Launch/Src/CharSel.cpp	2026-12-07 20:37:00.701693757 -0800
++++ b/Source/D2Launch/Src/CharSel.cpp	2026-12-07 20:36:58.672559380 -0800
 @@ -115,7 +115,7 @@
  
  typedef void (__stdcall* D2RecordHandlerFn)(int nArg1, int nArg2, int nArg3);
@@ -5988,8 +5988,8 @@ diff -ruN a/Source/D2Launch/Src/CharSel.cpp b/Source/D2Launch/Src/CharSel.cpp
                  return CHARSEL_OnCharSelectOk(pMsg);
              gdwLastClick = dwTick;
 diff -ruN a/Source/D2Launch/Src/CharSel_0042E600.cpp b/Source/D2Launch/Src/CharSel_0042E600.cpp
---- a/Source/D2Launch/Src/CharSel_0042E600.cpp	2026-12-07 20:19:31.607933976 -0800
-+++ b/Source/D2Launch/Src/CharSel_0042E600.cpp	2026-12-07 20:19:29.897078634 -0800
+--- a/Source/D2Launch/Src/CharSel_0042E600.cpp	2026-12-07 20:37:00.702155032 -0800
++++ b/Source/D2Launch/Src/CharSel_0042E600.cpp	2026-12-07 20:36:58.673371406 -0800
 @@ -67,7 +67,7 @@
  extern char gszCharName[]; // 0x00779B68
  #include "D2GridCell.h"
@@ -6009,8 +6009,8 @@ diff -ruN a/Source/D2Launch/Src/CharSel_0042E600.cpp b/Source/D2Launch/Src/CharS
  void __cdecl CHARSEL_InitCharList(); // 0x0043AE30
  void __cdecl CHARSEL_ShowString(); // 0x0043A610
 diff -ruN a/Source/D2Launch/Src/CharSel_0042FFE0.cpp b/Source/D2Launch/Src/CharSel_0042FFE0.cpp
---- a/Source/D2Launch/Src/CharSel_0042FFE0.cpp	2026-12-07 20:19:31.555469430 -0800
-+++ b/Source/D2Launch/Src/CharSel_0042FFE0.cpp	2026-12-07 20:19:29.897803572 -0800
+--- a/Source/D2Launch/Src/CharSel_0042FFE0.cpp	2026-12-07 20:37:00.646314503 -0800
++++ b/Source/D2Launch/Src/CharSel_0042FFE0.cpp	2026-12-07 20:36:58.674215209 -0800
 @@ -53,7 +53,7 @@
  int __fastcall MAINMENUS_ShowOptionDescription(unsigned int nArg, int nMode, int nStringId1, int nStringId2); // 0x004307A0
  void __fastcall CHARSEL_JoinSelectedWithDifficulty(SMSGHANDLER_PARAMS* pMsg, int nMode); // 0x00439AF0
@@ -6035,8 +6035,8 @@ diff -ruN a/Source/D2Launch/Src/CharSel_0042FFE0.cpp b/Source/D2Launch/Src/CharS
      return BNDOWNLOAD_GetTime(pTime);
  }
 diff -ruN a/Source/D2Launch/Src/MainMenus.cpp b/Source/D2Launch/Src/MainMenus.cpp
---- a/Source/D2Launch/Src/MainMenus.cpp	2026-12-07 20:19:31.608320902 -0800
-+++ b/Source/D2Launch/Src/MainMenus.cpp	2026-12-07 20:19:29.914405397 -0800
+--- a/Source/D2Launch/Src/MainMenus.cpp	2026-12-07 20:37:00.702596362 -0800
++++ b/Source/D2Launch/Src/MainMenus.cpp	2026-12-07 20:36:58.697892662 -0800
 @@ -105,7 +105,7 @@
  
  typedef int (__stdcall* D2GetDiskFreeSpaceExFn)(const char* szDirectory, unsigned __int64* pnFreeToCaller, unsigned __int64* pnTotal, unsigned __int64* pnTotalFree);
@@ -6160,8 +6160,8 @@ diff -ruN a/Source/D2Launch/Src/MainMenus.cpp b/Source/D2Launch/Src/MainMenus.cp
      FOG_GetSavePath(szDir, 0x400);
      sprintf(szPath, "%s%s.d2s", szDir, szName);
 diff -ruN a/Source/D2Launch/Unknown_004370B0.cpp b/Source/D2Launch/Unknown_004370B0.cpp
---- a/Source/D2Launch/Unknown_004370B0.cpp	2026-12-07 20:19:31.374703639 -0800
-+++ b/Source/D2Launch/Unknown_004370B0.cpp	2026-12-07 20:19:29.890686447 -0800
+--- a/Source/D2Launch/Unknown_004370B0.cpp	2026-12-07 20:37:00.386124856 -0800
++++ b/Source/D2Launch/Unknown_004370B0.cpp	2026-12-07 20:36:58.664734511 -0800
 @@ -23,7 +23,7 @@
  
  extern D2_INTPTR gnStatusDots; // 0x007799B4
@@ -6190,8 +6190,8 @@ diff -ruN a/Source/D2Launch/Unknown_004370B0.cpp b/Source/D2Launch/Unknown_00437
      sub_004FB6A0_ClearText(gpCounterText);
      TEXTBOX_AddAnsiText(gpCounterText, szText);
 diff -ruN a/Source/D2MCPClient/Src/McpConnect.cpp b/Source/D2MCPClient/Src/McpConnect.cpp
---- a/Source/D2MCPClient/Src/McpConnect.cpp	2026-12-07 20:19:31.670985170 -0800
-+++ b/Source/D2MCPClient/Src/McpConnect.cpp	2026-12-07 20:19:29.930155671 -0800
+--- a/Source/D2MCPClient/Src/McpConnect.cpp	2026-12-07 20:37:00.765588795 -0800
++++ b/Source/D2MCPClient/Src/McpConnect.cpp	2026-12-07 20:36:58.717008062 -0800
 @@ -66,13 +66,13 @@
  
  extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* pAttributes, int bManualReset, int bInitialState, const char* szName); // 0x006CC228
@@ -6250,8 +6250,8 @@ diff -ruN a/Source/D2MCPClient/Src/McpConnect.cpp b/Source/D2MCPClient/Src/McpCo
  }
  
 diff -ruN a/Source/D2MCPClient/Unknown_0044A170.cpp b/Source/D2MCPClient/Unknown_0044A170.cpp
---- a/Source/D2MCPClient/Unknown_0044A170.cpp	2026-12-07 20:19:31.609169674 -0800
-+++ b/Source/D2MCPClient/Unknown_0044A170.cpp	2026-12-07 20:19:29.929029454 -0800
+--- a/Source/D2MCPClient/Unknown_0044A170.cpp	2026-12-07 20:37:00.703879001 -0800
++++ b/Source/D2MCPClient/Unknown_0044A170.cpp	2026-12-07 20:36:58.715866775 -0800
 @@ -61,11 +61,11 @@
  #include "D2LangDecls.h"
  
@@ -6277,8 +6277,8 @@ diff -ruN a/Source/D2MCPClient/Unknown_0044A170.cpp b/Source/D2MCPClient/Unknown
  extern "C" char* __cdecl strcpy(char* szDst, const char* szSrc);
  
 diff -ruN a/Source/D2Multi/D2Multi.h b/Source/D2Multi/D2Multi.h
---- a/Source/D2Multi/D2Multi.h	2026-12-07 20:19:31.512548648 -0800
-+++ b/Source/D2Multi/D2Multi.h	2026-12-07 20:19:30.666226990 -0800
+--- a/Source/D2Multi/D2Multi.h	2026-12-07 20:37:00.595202774 -0800
++++ b/Source/D2Multi/D2Multi.h	2026-12-07 20:36:59.524759791 -0800
 @@ -24,7 +24,7 @@
  extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* szOut, const char* szFormat, ...); // 0x006CC468
  extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
@@ -6300,8 +6300,8 @@ diff -ruN a/Source/D2Multi/D2Multi.h b/Source/D2Multi/D2Multi.h
  int __stdcall SStrCmpI(const char* szString1, const char* szString2, unsigned int nMaxChars); // 0x00413590
  int __stdcall sub_0043DAF0_OnConnect(int nArg); // 0x0043DAF0
 diff -ruN a/Source/D2Multi/Src/ChatDlg.cpp b/Source/D2Multi/Src/ChatDlg.cpp
---- a/Source/D2Multi/Src/ChatDlg.cpp	2026-12-07 20:19:31.671597235 -0800
-+++ b/Source/D2Multi/Src/ChatDlg.cpp	2026-12-07 20:19:30.693448735 -0800
+--- a/Source/D2Multi/Src/ChatDlg.cpp	2026-12-07 20:37:00.766182369 -0800
++++ b/Source/D2Multi/Src/ChatDlg.cpp	2026-12-07 20:36:59.546309707 -0800
 @@ -230,9 +230,9 @@
  
  extern "C" __declspec(dllimport) unsigned int __stdcall GetACP(); // 0x006CC32C
@@ -6473,8 +6473,8 @@ diff -ruN a/Source/D2Multi/Src/ChatDlg.cpp b/Source/D2Multi/Src/ChatDlg.cpp
      {
          gdwLastRefresh += dwElapsed;
 diff -ruN a/Source/D2Multi/Src/ComCallback.cpp b/Source/D2Multi/Src/ComCallback.cpp
---- a/Source/D2Multi/Src/ComCallback.cpp	2026-12-07 20:19:31.610533601 -0800
-+++ b/Source/D2Multi/Src/ComCallback.cpp	2026-12-07 20:19:30.702343989 -0800
+--- a/Source/D2Multi/Src/ComCallback.cpp	2026-12-07 20:37:00.705485285 -0800
++++ b/Source/D2Multi/Src/ComCallback.cpp	2026-12-07 20:36:59.552558956 -0800
 @@ -175,7 +175,7 @@
  
  #include "D2SquelchList.h"
@@ -6611,8 +6611,8 @@ diff -ruN a/Source/D2Multi/Src/ComCallback.cpp b/Source/D2Multi/Src/ComCallback.
      {
          return 1;
 diff -ruN a/Source/D2Multi/Unknown_0043C8A0.cpp b/Source/D2Multi/Unknown_0043C8A0.cpp
---- a/Source/D2Multi/Unknown_0043C8A0.cpp	2026-12-07 20:19:31.318047953 -0800
-+++ b/Source/D2Multi/Unknown_0043C8A0.cpp	2026-12-07 20:19:30.667493576 -0800
+--- a/Source/D2Multi/Unknown_0043C8A0.cpp	2026-12-07 20:37:00.321543397 -0800
++++ b/Source/D2Multi/Unknown_0043C8A0.cpp	2026-12-07 20:36:59.525748334 -0800
 @@ -141,9 +141,9 @@
      D2CharSaveFileStrc tSave;
      char szDir[0x400];
@@ -6627,8 +6627,8 @@ diff -ruN a/Source/D2Multi/Unknown_0043C8A0.cpp b/Source/D2Multi/Unknown_0043C8A
      FOG_GetSavePath(szDir, 0x400);
      sprintf(szPath, "%s%s.d2s", szDir, szName);
 diff -ruN a/Source/D2Multi/Unknown_004450D0.cpp b/Source/D2Multi/Unknown_004450D0.cpp
---- a/Source/D2Multi/Unknown_004450D0.cpp	2026-12-07 20:19:31.318278218 -0800
-+++ b/Source/D2Multi/Unknown_004450D0.cpp	2026-12-07 20:19:30.668621027 -0800
+--- a/Source/D2Multi/Unknown_004450D0.cpp	2026-12-07 20:37:00.321661759 -0800
++++ b/Source/D2Multi/Unknown_004450D0.cpp	2026-12-07 20:36:59.526813147 -0800
 @@ -8,13 +8,13 @@
  #include "D2WinApi2.h"
  #include "D2MultiApi.h"
@@ -6656,7 +6656,7 @@ diff -ruN a/Source/D2Multi/Unknown_004450D0.cpp b/Source/D2Multi/Unknown_004450D
  
 diff -ruN a/Source/D2Net/D2Net.h b/Source/D2Net/D2Net.h
 --- a/Source/D2Net/D2Net.h	2026-12-07 15:04:12.627498305 -0800
-+++ b/Source/D2Net/D2Net.h	2026-12-07 20:19:29.923630175 -0800
++++ b/Source/D2Net/D2Net.h	2026-12-07 20:36:58.708968392 -0800
 @@ -6,7 +6,7 @@
  
  extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(D2CriticalSectionStrc* pLock); // 0x006CC218
@@ -6676,8 +6676,8 @@ diff -ruN a/Source/D2Net/D2Net.h b/Source/D2Net/D2Net.h
  };
  
 diff -ruN a/Source/D2Net/SRC/Client.cpp b/Source/D2Net/SRC/Client.cpp
---- a/Source/D2Net/SRC/Client.cpp	2026-12-07 20:19:31.318378780 -0800
-+++ b/Source/D2Net/SRC/Client.cpp	2026-12-07 20:19:29.925464069 -0800
+--- a/Source/D2Net/SRC/Client.cpp	2026-12-07 20:37:00.321777450 -0800
++++ b/Source/D2Net/SRC/Client.cpp	2026-12-07 20:36:58.712108198 -0800
 @@ -10,7 +10,7 @@
  
  struct D2CriticalSectionStrc;
@@ -6760,8 +6760,8 @@ diff -ruN a/Source/D2Net/SRC/Client.cpp b/Source/D2Net/SRC/Client.cpp
  
          D2NetPacketRecStrc** ppLast;
 diff -ruN a/Source/D2Net/SRC/D2Net.cpp b/Source/D2Net/SRC/D2Net.cpp
---- a/Source/D2Net/SRC/D2Net.cpp	2026-12-07 20:19:31.318496366 -0800
-+++ b/Source/D2Net/SRC/D2Net.cpp	2026-12-07 20:19:29.925889461 -0800
+--- a/Source/D2Net/SRC/D2Net.cpp	2026-12-07 20:37:00.321912529 -0800
++++ b/Source/D2Net/SRC/D2Net.cpp	2026-12-07 20:36:58.712616234 -0800
 @@ -11,7 +11,7 @@
  
  typedef const char* (__stdcall* FnLoadComplete)();
@@ -6773,7 +6773,7 @@ diff -ruN a/Source/D2Net/SRC/D2Net.cpp b/Source/D2Net/SRC/D2Net.cpp
  #define D2_SIZE_T unsigned int
 diff -ruN a/Source/D2Sound/D2Sound.h b/Source/D2Sound/D2Sound.h
 --- a/Source/D2Sound/D2Sound.h	2026-12-07 15:04:12.627922305 -0800
-+++ b/Source/D2Sound/D2Sound.h	2026-12-07 20:19:31.082996375 -0800
++++ b/Source/D2Sound/D2Sound.h	2026-12-07 20:37:00.051964894 -0800
 @@ -6,11 +6,11 @@
  struct D2CriticalSectionStrc;
  
@@ -6813,8 +6813,8 @@ diff -ruN a/Source/D2Sound/D2Sound.h b/Source/D2Sound/D2Sound.h
  void __fastcall D2SOUNDSMP_InitWaveFormat(D2WaveFormatStrc* pFormat, int nChannels); // 0x00516720
  void __fastcall D2SOUNDUTIL_ListAddHead(D2SoundNodeStrc** ppList, void* pData); // 0x00516950
 diff -ruN a/Source/D2Sound/Src/D2SoundSmp.cpp b/Source/D2Sound/Src/D2SoundSmp.cpp
---- a/Source/D2Sound/Src/D2SoundSmp.cpp	2026-12-07 20:19:31.585696128 -0800
-+++ b/Source/D2Sound/Src/D2SoundSmp.cpp	2026-12-07 20:19:31.087346438 -0800
+--- a/Source/D2Sound/Src/D2SoundSmp.cpp	2026-12-07 20:37:00.676981662 -0800
++++ b/Source/D2Sound/Src/D2SoundSmp.cpp	2026-12-07 20:37:00.057324963 -0800
 @@ -21,7 +21,7 @@
  
  #define DSBSTATUS_BUFFERLOST 0x00000002
@@ -6977,8 +6977,8 @@ diff -ruN a/Source/D2Sound/Src/D2SoundSmp.cpp b/Source/D2Sound/Src/D2SoundSmp.cp
      ghSoundEvent = CreateEventA(0, 1, 0, 0);
      ghSoundThread = CreateThread(0, 0, D2SOUNDSMP_SoundThreadProc, 0, 0, &dwThreadId);
 diff -ruN a/Source/D2Sound/Src/D2SoundUtil.cpp b/Source/D2Sound/Src/D2SoundUtil.cpp
---- a/Source/D2Sound/Src/D2SoundUtil.cpp	2026-12-07 20:19:31.318744778 -0800
-+++ b/Source/D2Sound/Src/D2SoundUtil.cpp	2026-12-07 20:19:31.088055751 -0800
+--- a/Source/D2Sound/Src/D2SoundUtil.cpp	2026-12-07 20:37:00.322247246 -0800
++++ b/Source/D2Sound/Src/D2SoundUtil.cpp	2026-12-07 20:37:00.058286106 -0800
 @@ -21,34 +21,34 @@
      unsigned short wFileVersionLSLow;
  };
@@ -7081,8 +7081,8 @@ diff -ruN a/Source/D2Sound/Src/D2SoundUtil.cpp b/Source/D2Sound/Src/D2SoundUtil.
          return 0;
  
 diff -ruN a/Source/D2Sound/Unknown_00513BC0.cpp b/Source/D2Sound/Unknown_00513BC0.cpp
---- a/Source/D2Sound/Unknown_00513BC0.cpp	2026-12-07 20:19:31.610968200 -0800
-+++ b/Source/D2Sound/Unknown_00513BC0.cpp	2026-12-07 20:19:31.084574836 -0800
+--- a/Source/D2Sound/Unknown_00513BC0.cpp	2026-12-07 20:37:00.706029034 -0800
++++ b/Source/D2Sound/Unknown_00513BC0.cpp	2026-12-07 20:37:00.053808297 -0800
 @@ -120,9 +120,9 @@
      return 1;
  }
@@ -7145,7 +7145,7 @@ diff -ruN a/Source/D2Sound/Unknown_00513BC0.cpp b/Source/D2Sound/Unknown_00513BC
              if (gpDirectSound->CreateSoundBuffer(&tEaxDesc, &gpEaxBuffer, 0) >= 0
 diff -ruN a/Source/D2Sound/Unknown_00514B60.cpp b/Source/D2Sound/Unknown_00514B60.cpp
 --- a/Source/D2Sound/Unknown_00514B60.cpp	2026-12-07 15:04:12.628108476 -0800
-+++ b/Source/D2Sound/Unknown_00514B60.cpp	2026-12-07 20:19:31.084811955 -0800
++++ b/Source/D2Sound/Unknown_00514B60.cpp	2026-12-07 20:37:00.054109986 -0800
 @@ -13,7 +13,7 @@
  // 0x00514B60
  void __cdecl D2SOUND_LoadRegistrySettings()
@@ -7156,8 +7156,8 @@ diff -ruN a/Source/D2Sound/Unknown_00514B60.cpp b/Source/D2Sound/Unknown_00514B6
      gnMasterVolume = 100;
      gnMusicVolume = 50;
 diff -ruN a/Source/D2Win/D2Win.h b/Source/D2Win/D2Win.h
---- a/Source/D2Win/D2Win.h	2026-12-07 20:19:31.659765621 -0800
-+++ b/Source/D2Win/D2Win.h	2026-12-07 20:19:30.173977098 -0800
+--- a/Source/D2Win/D2Win.h	2026-12-07 20:37:00.752664891 -0800
++++ b/Source/D2Win/D2Win.h	2026-12-07 20:36:59.040807128 -0800
 @@ -20,9 +20,9 @@
  extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject); // 0x006CC134
  extern "C" __declspec(dllimport) int __stdcall PeekMessageA(tagMSG* pMsg, void* hWnd, unsigned int uMsgFilterMin, unsigned int uMsgFilterMax, unsigned int wRemoveMsg); // 0x006CC480
@@ -7187,8 +7187,8 @@ diff -ruN a/Source/D2Win/D2Win.h b/Source/D2Win/D2Win.h
 +extern D2_ULONG gdwPaletteFlashTick; // 0x00841B6C
  extern int gbTextBoxSmallGap; // 0x00841B70
 diff -ruN a/Source/D2Win/D2WinAnimImage.cpp b/Source/D2Win/D2WinAnimImage.cpp
---- a/Source/D2Win/D2WinAnimImage.cpp	2026-12-07 20:19:31.319061473 -0800
-+++ b/Source/D2Win/D2WinAnimImage.cpp	2026-12-07 20:19:30.174743729 -0800
+--- a/Source/D2Win/D2WinAnimImage.cpp	2026-12-07 20:37:00.322677551 -0800
++++ b/Source/D2Win/D2WinAnimImage.cpp	2026-12-07 20:36:59.042398992 -0800
 @@ -30,7 +30,7 @@
  
  extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -7199,8 +7199,8 @@ diff -ruN a/Source/D2Win/D2WinAnimImage.cpp b/Source/D2Win/D2WinAnimImage.cpp
  struct D2AnimatedImageDescriptor
  {
 diff -ruN a/Source/D2Win/Src/D2Comp.cpp b/Source/D2Win/Src/D2Comp.cpp
---- a/Source/D2Win/Src/D2Comp.cpp	2026-12-07 20:19:31.513470748 -0800
-+++ b/Source/D2Win/Src/D2Comp.cpp	2026-12-07 20:19:30.180032042 -0800
+--- a/Source/D2Win/Src/D2Comp.cpp	2026-12-07 20:37:00.596595726 -0800
++++ b/Source/D2Win/Src/D2Comp.cpp	2026-12-07 20:36:59.052946666 -0800
 @@ -88,7 +88,7 @@
  
  extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -7221,7 +7221,7 @@ diff -ruN a/Source/D2Win/Src/D2Comp.cpp b/Source/D2Win/Src/D2Comp.cpp
  
 diff -ruN a/Source/D2Win/Src/D2WinArchive.cpp b/Source/D2Win/Src/D2WinArchive.cpp
 --- a/Source/D2Win/Src/D2WinArchive.cpp	2026-12-07 15:04:12.628775973 -0800
-+++ b/Source/D2Win/Src/D2WinArchive.cpp	2026-12-07 20:19:30.181524816 -0800
++++ b/Source/D2Win/Src/D2WinArchive.cpp	2026-12-07 20:36:59.054488518 -0800
 @@ -110,7 +110,7 @@
      return 0;
  }
@@ -7232,8 +7232,8 @@ diff -ruN a/Source/D2Win/Src/D2WinArchive.cpp b/Source/D2Win/Src/D2WinArchive.cp
  
  
 diff -ruN a/Source/D2Win/Src/D2WinEditBox.cpp b/Source/D2Win/Src/D2WinEditBox.cpp
---- a/Source/D2Win/Src/D2WinEditBox.cpp	2026-12-07 20:19:31.376741236 -0800
-+++ b/Source/D2Win/Src/D2WinEditBox.cpp	2026-12-07 20:19:30.186226775 -0800
+--- a/Source/D2Win/Src/D2WinEditBox.cpp	2026-12-07 20:37:00.390291441 -0800
++++ b/Source/D2Win/Src/D2WinEditBox.cpp	2026-12-07 20:36:59.059383277 -0800
 @@ -114,7 +114,7 @@
  
  enum { FIRST_DIGIT = 48, LAST_DIGIT = 57 };
@@ -7262,8 +7262,8 @@ diff -ruN a/Source/D2Win/Src/D2WinEditBox.cpp b/Source/D2Win/Src/D2WinEditBox.cp
      {
          EDITBOX_SelectAll(ptEditData);
 diff -ruN a/Source/D2Win/Src/D2WinFont.cpp b/Source/D2Win/Src/D2WinFont.cpp
---- a/Source/D2Win/Src/D2WinFont.cpp	2026-12-07 20:19:31.659983596 -0800
-+++ b/Source/D2Win/Src/D2WinFont.cpp	2026-12-07 20:19:30.189307269 -0800
+--- a/Source/D2Win/Src/D2WinFont.cpp	2026-12-07 20:37:00.752925081 -0800
++++ b/Source/D2Win/Src/D2WinFont.cpp	2026-12-07 20:36:59.062793643 -0800
 @@ -32,7 +32,7 @@
  #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
  
@@ -7274,8 +7274,8 @@ diff -ruN a/Source/D2Win/Src/D2WinFont.cpp b/Source/D2Win/Src/D2WinFont.cpp
  #ifndef D2_SIZE_T
  #define D2_SIZE_T unsigned int
 diff -ruN a/Source/D2Win/Src/D2WinImage.cpp b/Source/D2Win/Src/D2WinImage.cpp
---- a/Source/D2Win/Src/D2WinImage.cpp	2026-12-07 20:19:31.320056566 -0800
-+++ b/Source/D2Win/Src/D2WinImage.cpp	2026-12-07 20:19:30.190633719 -0800
+--- a/Source/D2Win/Src/D2WinImage.cpp	2026-12-07 20:37:00.323856064 -0800
++++ b/Source/D2Win/Src/D2WinImage.cpp	2026-12-07 20:36:59.063913684 -0800
 @@ -97,7 +97,7 @@
  
  
@@ -7286,8 +7286,8 @@ diff -ruN a/Source/D2Win/Src/D2WinImage.cpp b/Source/D2Win/Src/D2WinImage.cpp
  #ifndef D2_SIZE_T
  #define D2_SIZE_T unsigned int
 diff -ruN a/Source/D2Win/Src/D2WinList.cpp b/Source/D2Win/Src/D2WinList.cpp
---- a/Source/D2Win/Src/D2WinList.cpp	2026-12-07 20:19:31.320175549 -0800
-+++ b/Source/D2Win/Src/D2WinList.cpp	2026-12-07 20:19:30.191902716 -0800
+--- a/Source/D2Win/Src/D2WinList.cpp	2026-12-07 20:37:00.323991120 -0800
++++ b/Source/D2Win/Src/D2WinList.cpp	2026-12-07 20:36:59.065186367 -0800
 @@ -180,11 +180,11 @@
      return ptListData->field_50;
  }
@@ -7312,8 +7312,8 @@ diff -ruN a/Source/D2Win/Src/D2WinList.cpp b/Source/D2Win/Src/D2WinList.cpp
      {
          if (nX > pData->field_208 && nX < pData->field_20C && nY > pData->field_210 && nY < pData->field_214)
 diff -ruN a/Source/D2Win/Src/D2WinMain.cpp b/Source/D2Win/Src/D2WinMain.cpp
---- a/Source/D2Win/Src/D2WinMain.cpp	2026-12-07 20:19:31.660295520 -0800
-+++ b/Source/D2Win/Src/D2WinMain.cpp	2026-12-07 20:19:30.195449366 -0800
+--- a/Source/D2Win/Src/D2WinMain.cpp	2026-12-07 20:37:00.753626547 -0800
++++ b/Source/D2Win/Src/D2WinMain.cpp	2026-12-07 20:36:59.068685049 -0800
 @@ -103,7 +103,7 @@
  
  extern "C" __declspec(dllimport) int __stdcall GetMonitorInfoA(void* hMonitor, tagMONITORINFO* lpmi); // 0x006CC510
@@ -7409,8 +7409,8 @@ diff -ruN a/Source/D2Win/Src/D2WinMain.cpp b/Source/D2Win/Src/D2WinMain.cpp
      {
          return;
 diff -ruN a/Source/D2Win/Src/D2WinPalette.cpp b/Source/D2Win/Src/D2WinPalette.cpp
---- a/Source/D2Win/Src/D2WinPalette.cpp	2026-12-07 20:19:31.320509590 -0800
-+++ b/Source/D2Win/Src/D2WinPalette.cpp	2026-12-07 20:19:30.196168901 -0800
+--- a/Source/D2Win/Src/D2WinPalette.cpp	2026-12-07 20:37:00.324374609 -0800
++++ b/Source/D2Win/Src/D2WinPalette.cpp	2026-12-07 20:36:59.069377596 -0800
 @@ -32,7 +32,7 @@
  
  
@@ -7430,8 +7430,8 @@ diff -ruN a/Source/D2Win/Src/D2WinPalette.cpp b/Source/D2Win/Src/D2WinPalette.cp
  D2Palette256Strc gatStandardShiftsPalette[13]; // 0x007D5668
  unsigned char gabPaletteRemap[256]; // 0x007D6368
 diff -ruN a/Source/D2Win/Src/D2WinTextBox.cpp b/Source/D2Win/Src/D2WinTextBox.cpp
---- a/Source/D2Win/Src/D2WinTextBox.cpp	2026-12-07 20:19:31.555941795 -0800
-+++ b/Source/D2Win/Src/D2WinTextBox.cpp	2026-12-07 20:19:30.202953397 -0800
+--- a/Source/D2Win/Src/D2WinTextBox.cpp	2026-12-07 20:37:00.646895900 -0800
++++ b/Source/D2Win/Src/D2WinTextBox.cpp	2026-12-07 20:36:59.074277838 -0800
 @@ -215,7 +215,7 @@
  extern D2ArchiveHandleStrc* gpD2MusicMPQ; // 0x007D5628
  
@@ -7451,8 +7451,8 @@ diff -ruN a/Source/D2Win/Src/D2WinTextBox.cpp b/Source/D2Win/Src/D2WinTextBox.cp
  
  
 diff -ruN a/Source/D2Win/Src/D2WinTimer.cpp b/Source/D2Win/Src/D2WinTimer.cpp
---- a/Source/D2Win/Src/D2WinTimer.cpp	2026-12-07 20:19:31.321118305 -0800
-+++ b/Source/D2Win/Src/D2WinTimer.cpp	2026-12-07 20:19:30.203533154 -0800
+--- a/Source/D2Win/Src/D2WinTimer.cpp	2026-12-07 20:37:00.325170757 -0800
++++ b/Source/D2Win/Src/D2WinTimer.cpp	2026-12-07 20:36:59.074839468 -0800
 @@ -54,7 +54,7 @@
  
  #define D2_ASSERT(expr, line) if (!(expr)) { FOG_DisplayHalt("", FOG_GetReturnAddress(), line); exit(-1); }
@@ -7463,8 +7463,8 @@ diff -ruN a/Source/D2Win/Src/D2WinTimer.cpp b/Source/D2Win/Src/D2WinTimer.cpp
  int __fastcall TIMER_UpdateDefault(D2WinControlStrc* pControl);                                                    // 0x004FD860
  
 diff -ruN a/Source/Fog/D2QServer.h b/Source/Fog/D2QServer.h
---- a/Source/Fog/D2QServer.h	2026-12-07 20:19:31.578778946 -0800
-+++ b/Source/Fog/D2QServer.h	2026-12-07 20:19:31.137365523 -0800
+--- a/Source/Fog/D2QServer.h	2026-12-07 20:37:00.669655913 -0800
++++ b/Source/Fog/D2QServer.h	2026-12-07 20:37:00.121272495 -0800
 @@ -33,7 +33,7 @@
      union
      {
@@ -7538,8 +7538,8 @@ diff -ruN a/Source/Fog/D2QServer.h b/Source/Fog/D2QServer.h
  void __cdecl FOG_TraceLog(const char* szTag, const char* szFormat, ...);                                // 0x006BE300
  unsigned int __fastcall QSERVERNT_Start(D2QueueServerStrc* pServer, int nPort);                          // 0x006C3120
 diff -ruN a/Source/Fog/Fog.h b/Source/Fog/Fog.h
---- a/Source/Fog/Fog.h	2026-12-07 20:19:31.534117528 -0800
-+++ b/Source/Fog/Fog.h	2026-12-07 20:19:31.138767872 -0800
+--- a/Source/Fog/Fog.h	2026-12-07 20:37:00.621840897 -0800
++++ b/Source/Fog/Fog.h	2026-12-07 20:37:00.123875232 -0800
 @@ -1,7 +1,7 @@
  #pragma once
  
@@ -8018,8 +8018,8 @@ diff -ruN a/Source/Fog/Fog.h b/Source/Fog/Fog.h
  bool __fastcall ERRORMANAGER_CreateProcessUtf8(const char* szApplicationName, const char* szCommandLine); // 0x00404210
  bool __stdcall ERRORMANAGER_FileExistsUtf8(const char* szPath); // 0x00404330
 diff -ruN a/Source/Fog/Src/AsyncData.cpp b/Source/Fog/Src/AsyncData.cpp
---- a/Source/Fog/Src/AsyncData.cpp	2026-12-07 20:19:31.556238665 -0800
-+++ b/Source/Fog/Src/AsyncData.cpp	2026-12-07 20:19:31.148569344 -0800
+--- a/Source/Fog/Src/AsyncData.cpp	2026-12-07 20:37:00.647253322 -0800
++++ b/Source/Fog/Src/AsyncData.cpp	2026-12-07 20:37:00.138028642 -0800
 @@ -18,7 +18,7 @@
  extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
  
@@ -8057,8 +8057,8 @@ diff -ruN a/Source/Fog/Src/AsyncData.cpp b/Source/Fog/Src/AsyncData.cpp
      }
      if (ptAsyncData->dwFlags & 2)
 diff -ruN a/Source/Fog/Src/BitManip/BitManip.cpp b/Source/Fog/Src/BitManip/BitManip.cpp
---- a/Source/Fog/Src/BitManip/BitManip.cpp	2026-12-07 20:19:31.487233739 -0800
-+++ b/Source/Fog/Src/BitManip/BitManip.cpp	2026-12-07 20:19:31.176800811 -0800
+--- a/Source/Fog/Src/BitManip/BitManip.cpp	2026-12-07 20:37:00.560942100 -0800
++++ b/Source/Fog/Src/BitManip/BitManip.cpp	2026-12-07 20:37:00.174421581 -0800
 @@ -17,7 +17,7 @@
  
  extern "C" __declspec(noreturn) void __cdecl exit(int nCode); // 0x00681E09
@@ -8096,8 +8096,8 @@ diff -ruN a/Source/Fog/Src/BitManip/BitManip.cpp b/Source/Fog/Src/BitManip/BitMa
      return GetTickCount();
  }
 diff -ruN a/Source/Fog/Src/D2QSSocket.cpp b/Source/Fog/Src/D2QSSocket.cpp
---- a/Source/Fog/Src/D2QSSocket.cpp	2026-12-07 20:19:31.321641239 -0800
-+++ b/Source/Fog/Src/D2QSSocket.cpp	2026-12-07 20:19:31.151465684 -0800
+--- a/Source/Fog/Src/D2QSSocket.cpp	2026-12-07 20:37:00.325848832 -0800
++++ b/Source/Fog/Src/D2QSSocket.cpp	2026-12-07 20:37:00.141842969 -0800
 @@ -15,7 +15,7 @@
  struct D2ThreadRecord006BC5A0Strc
  {
@@ -8157,8 +8157,8 @@ diff -ruN a/Source/Fog/Src/D2QSSocket.cpp b/Source/Fog/Src/D2QSSocket.cpp
      if (!pRecord)
          return 0;
 diff -ruN a/Source/Fog/Src/ErrorManager.cpp b/Source/Fog/Src/ErrorManager.cpp
---- a/Source/Fog/Src/ErrorManager.cpp	2026-12-07 20:19:31.622919957 -0800
-+++ b/Source/Fog/Src/ErrorManager.cpp	2026-12-07 20:19:31.161398274 -0800
+--- a/Source/Fog/Src/ErrorManager.cpp	2026-12-07 20:37:00.713326459 -0800
++++ b/Source/Fog/Src/ErrorManager.cpp	2026-12-07 20:37:00.153262034 -0800
 @@ -1,5 +1,5 @@
  #ifndef D2_ULONGPTR
 -#define D2_ULONGPTR unsigned long
@@ -8911,8 +8911,8 @@ diff -ruN a/Source/Fog/Src/ErrorManager.cpp b/Source/Fog/Src/ErrorManager.cpp
  extern const unsigned int gadwLowBitMasks[33] = {
      0, 1, 3, 7, 0xF, 0x1F, 0x3F, 0x7F, 0xFF, 0x1FF, 0x3FF, 0x7FF, 0xFFF, 0x1FFF, 0x3FFF, 0x7FFF,
 diff -ruN a/Source/Fog/Src/Exceptions.cpp b/Source/Fog/Src/Exceptions.cpp
---- a/Source/Fog/Src/Exceptions.cpp	2026-12-07 20:19:31.420719026 -0800
-+++ b/Source/Fog/Src/Exceptions.cpp	2026-12-07 20:19:31.163994020 -0800
+--- a/Source/Fog/Src/Exceptions.cpp	2026-12-07 20:37:00.447111573 -0800
++++ b/Source/Fog/Src/Exceptions.cpp	2026-12-07 20:37:00.156734432 -0800
 @@ -1,5 +1,5 @@
  #ifndef D2_ULONGPTR
 -#define D2_ULONGPTR unsigned long
@@ -9264,8 +9264,8 @@ diff -ruN a/Source/Fog/Src/Exceptions.cpp b/Source/Fog/Src/Exceptions.cpp
          memset(&tContext, 0, sizeof(tContext));
          tContext.ContextFlags = 0x10007;
 diff -ruN a/Source/Fog/Src/LogManager.cpp b/Source/Fog/Src/LogManager.cpp
---- a/Source/Fog/Src/LogManager.cpp	2026-12-07 20:19:31.420988727 -0800
-+++ b/Source/Fog/Src/LogManager.cpp	2026-12-07 20:19:31.165736022 -0800
+--- a/Source/Fog/Src/LogManager.cpp	2026-12-07 20:37:00.447492768 -0800
++++ b/Source/Fog/Src/LogManager.cpp	2026-12-07 20:37:00.159621409 -0800
 @@ -1,5 +1,5 @@
  #ifndef D2_ULONGPTR
 -#define D2_ULONGPTR unsigned long
@@ -9428,8 +9428,8 @@ diff -ruN a/Source/Fog/Src/LogManager.cpp b/Source/Fog/Src/LogManager.cpp
      {
          if (gapLogFiles[i])
 diff -ruN a/Source/Fog/Src/QServer/QServer.cpp b/Source/Fog/Src/QServer/QServer.cpp
---- a/Source/Fog/Src/QServer/QServer.cpp	2026-12-07 20:19:31.578966953 -0800
-+++ b/Source/Fog/Src/QServer/QServer.cpp	2026-12-07 20:19:31.171754541 -0800
+--- a/Source/Fog/Src/QServer/QServer.cpp	2026-12-07 20:37:00.669854853 -0800
++++ b/Source/Fog/Src/QServer/QServer.cpp	2026-12-07 20:37:00.167742605 -0800
 @@ -19,17 +19,17 @@
  
  extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pCriticalSection);
@@ -9597,8 +9597,8 @@ diff -ruN a/Source/Fog/Src/QServer/QServer.cpp b/Source/Fog/Src/QServer/QServer.
      unsigned int nAddress = *pAddress;
      unsigned int nBucket = pServer->nMask & nAddress;
 diff -ruN a/Source/Fog/Src/QServer/QServer98.cpp b/Source/Fog/Src/QServer/QServer98.cpp
---- a/Source/Fog/Src/QServer/QServer98.cpp	2026-12-07 20:19:31.322951388 -0800
-+++ b/Source/Fog/Src/QServer/QServer98.cpp	2026-12-07 20:19:31.172616560 -0800
+--- a/Source/Fog/Src/QServer/QServer98.cpp	2026-12-07 20:37:00.327555965 -0800
++++ b/Source/Fog/Src/QServer/QServer98.cpp	2026-12-07 20:37:00.168915537 -0800
 @@ -15,18 +15,18 @@
  
  
@@ -9651,8 +9651,8 @@ diff -ruN a/Source/Fog/Src/QServer/QServer98.cpp b/Source/Fog/Src/QServer/QServe
      return 1;
  }
 diff -ruN a/Source/Fog/Src/QServer/QServerNT.cpp b/Source/Fog/Src/QServer/QServerNT.cpp
---- a/Source/Fog/Src/QServer/QServerNT.cpp	2026-12-07 20:19:31.579419478 -0800
-+++ b/Source/Fog/Src/QServer/QServerNT.cpp	2026-12-07 20:19:31.174175675 -0800
+--- a/Source/Fog/Src/QServer/QServerNT.cpp	2026-12-07 20:37:00.670183069 -0800
++++ b/Source/Fog/Src/QServer/QServerNT.cpp	2026-12-07 20:37:00.170865455 -0800
 @@ -25,19 +25,19 @@
  
  
@@ -9829,8 +9829,8 @@ diff -ruN a/Source/Fog/Src/QServer/QServerNT.cpp b/Source/Fog/Src/QServer/QServe
      D2QWorkerArgStrc* pReq = (D2QWorkerArgStrc*)pParam;
      D2QueueServerStrc* pServer = pReq->pServer;
 diff -ruN a/Source/Fog/Src/Safesock.cpp b/Source/Fog/Src/Safesock.cpp
---- a/Source/Fog/Src/Safesock.cpp	2026-12-07 20:19:31.421170388 -0800
-+++ b/Source/Fog/Src/Safesock.cpp	2026-12-07 20:19:31.167060259 -0800
+--- a/Source/Fog/Src/Safesock.cpp	2026-12-07 20:37:00.447700178 -0800
++++ b/Source/Fog/Src/Safesock.cpp	2026-12-07 20:37:00.161540403 -0800
 @@ -1,5 +1,5 @@
  #ifndef D2_ULONGPTR
 -#define D2_ULONGPTR unsigned long
@@ -10059,8 +10059,8 @@ diff -ruN a/Source/Fog/Src/Safesock.cpp b/Source/Fog/Src/Safesock.cpp
      return FOG_SOCKET_ConnectEx(szHostAddress, nPortNumber, pThreadProc, lpParameter, szName, 0);
  }
 diff -ruN a/Source/Fog/Src/System/system.cpp b/Source/Fog/Src/System/system.cpp
---- a/Source/Fog/Src/System/system.cpp	2026-12-07 20:19:31.365349479 -0800
-+++ b/Source/Fog/Src/System/system.cpp	2026-12-07 20:19:31.174711816 -0800
+--- a/Source/Fog/Src/System/system.cpp	2026-12-07 20:37:00.369834543 -0800
++++ b/Source/Fog/Src/System/system.cpp	2026-12-07 20:37:00.171865626 -0800
 @@ -10,18 +10,18 @@
  
  struct D2TimeStampStrc
@@ -10122,8 +10122,8 @@ diff -ruN a/Source/Fog/Src/System/system.cpp b/Source/Fog/Src/System/system.cpp
      return nFreeClusters * nBytesPerSector * nSectorsPerCluster;
  }
 diff -ruN a/Source/Fog/Unknown_00401010.cpp b/Source/Fog/Unknown_00401010.cpp
---- a/Source/Fog/Unknown_00401010.cpp	2026-12-07 20:19:31.440755610 -0800
-+++ b/Source/Fog/Unknown_00401010.cpp	2026-12-07 20:19:31.139402882 -0800
+--- a/Source/Fog/Unknown_00401010.cpp	2026-12-07 20:37:00.485102998 -0800
++++ b/Source/Fog/Unknown_00401010.cpp	2026-12-07 20:37:00.124832468 -0800
 @@ -12,19 +12,19 @@
  typedef int (__stdcall* FindFileInPathCallbackFn)(int nUnused1, int nUnused2);
  typedef int (__stdcall* SymGetModuleInfo64Fn)(void* hProcess, unsigned __int64 qwAddr, D2ImagehlpModule64Strc* pModuleInfo);
@@ -10170,8 +10170,8 @@ diff -ruN a/Source/Fog/Unknown_00401010.cpp b/Source/Fog/Unknown_00401010.cpp
  typedef int (__stdcall* SymInitializeFn)(void* hProcess, const char* szUserSearchPath, int bInvadeProcess);
  
 diff -ruN a/Source/Fog/Unknown_00401070.cpp b/Source/Fog/Unknown_00401070.cpp
---- a/Source/Fog/Unknown_00401070.cpp	2026-12-07 20:19:31.557232486 -0800
-+++ b/Source/Fog/Unknown_00401070.cpp	2026-12-07 20:19:31.139796841 -0800
+--- a/Source/Fog/Unknown_00401070.cpp	2026-12-07 20:37:00.648609469 -0800
++++ b/Source/Fog/Unknown_00401070.cpp	2026-12-07 20:37:00.125427829 -0800
 @@ -30,7 +30,7 @@
  
  extern "C" __declspec(dllimport) void __stdcall GetSystemInfo(D2SystemInfoStrc* pInfo); // 0x006CC1F0
@@ -10182,8 +10182,8 @@ diff -ruN a/Source/Fog/Unknown_00401070.cpp b/Source/Fog/Unknown_00401070.cpp
  extern D2SystemInfoStrc gtSystemInfo; // 0x0074D8A0
  
 diff -ruN a/Source/Fog/Unknown_00401220.cpp b/Source/Fog/Unknown_00401220.cpp
---- a/Source/Fog/Unknown_00401220.cpp	2026-12-07 20:19:31.323445730 -0800
-+++ b/Source/Fog/Unknown_00401220.cpp	2026-12-07 20:19:31.140251782 -0800
+--- a/Source/Fog/Unknown_00401220.cpp	2026-12-07 20:37:00.328031718 -0800
++++ b/Source/Fog/Unknown_00401220.cpp	2026-12-07 20:37:00.126174332 -0800
 @@ -7,7 +7,7 @@
  
  extern "C" char* __cdecl strrchr(const char* szString, int nChar);                                          // 0x00682990
@@ -10194,8 +10194,8 @@ diff -ruN a/Source/Fog/Unknown_00401220.cpp b/Source/Fog/Unknown_00401220.cpp
  
  
 diff -ruN a/Source/Fog/Unknown_00401DF0.cpp b/Source/Fog/Unknown_00401DF0.cpp
---- a/Source/Fog/Unknown_00401DF0.cpp	2026-12-07 20:19:31.421333444 -0800
-+++ b/Source/Fog/Unknown_00401DF0.cpp	2026-12-07 20:19:31.141268476 -0800
+--- a/Source/Fog/Unknown_00401DF0.cpp	2026-12-07 20:37:00.447898632 -0800
++++ b/Source/Fog/Unknown_00401DF0.cpp	2026-12-07 20:37:00.127628666 -0800
 @@ -1,5 +1,5 @@
  #ifndef D2_ULONGPTR
 -#define D2_ULONGPTR unsigned long
@@ -10374,8 +10374,8 @@ diff -ruN a/Source/Fog/Unknown_00401DF0.cpp b/Source/Fog/Unknown_00401DF0.cpp
 +    const char* szModuleName, unsigned __int64 qwBaseOfDll, D2_ULONG dwSizeOfDll); // 0x00402460
  
 diff -ruN a/Source/Fog/Unknown_00402380.cpp b/Source/Fog/Unknown_00402380.cpp
---- a/Source/Fog/Unknown_00402380.cpp	2026-12-07 20:19:31.421496723 -0800
-+++ b/Source/Fog/Unknown_00402380.cpp	2026-12-07 20:19:31.142073726 -0800
+--- a/Source/Fog/Unknown_00402380.cpp	2026-12-07 20:37:00.448081853 -0800
++++ b/Source/Fog/Unknown_00402380.cpp	2026-12-07 20:37:00.128815328 -0800
 @@ -1,5 +1,5 @@
  #ifndef D2_ULONGPTR
 -#define D2_ULONGPTR unsigned long
@@ -10487,8 +10487,8 @@ diff -ruN a/Source/Fog/Unknown_00402380.cpp b/Source/Fog/Unknown_00402380.cpp
 +    return (D2_ULONG)ERRORMANAGER_LoadModule(hFile, szImageName, szName, qwBaseOfDll, dwSizeOfDll);
  }
 diff -ruN a/Source/Fog/Unknown_004025F0.cpp b/Source/Fog/Unknown_004025F0.cpp
---- a/Source/Fog/Unknown_004025F0.cpp	2026-12-07 20:19:31.421663202 -0800
-+++ b/Source/Fog/Unknown_004025F0.cpp	2026-12-07 20:19:31.142933218 -0800
+--- a/Source/Fog/Unknown_004025F0.cpp	2026-12-07 20:37:00.448259891 -0800
++++ b/Source/Fog/Unknown_004025F0.cpp	2026-12-07 20:37:00.130243356 -0800
 @@ -1,5 +1,5 @@
  #ifndef D2_ULONGPTR
 -#define D2_ULONGPTR unsigned long
@@ -10630,8 +10630,8 @@ diff -ruN a/Source/Fog/Unknown_004025F0.cpp b/Source/Fog/Unknown_004025F0.cpp
      while (gpMiniDumpRequest)
      {
 diff -ruN a/Source/Fog/Unknown_00402820.cpp b/Source/Fog/Unknown_00402820.cpp
---- a/Source/Fog/Unknown_00402820.cpp	2026-12-07 20:19:31.597450954 -0800
-+++ b/Source/Fog/Unknown_00402820.cpp	2026-12-07 20:19:31.145203274 -0800
+--- a/Source/Fog/Unknown_00402820.cpp	2026-12-07 20:37:00.689364577 -0800
++++ b/Source/Fog/Unknown_00402820.cpp	2026-12-07 20:37:00.133464522 -0800
 @@ -1,5 +1,5 @@
  #ifndef D2_ULONGPTR
 -#define D2_ULONGPTR unsigned long
@@ -10973,8 +10973,8 @@ diff -ruN a/Source/Fog/Unknown_00402820.cpp b/Source/Fog/Unknown_00402820.cpp
              dwFrame = dwNext;
          }
 diff -ruN a/Source/Fog/Unknown_00402C60.cpp b/Source/Fog/Unknown_00402C60.cpp
---- a/Source/Fog/Unknown_00402C60.cpp	2026-12-07 20:19:31.323796344 -0800
-+++ b/Source/Fog/Unknown_00402C60.cpp	2026-12-07 20:19:31.145566118 -0800
+--- a/Source/Fog/Unknown_00402C60.cpp	2026-12-07 20:37:00.328315674 -0800
++++ b/Source/Fog/Unknown_00402C60.cpp	2026-12-07 20:37:00.134145474 -0800
 @@ -108,8 +108,8 @@
          pModule->tGuid.Data1 = 0;
          pModule->tGuid.Data2 = 0;
@@ -10987,8 +10987,8 @@ diff -ruN a/Source/Fog/Unknown_00402C60.cpp b/Source/Fog/Unknown_00402C60.cpp
          pModule->nTimeDateStamp = 0;
          pModule->nVersion = 0;
 diff -ruN a/Source/Fog/Unknown_00404100.cpp b/Source/Fog/Unknown_00404100.cpp
---- a/Source/Fog/Unknown_00404100.cpp	2026-12-07 20:19:31.422043167 -0800
-+++ b/Source/Fog/Unknown_00404100.cpp	2026-12-07 20:19:31.145816099 -0800
+--- a/Source/Fog/Unknown_00404100.cpp	2026-12-07 20:37:00.448658227 -0800
++++ b/Source/Fog/Unknown_00404100.cpp	2026-12-07 20:37:00.134506877 -0800
 @@ -8,10 +8,10 @@
  extern "C" wchar_t* __cdecl wcsrchr(const wchar_t* szString, wchar_t nChar);
  extern "C" int __cdecl _vsnprintf(char* szDest, size_t nCount, const char* szFormat, va_list args);         // 0x00682F22
@@ -11004,7 +11004,7 @@ diff -ruN a/Source/Fog/Unknown_00404100.cpp b/Source/Fog/Unknown_00404100.cpp
  
 diff -ruN a/Source/Fog/Unknown_00404330.cpp b/Source/Fog/Unknown_00404330.cpp
 --- a/Source/Fog/Unknown_00404330.cpp	2026-12-07 15:04:12.630809753 -0800
-+++ b/Source/Fog/Unknown_00404330.cpp	2026-12-07 20:19:31.146065657 -0800
++++ b/Source/Fog/Unknown_00404330.cpp	2026-12-07 20:37:00.134911799 -0800
 @@ -2,12 +2,12 @@
  
  struct D2FindDataWStrc
@@ -11035,7 +11035,7 @@ diff -ruN a/Source/Fog/Unknown_00404330.cpp b/Source/Fog/Unknown_00404330.cpp
              const unsigned int nCount = cbNeeded / sizeof(void*);
 diff -ruN a/Source/Fog/Unknown_004047D0.cpp b/Source/Fog/Unknown_004047D0.cpp
 --- a/Source/Fog/Unknown_004047D0.cpp	2026-12-07 15:04:12.630809753 -0800
-+++ b/Source/Fog/Unknown_004047D0.cpp	2026-12-07 20:19:31.146540303 -0800
++++ b/Source/Fog/Unknown_004047D0.cpp	2026-12-07 20:37:00.135676988 -0800
 @@ -59,7 +59,7 @@
      }
      return true;
@@ -11094,7 +11094,7 @@ diff -ruN a/Source/Fog/Unknown_004047D0.cpp b/Source/Fog/Unknown_004047D0.cpp
          const D2ImageDebugDirStrc* pDirs = (const D2ImageDebugDirStrc*)((const char*)pImage + nRva);
 diff -ruN a/Source/Fog/Unknown_004049A0.cpp b/Source/Fog/Unknown_004049A0.cpp
 --- a/Source/Fog/Unknown_004049A0.cpp	2026-12-07 15:04:12.630809753 -0800
-+++ b/Source/Fog/Unknown_004049A0.cpp	2026-12-07 20:19:31.147040179 -0800
++++ b/Source/Fog/Unknown_004049A0.cpp	2026-12-07 20:37:00.136354824 -0800
 @@ -61,8 +61,8 @@
      return true;
  }
@@ -11154,7 +11154,7 @@ diff -ruN a/Source/Fog/Unknown_004049A0.cpp b/Source/Fog/Unknown_004049A0.cpp
          const D2ImageDebugDirStrc* pDirs = (const D2ImageDebugDirStrc*)((const char*)pImage + nRva);
 diff -ruN a/Source/Fog/Unknown_00404AB0.cpp b/Source/Fog/Unknown_00404AB0.cpp
 --- a/Source/Fog/Unknown_00404AB0.cpp	2026-12-07 15:04:12.630809753 -0800
-+++ b/Source/Fog/Unknown_00404AB0.cpp	2026-12-07 20:19:31.147506512 -0800
++++ b/Source/Fog/Unknown_00404AB0.cpp	2026-12-07 20:37:00.136852966 -0800
 @@ -40,7 +40,7 @@
      return true;
  }
@@ -11194,8 +11194,8 @@ diff -ruN a/Source/Fog/Unknown_00404AB0.cpp b/Source/Fog/Unknown_00404AB0.cpp
          {
              const unsigned int nCount = cbNeeded / sizeof(void*);
 diff -ruN a/Source/Include/D2BNClientDecls.h b/Source/Include/D2BNClientDecls.h
---- a/Source/Include/D2BNClientDecls.h	2026-12-07 20:19:31.514588488 -0800
-+++ b/Source/Include/D2BNClientDecls.h	2026-12-07 20:19:31.032460922 -0800
+--- a/Source/Include/D2BNClientDecls.h	2026-12-07 20:37:00.598098044 -0800
++++ b/Source/Include/D2BNClientDecls.h	2026-12-07 20:36:59.972806262 -0800
 @@ -5,7 +5,7 @@
  // D2BNClient's exports that the other modules call; included only by the units that use it.
  
@@ -11224,8 +11224,8 @@ diff -ruN a/Source/Include/D2BNClientDecls.h b/Source/Include/D2BNClientDecls.h
  extern int ganSlotArrayA[94]; // 0x00882128
  extern unsigned int gnVersion; // 0x0088252C
 diff -ruN a/Source/Include/D2Check.h b/Source/Include/D2Check.h
---- a/Source/Include/D2Check.h	2026-12-07 20:19:31.557355712 -0800
-+++ b/Source/Include/D2Check.h	2026-12-07 20:19:31.034120716 -0800
+--- a/Source/Include/D2Check.h	2026-12-07 20:37:00.648734500 -0800
++++ b/Source/Include/D2Check.h	2026-12-07 20:36:59.975151314 -0800
 @@ -8,7 +8,7 @@
  #define D2_INTPTR int
  #endif
@@ -11236,8 +11236,8 @@ diff -ruN a/Source/Include/D2Check.h b/Source/Include/D2Check.h
  #ifndef D2_LAYOUT_CHECK_FAIL
  #define D2_LAYOUT_CHECK_FAIL -1
 diff -ruN a/Source/Include/D2ClientDecls.h b/Source/Include/D2ClientDecls.h
---- a/Source/Include/D2ClientDecls.h	2026-12-07 20:19:31.563192538 -0800
-+++ b/Source/Include/D2ClientDecls.h	2026-12-07 20:19:31.036700325 -0800
+--- a/Source/Include/D2ClientDecls.h	2026-12-07 20:37:00.655462641 -0800
++++ b/Source/Include/D2ClientDecls.h	2026-12-07 20:36:59.978374056 -0800
 @@ -6,7 +6,7 @@
  #define D2_UINTPTR unsigned int
  #endif
@@ -11276,7 +11276,7 @@ diff -ruN a/Source/Include/D2ClientDecls.h b/Source/Include/D2ClientDecls.h
  extern int gaHotkeyLeft[16]; // 0x007C07B8
 diff -ruN a/Source/Include/D2ClientNpcMenu.h b/Source/Include/D2ClientNpcMenu.h
 --- a/Source/Include/D2ClientNpcMenu.h	2026-12-07 15:04:12.631588058 -0800
-+++ b/Source/Include/D2ClientNpcMenu.h	2026-12-07 20:19:31.037655077 -0800
++++ b/Source/Include/D2ClientNpcMenu.h	2026-12-07 20:36:59.980013467 -0800
 @@ -55,7 +55,7 @@
      D2BitBufferStrc* pGameQuestFlags; // 0x0DF
      int nTradeClickX; // 0x0E3
@@ -11308,8 +11308,8 @@ diff -ruN a/Source/Include/D2ClientNpcMenu.h b/Source/Include/D2ClientNpcMenu.h
  #pragma pack(pop)
  
 diff -ruN a/Source/Include/D2ClientQuestText.h b/Source/Include/D2ClientQuestText.h
---- a/Source/Include/D2ClientQuestText.h	2026-12-07 20:19:31.461015361 -0800
-+++ b/Source/Include/D2ClientQuestText.h	2026-12-07 20:19:31.038135687 -0800
+--- a/Source/Include/D2ClientQuestText.h	2026-12-07 20:37:00.516835621 -0800
++++ b/Source/Include/D2ClientQuestText.h	2026-12-07 20:36:59.980976422 -0800
 @@ -70,7 +70,7 @@
      int anAnim[6]; // 0xF8D
      unsigned int anTick[6]; // 0xFA5
@@ -11320,8 +11320,8 @@ diff -ruN a/Source/Include/D2ClientQuestText.h b/Source/Include/D2ClientQuestTex
      char bAncientsCofsLoaded; // 0xFC6
      unsigned char bHasQuestPacketValue; // 0xFC7
 diff -ruN a/Source/Include/D2ClientTextState.h b/Source/Include/D2ClientTextState.h
---- a/Source/Include/D2ClientTextState.h	2026-12-07 20:19:31.461332512 -0800
-+++ b/Source/Include/D2ClientTextState.h	2026-12-07 20:19:31.038726349 -0800
+--- a/Source/Include/D2ClientTextState.h	2026-12-07 20:37:00.517312432 -0800
++++ b/Source/Include/D2ClientTextState.h	2026-12-07 20:36:59.982240301 -0800
 @@ -21,7 +21,7 @@
      D2TextPanelListStrc tMessageList; // 0x00 chat messages
      D2TextPanelListStrc tOverheadList; // 0x06 overhead messages
@@ -11342,7 +11342,7 @@ diff -ruN a/Source/Include/D2ClientTextState.h b/Source/Include/D2ClientTextStat
      int bTextSide; // 0x52
 diff -ruN a/Source/Include/D2ClientTimer.h b/Source/Include/D2ClientTimer.h
 --- a/Source/Include/D2ClientTimer.h	2026-12-07 15:04:12.631588058 -0800
-+++ b/Source/Include/D2ClientTimer.h	2026-12-07 20:19:31.038835428 -0800
++++ b/Source/Include/D2ClientTimer.h	2026-12-07 20:36:59.982387100 -0800
 @@ -6,8 +6,8 @@
  
  struct D2LoadingTimerStrc
@@ -11355,8 +11355,8 @@ diff -ruN a/Source/Include/D2ClientTimer.h b/Source/Include/D2ClientTimer.h
      {
      }
 diff -ruN a/Source/Include/D2ClientUi.h b/Source/Include/D2ClientUi.h
---- a/Source/Include/D2ClientUi.h	2026-12-07 20:19:31.557620679 -0800
-+++ b/Source/Include/D2ClientUi.h	2026-12-07 20:19:31.039354240 -0800
+--- a/Source/Include/D2ClientUi.h	2026-12-07 20:37:00.649007947 -0800
++++ b/Source/Include/D2ClientUi.h	2026-12-07 20:36:59.983157160 -0800
 @@ -113,7 +113,7 @@
  
  struct D2ClientDialogStrc
@@ -11367,8 +11367,8 @@ diff -ruN a/Source/Include/D2ClientUi.h b/Source/Include/D2ClientUi.h
      void* pCelFile; // 0x08
      int bDrawCel; // 0x0C
 diff -ruN a/Source/Include/D2ComInterface.h b/Source/Include/D2ComInterface.h
---- a/Source/Include/D2ComInterface.h	2026-12-07 20:19:31.515811918 -0800
-+++ b/Source/Include/D2ComInterface.h	2026-12-07 20:19:31.041016090 -0800
+--- a/Source/Include/D2ComInterface.h	2026-12-07 20:37:00.598935675 -0800
++++ b/Source/Include/D2ComInterface.h	2026-12-07 20:36:59.985784568 -0800
 @@ -14,7 +14,7 @@
  struct D2MenuListStrc;
  struct D2StatusStrc;
@@ -11379,8 +11379,8 @@ diff -ruN a/Source/Include/D2ComInterface.h b/Source/Include/D2ComInterface.h
  struct D2ComInterfaceStrc
  {
 diff -ruN a/Source/Include/D2CrashTypes.h b/Source/Include/D2CrashTypes.h
---- a/Source/Include/D2CrashTypes.h	2026-12-07 20:19:31.462339152 -0800
-+++ b/Source/Include/D2CrashTypes.h	2026-12-07 20:19:31.045138840 -0800
+--- a/Source/Include/D2CrashTypes.h	2026-12-07 20:37:00.518796412 -0800
++++ b/Source/Include/D2CrashTypes.h	2026-12-07 20:36:59.993751018 -0800
 @@ -22,7 +22,7 @@
  
  struct D2CrashGuidStrc
@@ -11513,8 +11513,8 @@ diff -ruN a/Source/Include/D2CrashTypes.h b/Source/Include/D2CrashTypes.h
  
  // Holds the dbghelp lock for its scope.
 diff -ruN a/Source/Include/D2D3DTypes.h b/Source/Include/D2D3DTypes.h
---- a/Source/Include/D2D3DTypes.h	2026-12-07 20:19:31.636606703 -0800
-+++ b/Source/Include/D2D3DTypes.h	2026-12-07 20:19:31.045624108 -0800
+--- a/Source/Include/D2D3DTypes.h	2026-12-07 20:37:00.726576271 -0800
++++ b/Source/Include/D2D3DTypes.h	2026-12-07 20:36:59.994495122 -0800
 @@ -67,9 +67,9 @@
  {
      void* QueryInterface; // 0x00
@@ -11586,7 +11586,7 @@ diff -ruN a/Source/Include/D2D3DTypes.h b/Source/Include/D2D3DTypes.h
  struct D2D3DObjStrc
 diff -ruN a/Source/Include/D2DDrawApi.h b/Source/Include/D2DDrawApi.h
 --- a/Source/Include/D2DDrawApi.h	2026-12-07 15:04:12.631588058 -0800
-+++ b/Source/Include/D2DDrawApi.h	2026-12-07 20:19:31.045779508 -0800
++++ b/Source/Include/D2DDrawApi.h	2026-12-07 20:36:59.994732810 -0800
 @@ -17,7 +17,7 @@
  void __cdecl DDRAW_DrawVideoFrame(); // 0x005136F0
  extern int gnDDrawGammaScale; // 0x0072F7C8
@@ -11606,8 +11606,8 @@ diff -ruN a/Source/Include/D2DDrawApi.h b/Source/Include/D2DDrawApi.h
  extern unsigned int gnDDrawBinkY; // 0x008816B8
  extern unsigned int gnDDrawBinkX; // 0x008816BC
 diff -ruN a/Source/Include/D2DDrawTypes.h b/Source/Include/D2DDrawTypes.h
---- a/Source/Include/D2DDrawTypes.h	2026-12-07 20:19:31.636794994 -0800
-+++ b/Source/Include/D2DDrawTypes.h	2026-12-07 20:19:31.046459262 -0800
+--- a/Source/Include/D2DDrawTypes.h	2026-12-07 20:37:00.726805475 -0800
++++ b/Source/Include/D2DDrawTypes.h	2026-12-07 20:36:59.995769784 -0800
 @@ -121,16 +121,16 @@
  {
      void* QueryInterface; // 0x00
@@ -11695,8 +11695,8 @@ diff -ruN a/Source/Include/D2DDrawTypes.h b/Source/Include/D2DDrawTypes.h
      void* CreateClipper; // 0x10
      void* CreatePalette; // 0x14
 diff -ruN a/Source/Include/D2Direct3DDecls.h b/Source/Include/D2Direct3DDecls.h
---- a/Source/Include/D2Direct3DDecls.h	2026-12-07 20:19:31.636964292 -0800
-+++ b/Source/Include/D2Direct3DDecls.h	2026-12-07 20:19:31.047341133 -0800
+--- a/Source/Include/D2Direct3DDecls.h	2026-12-07 20:37:00.727030516 -0800
++++ b/Source/Include/D2Direct3DDecls.h	2026-12-07 20:36:59.997019729 -0800
 @@ -77,7 +77,7 @@
  void __fastcall D3DFLOORCACHE_FloorCacheDestroy(D2FloorPoolStrc* pPool, int bReleaseAll); // 0x006BB3E0
  void __fastcall D3DFLOORCACHE_BindTileTexture(D2CacheBindingStrc* pTile); // 0x006BBA00
@@ -11708,7 +11708,7 @@ diff -ruN a/Source/Include/D2Direct3DDecls.h b/Source/Include/D2Direct3DDecls.h
  extern int gnFloorTextureHeight; // 0x009702B8
 diff -ruN a/Source/Include/D2DirectSound.h b/Source/Include/D2DirectSound.h
 --- a/Source/Include/D2DirectSound.h	2026-12-07 15:04:12.631936774 -0800
-+++ b/Source/Include/D2DirectSound.h	2026-12-07 20:19:31.047606605 -0800
++++ b/Source/Include/D2DirectSound.h	2026-12-07 20:36:59.997359411 -0800
 @@ -18,49 +18,49 @@
  
  struct D2DSBufferDescStrc
@@ -11797,7 +11797,7 @@ diff -ruN a/Source/Include/D2DirectSound.h b/Source/Include/D2DirectSound.h
  };
 diff -ruN a/Source/Include/D2FogSafeSock.h b/Source/Include/D2FogSafeSock.h
 --- a/Source/Include/D2FogSafeSock.h	2026-12-07 15:04:12.631936774 -0800
-+++ b/Source/Include/D2FogSafeSock.h	2026-12-07 20:19:31.048948800 -0800
++++ b/Source/Include/D2FogSafeSock.h	2026-12-07 20:37:00.000807891 -0800
 @@ -10,9 +10,9 @@
      unsigned int nSocket; // 0x08
      D2CriticalSectionStrc tCriticalSection; // 0x0C
@@ -11812,8 +11812,8 @@ diff -ruN a/Source/Include/D2FogSafeSock.h b/Source/Include/D2FogSafeSock.h
      char szName[64]; // 0x38
  };
 diff -ruN a/Source/Include/D2FogTypes.h b/Source/Include/D2FogTypes.h
---- a/Source/Include/D2FogTypes.h	2026-12-07 20:19:31.463193010 -0800
-+++ b/Source/Include/D2FogTypes.h	2026-12-07 20:19:31.049934639 -0800
+--- a/Source/Include/D2FogTypes.h	2026-12-07 20:37:00.520229110 -0800
++++ b/Source/Include/D2FogTypes.h	2026-12-07 20:37:00.002531444 -0800
 @@ -6,7 +6,7 @@
  // stack-walk, symbol and module records, the toolhelp module entry and the module list of the exception reporter.
  
@@ -12257,8 +12257,8 @@ diff -ruN a/Source/Include/D2FogTypes.h b/Source/Include/D2FogTypes.h
  };
  #pragma pack(pop)
 diff -ruN a/Source/Include/D2GameDecls.h b/Source/Include/D2GameDecls.h
---- a/Source/Include/D2GameDecls.h	2026-12-07 20:19:31.403169273 -0800
-+++ b/Source/Include/D2GameDecls.h	2026-12-07 20:19:31.052997623 -0800
+--- a/Source/Include/D2GameDecls.h	2026-12-07 20:37:00.427576248 -0800
++++ b/Source/Include/D2GameDecls.h	2026-12-07 20:37:00.007695529 -0800
 @@ -399,11 +399,11 @@
  extern int gnGlobal_00883D3C; // 0x00883D3C
  extern int gnGlobal_00883D40; // 0x00883D40
@@ -12276,7 +12276,7 @@ diff -ruN a/Source/Include/D2GameDecls.h b/Source/Include/D2GameDecls.h
  extern int gnCrossbowQuiverItemId; // 0x00883E9C
 diff -ruN a/Source/Include/D2GdiDecls.h b/Source/Include/D2GdiDecls.h
 --- a/Source/Include/D2GdiDecls.h	2026-12-07 15:04:12.631936774 -0800
-+++ b/Source/Include/D2GdiDecls.h	2026-12-07 20:19:31.054318292 -0800
++++ b/Source/Include/D2GdiDecls.h	2026-12-07 20:37:00.009687257 -0800
 @@ -27,7 +27,7 @@
  void __fastcall GDISMACK_GdiCloseSmacker(D2SmackRecordStrc* pRecord); // 0x006C9640
  void __fastcall GDISMACK_GdiDecodeSmacker(const char* szFile, D2SmackRecordStrc* pSmack, unsigned char nType); // 0x006C9710
@@ -12288,7 +12288,7 @@ diff -ruN a/Source/Include/D2GdiDecls.h b/Source/Include/D2GdiDecls.h
  extern void* ghGdiDebugFont; // 0x0098A170
 diff -ruN a/Source/Include/D2GfxApi.h b/Source/Include/D2GfxApi.h
 --- a/Source/Include/D2GfxApi.h	2026-12-07 15:04:12.631936774 -0800
-+++ b/Source/Include/D2GfxApi.h	2026-12-07 20:19:31.054676392 -0800
++++ b/Source/Include/D2GfxApi.h	2026-12-07 20:37:00.010132805 -0800
 @@ -27,7 +27,7 @@
  int __stdcall D2GFX_TogglePerspective(); // 0x004F54B0
  int __stdcall D2GFX_ToggleBlendedShadows(); // 0x004F54D0
@@ -12300,7 +12300,7 @@ diff -ruN a/Source/Include/D2GfxApi.h b/Source/Include/D2GfxApi.h
  void __stdcall WINDOW_SetPaused(int bPaused); // 0x004F5990
 diff -ruN a/Source/Include/D2HellApi.h b/Source/Include/D2HellApi.h
 --- a/Source/Include/D2HellApi.h	2026-12-07 15:04:12.631936774 -0800
-+++ b/Source/Include/D2HellApi.h	2026-12-07 20:19:31.055935491 -0800
++++ b/Source/Include/D2HellApi.h	2026-12-07 20:37:00.011881637 -0800
 @@ -7,13 +7,13 @@
  bool __fastcall FAULT_CanRunSurvey(const char* szExePath); // 0x00516DE1
  int __fastcall ARCHIVE_OpenFile(void* pUnused, const char* szFileName, void** phFile, int bAllowMissing); // 0x00516E46
@@ -12319,7 +12319,7 @@ diff -ruN a/Source/Include/D2HellApi.h b/Source/Include/D2HellApi.h
  int __cdecl HELL_FindLowestSetBit(unsigned int dwMask); // 0x00517ABB
 diff -ruN a/Source/Include/D2LargeInteger.h b/Source/Include/D2LargeInteger.h
 --- a/Source/Include/D2LargeInteger.h	2026-12-07 15:04:12.631936774 -0800
-+++ b/Source/Include/D2LargeInteger.h	2026-12-07 20:19:31.057115382 -0800
++++ b/Source/Include/D2LargeInteger.h	2026-12-07 20:37:00.013695079 -0800
 @@ -5,8 +5,8 @@
  {
      struct
@@ -12332,8 +12332,8 @@ diff -ruN a/Source/Include/D2LargeInteger.h b/Source/Include/D2LargeInteger.h
      __int64 QuadPart; // 0x00
  };
 diff -ruN a/Source/Include/D2LaunchApi.h b/Source/Include/D2LaunchApi.h
---- a/Source/Include/D2LaunchApi.h	2026-12-07 20:19:31.377289326 -0800
-+++ b/Source/Include/D2LaunchApi.h	2026-12-07 20:19:31.057498994 -0800
+--- a/Source/Include/D2LaunchApi.h	2026-12-07 20:37:00.391249370 -0800
++++ b/Source/Include/D2LaunchApi.h	2026-12-07 20:37:00.014214614 -0800
 @@ -55,7 +55,7 @@
  extern D2WinControlStrc* gpCounterText; // 0x007799AC
  extern int gnStatusStringId; // 0x007799B0
@@ -12345,7 +12345,7 @@ diff -ruN a/Source/Include/D2LaunchApi.h b/Source/Include/D2LaunchApi.h
  extern D2WinControlStrc* gpNewPasswordConfirmEdit; // 0x007799C4
 diff -ruN a/Source/Include/D2MultiApi.h b/Source/Include/D2MultiApi.h
 --- a/Source/Include/D2MultiApi.h	2026-12-07 15:04:12.631936774 -0800
-+++ b/Source/Include/D2MultiApi.h	2026-12-07 20:19:31.061414000 -0800
++++ b/Source/Include/D2MultiApi.h	2026-12-07 20:37:00.020715933 -0800
 @@ -37,7 +37,7 @@
  extern unsigned short gwSavedRequestId; // 0x0077BBDC
  extern int gnChatLaunchMode; // 0x0077BBE4
@@ -12357,7 +12357,7 @@ diff -ruN a/Source/Include/D2MultiApi.h b/Source/Include/D2MultiApi.h
  extern D2CelFileStrc* gpRadioButtonGreyCelFile; // 0x0077BC6C
 diff -ruN a/Source/Include/D2MultiCharSave.h b/Source/Include/D2MultiCharSave.h
 --- a/Source/Include/D2MultiCharSave.h	2026-12-07 15:04:12.631936774 -0800
-+++ b/Source/Include/D2MultiCharSave.h	2026-12-07 20:19:31.061533481 -0800
++++ b/Source/Include/D2MultiCharSave.h	2026-12-07 20:37:00.020889869 -0800
 @@ -15,8 +15,8 @@
      unsigned int dwFlags; // 0x24
      unsigned char nClass; // 0x28
@@ -12370,8 +12370,8 @@ diff -ruN a/Source/Include/D2MultiCharSave.h b/Source/Include/D2MultiCharSave.h
  };
  
 diff -ruN a/Source/Include/D2MultiDecls.h b/Source/Include/D2MultiDecls.h
---- a/Source/Include/D2MultiDecls.h	2026-12-07 20:19:31.377531142 -0800
-+++ b/Source/Include/D2MultiDecls.h	2026-12-07 20:19:31.062037910 -0800
+--- a/Source/Include/D2MultiDecls.h	2026-12-07 20:37:00.391735119 -0800
++++ b/Source/Include/D2MultiDecls.h	2026-12-07 20:37:00.021540740 -0800
 @@ -150,8 +150,8 @@
  extern char gszPendingEntryName[16]; // 0x00798CD4
  extern int gnPendingValueA; // 0x00798CE4
@@ -12384,8 +12384,8 @@ diff -ruN a/Source/Include/D2MultiDecls.h b/Source/Include/D2MultiDecls.h
  extern int gnChannelScroll; // 0x00798F44
  extern D2MultiChannelUserStrc* gpSelectedChannelUser; // 0x00798F48
 diff -ruN a/Source/Include/D2MultiTypes.h b/Source/Include/D2MultiTypes.h
---- a/Source/Include/D2MultiTypes.h	2026-12-07 20:19:31.464560040 -0800
-+++ b/Source/Include/D2MultiTypes.h	2026-12-07 20:19:31.062784078 -0800
+--- a/Source/Include/D2MultiTypes.h	2026-12-07 20:37:00.522398850 -0800
++++ b/Source/Include/D2MultiTypes.h	2026-12-07 20:37:00.022484663 -0800
 @@ -36,7 +36,7 @@
      int (__fastcall* pfnJoinChannel)(D2_INTPTR, int, int); // 0x1C
      const char* (__fastcall* pfnGetChannelList)(int); // 0x20
@@ -12430,8 +12430,8 @@ diff -ruN a/Source/Include/D2MultiTypes.h b/Source/Include/D2MultiTypes.h
  };
  
 diff -ruN a/Source/Include/D2NetTypes.h b/Source/Include/D2NetTypes.h
---- a/Source/Include/D2NetTypes.h	2026-12-07 20:19:31.579693501 -0800
-+++ b/Source/Include/D2NetTypes.h	2026-12-07 20:19:31.063243547 -0800
+--- a/Source/Include/D2NetTypes.h	2026-12-07 20:37:00.670414980 -0800
++++ b/Source/Include/D2NetTypes.h	2026-12-07 20:37:00.022923336 -0800
 @@ -11,7 +11,7 @@
  
  struct D2InAddrStrc
@@ -12454,7 +12454,7 @@ diff -ruN a/Source/Include/D2NetTypes.h b/Source/Include/D2NetTypes.h
  struct D2FdSetStrc
 diff -ruN a/Source/Include/D2PongData.h b/Source/Include/D2PongData.h
 --- a/Source/Include/D2PongData.h	2026-12-07 15:04:12.631936774 -0800
-+++ b/Source/Include/D2PongData.h	2026-12-07 20:19:31.066045848 -0800
++++ b/Source/Include/D2PongData.h	2026-12-07 20:37:00.028383493 -0800
 @@ -6,14 +6,14 @@
  
  struct D2PongDataStrc
@@ -12480,7 +12480,7 @@ diff -ruN a/Source/Include/D2PongData.h b/Source/Include/D2PongData.h
  D2_CHECK_SIZE(D2PongDataStrc, 0x20);
 diff -ruN a/Source/Include/D2SoundDecls.h b/Source/Include/D2SoundDecls.h
 --- a/Source/Include/D2SoundDecls.h	2026-12-07 15:04:12.631936774 -0800
-+++ b/Source/Include/D2SoundDecls.h	2026-12-07 20:19:31.069084541 -0800
++++ b/Source/Include/D2SoundDecls.h	2026-12-07 20:37:00.033272679 -0800
 @@ -11,7 +11,7 @@
  int __cdecl D2SOUND_IsEaxEnabled(); // 0x00513B70
  int __cdecl D2SOUND_IsEaxRoomOff(); // 0x00513BA0
@@ -12491,8 +12491,8 @@ diff -ruN a/Source/Include/D2SoundDecls.h b/Source/Include/D2SoundDecls.h
  void __cdecl D2SOUNDSMP_StartSoundThread(); // 0x00516510
  void __fastcall D2SOUNDUTIL_ListAddHead(D2SoundNodeStrc** ppList, void* pData); // 0x00516950
 diff -ruN a/Source/Include/D2SoundTypes.h b/Source/Include/D2SoundTypes.h
---- a/Source/Include/D2SoundTypes.h	2026-12-07 20:19:31.465305391 -0800
-+++ b/Source/Include/D2SoundTypes.h	2026-12-07 20:19:31.069656037 -0800
+--- a/Source/Include/D2SoundTypes.h	2026-12-07 20:37:00.523641105 -0800
++++ b/Source/Include/D2SoundTypes.h	2026-12-07 20:37:00.034001385 -0800
 @@ -28,8 +28,8 @@
      void* pData; // 0x14
      unsigned int nDataSize; // 0x18
@@ -12573,8 +12573,8 @@ diff -ruN a/Source/Include/D2SoundTypes.h b/Source/Include/D2SoundTypes.h
  
  D2_CHECK_SIZE(D2WaveFormatStrc, 0x12);
 diff -ruN a/Source/Include/D2SysTypes.h b/Source/Include/D2SysTypes.h
---- a/Source/Include/D2SysTypes.h	2026-12-07 20:19:31.465913883 -0800
-+++ b/Source/Include/D2SysTypes.h	2026-12-07 20:19:31.072378413 -0800
+--- a/Source/Include/D2SysTypes.h	2026-12-07 20:37:00.524671464 -0800
++++ b/Source/Include/D2SysTypes.h	2026-12-07 20:37:00.038064611 -0800
 @@ -6,11 +6,11 @@
  struct D2CriticalSectionStrc
  {
@@ -12592,7 +12592,7 @@ diff -ruN a/Source/Include/D2SysTypes.h b/Source/Include/D2SysTypes.h
  D2_CHECK_MEM_SIZE(D2CriticalSectionStrc, 0x18);
 diff -ruN a/Source/Include/D2Win32Base.h b/Source/Include/D2Win32Base.h
 --- a/Source/Include/D2Win32Base.h	2026-12-07 15:04:12.635936774 -0800
-+++ b/Source/Include/D2Win32Base.h	2026-12-07 20:19:31.075270362 -0800
++++ b/Source/Include/D2Win32Base.h	2026-12-07 20:37:00.042287179 -0800
 @@ -3,20 +3,20 @@
  
  struct tagPOINT
@@ -12624,7 +12624,7 @@ diff -ruN a/Source/Include/D2Win32Base.h b/Source/Include/D2Win32Base.h
  };
 diff -ruN a/Source/Include/D2Win32Find.h b/Source/Include/D2Win32Find.h
 --- a/Source/Include/D2Win32Find.h	2026-12-07 15:04:12.635936774 -0800
-+++ b/Source/Include/D2Win32Find.h	2026-12-07 20:19:31.075386412 -0800
++++ b/Source/Include/D2Win32Find.h	2026-12-07 20:37:00.042427353 -0800
 @@ -5,14 +5,14 @@
  
  struct D2FindDataStrc
@@ -12647,7 +12647,7 @@ diff -ruN a/Source/Include/D2Win32Find.h b/Source/Include/D2Win32Find.h
  };
 diff -ruN a/Source/Include/D2Win32Guid.h b/Source/Include/D2Win32Guid.h
 --- a/Source/Include/D2Win32Guid.h	2026-12-07 15:04:12.635936774 -0800
-+++ b/Source/Include/D2Win32Guid.h	2026-12-07 20:19:31.075466252 -0800
++++ b/Source/Include/D2Win32Guid.h	2026-12-07 20:37:00.042547502 -0800
 @@ -3,7 +3,7 @@
  
  struct D2GuidStrc
@@ -12659,7 +12659,7 @@ diff -ruN a/Source/Include/D2Win32Guid.h b/Source/Include/D2Win32Guid.h
      unsigned char Data4[8]; // 0x08
 diff -ruN a/Source/Include/D2Win32OsVersion.h b/Source/Include/D2Win32OsVersion.h
 --- a/Source/Include/D2Win32OsVersion.h	2026-12-07 15:04:12.635936774 -0800
-+++ b/Source/Include/D2Win32OsVersion.h	2026-12-07 20:19:31.075593623 -0800
++++ b/Source/Include/D2Win32OsVersion.h	2026-12-07 20:37:00.042702497 -0800
 @@ -5,10 +5,10 @@
  
  struct D2OsVersionInfoStrc
@@ -12678,7 +12678,7 @@ diff -ruN a/Source/Include/D2Win32OsVersion.h b/Source/Include/D2Win32OsVersion.
  };
 diff -ruN a/Source/Include/D2Win32StartupInfo.h b/Source/Include/D2Win32StartupInfo.h
 --- a/Source/Include/D2Win32StartupInfo.h	2026-12-07 15:04:12.635936774 -0800
-+++ b/Source/Include/D2Win32StartupInfo.h	2026-12-07 20:19:31.075711903 -0800
++++ b/Source/Include/D2Win32StartupInfo.h	2026-12-07 20:37:00.042847807 -0800
 @@ -5,18 +5,18 @@
  
  struct D2StartupInfoAStrc
@@ -12708,8 +12708,8 @@ diff -ruN a/Source/Include/D2Win32StartupInfo.h b/Source/Include/D2Win32StartupI
      unsigned short cbReserved2;
      unsigned char* lpReserved2;
 diff -ruN a/Source/Include/D2Win32System.h b/Source/Include/D2Win32System.h
---- a/Source/Include/D2Win32System.h	2026-12-07 20:19:31.557927080 -0800
-+++ b/Source/Include/D2Win32System.h	2026-12-07 20:19:31.075899256 -0800
+--- a/Source/Include/D2Win32System.h	2026-12-07 20:37:00.649375997 -0800
++++ b/Source/Include/D2Win32System.h	2026-12-07 20:37:00.043151768 -0800
 @@ -8,14 +8,14 @@
  {
      void* hProcess; // 0x00
@@ -12748,8 +12748,8 @@ diff -ruN a/Source/Include/D2Win32System.h b/Source/Include/D2Win32System.h
  #endif
  };
 diff -ruN a/Source/Include/D2Win32SystemInfo.h b/Source/Include/D2Win32SystemInfo.h
---- a/Source/Include/D2Win32SystemInfo.h	2026-12-07 20:19:31.526956606 -0800
-+++ b/Source/Include/D2Win32SystemInfo.h	2026-12-07 20:19:31.076101128 -0800
+--- a/Source/Include/D2Win32SystemInfo.h	2026-12-07 20:37:00.610912125 -0800
++++ b/Source/Include/D2Win32SystemInfo.h	2026-12-07 20:37:00.043354713 -0800
 @@ -6,18 +6,18 @@
  
  struct D2SystemInfoStrc
@@ -12776,8 +12776,8 @@ diff -ruN a/Source/Include/D2Win32SystemInfo.h b/Source/Include/D2Win32SystemInf
      unsigned short wProcessorRevision; // 0x22
  };
 diff -ruN a/Source/Include/D2Win32Types.h b/Source/Include/D2Win32Types.h
---- a/Source/Include/D2Win32Types.h	2026-12-07 20:19:31.532161809 -0800
-+++ b/Source/Include/D2Win32Types.h	2026-12-07 20:19:31.076384957 -0800
+--- a/Source/Include/D2Win32Types.h	2026-12-07 20:37:00.618717713 -0800
++++ b/Source/Include/D2Win32Types.h	2026-12-07 20:37:00.043901768 -0800
 @@ -6,7 +6,7 @@
  #define D2_UINTPTR unsigned int
  #endif
@@ -12838,8 +12838,8 @@ diff -ruN a/Source/Include/D2Win32Types.h b/Source/Include/D2Win32Types.h
  
  struct D2SystemTimeStrc
 diff -ruN a/Source/Include/D2WinControls.h b/Source/Include/D2WinControls.h
---- a/Source/Include/D2WinControls.h	2026-12-07 20:19:31.466213717 -0800
-+++ b/Source/Include/D2WinControls.h	2026-12-07 20:19:31.077351656 -0800
+--- a/Source/Include/D2WinControls.h	2026-12-07 20:37:00.525119862 -0800
++++ b/Source/Include/D2WinControls.h	2026-12-07 20:37:00.045039789 -0800
 @@ -150,7 +150,7 @@
  {
      D2AnimatedImageDescriptor* pAnimatedImageDescriptor; // 0x40
@@ -12850,8 +12850,8 @@ diff -ruN a/Source/Include/D2WinControls.h b/Source/Include/D2WinControls.h
      int nAnimType; // 0x50
      int eDrawMode; // 0x54
 diff -ruN a/Source/Include/D2WinDecls.h b/Source/Include/D2WinDecls.h
---- a/Source/Include/D2WinDecls.h	2026-12-07 20:19:31.517060063 -0800
-+++ b/Source/Include/D2WinDecls.h	2026-12-07 20:19:31.077837643 -0800
+--- a/Source/Include/D2WinDecls.h	2026-12-07 20:37:00.599846338 -0800
++++ b/Source/Include/D2WinDecls.h	2026-12-07 20:37:00.045576153 -0800
 @@ -93,10 +93,10 @@
  extern int gnPaletteFlashCount; // 0x007D5638
  extern unsigned char gabStatesPalette[128][0x100]; // 0x007D6468
@@ -12866,8 +12866,8 @@ diff -ruN a/Source/Include/D2WinDecls.h b/Source/Include/D2WinDecls.h
 +extern D2_ULONG gdwListLastClickTick; // 0x0087E970
  extern D2WinPopUpStrc* gpPopUp; // 0x0087E974
 diff -ruN a/Source/Include/FogApi.h b/Source/Include/FogApi.h
---- a/Source/Include/FogApi.h	2026-12-07 20:19:31.422765341 -0800
-+++ b/Source/Include/FogApi.h	2026-12-07 20:19:31.078576505 -0800
+--- a/Source/Include/FogApi.h	2026-12-07 20:37:00.449360777 -0800
++++ b/Source/Include/FogApi.h	2026-12-07 20:37:00.046410098 -0800
 @@ -17,16 +17,16 @@
  int __fastcall FOG_GetSavePath(char* szPath, int nSize); // 0x00407050
  void __stdcall BITMANIP_Initialize(D2BitBufferStrc* pBuffer, unsigned char* pBitStream, int nSize); // 0x00410E40
@@ -12890,8 +12890,8 @@ diff -ruN a/Source/Include/FogApi.h b/Source/Include/FogApi.h
  int __fastcall FOG_CreatePathHierarchy(const char* szPath); // 0x00406A10
  int __fastcall EXCEPTIONS_ReleaseSymbols(int all); // 0x0040C720
 diff -ruN a/Source/Include/FogApi2.h b/Source/Include/FogApi2.h
---- a/Source/Include/FogApi2.h	2026-12-07 20:19:31.416643771 -0800
-+++ b/Source/Include/FogApi2.h	2026-12-07 20:19:31.079161797 -0800
+--- a/Source/Include/FogApi2.h	2026-12-07 20:37:00.441954497 -0800
++++ b/Source/Include/FogApi2.h	2026-12-07 20:37:00.047118455 -0800
 @@ -16,7 +16,7 @@
  struct D2TxtLinkStrc;
  struct FSafeSock;
@@ -12937,8 +12937,8 @@ diff -ruN a/Source/Include/FogApi2.h b/Source/Include/FogApi2.h
  void __stdcall BITMANIP_GoToNextByte(D2BitBufferStrc* pBuffer); // 0x00411070
  int __stdcall FOG_Decode14BitsFromString(const unsigned char* pBuffer); // 0x006BBF20
 diff -ruN a/Source/Include/IblisPlatform.h b/Source/Include/IblisPlatform.h
---- a/Source/Include/IblisPlatform.h	2026-12-07 20:19:31.660644516 -0800
-+++ b/Source/Include/IblisPlatform.h	2026-12-07 20:19:31.079372582 -0800
+--- a/Source/Include/IblisPlatform.h	2026-12-07 20:37:00.754053903 -0800
++++ b/Source/Include/IblisPlatform.h	2026-12-07 20:37:00.047597458 -0800
 @@ -4,7 +4,7 @@
  
  extern "C" int IBLIS_SDL_Requested();                                       // -sdl: present through SDL 3
@@ -12949,8 +12949,8 @@ diff -ruN a/Source/Include/IblisPlatform.h b/Source/Include/IblisPlatform.h
  extern "C" void IBLIS_SDL_Resize(int nWidth, int nHeight);
  extern "C" void IBLIS_SDL_Present(const unsigned char* pPixels, int nWidth, int nHeight, const unsigned char* pColors);
 diff -ruN a/Source/Include/IblisResolution.h b/Source/Include/IblisResolution.h
---- a/Source/Include/IblisResolution.h	2026-12-07 20:19:31.660689404 -0800
-+++ b/Source/Include/IblisResolution.h	2026-12-07 20:19:31.080011317 -0800
+--- a/Source/Include/IblisResolution.h	2026-12-07 20:37:00.754110928 -0800
++++ b/Source/Include/IblisResolution.h	2026-12-07 20:37:00.048419379 -0800
 @@ -6,7 +6,7 @@
  #pragma once
  
@@ -13003,8 +13003,8 @@ diff -ruN a/Source/Include/IblisResolution.h b/Source/Include/IblisResolution.h
          return;
      IBLIS_HudLayerScale(nWorldWidth, nWorldHeight, gnScreenWidth, gnScreenHeight, &nNum, &nDen);
 diff -ruN a/Source/Include/StormApi.h b/Source/Include/StormApi.h
---- a/Source/Include/StormApi.h	2026-12-07 20:19:31.532313293 -0800
-+++ b/Source/Include/StormApi.h	2026-12-07 20:19:31.080671872 -0800
+--- a/Source/Include/StormApi.h	2026-12-07 20:37:00.618917698 -0800
++++ b/Source/Include/StormApi.h	2026-12-07 20:37:00.049185164 -0800
 @@ -6,7 +6,7 @@
  #define D2_UINTPTR unsigned int
  #endif
@@ -13044,8 +13044,8 @@ diff -ruN a/Source/Include/StormApi.h b/Source/Include/StormApi.h
  unsigned int __stdcall SStrHashHT(const char* szPath); // 0x00414150
  int __cdecl SFileDdaDestroy(); // 0x00419F30
 diff -ruN a/Source/Include/StormApi2.h b/Source/Include/StormApi2.h
---- a/Source/Include/StormApi2.h	2026-12-07 20:19:31.403488474 -0800
-+++ b/Source/Include/StormApi2.h	2026-12-07 20:19:31.081211910 -0800
+--- a/Source/Include/StormApi2.h	2026-12-07 20:37:00.427828225 -0800
++++ b/Source/Include/StormApi2.h	2026-12-07 20:37:00.049790854 -0800
 @@ -31,7 +31,7 @@
  int __stdcall SFileGetFileSize(void* hFile, unsigned int* pdwFileSizeHigh); // 0x00416370
  void __stdcall SFileSetAsyncBudget(int nValue); // 0x004164A0
@@ -13076,8 +13076,8 @@ diff -ruN a/Source/Include/StormApi2.h b/Source/Include/StormApi2.h
 -extern unsigned long gdwStormOwnerThread_007790C8; // 0x007790C8
 +extern D2_ULONG gdwStormOwnerThread_007790C8; // 0x007790C8
 diff -ruN a/Source/Main/Main.cpp b/Source/Main/Main.cpp
---- a/Source/Main/Main.cpp	2026-12-07 20:19:31.660826381 -0800
-+++ b/Source/Main/Main.cpp	2026-12-07 20:19:31.089321435 -0800
+--- a/Source/Main/Main.cpp	2026-12-07 20:37:00.754304051 -0800
++++ b/Source/Main/Main.cpp	2026-12-07 20:37:00.060080580 -0800
 @@ -38,7 +38,7 @@
  int __stdcall ERRORMANAGER_RunModeInterface(D2ConfigStrc* pCfg); // 0x004059D0
  void __stdcall MAIN_WriteSurveyLocale(); // 0x00405A70
@@ -13192,8 +13192,8 @@ diff -ruN a/Source/Main/Main.cpp b/Source/Main/Main.cpp
      gbRunningAsService = 1;
      ghD2ServerServiceStatus = RegisterServiceCtrlHandlerA(gszServiceName, D2ServerServiceHandlerProc);
 diff -ruN a/Source/Main/Unknown_004053F0.cpp b/Source/Main/Unknown_004053F0.cpp
---- a/Source/Main/Unknown_004053F0.cpp	2026-12-07 20:19:31.558085216 -0800
-+++ b/Source/Main/Unknown_004053F0.cpp	2026-12-07 20:19:31.090214066 -0800
+--- a/Source/Main/Unknown_004053F0.cpp	2026-12-07 20:37:00.649626693 -0800
++++ b/Source/Main/Unknown_004053F0.cpp	2026-12-07 20:37:00.061257276 -0800
 @@ -23,7 +23,7 @@
  
  extern "C" const char gszEmptyAssertText; // 0x006CC837
@@ -13205,7 +13205,7 @@ diff -ruN a/Source/Main/Unknown_004053F0.cpp b/Source/Main/Unknown_004053F0.cpp
  
 diff -ruN a/Source/Runtime/runtime2005.cpp b/Source/Runtime/runtime2005.cpp
 --- a/Source/Runtime/runtime2005.cpp	2026-12-07 15:04:12.640172561 -0800
-+++ b/Source/Runtime/runtime2005.cpp	2026-12-07 20:19:31.117369204 -0800
++++ b/Source/Runtime/runtime2005.cpp	2026-12-07 20:37:00.096275605 -0800
 @@ -60,7 +60,7 @@
  const int kNeg = 0x02, kOverflow = 0x04, kReadDigit = 0x08, kUnsigned = 0x01;
  
@@ -13269,8 +13269,8 @@ diff -ruN a/Source/Runtime/runtime2005.cpp b/Source/Runtime/runtime2005.cpp
      return StrToXl(szIn, pEnd, nBase, kUnsigned);
  }
 diff -ruN a/Source/Runtime/runtime2005.h b/Source/Runtime/runtime2005.h
---- a/Source/Runtime/runtime2005.h	2026-12-07 20:19:31.443628277 -0800
-+++ b/Source/Runtime/runtime2005.h	2026-12-07 20:19:31.192664195 -0800
+--- a/Source/Runtime/runtime2005.h	2026-12-07 20:37:00.488623235 -0800
++++ b/Source/Runtime/runtime2005.h	2026-12-07 20:37:00.191207361 -0800
 @@ -10,6 +10,14 @@
  #ifndef D2_SIZE_T
  #define D2_SIZE_T unsigned int
@@ -13297,19 +13297,9 @@ diff -ruN a/Source/Runtime/runtime2005.h b/Source/Runtime/runtime2005.h
  #ifdef __cplusplus
  }
  #endif
-diff -ruN a/Source/Runtime/runtime2005_c.c b/Source/Runtime/runtime2005_c.c
---- a/Source/Runtime/runtime2005_c.c	2026-12-07 15:04:12.640617453 -0800
-+++ b/Source/Runtime/runtime2005_c.c	2026-12-07 20:19:31.117757006 -0800
-@@ -10,5 +10,5 @@
-     return 0;
- }
- 
--#pragma section(".CRT$XIU", long, read)
-+#pragma section(".CRT$XIU", D2_LONG, read)
- __declspec(allocate(".CRT$XIU")) static int(__cdecl* const gpfnSetLegacyPrintf)(void) = SetLegacyPrintf;
 diff -ruN a/Source/SRP/SHA.cpp b/Source/SRP/SHA.cpp
 --- a/Source/SRP/SHA.cpp	2026-12-07 15:04:12.640617453 -0800
-+++ b/Source/SRP/SHA.cpp	2026-12-07 20:19:31.130839335 -0800
++++ b/Source/SRP/SHA.cpp	2026-12-07 20:37:00.112770602 -0800
 @@ -28,10 +28,10 @@
  // 0x00528C90
  static void SHA_Transform(unsigned int state[5], const unsigned char buffer[64])
@@ -13324,8 +13314,8 @@ diff -ruN a/Source/SRP/SHA.cpp b/Source/SRP/SHA.cpp
      CHAR64LONG16* block;
      a = state[0];
 diff -ruN a/Source/SRP/SRP.cpp b/Source/SRP/SRP.cpp
---- a/Source/SRP/SRP.cpp	2026-12-07 20:19:31.324456888 -0800
-+++ b/Source/SRP/SRP.cpp	2026-12-07 20:19:31.132174777 -0800
+--- a/Source/SRP/SRP.cpp	2026-12-07 20:37:00.328990171 -0800
++++ b/Source/SRP/SRP.cpp	2026-12-07 20:37:00.114176395 -0800
 @@ -86,11 +86,11 @@
  struct D2SrpSeedRecordStrc;
  struct D2BigLoginRecordStrc;
@@ -13350,8 +13340,8 @@ diff -ruN a/Source/SRP/SRP.cpp b/Source/SRP/SRP.cpp
      int nRandom;
  };
 diff -ruN a/Source/Storm/SOURCE/SBMP.CPP b/Source/Storm/SOURCE/SBMP.CPP
---- a/Source/Storm/SOURCE/SBMP.CPP	2026-12-07 20:19:31.368138733 -0800
-+++ b/Source/Storm/SOURCE/SBMP.CPP	2026-12-07 20:19:30.122051113 -0800
+--- a/Source/Storm/SOURCE/SBMP.CPP	2026-12-07 20:37:00.373723284 -0800
++++ b/Source/Storm/SOURCE/SBMP.CPP	2026-12-07 20:36:58.967800989 -0800
 @@ -204,7 +204,7 @@
  
  struct D2TgaSourceColorStrc;
@@ -13417,8 +13407,8 @@ diff -ruN a/Source/Storm/SOURCE/SBMP.CPP b/Source/Storm/SOURCE/SBMP.CPP
      header[0] = 'G';
      header[1] = 'I';
 diff -ruN a/Source/Storm/SOURCE/SCMD.CPP b/Source/Storm/SOURCE/SCMD.CPP
---- a/Source/Storm/SOURCE/SCMD.CPP	2026-12-07 20:19:31.569166621 -0800
-+++ b/Source/Storm/SOURCE/SCMD.CPP	2026-12-07 20:19:30.129688056 -0800
+--- a/Source/Storm/SOURCE/SCMD.CPP	2026-12-07 20:37:00.661279657 -0800
++++ b/Source/Storm/SOURCE/SCMD.CPP	2026-12-07 20:36:58.976353585 -0800
 @@ -168,8 +168,8 @@
  #endif
  extern "C" int __cdecl strncmp(const char* szLeft, const char* szRight, D2_SIZE_T nCount); // 0x00682591
@@ -13431,8 +13421,8 @@ diff -ruN a/Source/Storm/SOURCE/SCMD.CPP b/Source/Storm/SOURCE/SCMD.CPP
  extern "C" void* __stdcall SMemAlloc(unsigned int nSize, const char* szFile, int nLine, unsigned int dwFlags); // 0x00413020
  void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
 diff -ruN a/Source/Storm/SOURCE/SCOMP.CPP b/Source/Storm/SOURCE/SCOMP.CPP
---- a/Source/Storm/SOURCE/SCOMP.CPP	2026-12-07 20:19:31.368641152 -0800
-+++ b/Source/Storm/SOURCE/SCOMP.CPP	2026-12-07 20:19:30.133971795 -0800
+--- a/Source/Storm/SOURCE/SCOMP.CPP	2026-12-07 20:37:00.374590214 -0800
++++ b/Source/Storm/SOURCE/SCOMP.CPP	2026-12-07 20:36:58.981335262 -0800
 @@ -386,7 +386,7 @@
  }
  
@@ -13497,8 +13487,8 @@ diff -ruN a/Source/Storm/SOURCE/SCOMP.CPP b/Source/Storm/SOURCE/SCOMP.CPP
      {
          gnWorkBufferSize_00779208 = nSize;
 diff -ruN a/Source/Storm/SOURCE/SERR.CPP b/Source/Storm/SOURCE/SERR.CPP
---- a/Source/Storm/SOURCE/SERR.CPP	2026-12-07 20:19:31.368798969 -0800
-+++ b/Source/Storm/SOURCE/SERR.CPP	2026-12-07 20:19:30.135435126 -0800
+--- a/Source/Storm/SOURCE/SERR.CPP	2026-12-07 20:37:00.375042645 -0800
++++ b/Source/Storm/SOURCE/SERR.CPP	2026-12-07 20:36:58.983036170 -0800
 @@ -19,27 +19,27 @@
  typedef int (__stdcall* SERRHANDLERPROC)(unsigned int nErrorCode, const char* szError, const char* szName, int nLine, const char* szDescription);
  typedef void (__fastcall* D2ErrorReportFn)(const char*, const char*, void*, void*, int, int);
@@ -13591,8 +13581,8 @@ diff -ruN a/Source/Storm/SOURCE/SERR.CPP b/Source/Storm/SOURCE/SERR.CPP
              TerminateProcess(GetCurrentProcess(),nExitCode);
      }
 diff -ruN a/Source/Storm/SOURCE/SEVT.CPP b/Source/Storm/SOURCE/SEVT.CPP
---- a/Source/Storm/SOURCE/SEVT.CPP	2026-12-07 20:19:31.368986643 -0800
-+++ b/Source/Storm/SOURCE/SEVT.CPP	2026-12-07 20:19:30.136853845 -0800
+--- a/Source/Storm/SOURCE/SEVT.CPP	2026-12-07 20:37:00.375678214 -0800
++++ b/Source/Storm/SOURCE/SEVT.CPP	2026-12-07 20:36:58.985943695 -0800
 @@ -112,7 +112,7 @@
  
  extern TSList<BREAKCMD> gtSEvtBreakCmdList_007088E8; // 0x007088E8
@@ -13603,8 +13593,8 @@ diff -ruN a/Source/Storm/SOURCE/SEVT.CPP b/Source/Storm/SOURCE/SEVT.CPP
  void __stdcall CopyIdHashTable(_IDHASHTABLE* pDest, _IDHASHTABLE* pSource); // 0x00426180
  
 diff -ruN a/Source/Storm/SOURCE/SFILE.CPP b/Source/Storm/SOURCE/SFILE.CPP
---- a/Source/Storm/SOURCE/SFILE.CPP	2026-12-07 20:19:31.586555615 -0800
-+++ b/Source/Storm/SOURCE/SFILE.CPP	2026-12-07 20:19:30.145640352 -0800
+--- a/Source/Storm/SOURCE/SFILE.CPP	2026-12-07 20:37:00.677899032 -0800
++++ b/Source/Storm/SOURCE/SFILE.CPP	2026-12-07 20:36:58.997297929 -0800
 @@ -121,7 +121,7 @@
      unsigned int nInSize;
  };
@@ -13988,8 +13978,8 @@ diff -ruN a/Source/Storm/SOURCE/SFILE.CPP b/Source/Storm/SOURCE/SFILE.CPP
  extern "C" char gData_006F28F8[]; // 0x006F28F8
  
 diff -ruN a/Source/Storm/SOURCE/SLOG.CPP b/Source/Storm/SOURCE/SLOG.CPP
---- a/Source/Storm/SOURCE/SLOG.CPP	2026-12-07 20:19:31.422906429 -0800
-+++ b/Source/Storm/SOURCE/SLOG.CPP	2026-12-07 20:19:30.146683184 -0800
+--- a/Source/Storm/SOURCE/SLOG.CPP	2026-12-07 20:37:00.449520603 -0800
++++ b/Source/Storm/SOURCE/SLOG.CPP	2026-12-07 20:36:58.998635458 -0800
 @@ -1,5 +1,5 @@
  #ifndef D2_ULONGPTR
 -#define D2_ULONGPTR unsigned long
@@ -14234,8 +14224,8 @@ diff -ruN a/Source/Storm/SOURCE/SLOG.CPP b/Source/Storm/SOURCE/SLOG.CPP
      if (!pLog)
          return;
 diff -ruN a/Source/Storm/SOURCE/SMEM.CPP b/Source/Storm/SOURCE/SMEM.CPP
---- a/Source/Storm/SOURCE/SMEM.CPP	2026-12-07 20:19:31.519187660 -0800
-+++ b/Source/Storm/SOURCE/SMEM.CPP	2026-12-07 20:19:30.149770218 -0800
+--- a/Source/Storm/SOURCE/SMEM.CPP	2026-12-07 20:37:00.602407030 -0800
++++ b/Source/Storm/SOURCE/SMEM.CPP	2026-12-07 20:36:59.002714530 -0800
 @@ -57,8 +57,8 @@
      SMEM_BLOCK_KEEP = 0x80,
  };
@@ -14277,8 +14267,8 @@ diff -ruN a/Source/Storm/SOURCE/SMEM.CPP b/Source/Storm/SOURCE/SMEM.CPP
  
  // 0x00411700
 diff -ruN a/Source/Storm/SOURCE/SREG.CPP b/Source/Storm/SOURCE/SREG.CPP
---- a/Source/Storm/SOURCE/SREG.CPP	2026-12-07 20:19:31.370568524 -0800
-+++ b/Source/Storm/SOURCE/SREG.CPP	2026-12-07 20:19:30.151525172 -0800
+--- a/Source/Storm/SOURCE/SREG.CPP	2026-12-07 20:37:00.378406200 -0800
++++ b/Source/Storm/SOURCE/SREG.CPP	2026-12-07 20:36:59.004807915 -0800
 @@ -7,31 +7,31 @@
  
  void __stdcall SErrSetLastError(unsigned int dwErrCode); // 0x0041C340
@@ -14482,8 +14472,8 @@ diff -ruN a/Source/Storm/SOURCE/SREG.CPP b/Source/Storm/SOURCE/SREG.CPP
      VALIDATEBEGIN;
      VALIDATE(szKeyName);
 diff -ruN a/Source/Storm/Storm.h b/Source/Storm/Storm.h
---- a/Source/Storm/Storm.h	2026-12-07 20:19:31.441508344 -0800
-+++ b/Source/Storm/Storm.h	2026-12-07 20:19:30.116138185 -0800
+--- a/Source/Storm/Storm.h	2026-12-07 20:37:00.485917824 -0800
++++ b/Source/Storm/Storm.h	2026-12-07 20:36:58.961189893 -0800
 @@ -18,32 +18,32 @@
  struct _iobuf;
  struct z_stream;
@@ -14734,7 +14724,7 @@ diff -ruN a/Source/Storm/Storm.h b/Source/Storm/Storm.h
  int __stdcall SFileOpenFile(const char* szFileName, void** phFile); // 0x00419980
 diff -ruN a/Source/Storm/zlib/adler32.c b/Source/Storm/zlib/adler32.c
 --- a/Source/Storm/zlib/adler32.c	2026-12-07 15:04:12.642996990 -0800
-+++ b/Source/Storm/zlib/adler32.c	2026-12-07 20:19:30.158169749 -0800
++++ b/Source/Storm/zlib/adler32.c	2026-12-07 20:36:59.012802092 -0800
 @@ -7,15 +7,15 @@
  #define DO8(buf, i) DO4(buf, i); DO4(buf, i + 4);
  #define DO16(buf) DO8(buf, 0); DO8(buf, 8);
@@ -14786,8 +14776,8 @@ diff -ruN a/Source/Storm/zlib/adler32.c b/Source/Storm/zlib/adler32.c
      return adler32_combine_(adler1, adler2, len2);
  }
 diff -ruN a/Source/Storm/zlib/crc32.c b/Source/Storm/zlib/crc32.c
---- a/Source/Storm/zlib/crc32.c	2026-12-07 20:19:31.371348289 -0800
-+++ b/Source/Storm/zlib/crc32.c	2026-12-07 20:19:30.160382026 -0800
+--- a/Source/Storm/zlib/crc32.c	2026-12-07 20:37:00.380528538 -0800
++++ b/Source/Storm/zlib/crc32.c	2026-12-07 20:36:59.016526940 -0800
 @@ -14,26 +14,26 @@
  #define DOBIG32 DOBIG4; DOBIG4; DOBIG4; DOBIG4; DOBIG4; DOBIG4; DOBIG4; DOBIG4
  #define GF2_DIM 32
@@ -14946,8 +14936,8 @@ diff -ruN a/Source/Storm/zlib/crc32.c b/Source/Storm/zlib/crc32.c
          0x00000000, 0x77073096, 0xEE0E612C, 0x990951BA, 0x076DC419, 0x706AF48F, 0xE963A535, 0x9E6495A3,
          0x0EDB8832, 0x79DCB8A4, 0xE0D5E91E, 0x97D2D988, 0x09B64C2B, 0x7EB17CBD, 0xE7B82D07, 0x90BF1D91,
 diff -ruN a/Source/Storm/zlib/deflate.c b/Source/Storm/zlib/deflate.c
---- a/Source/Storm/zlib/deflate.c	2026-12-07 20:19:31.327051586 -0800
-+++ b/Source/Storm/zlib/deflate.c	2026-12-07 20:19:30.163795715 -0800
+--- a/Source/Storm/zlib/deflate.c	2026-12-07 20:37:00.331212684 -0800
++++ b/Source/Storm/zlib/deflate.c	2026-12-07 20:36:59.023193915 -0800
 @@ -78,12 +78,12 @@
  #endif
  void* __cdecl memcpy(void* pDst, const void* pSrc, D2_SIZE_T nSize);                         // 0x006829C0
@@ -15084,7 +15074,7 @@ diff -ruN a/Source/Storm/zlib/deflate.c b/Source/Storm/zlib/deflate.c
  }
 diff -ruN a/Source/Storm/zlib/deflate.h b/Source/Storm/zlib/deflate.h
 --- a/Source/Storm/zlib/deflate.h	2026-12-07 15:04:12.643183270 -0800
-+++ b/Source/Storm/zlib/deflate.h	2026-12-07 20:19:30.164025849 -0800
++++ b/Source/Storm/zlib/deflate.h	2026-12-07 20:36:59.023883630 -0800
 @@ -37,7 +37,7 @@
      z_stream* strm;
      int status;
@@ -15131,7 +15121,7 @@ diff -ruN a/Source/Storm/zlib/deflate.h b/Source/Storm/zlib/deflate.h
  #endif /* DEFLATE_H */
 diff -ruN a/Source/Storm/zlib/inffast.c b/Source/Storm/zlib/inffast.c
 --- a/Source/Storm/zlib/inffast.c	2026-12-07 15:04:12.643183270 -0800
-+++ b/Source/Storm/zlib/inffast.c	2026-12-07 20:19:30.164552546 -0800
++++ b/Source/Storm/zlib/inffast.c	2026-12-07 20:36:59.024615243 -0800
 @@ -25,7 +25,7 @@
      unsigned whave;
      unsigned wnext;
@@ -15188,8 +15178,8 @@ diff -ruN a/Source/Storm/zlib/inffast.c b/Source/Storm/zlib/inffast.c
                      }
                  }
 diff -ruN a/Source/Storm/zlib/inflate.c b/Source/Storm/zlib/inflate.c
---- a/Source/Storm/zlib/inflate.c	2026-12-07 20:19:31.327256282 -0800
-+++ b/Source/Storm/zlib/inflate.c	2026-12-07 20:19:30.168899205 -0800
+--- a/Source/Storm/zlib/inflate.c	2026-12-07 20:37:00.331535296 -0800
++++ b/Source/Storm/zlib/inflate.c	2026-12-07 20:36:59.030910002 -0800
 @@ -52,7 +52,7 @@
      do { \
          if (have == 0) goto inf_leave; \
@@ -15258,7 +15248,7 @@ diff -ruN a/Source/Storm/zlib/inflate.c b/Source/Storm/zlib/inflate.c
  }
 diff -ruN a/Source/Storm/zlib/inflate.h b/Source/Storm/zlib/inflate.h
 --- a/Source/Storm/zlib/inflate.h	2026-12-07 15:04:12.643183270 -0800
-+++ b/Source/Storm/zlib/inflate.h	2026-12-07 20:19:30.169081038 -0800
++++ b/Source/Storm/zlib/inflate.h	2026-12-07 20:36:59.031388057 -0800
 @@ -48,15 +48,15 @@
      int havedict;
      int flags;
@@ -15280,7 +15270,7 @@ diff -ruN a/Source/Storm/zlib/inflate.h b/Source/Storm/zlib/inflate.h
      unsigned int offset;
 diff -ruN a/Source/Storm/zlib/trees.c b/Source/Storm/zlib/trees.c
 --- a/Source/Storm/zlib/trees.c	2026-12-07 15:04:12.643183270 -0800
-+++ b/Source/Storm/zlib/trees.c	2026-12-07 20:19:30.172575782 -0800
++++ b/Source/Storm/zlib/trees.c	2026-12-07 20:36:59.037968910 -0800
 @@ -195,10 +195,10 @@
  static void __stdcall gen_codes(ct_data* tree, int max_code, unsigned short* bl_count);
  static void __stdcall build_tree(deflate_state* s, tree_desc* desc);
@@ -15348,7 +15338,7 @@ diff -ruN a/Source/Storm/zlib/trees.c b/Source/Storm/zlib/trees.c
      if (s->level > 0) {
 diff -ruN a/Source/Storm/zlib/uncompr.c b/Source/Storm/zlib/uncompr.c
 --- a/Source/Storm/zlib/uncompr.c	2026-12-07 15:04:12.643183270 -0800
-+++ b/Source/Storm/zlib/uncompr.c	2026-12-07 20:19:30.172756074 -0800
++++ b/Source/Storm/zlib/uncompr.c	2026-12-07 20:36:59.038385923 -0800
 @@ -16,7 +16,7 @@
  #define inflateInit(strm) inflateInit_((strm), ZLIB_VERSION, (int)sizeof(z_stream))
  
@@ -15374,7 +15364,7 @@ diff -ruN a/Source/Storm/zlib/uncompr.c b/Source/Storm/zlib/uncompr.c
      stream.zfree = 0;
 diff -ruN a/Source/Storm/zlib/zlib.h b/Source/Storm/zlib/zlib.h
 --- a/Source/Storm/zlib/zlib.h	2026-12-07 15:04:12.643183270 -0800
-+++ b/Source/Storm/zlib/zlib.h	2026-12-07 20:19:30.172917229 -0800
++++ b/Source/Storm/zlib/zlib.h	2026-12-07 20:36:59.038756334 -0800
 @@ -18,11 +18,11 @@
  {
      unsigned char* next_in;   /* next input byte */
@@ -15408,8 +15398,8 @@ diff -ruN a/Source/Storm/zlib/zlib.h b/Source/Storm/zlib/zlib.h
      int os;                  /* operating system */
      unsigned char* extra;    /* pointer to extra field or Z_NULL if none */
 diff -ruN a/Source/Storm/zlib/zutil.c b/Source/Storm/zlib/zutil.c
---- a/Source/Storm/zlib/zutil.c	2026-12-07 20:19:31.327841046 -0800
-+++ b/Source/Storm/zlib/zutil.c	2026-12-07 20:19:30.173303285 -0800
+--- a/Source/Storm/zlib/zutil.c	2026-12-07 20:37:00.331651924 -0800
++++ b/Source/Storm/zlib/zutil.c	2026-12-07 20:36:59.039402057 -0800
 @@ -18,9 +18,9 @@
  }
  
