@@ -454,6 +454,11 @@ DWORD GetFileSize(HANDLE h, LPDWORD pHigh)
     return (DWORD)tStat.st_size;
 }
 
+DWORD GetFileType(HANDLE h)
+{
+    return GetObject(h, Kind::File) ? 1 /* FILE_TYPE_DISK */ : 0 /* FILE_TYPE_UNKNOWN */;
+}
+
 BOOL FlushFileBuffers(HANDLE h)
 {
     FileObject* f = (FileObject*)GetObject(h, Kind::File);

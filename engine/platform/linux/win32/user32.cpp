@@ -16,37 +16,15 @@ using namespace iblis_win32;
 
 namespace
 {
-std::string gsCommandLine;
 const long E_FAIL = (long)0x80004005;
 }
 
 extern "C" {
 
-// ---- The entry point and the command line ----------------------------------------------------------------------------
+// ---- The command line (entry.cpp sets it) ---------------------------------------------------------------------------
 
-int WinMain(void* hInstance, void* hPrevInstance, char* szCmdLine, int nShow);
-HMODULE GetModuleHandleA(LPCSTR);
-
-int main(int argc, char** argv)
-{
-    // GetCommandLineA: the program's Windows path, quoted, then its arguments as given
-    char a[MAX_PATH];
-    GetModuleFileNameA(nullptr, a, sizeof(a));
-    gsCommandLine = std::string("\"") + a + "\"";
-    std::string sArgs;
-    for (int i = 1; i < argc; ++i)
-    {
-        sArgs += (i > 1 ? " " : "");
-        sArgs += argv[i];
-    }
-    if (!sArgs.empty())
-        gsCommandLine += " " + sArgs;
-    static std::string gsArgs;
-    gsArgs = sArgs;
-    return WinMain(GetModuleHandleA(nullptr), nullptr, &gsArgs[0], 1);
-}
-
-LPSTR GetCommandLineA(void) { return &gsCommandLine[0]; }
+std::string gsIblisCommandLine;
+LPSTR GetCommandLineA(void) { return &gsIblisCommandLine[0]; }
 
 // ---- Rectangles and strings ------------------------------------------------------------------------------------------
 
