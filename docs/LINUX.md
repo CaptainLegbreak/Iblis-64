@@ -252,3 +252,8 @@ and their saves go both ways.**
 
 Not on Linux yet: cinematics (1.14d's Bink library is Windows'; they are skipped, as 1.14d does with `-w`), 3D
 sound and EAX, and the clipboard and IME.
+
+A project's own tools: `engine/linux.sh` can add `NAME=SOURCE` entries to `TOOLS`. Each is a program built as the
+replay runner is: the source is compiled as the replay cases are, and linked with the game's objects and
+`tools/replay/engine.cpp`, which binds the game's functions. It comes out as `OUT/NAME`. Iblis Engine's game
+server packet fuzzer is one (its docs/SECURITY.md).
