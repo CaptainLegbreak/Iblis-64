@@ -15,8 +15,13 @@
 //
 // Sound: the first audio track goes to the default device through waveOut; frames are timed by the clock from the
 // first BinkWait, which is when the sound starts.
+//
+// A Smacker movie (SMK2 or SMK4) opens through the same functions: BinkOpen reads it with x64/video/SmackerDecoder
+// when it isn't Bink, and BinkCopyToBuffer draws its palette indexes in their colours. 1.14d's binkw32 opens only
+// Bink; this lets a mod play Diablo's own movies, which are Smacker.
 
 #include "BinkDecoder.h"
+#include "SmackerDecoder.h"
 
 #include <windows.h>
 #include <ddraw.h>
@@ -36,6 +41,19 @@ struct IblisBink
     unsigned int nFrameNum;
 
     iblis::BinkDecoder tDecoder;
+    iblis::SmackerDecoder tSmacker;
+    bool bSmacker; // a Smacker movie: tSmacker plays it
+
+    uint32_t Width() const { return bSmacker ? tSmacker.Width() : tDecoder.Width(); }
+    uint32_t Height() const { return bSmacker ? tSmacker.Height() : tDecoder.Height(); }
+    uint32_t Frames() const { return bSmacker ? tSmacker.Frames() : tDecoder.Frames(); }
+    uint32_t FpsNum() const { return bSmacker ? tSmacker.FpsNum() : tDecoder.FpsNum(); }
+    uint32_t FpsDen() const { return bSmacker ? tSmacker.FpsDen() : tDecoder.FpsDen(); }
+    bool HasAudio() const { return bSmacker ? tSmacker.HasAudio() : tDecoder.HasAudio(); }
+    uint32_t AudioRate() const { return bSmacker ? tSmacker.AudioRate() : tDecoder.AudioRate(); }
+    int AudioChannels() const { return bSmacker ? tSmacker.AudioChannels() : tDecoder.AudioChannels(); }
+    std::vector<float>& AudioQueue() { return bSmacker ? tSmacker.AudioQueue() : tDecoder.AudioQueue(); }
+    bool DecodeFrame(uint32_t n) { return bSmacker ? tSmacker.DecodeFrame(n) : tDecoder.DecodeFrame(n); }
     HANDLE hFile;
     bool bOwnFile;
     unsigned long long nBase;
@@ -92,8 +110,8 @@ void PumpAudio(IblisBink* b)
 {
     if (!b->hWave)
         return;
-    std::vector<float>& q = b->tDecoder.AudioQueue();
-    const int nChannels = b->tDecoder.AudioChannels();
+    std::vector<float>& q = b->AudioQueue();
+    const int nChannels = b->AudioChannels();
     const size_t nChunk = (size_t)IblisBink::kBufferFrames * nChannels;
     for (int i = 0; i < IblisBink::kBuffers; ++i)
     {
@@ -131,12 +149,12 @@ void PumpAudio(IblisBink* b)
 void OpenAudio(IblisBink* b)
 {
     b->hWave = 0;
-    if (!b->tDecoder.HasAudio())
+    if (!b->HasAudio())
         return;
     WAVEFORMATEX tFormat = {};
     tFormat.wFormatTag = WAVE_FORMAT_PCM;
-    tFormat.nChannels = (WORD)b->tDecoder.AudioChannels();
-    tFormat.nSamplesPerSec = b->tDecoder.AudioRate();
+    tFormat.nChannels = (WORD)b->AudioChannels();
+    tFormat.nSamplesPerSec = b->AudioRate();
     tFormat.wBitsPerSample = 16;
     tFormat.nBlockAlign = (WORD)(tFormat.nChannels * 2);
     tFormat.nAvgBytesPerSec = tFormat.nSamplesPerSec * tFormat.nBlockAlign;
@@ -195,7 +213,11 @@ extern "C" void* __stdcall iblis_BinkOpen(void* hFile, unsigned int nFlags)
         b->bOwnFile = true;
         b->nBase = 0;
     }
-    if (!b->tDecoder.Open(ReadAt, b))
+    b->bSmacker = false;
+    bool bOpened = b->tDecoder.Open(ReadAt, b);
+    if (!bOpened) // not Bink: a Smacker movie?
+        bOpened = b->bSmacker = b->tSmacker.Open(ReadAt, b);
+    if (!bOpened)
     {
         if (b->bOwnFile)
             CloseHandle(b->hFile);
@@ -207,9 +229,9 @@ extern "C" void* __stdcall iblis_BinkOpen(void* hFile, unsigned int nFlags)
     b->nScaleX = (nMode == 3 || nMode == 4 || nMode == 5) ? 2 : 1;
     b->nScaleY = (nMode == 1 || nMode == 2 || nMode == 4 || nMode == 5) ? 2 : 1;
     b->bInterlace = nMode == 2 || nMode == 5;
-    b->nWidth = b->tDecoder.Width() * b->nScaleX;
-    b->nHeight = b->tDecoder.Height() * b->nScaleY;
-    b->nFrames = b->tDecoder.Frames();
+    b->nWidth = b->Width() * b->nScaleX;
+    b->nHeight = b->Height() * b->nScaleY;
+    b->nFrames = b->Frames();
     b->nFrameNum = 1;
     b->nDecoded = 0;
     b->bStarted = false;
@@ -243,7 +265,7 @@ extern "C" int __stdcall iblis_BinkWait(void* pBink)
     PumpAudio(b);
     QueryPerformanceFrequency(&tFreq);
     const double fElapsed = (double)(tNow.QuadPart - b->tStart.QuadPart) / (double)tFreq.QuadPart;
-    const double fDue = (double)(b->nFrameNum - 1) * b->tDecoder.FpsDen() / b->tDecoder.FpsNum();
+    const double fDue = (double)(b->nFrameNum - 1) * b->FpsDen() / b->FpsNum();
     return fElapsed < fDue ? 1 : 0;
 }
 
@@ -253,7 +275,7 @@ extern "C" int __stdcall iblis_BinkDoFrame(void* pBink)
     IblisBink* b = (IblisBink*)pBink;
     while (b->nDecoded < b->nFrameNum && b->nDecoded < b->nFrames)
     {
-        if (!b->tDecoder.DecodeFrame(b->nDecoded))
+        if (!b->DecodeFrame(b->nDecoded))
             break;
         b->nDecoded++;
     }
@@ -276,6 +298,41 @@ extern "C" int __stdcall iblis_BinkCopyToBuffer(void* pBink, void* pDest, int nD
     const int nBpp = nType == 1 ? 3 : nType == 2 ? 4 : (nType == 3 || nType == 4) ? 2 : 0;
     if (!nBpp || !b->nDecoded)
         return 0;
+    if (b->bSmacker) // palette indexes in their colours
+    {
+        const iblis::SmackerDecoder& sd = b->tSmacker;
+        const int w = (int)sd.Width(), h = (int)sd.Height();
+        const uint8_t* pPal = sd.Palette();
+        for (int y = 0; y < h; ++y)
+        {
+            for (int r = 0; r < b->nScaleY; ++r)
+            {
+                if (b->bInterlace && r)
+                    continue;
+                const unsigned int nRow = (unsigned int)(y * b->nScaleY + r);
+                if (nRow >= nDestHeight)
+                    return 0;
+                uint8_t* pRow = (uint8_t*)pDest + (size_t)(nDestY + nRow) * nDestPitch + (size_t)nDestX * nBpp;
+                const uint8_t* px = sd.Pixels() + (size_t)y * w;
+                for (int x = 0; x < w; ++x)
+                {
+                    const uint8_t* c = pPal + 3 * px[x];
+                    const int R = c[0], G = c[1], B = c[2];
+                    for (int s = 0; s < b->nScaleX; ++s)
+                    {
+                        switch (nType)
+                        {
+                        case 1: pRow[0] = (uint8_t)B; pRow[1] = (uint8_t)G; pRow[2] = (uint8_t)R; pRow += 3; break;
+                        case 2: pRow[0] = (uint8_t)B; pRow[1] = (uint8_t)G; pRow[2] = (uint8_t)R; pRow[3] = 0; pRow += 4; break;
+                        case 3: *(uint16_t*)pRow = (uint16_t)(((R >> 3) << 10) | ((G >> 3) << 5) | (B >> 3)); pRow += 2; break;
+                        case 4: *(uint16_t*)pRow = (uint16_t)(((R >> 3) << 11) | ((G >> 2) << 5) | (B >> 3)); pRow += 2; break;
+                        }
+                    }
+                }
+            }
+        }
+        return 0;
+    }
     const iblis::BinkDecoder& d = b->tDecoder;
     const int w = (int)d.Width(), h = (int)d.Height();
     const uint8_t* pY = d.Plane(0);

@@ -9,7 +9,8 @@ its `__declspec(dllimport)` calls go through the `__imp_<name>` slots these file
 |---|---|---|
 | binkw32 (9 imports) | `BinkDecoder.cpp` (FFmpeg's Bink decoder, ported) and `BinkApi.cpp` | Done: frame-exact with FFmpeg, pixel-exact with binkw32 |
 | ijl11 (3 imports) | `JpegApi.cpp` (the Windows Imaging Component's JPEG encoder) | Done: Print Screen writes `ScreenshotNNN.jpg` |
-| SmackW32 (6 imports) | stubs in `x64/link/shims.cpp` (SmackOpen gives 0) | Pending: no Smacker file ships in the MPQs to check a decoder against |
+| SmackW32 (6 imports) | stubs in `x64/link/shims.cpp` (SmackOpen gives 0) | Pending: no Smacker file ships in the MPQs; the decoder below is ready for it |
+| (Smacker movies through the Bink API) | `SmackerDecoder.cpp` (FFmpeg's Smacker demuxer and decoders, ported), in `BinkApi.cpp` | Done: frame-exact and sample-exact with FFmpeg on Diablo's and Hellfire's eleven movies |
 
 ## Bink
 
@@ -42,7 +43,22 @@ default device through waveOut and starts with the first frame.
 Where movies play: the D3D renderer (fullscreen, 1.14d's default) and the DirectDraw and Glide renderers. GDI (`-w`)
 has no movie path in 1.14d (its `pfPlayCutscene` returns 0) and skips them, as stock 1.14d does.
 
-## JPEG
+## Smacker
+
+1.14d plays only Bink, but a mod can bring Smacker movies (SMK2, SMK4): Diablo's and Hellfire's are all Smacker.
+`BinkOpen` tries Bink first and then `SmackerDecoder`, so the game's movie code plays either through the same
+nine functions. `BinkCopyToBuffer` draws a Smacker frame's palette indexes in their colours, with the same scaling
+and surface types as for Bink.
+
+**Decoder** (`SmackerDecoder.h/.cpp`). A port of FFmpeg 7.1's Smacker demuxer and video and audio decoders to one
+C++ class with no libav dependencies (`x64/video/NOTICE.md`). The Huffman trees are walked bit by bit as Smacker
+stores them; FFmpeg builds its tables from their leaves in the same order, so the codes are the same. Frames are
+drawn over the one before (4 x 4 blocks: mono, full, skip, fill; SMK4's full-block modes), the palette changes as
+the file says, and the first audio track (packed 8- or 16-bit, mono or stereo, or plain PCM) goes to the same
+sample queue as Bink's. Timing: Smacker's time base is 1/100000 s (a negative frame time is in it, a positive one in
+milliseconds); 10 frames a second when the file gives none.
+
+
 
 D2Win's screenshot fills IJL's `JPEG_CORE_PROPERTIES` with a top-down 24-bit RGB picture and calls
 `ijlWrite(..., IJL_JFILE_WRITEWHOLEIMAGE)` at quality 100. `JpegApi.cpp` writes the same picture with WIC's JPEG
@@ -58,6 +74,11 @@ encoder. The file's bytes differ from IJL's encoder; the picture does not.
   handle into `d2video.mpq`, and `x64/video/test/bink_oracle.c` (x86) copies the same frames through binkw32.dll.
   `tools/bink_api_compare.py` compares them. On every 25th frame of the intro (111 frames), all 7,651,072 pixels
   binkw32 wrote are identical. Paced by `BinkWait`, 240 frames took 9.96 s (24.09 fps).
+- **Smacker against FFmpeg**: `tools/video_check.sh MOVIE.smk...` builds `x64/video/test/smk_dump.cpp` on the host and
+  compares every frame (rgb24, through the palette, byte for byte) and the first audio track (s16le, byte for byte)
+  with FFmpeg 6.1. On Diablo's and Hellfire's eleven movies (logo, diablo1, diabvic1 to 3, diabend, loopdend, doom,
+  fbutch3, fprst3, hellfire: 7,112 frames; 8- and 16-bit, mono and stereo audio): every frame and every sample
+  identical.
 - **JPEG**: `x64/video/test/jpeg_api_test.cpp` writes a known picture and reads it back (mean error 1–2.5 levels,
   JPEG's own loss). In the game, Print Screen at the main menu wrote a correct `Screenshot001.jpg`.
 

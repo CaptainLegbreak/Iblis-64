@@ -100,7 +100,7 @@ set_source_files_properties(${IBLIS_RUNTIME2005_SOURCES} PROPERTIES COMPILE_OPTI
 
 # The movie player behind 1.14d's binkw32, smackw32 and ijl11 imports, which have no x64 DLLs (docs/X64_VIDEO.md).
 # Modern code with its own options: the game's 2005 options and the link lists don't apply to it.
-add_library(IblisVideo STATIC ${CMAKE_SOURCE_DIR}/x64/video/BinkDecoder.cpp ${CMAKE_SOURCE_DIR}/x64/video/BinkApi.cpp
+add_library(IblisVideo STATIC ${CMAKE_SOURCE_DIR}/x64/video/BinkDecoder.cpp ${CMAKE_SOURCE_DIR}/x64/video/SmackerDecoder.cpp ${CMAKE_SOURCE_DIR}/x64/video/BinkApi.cpp
   ${CMAKE_SOURCE_DIR}/x64/video/JpegApi.cpp)
 target_compile_options(IblisVideo PRIVATE /O2 /EHsc /W3)
 target_compile_definitions(IblisVideo PRIVATE _CRT_SECURE_NO_WARNINGS)
