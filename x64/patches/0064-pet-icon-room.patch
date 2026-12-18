@@ -1,0 +1,14 @@
+diff -ruN a/Source/D2Client/UI/Hireables.cpp b/Source/D2Client/UI/Hireables.cpp
+--- a/Source/D2Client/UI/Hireables.cpp	2026-12-17 21:17:33.744311189 -0800
++++ b/Source/D2Client/UI/Hireables.cpp	2026-12-17 21:17:29.164820426 -0800
+@@ -222,7 +222,9 @@
+             gapHirelingIcons[nIcon] = (D2CelFileStrc*)GAME_LoadUiCelFile(aszExpansionIcons[i]);
+         }
+     }
+-    const int nSize = sgptDataTables->nPetTypeTxtRecordCount * sizeof(D2HirelingIconRecordStrc);
++    // Iblis-64 (0064): five cel files a pet type, which the records' five 32-bit words don't hold in a 64-bit build:
++    // half the room, and HIREABLES_FreeHirelingIcons freed whatever lay past it as a game ended (a crash, 2026-12-17)
++    const int nSize = sgptDataTables->nPetTypeTxtRecordCount * 5 * (int)sizeof(void*);
+     gpHirelingRecords_007BEEAC = (D2HirelingIconRecordStrc*)FOG_AllocPool(0, nSize, ".\\UI\\Hireables.cpp", 0x96, 0);
+     memset(gpHirelingRecords_007BEEAC, 0, nSize);
+ }
